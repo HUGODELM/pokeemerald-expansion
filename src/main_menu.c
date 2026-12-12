@@ -40,6 +40,7 @@
 #include "title_screen.h"
 #include "window.h"
 #include "mystery_gift_menu.h"
+#include "constants/gameMode.h"
 
 /*
  * Main menu state machine
@@ -174,6 +175,10 @@
 static EWRAM_DATA bool8 sStartedPokeBallTask = 0;
 static EWRAM_DATA u16 sCurrItemAndOptionMenuCheck = 0;
 
+// Mode choisi dans le sous-menu NEW GAME. En RAM seulement : il sera recopié
+// dans VAR_GAME_MODE après NewGameInitData().
+EWRAM_DATA u8 gNewGameMode = 0;
+
 static u8 sBirchSpeechMainTaskId;
 
 // Static ROM declarations
@@ -239,6 +244,12 @@ static void Task_NewGameBirchSpeech_WaitForPlayerShrink(u8);
 static void Task_NewGameBirchSpeech_FadePlayerToWhite(u8);
 static void Task_NewGameBirchSpeech_Cleanup(u8);
 static void SpriteCB_Null(struct Sprite *);
+
+static bool8 IsNewGameItemSelected(u8 taskId);
+static void Task_DisplayGameModeMenu(u8 taskId);
+static void Task_HandleGameModeMenuInput(u8 taskId);
+static void HighlightSelectedGameModeItem(u8 cursor);
+
 static void Task_NewGameBirchSpeech_ReturnFromNamingScreenShowTextbox(u8);
 static void MainMenu_FormatSavegamePlayer(void);
 static void MainMenu_FormatSavegamePokedex(void);
@@ -255,6 +266,10 @@ static const u16 sBirchSpeechBgPals[][16] = {
 static const u32 sBirchSpeechShadowGfx[] = INCGFX_U32("graphics/birch_speech/shadow.png", ".4bpp.smol");
 static const u32 sBirchSpeechBgMap[] = INCGFX_U32("graphics/birch_speech/map.bin", ".smolTM");
 static const u16 sBirchSpeechBgGradientPal[] = INCGFX_U16("graphics/birch_speech/bg2.pal", ".gbapal");
+
+static const u8 sText_GameModeDemo[] = _("DEMO");
+static const u8 sText_GameModeSolo[] = _("SOLO");
+static const u8 sText_GameModeCoop[] = _("COOP");
 
 static const u8 gText_SaveFileCorrupted[] = _("The save file is corrupted. The\nprevious save file will be loaded.");
 static const u8 gText_SaveFileErased[] = _("The save file has been erased\ndue to corruption or damage.");
@@ -640,6 +655,23 @@ static u32 InitMainMenu(bool8 returningFromOptionsMenu)
 #define tIsScrolled data[14]
 #define tWirelessAdapterConnected data[15]
 
+#define tGameModeCursor data[2]   // ligne surlignée du sous-menu (DEMO / SOLO / COOP)
+
+// Fenêtre du menu principal réutilisée pour chaque mode
+static const u8 sGameModeWindowIds[GAME_MODE_COUNT] =
+{
+    [GAME_MODE_DEMO] = 0,
+    [GAME_MODE_SOLO] = 1,
+    [GAME_MODE_COOP] = 3,
+};
+
+static const u8 *const sGameModeTexts[GAME_MODE_COUNT] =
+{
+    [GAME_MODE_DEMO] = sText_GameModeDemo,
+    [GAME_MODE_SOLO] = sText_GameModeSolo,
+    [GAME_MODE_COOP] = sText_GameModeCoop,
+};
+
 #define tArrowTaskIsScrolled data[15]   // For scroll indicator arrow task
 
 static void Task_MainMenuCheckSaveFile(u8 taskId)
@@ -908,6 +940,13 @@ static bool8 HandleMainMenuInput(u8 taskId)
     if (JOY_NEW(A_BUTTON))
     {
         PlaySE(SE_SELECT);
+        if (IsNewGameItemSelected(taskId))
+        {
+             // NEW GAME : on affiche le sous-menu au lieu
+             // de lancer directement la partie
+            gTasks[taskId].func = Task_DisplayGameModeMenu;
+            return FALSE;
+        }
         IsWirelessAdapterConnected();   // why bother calling this here? debug? Task_HandleMainMenuAPressed will check too
         BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 0x10, RGB_BLACK);
         gTasks[taskId].func = Task_HandleMainMenuAPressed;
@@ -1151,6 +1190,97 @@ static void Task_HandleMainMenuBPressed(u8 taskId)
     }
 }
 
+// NEW GAME est la 1re ligne sans sauvegarde, la 2e dans tous les autres cas
+// (même logique que le switch de Task_HandleMainMenuAPressed).
+static bool8 IsNewGameItemSelected(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+
+    if (tMenuType == HAS_NO_SAVED_GAME)
+        return tCurrItem == 0;
+    return tCurrItem == 1;
+}
+
+static void Task_DisplayGameModeMenu(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+    u32 i;
+
+    // Efface les fenêtres du menu principal (0 à 6) et leurs cadres
+    for (i = 0; i < 7; i++)
+        ClearStdWindowAndFrame(i, TRUE);
+
+    // Dessine DEMO / SOLO / COOP dans le style du menu principal
+    for (i = 0; i < GAME_MODE_COUNT; i++)
+    {
+        u8 windowId = sGameModeWindowIds[i];
+
+        FillWindowPixelBuffer(windowId, PIXEL_FILL(0xA));
+        AddTextPrinterParameterized3(windowId, FONT_NORMAL, 0, 1, sTextColor_Headers, TEXT_SKIP_DRAW, sGameModeTexts[i]);
+        PutWindowTilemap(windowId);
+        CopyWindowToVram(windowId, COPYWIN_GFX);
+        DrawMainMenuWindowBorder(&sWindowTemplates_MainMenu[windowId], MAIN_MENU_BORDER_TILE);
+    }
+
+    tGameModeCursor = GAME_MODE_SOLO;   // SOLO présélectionné
+    HighlightSelectedGameModeItem(tGameModeCursor);
+    gTasks[taskId].func = Task_HandleGameModeMenuInput;
+}
+
+static void Task_HandleGameModeMenuInput(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;
+
+    if (JOY_NEW(A_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        gNewGameMode = tGameModeCursor;
+        // Même chemin que A dans le menu principal : tCurrItem pointe
+        // toujours sur NEW GAME, donc l'action sera ACTION_NEW_GAME.
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 0x10, RGB_BLACK);
+        gTasks[taskId].func = Task_HandleMainMenuAPressed;
+    }
+    else if (JOY_NEW(B_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        ClearStdWindowAndFrame(sGameModeWindowIds[GAME_MODE_DEMO], TRUE);
+        ClearStdWindowAndFrame(sGameModeWindowIds[GAME_MODE_SOLO], TRUE);
+        ClearStdWindowAndFrame(sGameModeWindowIds[GAME_MODE_COOP], TRUE);
+        // Redessine le menu principal ; tCurrItem n'a pas bougé,
+        // donc NEW GAME reste surligné.
+        gTasks[taskId].func = Task_DisplayMainMenu;
+    }
+    else if (JOY_NEW(DPAD_UP) && tGameModeCursor > 0)
+    {
+        tGameModeCursor--;
+        HighlightSelectedGameModeItem(tGameModeCursor);
+    }
+    else if (JOY_NEW(DPAD_DOWN) && tGameModeCursor < GAME_MODE_COUNT - 1)
+    {
+        tGameModeCursor++;
+        HighlightSelectedGameModeItem(tGameModeCursor);
+    }
+}
+
+// Déplace la fenêtre matérielle WIN0 (zone non assombrie) sur la ligne choisie
+static void HighlightSelectedGameModeItem(u8 cursor)
+{
+    SetGpuReg(REG_OFFSET_WIN0H, MENU_WIN_HCOORDS);
+    switch (cursor)
+    {
+    case GAME_MODE_DEMO:
+    default:
+        SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(0));
+        break;
+    case GAME_MODE_SOLO:
+        SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(1));
+        break;
+    case GAME_MODE_COOP:
+        SetGpuReg(REG_OFFSET_WIN0V, MENU_WIN_VCOORDS(3));
+        break;
+    }
+}
+
 static void Task_DisplayMainMenuInvalidActionError(u8 taskId)
 {
     switch (gTasks[taskId].tCurrItem)
@@ -1191,6 +1321,7 @@ static void Task_DisplayMainMenuInvalidActionError(u8 taskId)
 }
 
 #undef tMenuType
+#undef tGameModeCursor
 #undef tCurrItem
 #undef tItemCount
 #undef tScrollArrowTaskId
