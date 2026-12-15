@@ -223,7 +223,7 @@ void NewGameInitData(void)
     ResetFanClub();
     ResetLotteryCorner();
     UpdateDailySeed();
-     if (VarGet(VAR_GAME_MODE) == GAME_MODE_DEMO)
+    if (VarGet(VAR_GAME_MODE) == GAME_MODE_DEMO)
         WarpToPokemonLeague();
     else
         WarpToTruck();
