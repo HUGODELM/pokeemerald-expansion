@@ -176,7 +176,7 @@ static EWRAM_DATA bool8 sStartedPokeBallTask = 0;
 static EWRAM_DATA u16 sCurrItemAndOptionMenuCheck = 0;
 
 // Mode choisi dans le sous-menu NEW GAME. En RAM seulement : il sera recopié
-// dans VAR_GAME_MODE après NewGameInitData().
+// dans VAR_GAME_MODE par NewGameInitData(), juste après InitEventData().
 EWRAM_DATA u8 gNewGameMode = 0;
 
 static u8 sBirchSpeechMainTaskId;
@@ -270,6 +270,7 @@ static const u16 sBirchSpeechBgGradientPal[] = INCGFX_U16("graphics/birch_speech
 static const u8 sText_GameModeDemo[] = _("DEMO");
 static const u8 sText_GameModeSolo[] = _("SOLO");
 static const u8 sText_GameModeCoop[] = _("COOP");
+static const u8 sText_DemoPlayerName[] = _("DEMO1");
 
 static const u8 gText_SaveFileCorrupted[] = _("The save file is corrupted. The\nprevious save file will be loaded.");
 static const u8 gText_SaveFileErased[] = _("The save file has been erased\ndue to corruption or damage.");
@@ -1130,6 +1131,16 @@ static void Task_HandleMainMenuAPressed(u8 taskId)
 
             gPlttBufferUnfaded[0] = RGB_BLACK;
             gPlttBufferFaded[0] = RGB_BLACK;
+            if (gNewGameMode == GAME_MODE_DEMO)
+            {
+                // Mode démo : pas de discours du Prof. Seko, personnage imposé
+                gSaveBlock2Ptr->playerGender = MALE;
+                StringCopy_PlayerName(gSaveBlock2Ptr->playerName, sText_DemoPlayerName);
+                FreeAllWindowBuffers();
+                SetMainCallback2(CB2_NewGame);
+                DestroyTask(taskId);
+                break;
+            }
             gTasks[taskId].func = Task_NewGameBirchSpeech_Init;
             break;
         case ACTION_CONTINUE:

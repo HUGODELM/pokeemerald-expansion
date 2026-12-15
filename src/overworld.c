@@ -77,6 +77,7 @@
 #include "frontier_util.h"
 #include "constants/abilities.h"
 #include "constants/event_object_movement.h"
+#include "constants/gameMode.h"
 #include "constants/event_objects.h"
 #include "constants/layouts.h"
 #include "constants/region_map_sections.h"
@@ -1941,7 +1942,7 @@ void CB2_NewGame(void)
     PlayTimeCounter_Start();
     ScriptContext_Init();
     UnlockPlayerFieldControls();
-    if (IS_FRLG)
+    if (IS_FRLG || VarGet(VAR_GAME_MODE) == GAME_MODE_DEMO)
         gFieldCallback = FieldCB_WarpExitFadeFromBlack;
     else
         gFieldCallback = ExecuteTruckSequence;
