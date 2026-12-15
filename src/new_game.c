@@ -19,6 +19,7 @@
 #include "rtc.h"
 #include "easy_chat.h"
 #include "event_data.h"
+#include "main_menu.h"
 #include "money.h"
 #include "trainer_hill.h"
 #include "trainer_tower.h"
@@ -184,6 +185,7 @@ void NewGameInitData(void)
     PlayTimeCounter_Reset();
     ClearPokedexFlags();
     InitEventData();
+    VarSet(VAR_GAME_MODE, gNewGameMode); // Mémorise le mode choisi (après l'effacement des variables)
     ClearTVShowData();
     ResetGabbyAndTy();
     ClearSecretBases();

@@ -176,7 +176,7 @@ static EWRAM_DATA bool8 sStartedPokeBallTask = 0;
 static EWRAM_DATA u16 sCurrItemAndOptionMenuCheck = 0;
 
 // Mode choisi dans le sous-menu NEW GAME. En RAM seulement : il sera recopié
-// dans VAR_GAME_MODE après NewGameInitData().
+// dans VAR_GAME_MODE par NewGameInitData(), juste après InitEventData().
 EWRAM_DATA u8 gNewGameMode = 0;
 
 static u8 sBirchSpeechMainTaskId;
