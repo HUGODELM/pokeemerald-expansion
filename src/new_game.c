@@ -61,6 +61,7 @@ extern const u8 EventScript_ResetAllMapFlagsFrlg[];
 static void ClearFrontierRecord(void);
 static void WarpToTruck(void);
 static void WarpToPokemonLeague(void);
+static void GiveDemoTeam(void);
 static void ResetMiniGamesRecords(void);
 static void ResetItemFlags(void);
 static void ResetDexNav(void);
@@ -151,6 +152,48 @@ static void WarpToPokemonLeague(void)
     FlagSet(FLAG_ENTERED_ELITE_FOUR); // gardes déjà écartés : porte libre, sans badge
     SetWarpDestination(MAP_GROUP(MAP_EVER_GRANDE_CITY_POKEMON_LEAGUE_1F), MAP_NUM(MAP_EVER_GRANDE_CITY_POKEMON_LEAGUE_1F), WARP_ID_NONE, 9, 4);
     WarpIntoMap();
+}
+
+// Mode démo : équipe fixe, niveaux 65 à 70, IV au maximum
+#define DEMO_IVS { 31, 31, 31, 31, 31, 31 }
+
+static const struct PokemonTemplate sDemoTeam[] =
+{
+    { .species = SPECIES_METAGROSS, .level = 70, .heldItem = ITEM_METAGROSSITE, .nature = NATURE_ADAMANT,
+      .moves = { MOVE_METEOR_MASH, MOVE_ZEN_HEADBUTT, MOVE_EARTHQUAKE, MOVE_BULLET_PUNCH } },
+    { .species = SPECIES_SALAMENCE, .level = 68, .heldItem = ITEM_DRAGONIUM_Z, .nature = NATURE_ADAMANT,
+      .moves = { MOVE_DRAGON_CLAW, MOVE_FLY, MOVE_EARTHQUAKE, MOVE_DRAGON_DANCE } },
+    { .species = SPECIES_SWAMPERT, .level = 67, .heldItem = ITEM_LEFTOVERS, .nature = NATURE_ADAMANT,
+      .moves = { MOVE_WATERFALL, MOVE_EARTHQUAKE, MOVE_ICE_BEAM, MOVE_PROTECT } },
+    { .species = SPECIES_INFERNAPE, .level = 67, .heldItem = ITEM_SITRUS_BERRY, .nature = NATURE_JOLLY,
+      .moves = { MOVE_FLARE_BLITZ, MOVE_CLOSE_COMBAT, MOVE_MACH_PUNCH, MOVE_THUNDER_PUNCH } },
+    { .species = SPECIES_BLAZIKEN, .level = 66, .heldItem = ITEM_LIFE_ORB, .nature = NATURE_ADAMANT,
+      .moves = { MOVE_BLAZE_KICK, MOVE_CLOSE_COMBAT, MOVE_BRAVE_BIRD, MOVE_SWORDS_DANCE } },
+    { .species = SPECIES_SCEPTILE, .level = 65, .heldItem = ITEM_CHOICE_SCARF, .nature = NATURE_TIMID,
+      .moves = { MOVE_LEAF_BLADE, MOVE_DRAGON_PULSE, MOVE_FOCUS_BLAST, MOVE_SHADOW_BALL } },
+};
+
+static void GiveDemoTeam(void)
+{
+    struct Pokemon mon;
+    struct PokemonTemplate monTemplate;
+    u32 i;
+
+    for (i = 0; i < ARRAY_COUNT(sDemoTeam); i++)
+    {
+        monTemplate = sDemoTeam[i];                 // copie modifiable de la ligne du tableau
+        monTemplate.gender = MON_GENDER_RANDOM;     // 0 voudrait dire « mâle » : on laisse le hasard
+        monTemplate.origin = GIFTMON_ORIGIN;        // obligatoire : « Pokémon reçu en cadeau »
+        memcpy(monTemplate.ivs, (u16[])DEMO_IVS, sizeof(monTemplate.ivs));
+        CreateMonFromTemplate(&mon, &monTemplate);
+        GiveScriptedMonToPlayer(&mon, PARTY_SIZE);  // PARTY_SIZE = « première place libre »
+    }
+    AddBagItem(ITEM_MEGA_RING, 1);      // débloque la méga-évolution
+    AddBagItem(ITEM_Z_POWER_RING, 1);   // débloque les capacités Z
+    FlagSet(FLAG_SYS_POKEMON_GET);      // affiche « POKéMON » dans le menu Start
+
+    for (i = FLAG_BADGE01_GET; i <= FLAG_BADGE08_GET; i++)
+        FlagSet(i);  
 }
 
 void Sav2_ClearSetDefault(void)
@@ -249,6 +292,8 @@ void NewGameInitData(void)
     ResetItemFlags();
     ResetDexNav();
     ClearFollowerNPCData();
+    if (VarGet(VAR_GAME_MODE) == GAME_MODE_DEMO)
+        GiveDemoTeam();
 }
 
 static void ResetMiniGamesRecords(void)
