@@ -50,6 +50,7 @@
 #include "mystery_gift.h"
 #include "union_room_chat.h"
 #include "constants/map_groups.h"
+#include "constants/gameMode.h"
 #include "constants/items.h"
 #include "difficulty.h"
 #include "follower_npc.h"
@@ -59,6 +60,7 @@ extern const u8 EventScript_ResetAllMapFlagsFrlg[];
 
 static void ClearFrontierRecord(void);
 static void WarpToTruck(void);
+static void WarpToPokemonLeague(void);
 static void ResetMiniGamesRecords(void);
 static void ResetItemFlags(void);
 static void ResetDexNav(void);
@@ -143,6 +145,14 @@ static void WarpToTruck(void)
     WarpIntoMap();
 }
 
+// Mode démo : départ dans le bâtiment de la Ligue, devant la porte du Conseil 4
+static void WarpToPokemonLeague(void)
+{
+    FlagSet(FLAG_ENTERED_ELITE_FOUR); // gardes déjà écartés : porte libre, sans badge
+    SetWarpDestination(MAP_GROUP(MAP_EVER_GRANDE_CITY_POKEMON_LEAGUE_1F), MAP_NUM(MAP_EVER_GRANDE_CITY_POKEMON_LEAGUE_1F), WARP_ID_NONE, 9, 4);
+    WarpIntoMap();
+}
+
 void Sav2_ClearSetDefault(void)
 {
     ClearSav2();
@@ -213,7 +223,10 @@ void NewGameInitData(void)
     ResetFanClub();
     ResetLotteryCorner();
     UpdateDailySeed();
-    WarpToTruck();
+     if (VarGet(VAR_GAME_MODE) == GAME_MODE_DEMO)
+        WarpToPokemonLeague();
+    else
+        WarpToTruck();
     if (IS_FRLG)
         RunScriptImmediately(EventScript_ResetAllMapFlagsFrlg);
     else
