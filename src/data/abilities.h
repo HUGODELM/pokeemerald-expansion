@@ -2562,4 +2562,11 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .name = _("Saveur Spéciale"),
         .description = COMPOUND_STRING("Non implémenté."),
     },
+
+    [ABILITY_DRACONIC_DAWN] =
+    {
+        .name = _("Aube Draconique"),
+        .description = COMPOUND_STRING("Aube: Feu/Dragon renforcés."),
+        .aiRating = 8,
+    },
 };

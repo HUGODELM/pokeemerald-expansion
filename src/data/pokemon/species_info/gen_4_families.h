@@ -466,7 +466,7 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_SLOW,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD, EGG_GROUP_HUMAN_LIKE),
-        .abilities = { ABILITY_IRON_FIST, ABILITY_IRON_FIST, ABILITY_IRON_FIST }, // Provisoire : Lumière draconique plus tard
+        .abilities = { ABILITY_DRACONIC_DAWN, ABILITY_DRACONIC_DAWN, ABILITY_DRACONIC_DAWN },
         .bodyColor = BODY_COLOR_RED,
         .speciesName = _("Simiabraz"),
         .cryId = CRY_INFERNAPE,
@@ -476,7 +476,7 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .weight = 818,
         .description = COMPOUND_STRING(
             "Des ailes de feu jaillissent de son dos\n"
-            "quand il méga-évolue. La lumière\n"
+            "quand il méga-évolue. L'aube\n"
             "draconique qu'il répand renforce tous\n"
             "les Pokémon Feu et Dragon alentour."),
         .pokemonScale = 282,

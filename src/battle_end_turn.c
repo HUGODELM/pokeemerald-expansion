@@ -1198,6 +1198,35 @@ static bool32 HandleEndTurnGravity(struct BattleCalcValues *cv, enum BattlerId b
     return effect;
 }
 
+static bool32 HandleEndTurnDraconicDawn(struct BattleCalcValues *cv, enum BattlerId battler)
+{
+    bool32 effect = FALSE;
+
+    gBattleStruct->eventState.endTurn++;
+
+    if (!(gFieldStatuses & STATUS_FIELD_DRACONIC_DAWN))
+        return effect;
+
+    if (IsAbilityOnField(ABILITY_DRACONIC_DAWN))
+    {
+        gFieldTimers.draconicDawnTimer = 0; // Mega Infernape still on the field: unlimited
+    }
+    else if (gFieldTimers.draconicDawnTimer == 0)
+    {
+        gFieldTimers.draconicDawnTimer = 3; // Mega Infernape left: 3 more turns
+        BattleScriptCall(BattleScript_DraconicDawnWeakens);
+        effect = TRUE;
+    }
+    else if (--gFieldTimers.draconicDawnTimer == 0)
+    {
+        gFieldStatuses &= ~STATUS_FIELD_DRACONIC_DAWN;
+        BattleScriptCall(BattleScript_DraconicDawnEnds);
+        effect = TRUE;
+    }
+
+    return effect;
+}
+
 static bool32 HandleEndTurnWaterSport(struct BattleCalcValues *cv, enum BattlerId battler)
 {
     bool32 effect = FALSE;
@@ -1610,6 +1639,7 @@ static bool32 (*const sEndTurnEffectHandlers[])(struct BattleCalcValues *cv, enu
     [ENDTURN_SECOND_EVENT_BLOCK] = HandleEndTurnSecondEventBlock,
     [ENDTURN_TRICK_ROOM] = HandleEndTurnTrickRoom,
     [ENDTURN_GRAVITY] = HandleEndTurnGravity,
+    [ENDTURN_DRACONIC_DAWN] = HandleEndTurnDraconicDawn,
     [ENDTURN_WATER_SPORT] = HandleEndTurnWaterSport,
     [ENDTURN_MUD_SPORT] = HandleEndTurnMudSport,
     [ENDTURN_WONDER_ROOM] = HandleEndTurnWonderRoom,

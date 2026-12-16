@@ -4429,6 +4429,10 @@ u32 GetBattlerTotalSpeedStat(enum BattlerId battler, enum Ability ability, enum 
     if (gSideStatuses[GetBattlerSide(battler)] & SIDE_STATUS_TAILWIND)
         speed *= 2;
 
+    // Draconic Dawn (field effect): Fire and Dragon battlers get Speed x1.10
+    if ((gFieldStatuses & STATUS_FIELD_DRACONIC_DAWN) && IS_BATTLER_OF_TYPE(battler, TYPE_FIRE) && IS_BATTLER_OF_TYPE(battler, TYPE_DRAGON))
+        speed = (speed * 110) / 100;
+        
     // paralysis drop
     if (gBattleMons[battler].status1 & STATUS1_PARALYSIS && ability != ABILITY_QUICK_FEET)
         speed /= GetConfig(B_PARALYSIS_SPEED) >= GEN_7 ? 2 : 4;

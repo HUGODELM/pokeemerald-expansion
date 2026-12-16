@@ -2013,6 +2013,25 @@ BattleScript_GravityEnds::
 	waitmessage B_WAIT_TIME_LONG
 	return
 
+BattleScript_DraconicDawnActivates::
+	call BattleScript_AbilityPopUp
+	printstring STRINGID_DRACONICDAWNACTIVATES
+	waitmessage B_WAIT_TIME_LONG
+	playanimation BS_SCRIPTING, B_ANIM_RESTORE_BG
+	return
+
+BattleScript_DraconicDawnWeakens::
+	printstring STRINGID_DRACONICDAWNWEAKENS
+	waitmessage B_WAIT_TIME_LONG
+	playanimation BS_SCRIPTING, B_ANIM_RESTORE_BG
+	return
+
+BattleScript_DraconicDawnEnds::
+	printstring STRINGID_DRACONICDAWNENDS
+	waitmessage B_WAIT_TIME_LONG
+	playanimation BS_SCRIPTING, B_ANIM_RESTORE_BG
+	return
+
 BattleScript_SafeguardProtectedRet::
 	pause B_WAIT_TIME_SHORT
 	printstring STRINGID_PKMNUSEDSAFEGUARD

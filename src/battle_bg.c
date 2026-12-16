@@ -1359,7 +1359,18 @@ bool8 LoadChosenBattleElement(u8 caseId)
 
 void DrawTerrainTypeBattleBackground(void)
 {
-    if (gFieldTimers.terrain != B_TERRAIN_NONE)
+    // Draconic Dawn: its background wins while Mega Infernape is on the field (timer 0),
+    // a real terrain takes over once it is fading
+    if ((gFieldStatuses & STATUS_FIELD_DRACONIC_DAWN)
+     && (gFieldTimers.draconicDawnTimer == 0 || gFieldTimers.terrain == B_TERRAIN_NONE))
+    {
+        // Normal background, tinted towards a warm dawn colour (palettes 2 to 4).
+        // Applied to both palette buffers so that fades and animations keep it.
+        DrawMainBattleBackground();
+        BlendPalettesFine(0x1C, gPlttBufferUnfaded, gPlttBufferUnfaded, 5, RGB(31, 18, 4));
+        CpuCopy16(&gPlttBufferUnfaded[BG_PLTT_ID(2)], &gPlttBufferFaded[BG_PLTT_ID(2)], 3 * PLTT_SIZE_4BPP);
+    }
+    else if (gFieldTimers.terrain != B_TERRAIN_NONE)
         LoadMoveBg(gBattleTerrainInfo[gFieldTimers.terrain].battleBackground);
     else
         DrawMainBattleBackground();
