@@ -5,6 +5,8 @@
 #include "decompress.h"
 #include "graphics.h"
 #include "main.h"
+#include "main_menu.h"
+#include "constants/gameMode.h"
 #include "overworld.h"
 #include "palette.h"
 #include "config/quickstart.h"
@@ -78,19 +80,19 @@ static void CB2_SkipToNewGame(void)
     static const u8 sText_PlayerMale[] = _("RED");
     static const u8 sText_PlayerFemale[] = _("LEAF");
     static const u8 sText_Rival[] = _("BLUE");
-#else
-    static const u8 sText_PlayerMale[] = _("BRENDAN");
-    static const u8 sText_PlayerFemale[] = _("MAY");
 #endif  // IS_FRLG
 
     if (!UpdatePaletteFade())
     {
+#if IS_FRLG
         gSaveBlock2Ptr->playerGender = SetQuickstartPlayerGender();
         const u8* textPtr = gSaveBlock2Ptr->playerGender == FEMALE ? sText_PlayerFemale : sText_PlayerMale;
         StringCopy_PlayerName(gSaveBlock2Ptr->playerName, textPtr);
-
-#if IS_FRLG
         StringCopy_PlayerName(gSaveBlock1Ptr->rivalName, sText_Rival);
+#else
+        // Quickstart = lanceur du mode démo : même chemin que NEW GAME > DEMO
+        gNewGameMode = GAME_MODE_DEMO;
+        SetDemoPlayer();
 #endif  // IS_FRLG
 
         ResetSpriteData();

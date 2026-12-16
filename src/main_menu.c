@@ -1134,8 +1134,7 @@ static void Task_HandleMainMenuAPressed(u8 taskId)
             if (gNewGameMode == GAME_MODE_DEMO)
             {
                 // Mode démo : pas de discours du Prof. Seko, personnage imposé
-                gSaveBlock2Ptr->playerGender = MALE;
-                StringCopy_PlayerName(gSaveBlock2Ptr->playerName, sText_DemoPlayerName);
+                SetDemoPlayer();
                 FreeAllWindowBuffers();
                 SetMainCallback2(CB2_NewGame);
                 DestroyTask(taskId);
@@ -2287,6 +2286,14 @@ void NewGameBirchSpeech_SetDefaultPlayerName(u8 nameId)
     for (i = 0; i < PLAYER_NAME_LENGTH; i++)
         gSaveBlock2Ptr->playerName[i] = name[i];
     gSaveBlock2Ptr->playerName[PLAYER_NAME_LENGTH] = EOS;
+}
+
+// Mode démo : personnage imposé (garçon, DEMO1). Appelé par le menu NEW GAME
+// et par le Quickstart, pour que les deux chemins donnent le même personnage.
+void SetDemoPlayer(void)
+{
+    gSaveBlock2Ptr->playerGender = MALE;
+    StringCopy_PlayerName(gSaveBlock2Ptr->playerName, sText_DemoPlayerName);
 }
 
 static void CreateMainMenuErrorWindow(const u8 *str)
