@@ -803,6 +803,11 @@ static const struct BattleInfoEffectData sBattleInfoEffects[INFO_COUNT] =
         COMPOUND_STRING("Micle Berry"),
         COMPOUND_STRING("Boosts the accuracy of the Pokémon's next move by 20%.")
     },
+    [INFO_DRACONIC_DAWN] =
+    {
+        COMPOUND_STRING("Aube Draconique"),
+        COMPOUND_STRING("Une lumière ambrée baigne le terrain. Les Pokémon Feu ou Dragon ont leur Attaque et leur Attaque Spé. augmentées de 15 %, et leur Vitesse de 10 % s'ils sont Feu et Dragon. Dure 3 tours après le départ de Méga-Simiabraz.")
+    },
 };
 
 static const u8 sBattleInfoHpBarTiles[8 * TILE_SIZE_4BPP] = {0};
@@ -2194,6 +2199,7 @@ static void Detail_BuildActiveEffectsForBattler(void)
     TryAddActiveFieldStatus(INFO_MUD_SPORT, STATUS_FIELD_MUDSPORT, fieldStatus->mudSportTimer, 5, side);
     TryAddActiveFieldStatus(INFO_WATER_SPORT, STATUS_FIELD_WATERSPORT, fieldStatus->waterSportTimer, 5, side);
     TryAddActiveFieldStatus(INFO_FAIRY_LOCK, STATUS_FIELD_FAIRY_LOCK, fieldStatus->fairyLockTimer, 2, side);
+    TryAddActiveFieldStatus(INFO_DRACONIC_DAWN, STATUS_FIELD_DRACONIC_DAWN, fieldStatus->draconicDawnTimer, 3, side);
 
     #define SIDE_STATUS(s) (gSideStatuses[side] & s) != 0
     TryAddActiveScreen(INFO_LIGHT_SCREEN, SIDE_STATUS(SIDE_STATUS_LIGHTSCREEN), sideStatus->lightscreenTimer, sideStatus->lightscreenTimerTotal, side);
