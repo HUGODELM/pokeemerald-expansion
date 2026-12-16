@@ -11,6 +11,7 @@ enum Gimmick
     GIMMICK_Z_MOVE,
     GIMMICK_DYNAMAX,
     GIMMICK_TERA,
+    GIMMICK_ULTIMATE_MOVE, // Fakemon: Mega Infernape's once-per-battle move
     GIMMICKS_COUNT,
 };
 
