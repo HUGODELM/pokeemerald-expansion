@@ -197,6 +197,7 @@ struct FieldTimer
     u8 terrainTimerTotal;
     u8 gravityTimer;
     u8 fairyLockTimer;
+    u8 draconicDawnTimer; // 0 = unlimited (Mega Infernape on the field), otherwise turns left
 };
 
 struct AI_SavedBattleMon
