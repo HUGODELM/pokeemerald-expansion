@@ -67,7 +67,7 @@ const struct GimmickInfo gGimmicksInfo[GIMMICKS_COUNT] =
         .triggerPal = &sSpritePalette_ZMoveTrigger,
         .triggerTemplate = &sSpriteTemplate_GimmickTrigger,
         .CanActivate = CanUseUltimateMove,
-        .ActivateGimmick = NULL,                        // set in sub-step 4
+        .ActivateGimmick = ActivateUltimateMove,
         .attackerSlideType = TRAINER_SLIDE_SELF_Z_MOVE,
         .opponentSlideType = TRAINER_SLIDE_OPPONENT_Z_MOVE,
     }

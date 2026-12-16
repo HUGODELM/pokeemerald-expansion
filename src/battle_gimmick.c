@@ -19,6 +19,7 @@
 // Populates gBattleStruct->gimmick.usableGimmick for each battler.
 void AssignUsableGimmicks(void)
 {
+    gBattleStruct->gimmick.ultimateMovePending = 0; // clear a pending ultimate move that was not used (fainted before moving)
     for (enum BattlerId battler = 0; battler < gBattlersCount; ++battler)
     {
         gBattleStruct->gimmick.usableGimmick[battler] = GIMMICK_NONE;

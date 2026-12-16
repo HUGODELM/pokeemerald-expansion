@@ -564,6 +564,15 @@ void HandleAction_UseMove(void)
     {
         gCurrentMove = gChosenMove = GetMaxMove(gBattlerAttacker, gCurrentMove);
     }
+    // check ultimate move used (Fakemon: Mega Infernape)
+    else if (gBattleStruct->gimmick.ultimateMovePending & (1u << gBattlerAttacker))
+    {
+        gBattleStruct->gimmick.ultimateMovePending &= ~(1u << gBattlerAttacker);
+        gCurrentMove = gChosenMove = GetUltimateMove(gBattlerAttacker);
+        // the chosen move may have targeted the user or an ally: aim at a foe instead
+        if (GetBattlerSide(gBattleStruct->moveTarget[gBattlerAttacker]) == GetBattlerSide(gBattlerAttacker))
+            gBattleStruct->moveTarget[gBattlerAttacker] = GetBattleMoveTarget(gCurrentMove, TARGET_NONE);
+    }
 
     gBattleStruct->eventState.atkCanceler = 0;
     ClearDamageCalcResults();
@@ -8755,6 +8764,26 @@ bool32 CanUseUltimateMove(enum BattlerId battler)
         return FALSE;
 
     return TRUE;
+}
+
+// Temporary link: replace MOVE_DRAGON_RUSH with the real ultimate move in phase 2.
+enum Move GetUltimateMove(enum BattlerId battler)
+{
+    return MOVE_DRAGON_RUSH;
+}
+
+// TRUE if the battler will use its ultimate move this turn, before or after the gimmick activation.
+bool32 IsUltimateMoveChosen(enum BattlerId battler)
+{
+    if (gBattleStruct->gimmick.ultimateMovePending & (1u << battler))
+        return TRUE;
+    return (gBattleStruct->gimmick.toActivate & (1u << battler))
+        && gBattleStruct->gimmick.usableGimmick[battler] == GIMMICK_ULTIMATE_MOVE;
+}
+
+void ActivateUltimateMove(enum BattlerId battler)
+{
+    gBattleStruct->gimmick.ultimateMovePending |= 1u << battler;
 }
 
 void ActivateMegaEvolution(enum BattlerId battler)
