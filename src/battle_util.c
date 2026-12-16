@@ -8731,6 +8731,32 @@ bool32 CanUltraBurst(enum BattlerId battler)
     return FALSE;
 }
 
+// Fakemon: Mega Infernape's once-per-battle ultimate move.
+bool32 CanUseUltimateMove(enum BattlerId battler)
+{
+    // Check if Trainer has already used the ultimate move.
+    if (HasTrainerUsedGimmick(battler, GIMMICK_ULTIMATE_MOVE))
+        return FALSE;
+
+    // Check if battler has Mega Evolved during this battle (excludes Transform).
+    if (GetActiveGimmick(battler) != GIMMICK_MEGA)
+        return FALSE;
+
+    // Check if battler is Mega Infernape.
+    if (gBattleMons[battler].species != SPECIES_INFERNAPE_MEGA)
+        return FALSE;
+
+    // Check if battler is still holding InfernapiteZ.
+    if (gBattleMons[battler].item != ITEM_INFERNAPITE_Z)
+        return FALSE;
+
+    // Check if battler is currently held by Sky Drop.
+    if (gBattleMons[battler].volatiles.semiInvulnerable == STATE_SKY_DROP_TARGET)
+        return FALSE;
+
+    return TRUE;
+}
+
 void ActivateMegaEvolution(enum BattlerId battler)
 {
     enum Ability ability = GetBattlerAbility(battler);
