@@ -3211,6 +3211,16 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             if (shouldAbilityTrigger && TryChangeWeatherWithAbility(battler, BATTLE_WEATHER_SUN, gLastUsedAbility))
                 effect++;
             break;
+        case ABILITY_DRACONIC_DAWN:
+            if (shouldAbilityTrigger
+             && (!(gFieldStatuses & STATUS_FIELD_DRACONIC_DAWN) || gFieldTimers.draconicDawnTimer != 0))
+            {
+                gFieldStatuses |= STATUS_FIELD_DRACONIC_DAWN;
+                gFieldTimers.draconicDawnTimer = 0;
+                BattleScriptCall(BattleScript_DraconicDawnActivates);
+                effect++;
+            }
+            break;
         case ABILITY_SNOW_WARNING:
             if (shouldAbilityTrigger && TryChangeWeatherWithAbility(battler, GetConfig(B_SNOW_WARNING) >= GEN_9 ? BATTLE_WEATHER_SNOW : BATTLE_WEATHER_HAIL, gLastUsedAbility))
                 effect++;
