@@ -905,9 +905,9 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_S]                                    = COMPOUND_STRING("s"),
     [STRINGID_LOSTSOMEOFITSHP]                      = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} lost some of its HP!"),
     [STRINGID_BELCHCANTUSE]                         = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} hasn't eaten any held Berries, so it can't possibly belch!\p"),
-    [STRINGID_DRACONICDAWNACTIVATES]                = COMPOUND_STRING("Une aube draconique baigne le terrain !"),
-    [STRINGID_DRACONICDAWNWEAKENS]                  = COMPOUND_STRING("L'aube draconique commence à faiblir…"),
-    [STRINGID_DRACONICDAWNENDS]                     = COMPOUND_STRING("L'aube draconique s'est dissipée."),
+    [STRINGID_DRACONICDAWNACTIVATES]                = COMPOUND_STRING("Une lumière ambrée baigne le terrain !"),
+    [STRINGID_DRACONICDAWNWEAKENS]                  = COMPOUND_STRING("La lumière ambrée commence à pâlir…"),
+    [STRINGID_DRACONICDAWNENDS]                     = COMPOUND_STRING("La lumière ambrée s'est éteinte."),
 };
 
 const u16 gTrainerUsedItemStringIds[] =
