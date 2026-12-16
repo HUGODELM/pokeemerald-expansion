@@ -1359,7 +1359,12 @@ bool8 LoadChosenBattleElement(u8 caseId)
 
 void DrawTerrainTypeBattleBackground(void)
 {
-    if (gFieldTimers.terrain != B_TERRAIN_NONE)
+    // Draconic Dawn: its background wins while Mega Infernape is on the field (timer 0),
+    // a real terrain takes over once it is fading
+    if ((gFieldStatuses & STATUS_FIELD_DRACONIC_DAWN)
+     && (gFieldTimers.draconicDawnTimer == 0 || gFieldTimers.terrain == B_TERRAIN_NONE))
+        LoadMoveBg(BG_INFERNO_OVERDRIVE); // placeholder, replaced in step 12
+    else if (gFieldTimers.terrain != B_TERRAIN_NONE)
         LoadMoveBg(gBattleTerrainInfo[gFieldTimers.terrain].battleBackground);
     else
         DrawMainBattleBackground();
