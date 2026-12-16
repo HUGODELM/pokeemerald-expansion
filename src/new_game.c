@@ -191,6 +191,8 @@ static void GiveDemoTeam(void)
     AddBagItem(ITEM_MEGA_RING, 1);      // débloque la méga-évolution
     AddBagItem(ITEM_Z_POWER_RING, 1);   // débloque les capacités Z
     FlagSet(FLAG_SYS_POKEMON_GET);      // affiche « POKéMON » dans le menu Start
+    FlagSet(FLAG_SYS_POKENAV_GET);      // affiche « POKéNAV » dans le menu Start (carte de Hoenn)
+    FlagSet(FLAG_RECEIVED_POKENAV);     // comme si M. Rochard l'avait déjà donné (Devon SARL)
 
     for (i = FLAG_BADGE01_GET; i <= FLAG_BADGE08_GET; i++)
         FlagSet(i);  
