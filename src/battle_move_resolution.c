@@ -519,6 +519,15 @@ static enum CancelerResult CancelerInfatuation(struct BattleCalcValues *cv)
 
 static enum CancelerResult CancelerZMoves(struct BattleCalcValues *cv)
 {
+    // Fakemon: the ultimate move is spent only once the battler actually uses it
+    // (not if it was asleep, paralyzed, flinched or disobedient).
+    if ((gBattleStruct->gimmick.ultimateMovePending & (1u << cv->battlerAtk))
+     && cv->move == GetUltimateMove(cv->battlerAtk))
+    {
+        gBattleStruct->gimmick.ultimateMovePending &= ~(1u << cv->battlerAtk);
+        SetGimmickAsActivated(cv->battlerAtk, GIMMICK_ULTIMATE_MOVE);
+    }
+
     if (GetActiveGimmick(cv->battlerAtk) == GIMMICK_Z_MOVE)
     {
         // attacker has a queued z move

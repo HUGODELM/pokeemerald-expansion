@@ -567,7 +567,6 @@ void HandleAction_UseMove(void)
     // check ultimate move used (Fakemon: Mega Infernape)
     else if (gBattleStruct->gimmick.ultimateMovePending & (1u << gBattlerAttacker))
     {
-        gBattleStruct->gimmick.ultimateMovePending &= ~(1u << gBattlerAttacker);
         gCurrentMove = gChosenMove = GetUltimateMove(gBattlerAttacker);
         // the chosen move may have targeted the user or an ally: aim at a foe instead
         if (GetBattlerSide(gBattleStruct->moveTarget[gBattlerAttacker]) == GetBattlerSide(gBattlerAttacker))
