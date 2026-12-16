@@ -7307,6 +7307,23 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_Glimmoranite,
     },
 
+    [ITEM_INFERNAPITE_Z] =
+    {
+        .name = ITEM_NAME("SimiabraziteZ"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .description = COMPOUND_STRING(
+            "Permet à Simiabraz\n"
+            "de méga-évoluer\n"
+            "en combat."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_MEGA_STONE,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 80,
+        .iconPic = gItemIcon_InfernapiteZ,
+        .iconPalette = gItemIconPalette_InfernapiteZ,
+    },
 // Gems
 #if I_PRICE >= GEN_9
     #define GEM_PRICE 15000
