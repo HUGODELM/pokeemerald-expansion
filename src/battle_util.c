@@ -7168,6 +7168,11 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
 
     if (IsBattleMovePhysical(move) && ctx->abilities[ctx->battlerAtk] != ABILITY_TABLETS_OF_RUIN && IsRuinStatusActive(VOLATILE_TABLETS_OF_RUIN))
         modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(0.75));
+    
+            // Draconic Dawn (field effect): Fire or Dragon attackers get Atk and Sp. Atk x1.15
+    if ((gFieldStatuses & STATUS_FIELD_DRACONIC_DAWN) && IS_BATTLER_ANY_TYPE(battlerAtk, TYPE_FIRE, TYPE_DRAGON))
+        modifier = uq4_12_multiply(modifier, UQ_4_12(1.15));
+
 
     // attacker's hold effect
     switch (ctx->holdEffects[ctx->battlerAtk])
