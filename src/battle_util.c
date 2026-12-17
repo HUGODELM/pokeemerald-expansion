@@ -8765,10 +8765,10 @@ bool32 CanUseUltimateMove(enum BattlerId battler)
     return TRUE;
 }
 
-// Temporary link: replace MOVE_DRAGON_RUSH with the real ultimate move in phase 2.
+// Fakemon: the ultimate move launched by the GIMMICK_ULTIMATE_MOVE button.
 enum Move GetUltimateMove(enum BattlerId battler)
 {
-    return MOVE_DRAGON_RUSH;
+        return MOVE_ANCESTRAL_BLAZE;
 }
 
 // TRUE if the battler will use its ultimate move this turn, before or after the gimmick activation.
