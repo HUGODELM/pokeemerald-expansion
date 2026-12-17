@@ -4965,6 +4965,27 @@ static enum MoveEndResult MoveEndMoveBlockRecoil(struct BattleCalcValues *cv)
             result = MOVEEND_RESULT_RUN_SCRIPT;
         }
         break;
+    case EFFECT_ANCESTRAL_BLAZE:
+        if (!IsBattlerAlive(cv->battlerAtk) || !IsBattlerAlive(cv->battlerDef))
+            break;
+        // Fakemon: the move hit and the target survived -> recoil for the user.
+        if (IsBattlerTurnDamaged(cv->battlerDef, INCLUDING_SUBSTITUTES))
+        {
+            SetPassiveDamageAmount(cv->battlerAtk, GetNonDynamaxMaxHP(cv->battlerAtk) / 3);
+            SetStatChange(cv->battlerAtk, STAT_ATK, -1);
+            BattleScriptCall(BattleScript_AncestralBlazeRecoil);
+            result = MOVEEND_RESULT_RUN_SCRIPT;
+        }
+        // Fakemon: type immunity only (not Protect or a dodge) -> the target is burned.
+        else if (IsBattlerMoveResultSet(cv->battlerDef, MOVE_RESULT_DOESNT_AFFECT_FOE)
+              && !IsBattlerMoveResultSet(cv->battlerDef, MOVE_RESULT_MISSED | MOVE_RESULT_PROTECTED | MOVE_RESULT_FAILED)
+              && CanBeBurned(cv->battlerAtk, cv->battlerDef, cv->abilities[cv->battlerDef]))
+        {
+            gBattleScripting.battler = cv->battlerDef;
+            BattleScriptCall(BattleScript_AncestralBlazeBurn);
+            result = MOVEEND_RESULT_RUN_SCRIPT;
+        }
+        break;
     default:
         break;
     }

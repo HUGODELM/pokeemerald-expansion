@@ -22708,7 +22708,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .description = COMPOUND_STRING(
             "Frappe Feu et Dragon. Si la\n"
             "cible survit, se blesse."),
-        .effect = EFFECT_TWO_TYPED_MOVE, // temporary: custom effect with recoil in sub-step 8
+        .effect = EFFECT_ANCESTRAL_BLAZE,
         .power = 200,
         .type = TYPE_FIRE,
         .accuracy = 0,

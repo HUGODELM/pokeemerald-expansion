@@ -262,6 +262,8 @@ extern const u8 BattleScript_GravityEnds[];
 extern const u8 BattleScript_DraconicDawnActivates[];
 extern const u8 BattleScript_DraconicDawnWeakens[];
 extern const u8 BattleScript_DraconicDawnEnds[];
+extern const u8 BattleScript_AncestralBlazeRecoil[];
+extern const u8 BattleScript_AncestralBlazeBurn[];
 extern const u8 BattleScript_MoveStatDrain[];
 extern const u8 BattleScript_PoisonHealActivates[];
 extern const u8 BattleScript_BadDreamsActivates[];

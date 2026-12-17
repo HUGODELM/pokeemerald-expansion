@@ -908,6 +908,7 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_DRACONICDAWNACTIVATES]                = COMPOUND_STRING("Une lumière ambrée baigne le terrain !"),
     [STRINGID_DRACONICDAWNWEAKENS]                  = COMPOUND_STRING("La lumière ambrée commence à pâlir…"),
     [STRINGID_DRACONICDAWNENDS]                     = COMPOUND_STRING("La lumière ambrée s'est éteinte."),
+    [STRINGID_ANCESTRALBLAZERECOIL]                 = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} a perdu\nle contrôle du brasier !\pCelui-ci lui a brûlé\ntout le bras !"),
 };
 
 const u16 gTrainerUsedItemStringIds[] =

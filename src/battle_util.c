@@ -8471,7 +8471,7 @@ uq4_12_t CalcTypeEffectivenessMultiplier(struct DamageContext *ctx)
     if (!MoveIgnoresType(ctx))
     {
         modifier = CalcTypeEffectivenessMultiplierInternal(ctx, modifier);
-        if (GetMoveEffect(ctx->move) == EFFECT_TWO_TYPED_MOVE && !ctx->isAnticipation)
+        if ((GetMoveEffect(ctx->move) == EFFECT_TWO_TYPED_MOVE || GetMoveEffect(ctx->move) == EFFECT_ANCESTRAL_BLAZE) && !ctx->isAnticipation)
         {
             enum Type primaryType = ctx->moveType;
 
