@@ -22702,6 +22702,35 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_MalignantChain,
     },
 
+    [MOVE_ANCESTRAL_BLAZE] =
+    {
+        .name = COMPOUND_STRING("Brasier Ancestr."),
+        .description = COMPOUND_STRING(
+            "Frappe Feu et Dragon. Si la\n"
+            "cible survit, se blesse."),
+        .effect = EFFECT_TWO_TYPED_MOVE, // temporary: custom effect with recoil in sub-step 8
+        .power = 200,
+        .type = TYPE_FIRE,
+        .accuracy = 0,
+        .pp = 1,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .argument = { .type = TYPE_DRAGON },
+        .makesContact = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .meFirstBanned = TRUE,
+        .mimicBanned = TRUE,
+        .metronomeBanned = TRUE,
+        .copycatBanned = TRUE,
+        .assistBanned = TRUE,
+        .sleepTalkBanned = TRUE,
+        .instructBanned = TRUE,
+        .encoreBanned = TRUE,
+        .sketchBanned = TRUE,
+        .battleAnimScript = gBattleAnimMove_Flamethrower, // temporary animation
+    },
+
     // Z-Moves
     [MOVE_BREAKNECK_BLITZ] =
     {
