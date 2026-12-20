@@ -4467,6 +4467,8 @@ s32 GetBattleMovePriority(enum BattlerId battler, enum Ability ability, enum Mov
 
     if (GetActiveGimmick(battler) == GIMMICK_Z_MOVE && !IsBattleMoveStatus(move))
         move = GetUsableZMove(battler, move);
+    else if (IsUltimateMoveChosen(battler))
+        move = GetUltimateMove(battler);
 
     priority = GetMovePriority(move);
 

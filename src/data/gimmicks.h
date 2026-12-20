@@ -60,5 +60,15 @@ const struct GimmickInfo gGimmicksInfo[GIMMICKS_COUNT] =
         .ActivateGimmick = ActivateTera,
         .attackerSlideType = TRAINER_SLIDE_SELF_TERA,
         .opponentSlideType = TRAINER_SLIDE_OPPONENT_TERA,
+    },
+    [GIMMICK_ULTIMATE_MOVE] =
+    {
+        .triggerSheet = &sSpriteSheet_ZMoveTrigger,     // temporary: Z-Move button image
+        .triggerPal = &sSpritePalette_ZMoveTrigger,
+        .triggerTemplate = &sSpriteTemplate_GimmickTrigger,
+        .CanActivate = CanUseUltimateMove,
+        .ActivateGimmick = ActivateUltimateMove,
+        .attackerSlideType = TRAINER_SLIDE_SELF_Z_MOVE,
+        .opponentSlideType = TRAINER_SLIDE_OPPONENT_Z_MOVE,
     }
 };

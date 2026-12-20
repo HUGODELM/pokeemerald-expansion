@@ -564,6 +564,14 @@ void HandleAction_UseMove(void)
     {
         gCurrentMove = gChosenMove = GetMaxMove(gBattlerAttacker, gCurrentMove);
     }
+    // check ultimate move used (Fakemon: Mega Infernape)
+    else if (gBattleStruct->gimmick.ultimateMovePending & (1u << gBattlerAttacker))
+    {
+        gCurrentMove = gChosenMove = GetUltimateMove(gBattlerAttacker);
+        // the chosen move may have targeted the user or an ally: aim at a foe instead
+        if (GetBattlerSide(gBattleStruct->moveTarget[gBattlerAttacker]) == GetBattlerSide(gBattlerAttacker))
+            gBattleStruct->moveTarget[gBattlerAttacker] = GetBattleMoveTarget(gCurrentMove, TARGET_NONE);
+    }
 
     gBattleStruct->eventState.atkCanceler = 0;
     ClearDamageCalcResults();
@@ -8463,7 +8471,7 @@ uq4_12_t CalcTypeEffectivenessMultiplier(struct DamageContext *ctx)
     if (!MoveIgnoresType(ctx))
     {
         modifier = CalcTypeEffectivenessMultiplierInternal(ctx, modifier);
-        if (GetMoveEffect(ctx->move) == EFFECT_TWO_TYPED_MOVE && !ctx->isAnticipation)
+        if ((GetMoveEffect(ctx->move) == EFFECT_TWO_TYPED_MOVE || GetMoveEffect(ctx->move) == EFFECT_ANCESTRAL_BLAZE) && !ctx->isAnticipation)
         {
             enum Type primaryType = ctx->moveType;
 
@@ -8729,6 +8737,52 @@ bool32 CanUltraBurst(enum BattlerId battler)
 
     // No checks passed, the mon CAN'T ultra burst.
     return FALSE;
+}
+
+// Fakemon: Mega Infernape's once-per-battle ultimate move.
+bool32 CanUseUltimateMove(enum BattlerId battler)
+{
+    // Check if Trainer has already used the ultimate move.
+    if (HasTrainerUsedGimmick(battler, GIMMICK_ULTIMATE_MOVE))
+        return FALSE;
+
+    // Check if battler has Mega Evolved during this battle (excludes Transform).
+    if (GetActiveGimmick(battler) != GIMMICK_MEGA)
+        return FALSE;
+
+    // Check if battler is Mega Infernape.
+    if (gBattleMons[battler].species != SPECIES_INFERNAPE_MEGA)
+        return FALSE;
+
+    // Check if battler is still holding InfernapiteZ.
+    if (gBattleMons[battler].item != ITEM_INFERNAPITE_Z)
+        return FALSE;
+
+    // Check if battler is currently held by Sky Drop.
+    if (gBattleMons[battler].volatiles.semiInvulnerable == STATE_SKY_DROP_TARGET)
+        return FALSE;
+
+    return TRUE;
+}
+
+// Fakemon: the ultimate move launched by the GIMMICK_ULTIMATE_MOVE button.
+enum Move GetUltimateMove(enum BattlerId battler)
+{
+        return MOVE_ANCESTRAL_BLAZE;
+}
+
+// TRUE if the battler will use its ultimate move this turn, before or after the gimmick activation.
+bool32 IsUltimateMoveChosen(enum BattlerId battler)
+{
+    if (gBattleStruct->gimmick.ultimateMovePending & (1u << battler))
+        return TRUE;
+    return (gBattleStruct->gimmick.toActivate & (1u << battler))
+        && gBattleStruct->gimmick.usableGimmick[battler] == GIMMICK_ULTIMATE_MOVE;
+}
+
+void ActivateUltimateMove(enum BattlerId battler)
+{
+    gBattleStruct->gimmick.ultimateMovePending |= 1u << battler;
 }
 
 void ActivateMegaEvolution(enum BattlerId battler)

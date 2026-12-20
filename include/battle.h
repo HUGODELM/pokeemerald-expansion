@@ -488,6 +488,7 @@ struct BattleGimmickData
     u8 toActivate;                                       // stores whether a battler should transform at start of turn as bitfield
     u8 activatedThisTurn;                                // stores whether a battler activated a gimmick this turn as bitfield
     u8 activeGimmick[MAX_BATTLE_TRAINERS][PARTY_SIZE];   // stores the active gimmick for each party member
+    u8 ultimateMovePending;                              // Fakemon: battlers whose ultimate move replaces their chosen move this turn, as bitfield
     bool8 activated[MAX_BATTLERS_COUNT][GIMMICKS_COUNT]; // stores whether a trainer has used gimmick
 };
 
