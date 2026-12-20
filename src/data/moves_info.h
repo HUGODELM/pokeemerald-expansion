@@ -22728,7 +22728,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .instructBanned = TRUE,
         .encoreBanned = TRUE,
         .sketchBanned = TRUE,
-        .battleAnimScript = gBattleAnimMove_Flamethrower, // temporary animation
+        .battleAnimScript = gBattleAnimMove_AncestralBlaze,
     },
 
     // Z-Moves

@@ -56,6 +56,7 @@ extern const u8 gBattleAnimMove_Disable[];
 extern const u8 gBattleAnimMove_Acid[];
 extern const u8 gBattleAnimMove_Ember[];
 extern const u8 gBattleAnimMove_Flamethrower[];
+extern const u8 gBattleAnimMove_AncestralBlaze[];
 extern const u8 gBattleAnimMove_Mist[];
 extern const u8 gBattleAnimMove_WaterGun[];
 extern const u8 gBattleAnimMove_HydroPump[];
