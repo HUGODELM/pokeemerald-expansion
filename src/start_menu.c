@@ -48,6 +48,7 @@
 #include "dexnav.h"
 #include "wild_encounter.h"
 #include "constants/battle_frontier.h"
+#include "constants/gameMode.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
 
@@ -319,6 +320,10 @@ static void BuildStartMenuActions(void)
 
 static void AddStartMenuAction(u8 action)
 {
+    // Une partie démo ne doit jamais écraser la sauvegarde Solo ou Coop
+    if (action == MENU_ACTION_SAVE && VarGet(VAR_GAME_MODE) == GAME_MODE_DEMO)
+        return;
+
     AppendToList(sCurrentStartMenuActions, &sNumStartMenuActions, action);
 }
 
