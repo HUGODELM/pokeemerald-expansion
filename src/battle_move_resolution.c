@@ -4978,7 +4978,7 @@ static enum MoveEndResult MoveEndMoveBlockRecoil(struct BattleCalcValues *cv)
         }
         // Fakemon: type immunity only (not Protect or a dodge) -> the target is burned.
         else if (IsBattlerMoveResultSet(cv->battlerDef, MOVE_RESULT_DOESNT_AFFECT_FOE)
-              && !IsBattlerMoveResultSet(cv->battlerDef, MOVE_RESULT_MISSED | MOVE_RESULT_PROTECTED | MOVE_RESULT_FAILED)
+              && !IsBattlerMoveResultSet(cv->battlerDef, MOVE_RESULT_MISSED | MOVE_RESULT_PROTECTED)
               && CanBeBurned(cv->battlerAtk, cv->battlerDef, cv->abilities[cv->battlerDef]))
         {
             gBattleScripting.battler = cv->battlerDef;
