@@ -63,8 +63,8 @@ const struct GimmickInfo gGimmicksInfo[GIMMICKS_COUNT] =
     },
     [GIMMICK_ULTIMATE_MOVE] =
     {
-        .triggerSheet = &sSpriteSheet_ZMoveTrigger,     // temporary: Z-Move button image
-        .triggerPal = &sSpritePalette_ZMoveTrigger,
+        .triggerSheet = &sSpriteSheet_UltimateMoveTrigger,
+        .triggerPal = &sSpritePalette_UltimateMoveTrigger,
         .triggerTemplate = &sSpriteTemplate_GimmickTrigger,
         .CanActivate = CanUseUltimateMove,
         .ActivateGimmick = ActivateUltimateMove,
