@@ -190,6 +190,10 @@ static void GiveDemoTeam(void)
     }
     AddBagItem(ITEM_MEGA_RING, 1);      // débloque la méga-évolution
     AddBagItem(ITEM_Z_POWER_RING, 1);   // débloque les capacités Z
+    AddBagItem(ITEM_MAX_REVIVE, 99);    // Rappel Max : ranime avec tous les PV
+    AddBagItem(ITEM_FULL_RESTORE, 99);  // Guérison : tous les PV et le statut
+    AddBagItem(ITEM_FULL_HEAL, 99);     // Total Soin : le statut
+    AddBagItem(ITEM_MAX_ELIXIR, 99);    // Élixir Max : tous les PP de toutes les attaques
     FlagSet(FLAG_SYS_POKEMON_GET);      // affiche « POKéMON » dans le menu Start
     FlagSet(FLAG_SYS_POKENAV_GET);      // affiche « POKéNAV » dans le menu Start (carte de Hoenn)
     FlagSet(FLAG_RECEIVED_POKENAV);     // comme si M. Rochard l'avait déjà donné (Devon SARL)

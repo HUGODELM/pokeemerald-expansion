@@ -83,20 +83,20 @@ static void CB2_OpenPokeblockFromBag(void);
 static void ItemUseOnFieldCB_Honey(u8 taskId);
 static bool32 IsValidLocationForVsSeeker(void);
 
-static const u8 sText_CantDismountBike[] = _("You can't dismount your BIKE here.{PAUSE_UNTIL_PRESS}");
-static const u8 sText_ItemFinderNearby[] = _("Huh?\nThe ITEMFINDER's responding!\pThere's an item buried around here!{PAUSE_UNTIL_PRESS}");
-static const u8 sText_ItemFinderOnTop[] = _("Oh!\nThe ITEMFINDER's shaking wildly!{PAUSE_UNTIL_PRESS}");
-static const u8 sText_ItemFinderNothing[] = _("… … … …Nope!\nThere's no response.{PAUSE_UNTIL_PRESS}");
-static const u8 sText_CoinCase[] = _("Your COINS:\n{STR_VAR_1}{PAUSE_UNTIL_PRESS}");
-static const u8 sText_PowderQty[] = _("POWDER QTY: {STR_VAR_1}{PAUSE_UNTIL_PRESS}");
-static const u8 sText_BootedUpTM[] = _("Booted up a TM.");
-static const u8 sText_BootedUpHM[] = _("Booted up an HM.");
-static const u8 sText_TMHMContainedVar1[] = _("It contained\n{STR_VAR_1}.\pTeach {STR_VAR_1}\nto a POKéMON?");
-static const u8 sText_UsedVar2WildLured[] = _("{PLAYER} used the\n{STR_VAR_2}.\pWild POKéMON will be lured.{PAUSE_UNTIL_PRESS}");
-static const u8 sText_UsedVar2WildRepelled[] = _("{PLAYER} used the\n{STR_VAR_2}.\pWild POKéMON will be repelled.{PAUSE_UNTIL_PRESS}");
-static const u8 sText_PlayedPokeFluteCatchy[] = _("Played the POKé FLUTE.\pNow, that's a catchy tune!{PAUSE_UNTIL_PRESS}");
-static const u8 sText_PlayedPokeFlute[] = _("Played the POKé FLUTE.");
-static const u8 sText_PokeFluteAwakenedMon[] = _("The POKé FLUTE awakened sleeping\nPOKéMON.{PAUSE_UNTIL_PRESS}");
+static const u8 sText_CantDismountBike[] = _("Impossible de descendre du VÉLO ici.{PAUSE_UNTIL_PRESS}");
+static const u8 sText_ItemFinderNearby[] = _("Hein{NBSP}?\nLe CHERCH'OBJET réagit{NBSP}!\pUn objet est enterré par ici{NBSP}!{PAUSE_UNTIL_PRESS}");
+static const u8 sText_ItemFinderOnTop[] = _("Oh{NBSP}!\nLe CHERCH'OBJET s'affole{NBSP}!{PAUSE_UNTIL_PRESS}");
+static const u8 sText_ItemFinderNothing[] = _("… … … …Non{NBSP}!\nAucune réaction.{PAUSE_UNTIL_PRESS}");
+static const u8 sText_CoinCase[] = _("Vos JETONS{NBSP}:\n{STR_VAR_1}{PAUSE_UNTIL_PRESS}");
+static const u8 sText_PowderQty[] = _("POUDRE{NBSP}: {STR_VAR_1}{PAUSE_UNTIL_PRESS}");
+static const u8 sText_BootedUpTM[] = _("CT activée.");
+static const u8 sText_BootedUpHM[] = _("CS activée.");
+static const u8 sText_TMHMContainedVar1[] = _("Elle contient\n{STR_VAR_1}.\pApprendre {STR_VAR_1}\nà un POKéMON{NBSP}?");
+static const u8 sText_UsedVar2WildLured[] = _("{PLAYER} utilise\n{STR_VAR_2}.\pLes POKéMON sauvages seront attirés.{PAUSE_UNTIL_PRESS}");
+static const u8 sText_UsedVar2WildRepelled[] = _("{PLAYER} utilise\n{STR_VAR_2}.\pLes POKéMON sauvages seront\nrepoussés.{PAUSE_UNTIL_PRESS}");
+static const u8 sText_PlayedPokeFluteCatchy[] = _("Vous jouez de la POKé FLÛTE.\pQuel air entraînant{NBSP}!{PAUSE_UNTIL_PRESS}");
+static const u8 sText_PlayedPokeFlute[] = _("Vous jouez de la POKé FLÛTE.");
+static const u8 sText_PokeFluteAwakenedMon[] = _("La POKé FLÛTE a réveillé les\nPOKéMON endormis.{PAUSE_UNTIL_PRESS}");
 
 // EWRAM variables
 EWRAM_DATA static TaskFunc sItemUseOnFieldCB = NULL;
@@ -1145,9 +1145,9 @@ bool32 CanThrowBall(void)
     return (GetBallThrowableState() == BALL_THROW_ABLE);
 }
 
-static const u8 sText_CantThrowPokeBall_TwoMons[] = _("Cannot throw a ball!\nThere are two Pokémon out there!\p");
-static const u8 sText_CantThrowPokeBall_SemiInvulnerable[] = _("Cannot throw a ball!\nThere's no Pokémon in sight!\p");
-static const u8 sText_CantThrowPokeBall_Disabled[] = _("POKé BALLS cannot be used\nright now!\p");
+static const u8 sText_CantThrowPokeBall_TwoMons[] = _("Impossible de lancer une Ball{NBSP}!\nIl y a deux Pokémon en face{NBSP}!\p");
+static const u8 sText_CantThrowPokeBall_SemiInvulnerable[] = _("Impossible de lancer une Ball{NBSP}!\nAucun Pokémon en vue{NBSP}!\p");
+static const u8 sText_CantThrowPokeBall_Disabled[] = _("Les POKé BALLS sont inutilisables\npour le moment{NBSP}!\p");
 
 static void ItemUseInBattle_ShowPartyMenu(u8 taskId)
 {

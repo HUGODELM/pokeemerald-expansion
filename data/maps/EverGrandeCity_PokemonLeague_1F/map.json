@@ -108,6 +108,34 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [],
+   "coord_events": [
+    {
+      "type": "trigger",
+      "x": 2,
+      "y": 7,
+      "elevation": 0,
+      "var": "VAR_GAME_MODE",
+      "var_value": "GAME_MODE_DEMO",
+      "script": "EverGrandeCity_PokemonLeague_1F_EventScript_DemoStairsClosed"
+    },
+    {
+      "type": "trigger",
+      "x": 9,
+      "y": 11,
+      "elevation": 3,
+      "var": "VAR_GAME_MODE",
+      "var_value": "GAME_MODE_DEMO",
+      "script": "EverGrandeCity_PokemonLeague_1F_EventScript_DemoExitClosed"
+    },
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 11,
+      "elevation": 3,
+      "var": "VAR_GAME_MODE",
+      "var_value": "GAME_MODE_DEMO",
+      "script": "EverGrandeCity_PokemonLeague_1F_EventScript_DemoExitClosed"
+    }
+  ],
   "bg_events": []
 }

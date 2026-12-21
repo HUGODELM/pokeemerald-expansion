@@ -96,6 +96,7 @@ static void Task_UpdateLvlInHealthbox(u8);
 static void PrintLinkStandbyMsg(void);
 
 static void ReloadMoveNames(enum BattlerId battler);
+static enum Move GetDisplayedMove(enum BattlerId battler);
 static u32 CheckTypeEffectiveness(enum BattlerId battlerAtk, enum BattlerId battlerDef);
 static u32 CheckTargetTypeEffectiveness(enum BattlerId battler);
 static void MoveSelectionDisplayMoveEffectiveness(u32 foeEffectiveness, enum BattlerId battler);
@@ -457,7 +458,7 @@ void HandleInputChooseTarget(enum BattlerId battler)
         B_POSITION_OPPONENT_RIGHT,
         B_POSITION_OPPONENT_LEFT,
     };
-    enum Move move = GetMonData(GetBattlerMon(battler), MON_DATA_MOVE1 + gMoveSelectionCursor[battler]);
+    enum Move move = GetDisplayedMove(battler);
     enum MoveTarget moveTarget = GetBattlerMoveSelectionTargetType(battler, move);
 
     DoBounceEffect(gMultiUsePlayerCursor, BOUNCE_HEALTHBOX, 15, 1);
@@ -495,6 +496,10 @@ void HandleInputChooseTarget(enum BattlerId battler)
             gBattleStruct->gimmick.playerSelect = 0;
             gBattleStruct->zmove.viewing = TRUE;
             ReloadMoveNames(battler);
+        }
+        else if (IsGimmickSelected(battler, GIMMICK_ULTIMATE_MOVE))
+        {
+            ReloadMoveNames(battler); // keep the button on and show the ultimate move again
         }
         TryToAddMoveInfoWindow();
         DoBounceEffect(battler, BOUNCE_HEALTHBOX, 7, 1);
@@ -726,7 +731,7 @@ void HandleInputChooseMove(enum BattlerId battler)
         TryToHideMoveInfoWindow();
         PlaySE(SE_SELECT);
 
-        enum MoveTarget moveTarget = GetBattlerMoveSelectionTargetType(battler, moveInfo->moves[gMoveSelectionCursor[battler]]);
+        enum MoveTarget moveTarget = GetBattlerMoveSelectionTargetType(battler, GetDisplayedMove(battler));
         bool32 isUserOrAlly = moveTarget == TARGET_USER || moveTarget == TARGET_USER_OR_ALLY || moveTarget == TARGET_USER_AND_ALLY;
 
         if (gBattleStruct->zmove.viewing)
@@ -751,7 +756,7 @@ void HandleInputChooseMove(enum BattlerId battler)
             if (moveTarget == TARGET_USER_OR_ALLY && IsBattlerAlive(partner))
                 canSelectTarget = 1;
 
-            if (moveInfo->currentPP[gMoveSelectionCursor[battler]] == 0)
+            if (moveInfo->currentPP[gMoveSelectionCursor[battler]] == 0 && !IsGimmickSelected(battler, GIMMICK_ULTIMATE_MOVE))
             {
                 canSelectTarget = 0;
             }
@@ -930,10 +935,17 @@ void HandleInputChooseMove(enum BattlerId battler)
             ClearStdWindowAndFrame(B_WIN_MOVE_DESCRIPTION, FALSE);
             CopyWindowToVram(B_WIN_MOVE_DESCRIPTION, COPYWIN_GFX);
             PlaySE(SE_SELECT);
-            if (B_SHOW_EFFECTIVENESS)
-                MoveSelectionDisplayMoveEffectiveness(CheckTargetTypeEffectiveness(battler), battler);
-            MoveSelectionDisplayPPNumber(battler);
-            MoveSelectionDisplayMoveType(battler);
+            if (IsGimmickSelected(battler, GIMMICK_ULTIMATE_MOVE))
+            {
+                ReloadMoveNames(battler);
+            }
+            else
+            {
+                if (B_SHOW_EFFECTIVENESS)
+                    MoveSelectionDisplayMoveEffectiveness(CheckTargetTypeEffectiveness(battler), battler);
+                MoveSelectionDisplayPPNumber(battler);
+                MoveSelectionDisplayMoveType(battler);
+            }
         }
     }
     else if (JOY_NEW(B_MOVE_DESCRIPTION_BUTTON) &&
@@ -957,8 +969,26 @@ void HandleInputChooseMove(enum BattlerId battler)
     }
 }
 
+// The move shown under the cursor: the ultimate move while its button is on (Fakemon), else the selected move.
+static enum Move GetDisplayedMove(enum BattlerId battler)
+{
+    struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct *)(&gBattleResources->bufferA[battler][4]);
+
+    if (IsGimmickSelected(battler, GIMMICK_ULTIMATE_MOVE))
+        return GetUltimateMove(battler);
+    return moveInfo->moves[gMoveSelectionCursor[battler]];
+}
+
 static void ReloadMoveNames(enum BattlerId battler)
 {
+    if (IsGimmickSelected(battler, GIMMICK_ULTIMATE_MOVE))
+    {
+        MoveSelectionDisplayUltimateMove(battler);
+        if (B_SHOW_EFFECTIVENESS)
+            MoveSelectionDisplayMoveEffectiveness(CheckTargetTypeEffectiveness(battler), battler);
+        return;
+    }
+
     if (gBattleStruct->zmove.viable && !gBattleStruct->zmove.viewing)
     {
         struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct *)(&gBattleResources->bufferA[battler][4]);
@@ -1797,8 +1827,7 @@ static void TryMoveSelectionDisplayMoveDescription(enum BattlerId battler)
 
 static void MoveSelectionDisplayMoveDescription(enum BattlerId battler)
 {
-    struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct*)(&gBattleResources->bufferA[battler][4]);
-    enum Move move = moveInfo->moves[gMoveSelectionCursor[battler]];
+    enum Move move = GetDisplayedMove(battler);
     u16 pwr = GetMovePower(move);
     u16 acc = GetMoveAccuracy(move);
     enum DamageCategory cat = GetBattleMoveCategory(move);
@@ -2428,12 +2457,10 @@ static bool32 ShouldShowTypeEffectiveness(u32 targetId)
 
 static u32 CheckTypeEffectiveness(enum BattlerId battlerAtk, enum BattlerId battlerDef)
 {
-    struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct *)(&gBattleResources->bufferA[battlerAtk][4]);
-
     struct DamageContext ctx = {0};
     ctx.battlerAtk = battlerAtk;
     ctx.battlerDef = battlerDef;
-    ctx.move = moveInfo->moves[gMoveSelectionCursor[battlerAtk]];
+    ctx.move = GetDisplayedMove(battlerAtk);
     ctx.moveType = CheckDynamicMoveType(GetBattlerMon(battlerAtk), ctx.move, battlerAtk, MON_IN_BATTLE);
     ctx.updateFlags = FALSE;
     ctx.weather = GetWeather();
@@ -2498,12 +2525,11 @@ static void MoveSelectionDisplayMoveEffectiveness(u32 foeEffectiveness, enum Bat
     static const u8 notVeryEffectiveIcon[] =  _("{TRIANGLE}");
     static const u8 mostlyIneffectiveIcon[] =  _("{TRIANGLE_UPSIDE_DOWN}");
     static const u8 immuneIcon[] =  _("{BIG_MULT_X}");
-    struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct *)(&gBattleResources->bufferA[battler][4]);
     u8 *txtPtr;
 
     txtPtr = StringCopy(gDisplayedStringBattle, gText_MoveInterfacePP);
 
-    if (!IsBattleMoveStatus(moveInfo->moves[gMoveSelectionCursor[battler]]))
+    if (!IsBattleMoveStatus(GetDisplayedMove(battler)))
     {
         switch (foeEffectiveness)
         {

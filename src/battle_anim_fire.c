@@ -3,6 +3,7 @@
 #include "constants/rgb.h"
 #include "constants/songs.h"
 #include "palette.h"
+#include "random.h"
 #include "sound.h"
 #include "util.h"
 #include "task.h"
@@ -35,6 +36,13 @@ static void AnimWillOWispFire(struct Sprite *);
 static void AnimTask_MoveHeatWaveTargets_Step(u8);
 static void AnimLavaPlumeOrbitScatter(struct Sprite *);
 static void AnimLavaPlumeOrbitScatterStep(struct Sprite *);
+static void AnimDragonFireHead(struct Sprite *);
+static void AnimDragonFireHead_Step(struct Sprite *);
+static void AnimAncestralBlazeCharge(struct Sprite *);
+static void AnimAncestralBlazeCharge_Step(struct Sprite *);
+static void AnimAncestralBlazeTrail(struct Sprite *);
+static void AnimAncestralBlazeTrail_Step(struct Sprite *);
+static void AnimFlameSpark(struct Sprite *);
 
 static const union AnimCmd sAnim_FireSpiralSpread_0[] =
 {
@@ -1437,3 +1445,254 @@ void AnimTask_ShakeTargetInPattern(u8 taskId)
         DestroyAnimVisualTask(taskId);
     }
 }
+
+// Ancestral Blaze: a dragon head made of fire leads a flamethrower, and the user charges right behind it.
+static const union AnimCmd sAnim_DragonFireHead_FacingRight[] =
+{
+    ANIMCMD_FRAME(0, 1),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd sAnim_DragonFireHead_FacingLeft[] =
+{
+    ANIMCMD_FRAME(0, 1, .hFlip = TRUE),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd *const sAnims_DragonFireHead[] =
+{
+    sAnim_DragonFireHead_FacingRight,
+    sAnim_DragonFireHead_FacingLeft,
+};
+
+static const union AnimCmd sAnim_FlameSpark[] =
+{
+    ANIMCMD_FRAME(0, 6),
+    ANIMCMD_FRAME(0, 6, .hFlip = TRUE),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd *const sAnims_FlameSpark[] =
+{
+    sAnim_FlameSpark,
+};
+
+const struct SpriteTemplate gDragonFireHeadSpriteTemplate =
+{
+    .tileTag = ANIM_TAG_DRAGON_FIRE_HEAD,
+    .paletteTag = ANIM_TAG_DRAGON_FIRE_HEAD,
+    .oam = &gOamData_AffineOff_ObjNormal_64x64,
+    .anims = sAnims_DragonFireHead,
+    .callback = AnimDragonFireHead,
+};
+
+const struct SpriteTemplate gAncestralBlazeChargeSpriteTemplate =
+{
+    .tileTag = 0,
+    .paletteTag = 0,
+    .oam = &gDummyOamData,
+    .callback = AnimAncestralBlazeCharge,
+};
+
+const struct SpriteTemplate gAncestralBlazeTrailSpriteTemplate =
+{
+    .tileTag = ANIM_TAG_SMALL_EMBER,
+    .paletteTag = ANIM_TAG_SMALL_EMBER,
+    .oam = &gOamData_AffineOff_ObjNormal_32x32,
+    .anims = gAnims_FlamethrowerFlame,
+    .callback = AnimAncestralBlazeTrail,
+};
+
+// Same colors as the dragon head, so both share one palette.
+const struct SpriteTemplate gFlameSparkSpriteTemplate =
+{
+    .tileTag = ANIM_TAG_FLAME_SPARK,
+    .paletteTag = ANIM_TAG_DRAGON_FIRE_HEAD,
+    .oam = &gOamData_AffineOff_ObjNormal_8x8,
+    .anims = sAnims_FlameSpark,
+    .callback = AnimFlameSpark,
+};
+
+#define sDuration  data[0] // data[0] to data[4] are used by AnimTranslateLinear
+#define sWaveAngle data[5]
+#define sWaveSpeed data[6]
+
+// Moves the dragon head from the attacker to the target, with a slight wave.
+// arg 0: initial x pixel offset
+// arg 1: initial y pixel offset
+// arg 2: duration
+static void AnimDragonFireHead(struct Sprite *sprite)
+{
+    InitSpritePosToAnimAttacker(sprite, TRUE);
+    sprite->sDuration = gBattleAnimArgs[2];
+    sprite->data[1] = sprite->x;
+    sprite->data[2] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
+    sprite->data[3] = sprite->y;
+    sprite->data[4] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET);
+    if (sprite->data[2] < sprite->data[1])
+        StartSpriteAnim(sprite, 1);
+
+    sprite->sWaveAngle = 0;
+    sprite->sWaveSpeed = 0x10000 / gBattleAnimArgs[2]; // One full wave over the whole path
+    InitAnimLinearTranslation(sprite);
+    sprite->callback = AnimDragonFireHead_Step;
+}
+
+static void AnimDragonFireHead_Step(struct Sprite *sprite)
+{
+    if (AnimTranslateLinear(sprite))
+    {
+        DestroyAnimSprite(sprite);
+        return;
+    }
+    sprite->sWaveAngle += sprite->sWaveSpeed;
+    sprite->y2 += Sin((u16)sprite->sWaveAngle >> 8, 5);
+}
+
+#undef sWaveAngle
+#undef sWaveSpeed
+
+#define sOffsetX   data[5]
+#define sOffsetY   data[6]
+#define sGoingBack data[7]
+
+// Slides the attacker next to the target, or back to its own position.
+// Unlike gSlideMonToOffsetSpriteTemplate, the distance depends on where the target is.
+// The sprite is a dummy, only used to compute the movement.
+// arg 0: FALSE = go to the target, TRUE = go back
+// arg 1: distance kept from the target on the x axis
+// arg 2: distance kept from the target on the y axis
+// arg 3: duration
+static void AnimAncestralBlazeCharge(struct Sprite *sprite)
+{
+    struct Sprite *monSprite = &gSprites[gBattlerSpriteIds[gBattleAnimAttacker]];
+    s16 attackerX = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
+    s16 targetX = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
+    s16 attackerY = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET);
+    s16 targetY = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET);
+
+    sprite->invisible = TRUE;
+    sprite->sOffsetX = monSprite->x2;
+    sprite->sOffsetY = monSprite->y2;
+    sprite->sDuration = gBattleAnimArgs[3];
+    sprite->data[1] = monSprite->x2;
+    sprite->data[3] = monSprite->y2;
+    sprite->sGoingBack = gBattleAnimArgs[0];
+    if (sprite->sGoingBack)
+    {
+        sprite->data[2] = 0;
+        sprite->data[4] = 0;
+    }
+    else
+    {
+        sprite->data[2] = targetX - attackerX + (attackerX < targetX ? -gBattleAnimArgs[1] : gBattleAnimArgs[1]);
+        sprite->data[4] = targetY - attackerY + (attackerY < targetY ? -gBattleAnimArgs[2] : gBattleAnimArgs[2]);
+    }
+    InitAnimLinearTranslation(sprite);
+    sprite->callback = AnimAncestralBlazeCharge_Step;
+}
+
+static void AnimAncestralBlazeCharge_Step(struct Sprite *sprite)
+{
+    struct Sprite *monSprite = &gSprites[gBattlerSpriteIds[gBattleAnimAttacker]];
+
+    if (AnimTranslateLinear(sprite))
+    {
+        // The movement is rounded, so make sure that the mon is exactly back in place.
+        if (sprite->sGoingBack)
+        {
+            monSprite->x2 = 0;
+            monSprite->y2 = 0;
+        }
+        DestroyAnimSprite(sprite);
+        return;
+    }
+    monSprite->x2 = sprite->sOffsetX + sprite->x2;
+    monSprite->y2 = sprite->sOffsetY + sprite->y2;
+}
+
+// Flame that stays at the attacker's feet while it moves.
+// arg 0: x pixel offset
+// arg 1: y pixel offset
+// arg 2: duration
+static void AnimAncestralBlazeTrail(struct Sprite *sprite)
+{
+    InitSpritePosToAnimAttacker(sprite, TRUE);
+    sprite->sDuration = gBattleAnimArgs[2];
+    sprite->callback = AnimAncestralBlazeTrail_Step;
+}
+
+static void AnimAncestralBlazeTrail_Step(struct Sprite *sprite)
+{
+    struct Sprite *monSprite = &gSprites[gBattlerSpriteIds[gBattleAnimAttacker]];
+
+    sprite->x2 = monSprite->x2;
+    sprite->y2 = monSprite->y2;
+    if (--sprite->sDuration <= 0)
+        DestroyAnimSprite(sprite);
+}
+
+#undef sDuration
+#undef sOffsetX
+#undef sOffsetY
+#undef sGoingBack
+
+#define sTimer  data[0]
+#define sSpeedX data[1] // Speeds and distances are in 1/64 of a pixel
+#define sSpeedY data[2]
+#define sDistX  data[3]
+#define sDistY  data[4]
+
+#define SPARK_GRAVITY 3
+
+// Throws a burst of small flames in every direction around the target.
+// arg 0: number of sparks
+void AnimTask_FlameSparks(u8 taskId)
+{
+    u32 i;
+    u32 count = gBattleAnimArgs[0];
+    s16 x = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
+    s16 y = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET);
+
+    if (TryLoadSpriteAssets(&gFlameSparkSpriteTemplate))
+    {
+        for (i = 0; i < count; i++)
+        {
+            u32 angle = (i * 256 + Random2() % 205) / count; // Evenly spread, with some randomness
+            s16 speed = 58 + Random2() % 116;
+            u32 spriteId = CreateSprite(&gFlameSparkSpriteTemplate, x, y, 3);
+
+            if (spriteId == MAX_SPRITES)
+                break;
+
+            gSprites[spriteId].sTimer = 26 + Random2() % 17;
+            gSprites[spriteId].sSpeedX = Cos(angle, speed) * 5 / 4;
+            gSprites[spriteId].sSpeedY = Sin(angle, speed) - 32;
+            gAnimVisualTaskCount++;
+        }
+    }
+    DestroyAnimVisualTask(taskId);
+}
+
+// Flies off, falls like an ember, then blinks before it goes out.
+static void AnimFlameSpark(struct Sprite *sprite)
+{
+    if (--sprite->sTimer <= 0)
+    {
+        DestroyAnimSprite(sprite);
+        return;
+    }
+    sprite->sDistX += sprite->sSpeedX;
+    sprite->sDistY += sprite->sSpeedY;
+    sprite->sSpeedY += SPARK_GRAVITY;
+    sprite->x2 = sprite->sDistX >> 6;
+    sprite->y2 = sprite->sDistY >> 6;
+    sprite->invisible = (sprite->sTimer < 8 && (sprite->sTimer & 2));
+}
+
+#undef sTimer
+#undef sSpeedX
+#undef sSpeedY
+#undef sDistX
+#undef sDistY
+#undef SPARK_GRAVITY

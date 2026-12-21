@@ -94,15 +94,15 @@ static const struct SignatureZMove sSignatureZMoves[] =
     {SPECIES_SNORLAX,                 ITEM_SNORLIUM_Z,           MOVE_GIGA_IMPACT,         MOVE_PULVERIZING_PANCAKE},
 };
 
-static const u8 sText_ResetStats[] = _("Reset Lowered Stats");
-static const u8 sText_StatsPlus[] = _("+ All Stats");
-static const u8 sText_StatsPlus2[] = _("++ All Stats");
-static const u8 sText_CritHitsPlus[] = _("+ Critical Hit Chance");
-static const u8 sText_FollowMe[] = _("Follow Me");
-static const u8 sText_RecoverHP[] = _("Recover HP");
-static const u8 sText_HealAllyHP[] = _("Heal Replacement HP");
-static const u8 sText_PowerColon[] = _("Power: ");
-static const u8 sText_NoAdditionalEffect[] = _("No Additional Effect");
+static const u8 sText_ResetStats[] = _("Annule les baisses");
+static const u8 sText_StatsPlus[] = _("+ Toutes les stats");
+static const u8 sText_StatsPlus2[] = _("++ Toutes les stats");
+static const u8 sText_CritHitsPlus[] = _("+ Taux de critique");
+static const u8 sText_FollowMe[] = _("Par Ici");
+static const u8 sText_RecoverHP[] = _("Rend des PV");
+static const u8 sText_HealAllyHP[] = _("Soigne le remplaçant");
+static const u8 sText_PowerColon[] = _("Puissance{NBSP}: ");
+static const u8 sText_NoAdditionalEffect[] = _("Aucun effet en plus");
 
 // Functions
 bool32 IsZMove(enum Move move)
@@ -384,6 +384,37 @@ bool32 MoveSelectionDisplayZMove(enum Move zmove, enum BattlerId battler)
     }
 
     return FALSE;
+}
+
+// Fakemon: same panel as Z-Moves, for the GIMMICK_ULTIMATE_MOVE button.
+void MoveSelectionDisplayUltimateMove(enum BattlerId battler)
+{
+    enum Move move = GetUltimateMove(battler);
+    u8 *txtPtr;
+
+    gBattleStruct->zmove.viewing = TRUE;
+
+    // Clear move slots
+    for (u32 i = 0; i < MAX_MON_MOVES; i++)
+    {
+        MoveSelectionDestroyCursorAt(i);
+        BattlePutTextOnWindow(gText_EmptyString2, B_WIN_MOVE_NAME_1 + i);
+    }
+
+    txtPtr = StringCopy(gDisplayedStringBattle, sText_PowerColon);
+    ConvertIntToDecimalStringN(txtPtr, GetMovePower(move), STR_CONV_MODE_LEFT_ALIGN, 3);
+    BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_MOVE_NAME_3);
+    BattlePutTextOnWindow(GetMoveName(move), B_WIN_MOVE_NAME_1);
+
+    ZMoveSelectionDisplayPpNumber(battler);
+    // Both types ("Feu/Dragon"), without the "TYPE/" label to fit in the window
+    u8 *end = StringCopy(gDisplayedStringBattle, gTypesInfo[GetMoveType(move)].name);
+    *end++ = CHAR_SLASH;
+    end = StringCopy(end, gTypesInfo[GetMoveArgType(move)].name);
+    PrependFontIdToFit(gDisplayedStringBattle, end, FONT_NORMAL, WindowWidthPx(B_WIN_MOVE_TYPE));
+    BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_MOVE_TYPE);
+
+    MoveSelectionCreateCursorAt(0, 0);
 }
 
 static void ZMoveSelectionDisplayPower(enum Move move, enum Move zMove)

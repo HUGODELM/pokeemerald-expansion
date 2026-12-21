@@ -267,6 +267,7 @@ static enum CancelerResult CancelerObedience(struct BattleCalcValues *cv)
 static enum CancelerResult CancelerPowerPoints(struct BattleCalcValues *cv)
 {
     if (gBattleMons[cv->battlerAtk].pp[gCurrMovePos] == 0
+     && cv->move != GetUltimateMove(cv->battlerAtk) // Fakemon: does not use the PP of the selected move
      && cv->move != MOVE_STRUGGLE
      && !gSpecialStatuses[cv->battlerAtk].dancerUsedMove
      && !gBattleMons[cv->battlerAtk].volatiles.multipleTurns)
@@ -1068,6 +1069,10 @@ static enum CancelerResult CancelerPPDeduction(struct BattleCalcValues *cv)
          && cv->abilities[cv->battlerDef] == ABILITY_PRESSURE)
             ppToDeduct++;
     }
+
+    // Fakemon: the ultimate move does not use the PP of the selected move
+    if (cv->move == GetUltimateMove(cv->battlerAtk))
+        ppToDeduct = 0;
 
     // For item Metronome, echoed voice
     if (cv->move != gLastResultingMoves[cv->battlerAtk] || gBattleStruct->unableToUseMove)

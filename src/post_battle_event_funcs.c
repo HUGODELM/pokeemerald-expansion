@@ -8,6 +8,7 @@
 #include "overworld.h"
 #include "script_pokemon_util.h"
 #include "tv.h"
+#include "constants/gameMode.h"
 #include "constants/heal_locations.h"
 
 int GameClear(void)
@@ -81,8 +82,11 @@ int GameClear(void)
             TryPutSpotTheCutiesOnAir(&gParties[B_TRAINER_PLAYER][ribbonCounts[0].partyIndex], MON_DATA_CHAMPION_RIBBON);
         }
     }
-
-    SetMainCallback2(CB2_DoHallOfFameScreen);
+    // Une partie démo ne doit jamais écraser la sauvegarde Solo ou Coop
+    if (VarGet(VAR_GAME_MODE) == GAME_MODE_DEMO)
+        SetMainCallback2(CB2_DoHallOfFameScreenDontSaveData);
+    else
+        SetMainCallback2(CB2_DoHallOfFameScreen);
     return 0;
 }
 

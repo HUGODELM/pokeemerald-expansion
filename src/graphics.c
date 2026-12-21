@@ -801,6 +801,12 @@ const u16 gBattleAnimSpritePal_TatsugiriDroopy[] = INCGFX_U16("graphics/battle_a
 const u32 gBattleAnimSpriteGfx_TatsugiriStretchy[] = INCGFX_U32("graphics/battle_anims/sprites/tatsugiri_stretchy.png", ".4bpp.smol");
 const u16 gBattleAnimSpritePal_TatsugiriStretchy[] = INCGFX_U16("graphics/battle_anims/sprites/tatsugiri_stretchy.png", ".gbapal");
 
+const u32 gBattleAnimSpriteGfx_DragonFireHead[] = INCGFX_U32("graphics/battle_anims/sprites/dragon_fire_head.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_DragonFireHead[] = INCGFX_U16("graphics/battle_anims/sprites/dragon_fire_head.png", ".gbapal");
+
+const u32 gBattleAnimSpriteGfx_FlameSpark[] = INCGFX_U32("graphics/battle_anims/sprites/flame_spark.png", ".4bpp.smol");
+const u16 gBattleAnimSpritePal_FlameSpark[] = INCGFX_U16("graphics/battle_anims/sprites/flame_spark.png", ".gbapal");
+
 // Contest
 const u32 gJPContestGfx1[] = INCGFX_U32("graphics/contest/japanese/composite_1.4bpp", ".smol");
 const u16 gJPContestPal[] = INCGFX_U16("graphics/contest/japanese/palette.pal", ".gbapal");

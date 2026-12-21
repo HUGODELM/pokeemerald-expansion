@@ -24662,6 +24662,76 @@ FlamethrowerCreateFlames:
 	delay 2
 	return
 
+gBattleAnimMove_AncestralBlaze::
+	@ Wind-up: the background turns dark red and the user trembles
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 0, 8, RGB(6, 1, 2)
+	createvisualtask AnimTask_ShakeMon, 5, ANIM_ATTACKER, 2, 0, 10, 1
+	playsewithpan SE_M_FLAME_WHEEL, SOUND_PAN_ATTACKER
+	delay 14
+	@ The dragon head leaves first, the flames follow it
+	createvisualtask AnimTask_StartSinAnimTimer, 5, 100
+	panse SE_M_FLAMETHROWER, SOUND_PAN_ATTACKER, SOUND_PAN_TARGET, +2, 0
+	createsprite gDragonFireHeadSpriteTemplate, ANIM_ATTACKER, 63, 16, -12, 30
+	delay 3
+	call AncestralBlazeCreateFlames
+	delay 1
+	@ The user charges 10 frames after the head
+	createsprite gAncestralBlazeChargeSpriteTemplate, ANIM_ATTACKER, 2, FALSE, 30, 14, 24
+	createsprite gAncestralBlazeTrailSpriteTemplate, ANIM_ATTACKER, 4, -20, 24, 28
+	createsprite gAncestralBlazeTrailSpriteTemplate, ANIM_ATTACKER, 4, -4, 24, 28
+	createsprite gAncestralBlazeTrailSpriteTemplate, ANIM_ATTACKER, 4, 10, 24, 28
+	delay 1
+	call AncestralBlazeCreateFlames
+	call AncestralBlazeCreateFlames
+	call AncestralBlazeCreateFlames
+	delay 1
+	@ The head hits the target: explosions, shakes and sparks
+	createvisualtask AnimTask_ShakeMon2, 5, ANIM_TARGET, 3, 0, 20, 1
+	createvisualtask AnimTask_BlendMonInAndOut, 3, ANIM_TARGET, RGB(31, 12, 4), 8, 0, 2
+	shake_mon_or_platform velocity=4, shake_timer=1, shake_duration=30, type=SHAKE_BG_Y
+	call AncestralBlazeExplosions
+	delay 9
+	@ The user goes back to its place
+	createsprite gAncestralBlazeChargeSpriteTemplate, ANIM_ATTACKER, 2, TRUE, 0, 0, 20
+	delay 20
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 8, 0, RGB(6, 1, 2)
+	waitforvisualfinish
+	end
+
+AncestralBlazeCreateFlames:
+	createsprite gFlamethrowerFlameSpriteTemplate, ANIM_ATTACKER, 66, 14, -8, 0, 13
+	delay 2
+	createsprite gFlamethrowerFlameSpriteTemplate, ANIM_ATTACKER, 3, 14, -8, 0, 13
+	delay 2
+	createsprite gFlamethrowerFlameSpriteTemplate, ANIM_ATTACKER, 66, 14, -8, 0, 13
+	delay 2
+	return
+
+AncestralBlazeExplosions:
+	playsewithpan SE_M_EXPLOSION, SOUND_PAN_TARGET
+	createsprite gExplosionSpriteTemplate, ANIM_TARGET, 3, 0, 0, ANIM_TARGET, 0
+	createsprite gFlamethrowerFlameSpriteTemplate, ANIM_ATTACKER, 3, 14, -8, 0, 13
+	delay 2
+	createsprite gFlamethrowerFlameSpriteTemplate, ANIM_ATTACKER, 3, 14, -8, 0, 13
+	delay 2
+	createsprite gFlamethrowerFlameSpriteTemplate, ANIM_ATTACKER, 3, 14, -8, 0, 13
+	delay 1
+	createsprite gExplosionSpriteTemplate, ANIM_TARGET, 3, 20, -18, ANIM_TARGET, 0
+	createvisualtask AnimTask_FlameSparks, 5, 12
+	delay 5
+	playsewithpan SE_M_EXPLOSION, SOUND_PAN_TARGET
+	createsprite gExplosionSpriteTemplate, ANIM_TARGET, 3, -18, 14, ANIM_TARGET, 0
+	delay 5
+	createsprite gExplosionSpriteTemplate, ANIM_TARGET, 3, -20, -16, ANIM_TARGET, 0
+	createvisualtask AnimTask_FlameSparks, 5, 12
+	delay 5
+	playsewithpan SE_M_EXPLOSION, SOUND_PAN_TARGET
+	createsprite gExplosionSpriteTemplate, ANIM_TARGET, 3, 20, 16, ANIM_TARGET, 0
+	delay 5
+	createsprite gExplosionSpriteTemplate, ANIM_TARGET, 3, 0, -4, ANIM_TARGET, 0
+	createvisualtask AnimTask_FlameSparks, 5, 10
+	return
+
 @ Also used by Sandstorm weather
 gBattleAnimMove_Sandstorm::
 	playsewithpan SE_M_SANDSTORM, SOUND_PAN_MIDDLE

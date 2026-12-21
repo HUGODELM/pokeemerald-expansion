@@ -1436,7 +1436,8 @@ u32 TrySetCantSelectMoveBattleScript(enum BattlerId battler)
             limitations++;
     }
 
-    if (gBattleMons[battler].pp[moveId] == 0)
+    // Fakemon: the ultimate move does not need the PP of the selected move
+    if (gBattleMons[battler].pp[moveId] == 0 && !IsGimmickChosenForAction(battler, GIMMICK_ULTIMATE_MOVE))
     {
         if (HasAnyBattleFlags(BATTLE_TYPE_PALACE))
         {

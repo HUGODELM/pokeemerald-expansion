@@ -119,6 +119,26 @@ EverGrandeCity_PokemonLeague_1F_Movement_RightGuardOutOfWay:
 	walk_in_place_faster_down
 	step_end
 
+@ Mode démo : l'étage et la sortie de la Ligue sont fermés
+EverGrandeCity_PokemonLeague_1F_EventScript_DemoStairsClosed::
+	lockall
+	msgbox EverGrandeCity_PokemonLeague_1F_Text_DemoAccessClosed, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, Common_Movement_WalkRight
+	waitmovement 0
+	releaseall
+	end
+
+EverGrandeCity_PokemonLeague_1F_EventScript_DemoExitClosed::
+	lockall
+	msgbox EverGrandeCity_PokemonLeague_1F_Text_DemoAccessClosed, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, Common_Movement_WalkUp
+	waitmovement 0
+	releaseall
+	end
+
+
 EverGrandeCity_PokemonLeague_1F_Text_MustHaveAllGymBadges:
 	.string "Beyond this point, only those TRAINERS\n"
 	.string "who have collected all the GYM BADGES\l"
@@ -135,3 +155,6 @@ EverGrandeCity_PokemonLeague_1F_Text_GoForth:
 	.string "TRAINER! Believe in yourself and your\n"
 	.string "POKéMON, and go forth!$"
 
+EverGrandeCity_PokemonLeague_1F_Text_DemoAccessClosed:
+	.string "Cet accès est fermé\n"
+	.string "en mode démo.$"
