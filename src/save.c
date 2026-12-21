@@ -6,11 +6,13 @@
 #include "task.h"
 #include "decompress.h"
 #include "load_save.h"
+#include "event_data.h"          // VarGet
 #include "overworld.h"
 #include "hall_of_fame.h"
 #include "pokemon_storage_system.h"
 #include "trainer_hill.h"
 #include "link.h"
+#include "constants/gameMode.h"  // GAME_MODE_DEMO
 #include "constants/game_stat.h"
 
 static u16 CalculateChecksum(void *, u16);
@@ -773,6 +775,13 @@ u8 HandleSavingData(u8 saveType)
 u8 TrySavingData(u8 saveType)
 {
     if (gFlashMemoryPresent != TRUE)
+    {
+        gSaveAttemptStatus = SAVE_STATUS_ERROR;
+        return SAVE_STATUS_ERROR;
+    }
+
+    // Une partie démo ne doit jamais écraser la sauvegarde Solo ou Coop
+    if (VarGet(VAR_GAME_MODE) == GAME_MODE_DEMO)
     {
         gSaveAttemptStatus = SAVE_STATUS_ERROR;
         return SAVE_STATUS_ERROR;
