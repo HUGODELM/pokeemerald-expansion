@@ -386,6 +386,37 @@ bool32 MoveSelectionDisplayZMove(enum Move zmove, enum BattlerId battler)
     return FALSE;
 }
 
+// Fakemon: same panel as Z-Moves, for the GIMMICK_ULTIMATE_MOVE button.
+void MoveSelectionDisplayUltimateMove(enum BattlerId battler)
+{
+    enum Move move = GetUltimateMove(battler);
+    u8 *txtPtr;
+
+    gBattleStruct->zmove.viewing = TRUE;
+
+    // Clear move slots
+    for (u32 i = 0; i < MAX_MON_MOVES; i++)
+    {
+        MoveSelectionDestroyCursorAt(i);
+        BattlePutTextOnWindow(gText_EmptyString2, B_WIN_MOVE_NAME_1 + i);
+    }
+
+    txtPtr = StringCopy(gDisplayedStringBattle, sText_PowerColon);
+    ConvertIntToDecimalStringN(txtPtr, GetMovePower(move), STR_CONV_MODE_LEFT_ALIGN, 3);
+    BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_MOVE_NAME_3);
+    BattlePutTextOnWindow(GetMoveName(move), B_WIN_MOVE_NAME_1);
+
+    ZMoveSelectionDisplayPpNumber(battler);
+    // Both types ("Feu/Dragon"), without the "TYPE/" label to fit in the window
+    u8 *end = StringCopy(gDisplayedStringBattle, gTypesInfo[GetMoveType(move)].name);
+    *end++ = CHAR_SLASH;
+    end = StringCopy(end, gTypesInfo[GetMoveArgType(move)].name);
+    PrependFontIdToFit(gDisplayedStringBattle, end, FONT_NORMAL, WindowWidthPx(B_WIN_MOVE_TYPE));
+    BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_MOVE_TYPE);
+
+    MoveSelectionCreateCursorAt(0, 0);
+}
+
 static void ZMoveSelectionDisplayPower(enum Move move, enum Move zMove)
 {
     u8 *txtPtr;
