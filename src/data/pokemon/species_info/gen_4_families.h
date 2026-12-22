@@ -440,7 +440,6 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .formChangeTable = sInfernapeFormChangeTable,
     },
     
-#if P_MEGA_EVOLUTIONS
     [SPECIES_INFERNAPE_ANCESTRAL] =
     {
         .baseHP        = 76,
@@ -475,10 +474,10 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .height = 14,
         .weight = 818,
         .description = COMPOUND_STRING(
-            "Des ailes de feu jaillissent de son dos\n"
-            "quand il méga-évolue. L'aube\n"
-            "draconique qu'il répand renforce tous\n"
-            "les Pokémon Feu et Dragon alentour."),
+            "Quand il canalise la force de ses\n"
+            "ancêtres, des ailes de feu jaillissent\n"
+            "de son dos. Son aube draconique\n"
+            "renforce les Pokémon Feu et Dragon."),
         .pokemonScale = 282,
         .pokemonOffset = 3,
         .trainerScale = 256,
@@ -503,7 +502,6 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(0, 9, SHADOW_SIZE_L)
         FOOTPRINT(Infernape)
-    #if OW_BATTLE_ONLY_FORMS
         OVERWORLD(
             sPicTable_InfernapeAncestral,
             SIZE_32x32,
@@ -513,14 +511,12 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
             gOverworldPalette_InfernapeAncestral,
             gShinyOverworldPalette_InfernapeAncestral
         )
-    #endif //OW_BATTLE_ONLY_FORMS
-        .isMegaEvolution = TRUE,
+        .isAncestralForm = TRUE,
         .levelUpLearnset = sInfernapeLevelUpLearnset,
         .teachableLearnset = sInfernapeTeachableLearnset,
         .formSpeciesIdTable = sInfernapeFormSpeciesIdTable,
         .formChangeTable = sInfernapeFormChangeTable,
     },
-#endif //P_MEGA_EVOLUTIONS
 #endif //P_FAMILY_CHIMCHAR
 
 #if P_FAMILY_PIPLUP

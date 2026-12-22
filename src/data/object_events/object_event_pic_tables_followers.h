@@ -3095,13 +3095,9 @@ static const struct SpriteFrameImage sPicTable_Monferno[] = {
 static const struct SpriteFrameImage sPicTable_Infernape[] = {
     overworld_ascending_frames(gObjectEventPic_Infernape, 4, 4),
 };
-#if OW_BATTLE_ONLY_FORMS
-#if P_MEGA_EVOLUTIONS
 static const struct SpriteFrameImage sPicTable_InfernapeAncestral[] = {
     overworld_ascending_frames(gObjectEventPic_InfernapeAncestral, 4, 4),
 };
-#endif // P_MEGA_EVOLUTIONS
-#endif // OW_BATTLE_ONLY_FORMS
 #endif //P_FAMILY_CHIMCHAR
 
 #if P_FAMILY_PIPLUP

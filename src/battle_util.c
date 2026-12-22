@@ -8740,23 +8740,15 @@ bool32 CanUltraBurst(enum BattlerId battler)
     return FALSE;
 }
 
-// Fakemon: Ancestral Infernape's once-per-battle ultimate move.
+// Fakemon: once-per-battle ultimate move of ancestral forms.
 bool32 CanUseUltimateMove(enum BattlerId battler)
 {
     // Check if Trainer has already used the ultimate move.
     if (HasTrainerUsedGimmick(battler, GIMMICK_ULTIMATE_MOVE))
         return FALSE;
 
-    // Check if battler has Mega Evolved during this battle (excludes Transform).
-    if (GetActiveGimmick(battler) != GIMMICK_MEGA)
-        return FALSE;
-
-    // Check if battler is Ancestral Infernape.
-    if (gBattleMons[battler].species != SPECIES_INFERNAPE_ANCESTRAL)
-        return FALSE;
-
-    // Check if battler is still holding the Ancestral Channeler.
-    if (gBattleMons[battler].item != ITEM_ANCESTRAL_CHANNELER)
+    // Check if battler is in an ancestral form.
+    if (!gSpeciesInfo[gBattleMons[battler].species].isAncestralForm)
         return FALSE;
 
     // Check if battler is currently held by Sky Drop.
