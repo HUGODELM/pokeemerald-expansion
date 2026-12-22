@@ -8751,6 +8751,10 @@ bool32 CanUseUltimateMove(enum BattlerId battler)
     if (!gSpeciesInfo[gBattleMons[battler].species].isAncestralForm)
         return FALSE;
 
+    // Check if battler is transformed (Transform, Imposter): the ultimate move cannot be copied.
+    if (gBattleMons[battler].volatiles.transformed)
+        return FALSE;
+
     // Check if battler is currently held by Sky Drop.
     if (gBattleMons[battler].volatiles.semiInvulnerable == STATE_SKY_DROP_TARGET)
         return FALSE;
