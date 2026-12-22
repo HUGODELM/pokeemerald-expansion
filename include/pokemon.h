@@ -478,7 +478,7 @@ struct SpeciesInfo /*0xC4*/
     u32 isParadox:1;
     u32 isTotem:1;
     u32 isMegaEvolution:1;
-    u32 isAncestralForm:1; // Fakemon: permanent form kept while holding the Ancestral Channeler
+    u32 isAncestralForm:1; // Fakemon: permanent form kept while holding the Ancestors' Spark
     u32 isPrimalReversion:1;
     u32 isUltraBurst:1;
     u32 isGigantamax:1;

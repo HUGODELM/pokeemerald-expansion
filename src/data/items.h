@@ -7307,7 +7307,7 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_Glimmoranite,
     },
 
-    [ITEM_ANCESTRAL_CHANNELER] =
+    [ITEM_ANCESTORS_SPARK] =
     {
         .name = ITEM_NAME("Ancestors' Spark"),
         .price = 0,
@@ -7320,8 +7320,8 @@ const struct ItemInfo gItemsInfo[] =
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 0,
-        .iconPic = gItemIcon_AncestralChanneler,
-        .iconPalette = gItemIconPalette_AncestralChanneler,
+        .iconPic = gItemIcon_AncestorsSpark,
+        .iconPalette = gItemIconPalette_AncestorsSpark,
     },
 // Gems
 #if I_PRICE >= GEN_9

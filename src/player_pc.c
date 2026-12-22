@@ -1412,9 +1412,9 @@ static void ItemStorage_DoItemToss(u8 taskId)
     s16 *data = gTasks[taskId].data;
     u16 pos = gPlayerPCItemPageInfo.cursorPos + gPlayerPCItemPageInfo.itemsAbove;
 
-    // Fakemon: the Ancestral Channeler cannot be tossed either
+    // Fakemon: the Ancestors' Spark cannot be tossed either
     if (!GetItemImportance(gSaveBlock1Ptr->pcItems[pos].itemId)
-     && gSaveBlock1Ptr->pcItems[pos].itemId != ITEM_ANCESTRAL_CHANNELER)
+     && gSaveBlock1Ptr->pcItems[pos].itemId != ITEM_ANCESTORS_SPARK)
     {
         // Show toss confirmation prompt
         u8 *end = CopyItemNameHandlePlural(gSaveBlock1Ptr->pcItems[pos].itemId, gStringVar1, tQuantity);
