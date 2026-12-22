@@ -8743,7 +8743,7 @@ bool32 CanUltraBurst(enum BattlerId battler)
 // Fakemon: once-per-battle ultimate move of ancestral forms.
 bool32 CanUseUltimateMove(enum BattlerId battler)
 {
-    // Check if Trainer has already used the ultimate move.
+    // Check if this party member has already used its ultimate move.
     if (HasTrainerUsedGimmick(battler, GIMMICK_ULTIMATE_MOVE))
         return FALSE;
 
