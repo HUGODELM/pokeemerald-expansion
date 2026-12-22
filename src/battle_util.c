@@ -564,7 +564,7 @@ void HandleAction_UseMove(void)
     {
         gCurrentMove = gChosenMove = GetMaxMove(gBattlerAttacker, gCurrentMove);
     }
-    // check ultimate move used (Fakemon: Mega Infernape)
+    // check ultimate move used (Fakemon: Ancestral Infernape)
     else if (gBattleStruct->gimmick.ultimateMovePending & (1u << gBattlerAttacker))
     {
         gCurrentMove = gChosenMove = GetUltimateMove(gBattlerAttacker);
@@ -8740,7 +8740,7 @@ bool32 CanUltraBurst(enum BattlerId battler)
     return FALSE;
 }
 
-// Fakemon: Mega Infernape's once-per-battle ultimate move.
+// Fakemon: Ancestral Infernape's once-per-battle ultimate move.
 bool32 CanUseUltimateMove(enum BattlerId battler)
 {
     // Check if Trainer has already used the ultimate move.
@@ -8751,8 +8751,8 @@ bool32 CanUseUltimateMove(enum BattlerId battler)
     if (GetActiveGimmick(battler) != GIMMICK_MEGA)
         return FALSE;
 
-    // Check if battler is Mega Infernape.
-    if (gBattleMons[battler].species != SPECIES_INFERNAPE_MEGA)
+    // Check if battler is Ancestral Infernape.
+    if (gBattleMons[battler].species != SPECIES_INFERNAPE_ANCESTRAL)
         return FALSE;
 
     // Check if battler is still holding InfernapiteZ.

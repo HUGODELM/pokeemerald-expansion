@@ -3097,8 +3097,8 @@ static const struct SpriteFrameImage sPicTable_Infernape[] = {
 };
 #if OW_BATTLE_ONLY_FORMS
 #if P_MEGA_EVOLUTIONS
-static const struct SpriteFrameImage sPicTable_InfernapeMega[] = {
-    overworld_ascending_frames(gObjectEventPic_InfernapeMega, 4, 4),
+static const struct SpriteFrameImage sPicTable_InfernapeAncestral[] = {
+    overworld_ascending_frames(gObjectEventPic_InfernapeAncestral, 4, 4),
 };
 #endif // P_MEGA_EVOLUTIONS
 #endif // OW_BATTLE_ONLY_FORMS
