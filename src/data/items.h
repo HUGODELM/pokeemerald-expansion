@@ -7309,7 +7309,7 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_ANCESTRAL_CHANNELER] =
     {
-        .name = ITEM_NAME("Canaliseur"),
+        .name = ITEM_NAME("Ancestors' Spark"),
         .price = 0,
         .description = COMPOUND_STRING(
             "Permet à certains\n"
