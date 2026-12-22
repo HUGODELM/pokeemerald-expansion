@@ -8755,8 +8755,8 @@ bool32 CanUseUltimateMove(enum BattlerId battler)
     if (gBattleMons[battler].species != SPECIES_INFERNAPE_ANCESTRAL)
         return FALSE;
 
-    // Check if battler is still holding InfernapiteZ.
-    if (gBattleMons[battler].item != ITEM_INFERNAPITE_Z)
+    // Check if battler is still holding the Ancestral Channeler.
+    if (gBattleMons[battler].item != ITEM_ANCESTRAL_CHANNELER)
         return FALSE;
 
     // Check if battler is currently held by Sky Drop.

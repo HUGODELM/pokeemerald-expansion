@@ -7307,22 +7307,22 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_Glimmoranite,
     },
 
-    [ITEM_INFERNAPITE_Z] =
+    [ITEM_ANCESTRAL_CHANNELER] =
     {
-        .name = ITEM_NAME("SimiabraziteZ"),
+        .name = ITEM_NAME("Canaliseur"),
         .price = 0,
-        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .importance = 1,
         .description = COMPOUND_STRING(
-            "Permet à Simiabraz\n"
-            "de méga-évoluer\n"
-            "en combat."),
+            "Permet à certains\n"
+            "Pokémon de garder\n"
+            "leur forme ancestrale."),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_MEGA_STONE,
+        .sortType = ITEM_TYPE_SPECIAL_HELD_ITEM,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-        .flingPower = 80,
-        .iconPic = gItemIcon_InfernapiteZ,
-        .iconPalette = gItemIconPalette_InfernapiteZ,
+        .flingPower = 0,
+        .iconPic = gItemIcon_AncestralChanneler,
+        .iconPalette = gItemIconPalette_AncestralChanneler,
     },
 // Gems
 #if I_PRICE >= GEN_9

@@ -1051,7 +1051,7 @@ enum __attribute__((packed)) Item
     ITEM_BAXCALIBRITE = 871,
     ITEM_TATSUGIRINITE = 872,
     ITEM_GLIMMORANITE = 873,
-    ITEM_INFERNAPITE_Z = 874,
+    ITEM_ANCESTRAL_CHANNELER = 874, // Fakemon: holding it keeps an ancestral form
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };
