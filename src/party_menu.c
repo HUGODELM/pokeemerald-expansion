@@ -6995,8 +6995,23 @@ static void CursorCb_ChangeAbility(u8 taskId)
     TryMultichoiceFormChange(taskId);
 }
 
+// Fakemon: the icon of an ancestral form goes from blurry to sharp (mosaic), about 40 frames
+static void SpriteCB_AncestralFormIconMosaic(struct Sprite *sprite)
+{
+    if (++sprite->data[1] % 4 == 0)
+        sprite->data[0]--;
+    SetGpuReg(REG_OFFSET_MOSAIC, (sprite->data[0] << 12) | (sprite->data[0] << 8));
+    if (sprite->data[0] == 0)
+    {
+        sprite->oam.mosaic = FALSE;
+        sprite->callback = SpriteCB_MonIcon;
+    }
+}
+
 void TryItemHoldFormChange(struct Pokemon *mon, s8 slotId, enum BattleTrainer trainer)
 {
+    enum Species oldSpecies = GetMonData(mon, MON_DATA_SPECIES);
+
     if (TryFormChange(mon, FORM_CHANGE_ITEM_HOLD, trainer))
     {
         enum Species species = GetMonData(mon, MON_DATA_SPECIES);
@@ -7004,6 +7019,17 @@ void TryItemHoldFormChange(struct Pokemon *mon, s8 slotId, enum BattleTrainer tr
         FreeAndDestroyMonIconSprite(&gSprites[sPartyMenuBoxes[slotId].monSpriteId]);
         CreatePartyMonIconSpriteParameterized(species, GetMonData(mon, MON_DATA_PERSONALITY), FALSE, &sPartyMenuBoxes[slotId], 1);
         UpdatePartyMonHeldItemSprite(mon, &sPartyMenuBoxes[slotId]);
+        // Fakemon: entering or leaving an ancestral form shows a mosaic effect on the icon
+        if (gSpeciesInfo[species].isAncestralForm || gSpeciesInfo[oldSpecies].isAncestralForm)
+        {
+            struct Sprite *icon = &gSprites[sPartyMenuBoxes[slotId].monSpriteId];
+            PlaySE(SE_M_TELEPORT);
+            icon->oam.mosaic = TRUE;
+            icon->data[0] = 10; // mosaic strength: 10 = blurry, 0 = sharp
+            icon->data[1] = 0;  // frame counter
+            icon->callback = SpriteCB_AncestralFormIconMosaic;
+            SetGpuReg(REG_OFFSET_MOSAIC, (10 << 12) | (10 << 8));
+        }
     }
 }
 
