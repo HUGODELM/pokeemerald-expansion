@@ -1703,6 +1703,9 @@ static void OpenContextMenu(u8 taskId)
                 memcpy(&gBagMenu->contextMenuItemsBuffer, &sContextMenuItems_ItemsPocket, sizeof(sContextMenuItems_ItemsPocket));
                 if (ItemIsMail(gSpecialVar_ItemId) == TRUE)
                     gBagMenu->contextMenuItemsBuffer[0] = ACTION_CHECK;
+                // Fakemon: the Ancestral Channeler cannot be tossed (no .importance: it must stay holdable)
+                if (gSpecialVar_ItemId == ITEM_ANCESTRAL_CHANNELER)
+                    gBagMenu->contextMenuItemsBuffer[2] = ACTION_DUMMY;
                 break;
             case POCKET_KEY_ITEMS:
                 gBagMenu->contextMenuItemsPtr = gBagMenu->contextMenuItemsBuffer;
