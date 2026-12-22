@@ -7311,7 +7311,6 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Canaliseur"),
         .price = 0,
-        .importance = 1,
         .description = COMPOUND_STRING(
             "Permet à certains\n"
             "Pokémon de garder\n"
