@@ -1048,7 +1048,7 @@ struct SimulatedDamage AI_CalcDamage(struct AiCalcValues *aiCalc, enum BattlerId
 bool32 AI_IsDamagedByRecoil(enum BattlerId battler)
 {
     enum Ability ability = gAiLogicData->abilities[battler];
-    if (ability == ABILITY_MAGIC_GUARD || ability == ABILITY_ROCK_HEAD)
+    if (HasAbilityEffect(ability, ABILITY_MAGIC_GUARD) || ability == ABILITY_ROCK_HEAD)
         return FALSE;
     return TRUE;
 }
@@ -1196,7 +1196,7 @@ static bool32 AI_IsMoveEffectInMinus(enum BattlerId battlerAtk, enum BattlerId b
     if (GetMoveStrikeCount(move) > 1 || IsMultiHitMove(move))
     {
         if (AI_MoveMakesContact(battlerAtk, battlerDef, abilityAtk, gAiLogicData->holdEffects[battlerAtk], move)
-         && abilityAtk != ABILITY_MAGIC_GUARD
+         && !HasAbilityEffect(abilityAtk, ABILITY_MAGIC_GUARD)
          && (gAiLogicData->holdEffects[battlerDef] == HOLD_EFFECT_ROCKY_HELMET || abilityDef == ABILITY_IRON_BARBS))
         {
             return TRUE;
@@ -3455,7 +3455,7 @@ static bool32 DoesBattlerTakeSandstormDamage(enum BattlerId battlerId, enum Abil
       && ability != ABILITY_SAND_VEIL
       && ability != ABILITY_SAND_FORCE
       && ability != ABILITY_SAND_RUSH
-      && ability != ABILITY_MAGIC_GUARD
+      && !HasAbilityEffect(ability, ABILITY_MAGIC_GUARD)
       && ability != ABILITY_OVERCOAT)
         return TRUE;
     return FALSE;
@@ -3469,7 +3469,7 @@ static bool32 DoesBattlerTakeHailDamage(enum BattlerId battlerId, enum Ability a
     if (!IS_BATTLER_OF_TYPE(battlerId, TYPE_ICE)
       && ability != ABILITY_SNOW_CLOAK
       && ability != ABILITY_ICE_BODY
-      && ability != ABILITY_MAGIC_GUARD
+      && !HasAbilityEffect(ability, ABILITY_MAGIC_GUARD)
       && ability != ABILITY_OVERCOAT)
         return TRUE;
     return FALSE;
@@ -3515,7 +3515,7 @@ u32 GetBattlerSecondaryDamage(enum BattlerId battlerId)
 {
     u32 secondaryDamage;
 
-    if (gAiLogicData->abilities[battlerId] == ABILITY_MAGIC_GUARD)
+    if (HasAbilityEffect(gAiLogicData->abilities[battlerId], ABILITY_MAGIC_GUARD))
         return FALSE;
 
     secondaryDamage = GetLeechSeedDamage(battlerId)
@@ -3672,7 +3672,7 @@ static inline bool32 DoesBattlerBenefitFromAllVolatileStatus(enum BattlerId batt
 {
     if (ability == ABILITY_MARVEL_SCALE
      || ability == ABILITY_QUICK_FEET
-     || ability == ABILITY_MAGIC_GUARD
+     || HasAbilityEffect(ability, ABILITY_MAGIC_GUARD)
      || (ability == ABILITY_GUTS && HasMoveWithCategory(battler, DAMAGE_CATEGORY_PHYSICAL))
      || HasMoveWithEffect(battler, EFFECT_FACADE)
      || HasMoveWithEffect(battler, EFFECT_PSYCHO_SHIFT))
@@ -5713,7 +5713,7 @@ bool32 AI_ShouldSetUpHazards(enum BattlerId battlerAtk, enum BattlerId battlerDe
             return FALSE;
         if (DoesBattlerIgnoreAbilityChecks(battlerAtk, aiData->abilities[battlerAtk], move))
             return TRUE;
-        if (aiData->abilities[battlerDef] == ABILITY_MAGIC_BOUNCE)
+        if (HasAbilityEffect(aiData->abilities[battlerDef], ABILITY_MAGIC_BOUNCE))
             return FALSE;
     }
     else
@@ -6128,6 +6128,7 @@ enum AIScore BattlerBenefitsFromAbilityScore(enum BattlerId battler, enum Abilit
     case ABILITY_CLEAR_BODY:
     case ABILITY_GOOD_AS_GOLD:
     case ABILITY_MAGIC_GUARD:
+    case ABILITY_ANCESTRAL_AWAKENING:
     case ABILITY_MOODY:
     case ABILITY_PURIFYING_SALT:
     case ABILITY_SPEED_BOOST:
@@ -6314,7 +6315,7 @@ s32 GetAILastPartyIndex(enum BattlerId battler)
 
 bool32 ShouldInstructPartner(enum BattlerId partner, enum Move move)
 {
-    if (GetMoveEffect(move) == EFFECT_MAX_HP_50_RECOIL && gAiLogicData->abilities[partner] != ABILITY_MAGIC_GUARD)
+    if (GetMoveEffect(move) == EFFECT_MAX_HP_50_RECOIL && !HasAbilityEffect(gAiLogicData->abilities[partner], ABILITY_MAGIC_GUARD))
         return FALSE;
 
     enum MoveTarget type = AI_GetBattlerMoveTargetType(partner, move);

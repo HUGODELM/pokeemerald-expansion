@@ -1665,12 +1665,22 @@ s32 GetDrainedBigRootHp(enum BattlerId battler, s32 hp)
 }
 
 // Should always be the last check. Otherwise the ability might be wrongly recorded.
+// Fakemon: Ancestral Awakening combines Magic Bounce and Magic Guard
+bool32 HasAbilityEffect(enum Ability battlerAbility, enum Ability abilityToCheck)
+{
+    if (battlerAbility == ABILITY_ANCESTRAL_AWAKENING
+     && (abilityToCheck == ABILITY_MAGIC_BOUNCE || abilityToCheck == ABILITY_MAGIC_GUARD))
+        return TRUE;
+
+    return battlerAbility == abilityToCheck;
+}
+
 bool32 IsAbilityAndRecord(enum BattlerId battler, enum Ability battlerAbility, enum Ability abilityToCheck)
 {
-    if (battlerAbility != abilityToCheck)
+    if (!HasAbilityEffect(battlerAbility, abilityToCheck))
         return FALSE;
 
-    RecordAbilityBattle(battler, abilityToCheck);
+    RecordAbilityBattle(battler, battlerAbility);
     return TRUE;
 }
 
@@ -2160,7 +2170,7 @@ bool32 CanTargetBlockPranksterMove(struct DamageContext *ctx, s32 movePriority)
     if (movePriority <= 0
      || !IsBattleMoveStatus(ctx->move)
      || !BlocksPrankster(ctx->move, ctx->battlerAtk, ctx->battlerDef, TRUE)
-     || (IsBattleMoveStatus(ctx->move) && (ctx->abilities[ctx->battlerDef] == ABILITY_MAGIC_BOUNCE || gProtectStructs[ctx->battlerDef].bounceMove)))
+     || (IsBattleMoveStatus(ctx->move) && (HasAbilityEffect(ctx->abilities[ctx->battlerDef], ABILITY_MAGIC_BOUNCE) || gProtectStructs[ctx->battlerDef].bounceMove)))
         return FALSE;
 
     if (ctx->runScript)

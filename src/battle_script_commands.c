@@ -1521,8 +1521,11 @@ static void Cmd_jumpifability(void)
     {
     default:
         battler = GetBattlerForBattleScript(cmd->battler);
-        if (GetBattlerAbility(battler) == ability)
+        if (HasAbilityEffect(GetBattlerAbility(battler), ability))
+        {
+            ability = GetBattlerAbility(battler);
             hasAbility = TRUE;
+        }
         break;
     case BS_ATTACKER_SIDE:
         battler = IsAbilityOnSide(gBattlerAttacker, ability);
