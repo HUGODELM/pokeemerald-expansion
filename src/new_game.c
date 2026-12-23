@@ -62,6 +62,7 @@ static void ClearFrontierRecord(void);
 static void WarpToTruck(void);
 static void WarpToPokemonLeague(void);
 static void GiveDemoTeam(void);
+static void GiveDemoBoxes(void);
 static void ResetMiniGamesRecords(void);
 static void ResetItemFlags(void);
 static void ResetDexNav(void);
@@ -203,6 +204,59 @@ static void GiveDemoTeam(void)
         FlagSet(i);  
 }
 
+// Mode démo : boîtes du PC, tous les Pokémon au même niveau
+#define DEMO_BOX_LEVEL 68
+
+#include "data/demo_boxes.h"
+
+static void GiveDemoBoxes(void)
+{
+    struct Pokemon mon;
+    u32 boxId, i, slot;
+
+    for (boxId = 0; boxId < ARRAY_COUNT(sDemoBoxes); boxId++)
+    {
+        const struct DemoBox *box = &sDemoBoxes[boxId];
+
+        StringCopy(GetBoxNamePtr(boxId), box->name);
+        for (i = 0; i < box->count; i++)
+        {
+            const struct DemoBoxMon *boxMon = &box->mons[i];
+            struct PokemonTemplate monTemplate =
+            {
+                .species = boxMon->species,
+                .heldItem = boxMon->heldItem,
+                .level = DEMO_BOX_LEVEL,
+                .gender = MON_GENDER_RANDOM,
+                .nature = boxMon->nature,
+                .ivs = DEMO_IVS,
+                .origin = GIFTMON_ORIGIN,
+                .doNotUseDefaultAbility = TRUE,
+            };
+
+            // Le jeu enregistre la place du talent (0 à 2), pas le talent lui-même : on la cherche
+            for (slot = 0; slot < NUM_ABILITY_SLOTS; slot++)
+            {
+                if (gSpeciesInfo[boxMon->species].abilities[slot] == boxMon->ability)
+                {
+                    monTemplate.abilityNum = slot;
+                    break;
+                }
+            }
+            memcpy(monTemplate.moves, boxMon->moves, sizeof(monTemplate.moves));
+            CreateMonFromTemplate(&mon, &monTemplate); // donne aussi la forme liée à l'objet tenu
+            SetBoxMonAt(boxId, i, &mon.box);
+            HandleSetPokedexFlagFromMon(&mon, FLAG_SET_SEEN);
+            HandleSetPokedexFlagFromMon(&mon, FLAG_SET_CAUGHT);
+        }
+    }
+
+    for (i = 0; i < ARRAY_COUNT(sDemoBagItems); i++)
+        AddBagItem(sDemoBagItems[i].itemId, sDemoBagItems[i].quantity);
+    for (i = 0; i < ARRAY_COUNT(sDemoPCItems); i++)
+        AddPCItem(sDemoPCItems[i].itemId, sDemoPCItems[i].quantity);
+}
+
 void Sav2_ClearSetDefault(void)
 {
     ClearSav2();
@@ -300,7 +354,10 @@ void NewGameInitData(void)
     ResetDexNav();
     ClearFollowerNPCData();
     if (VarGet(VAR_GAME_MODE) == GAME_MODE_DEMO)
+    {
         GiveDemoTeam();
+        GiveDemoBoxes();
+    }
 }
 
 static void ResetMiniGamesRecords(void)
