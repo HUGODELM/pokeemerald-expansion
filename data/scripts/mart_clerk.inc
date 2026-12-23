@@ -1,13 +1,13 @@
 gText_HowMayIServeYou::
-	.string "Welcome!\p"
-	.string "How may I serve you?$"
+	.string "Bienvenue{NBSP}!\n"
+	.string "Que puis-je faire pour vous{NBSP}?$"
 
 gText_PleaseComeAgain::
-	.string "Please come again!$"
+	.string "À bientôt{NBSP}!$"
 
 gText_PlayerWhatCanIDoForYou::
-	.string "{PLAYER}{KUN}, welcome!\p"
-	.string "What can I do for you?$"
+	.string "Bienvenue, {PLAYER}{NBSP}!\n"
+	.string "Que puis-je faire pour vous{NBSP}?$"
 
 Pokemart_DefaultItemList::
 	.2byte ITEM_ULTRA_BALL

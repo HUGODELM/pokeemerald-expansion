@@ -2104,7 +2104,7 @@ static const struct NamingScreenTemplate sPCBoxNamingTemplate =
     .iconFunction = 2,
     .addGenderIcon = FALSE,
     .initialPage = KBPAGE_LETTERS_UPPER,
-    .title = COMPOUND_STRING("BOX NAME?"),
+    .title = COMPOUND_STRING("NOM DE LA BOÎTE{NBSP}?"),
 };
 
 static const struct NamingScreenTemplate sMonNamingScreenTemplate =
