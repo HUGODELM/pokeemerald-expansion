@@ -176,7 +176,7 @@ static const u8 sText_Mailbox[] = _("MAILBOX");
 static const u8 sText_WithdrawHowManyItems[] = _("Withdraw how many\n{STR_VAR_1}?");
 static const u8 sText_WithdrawXItems[] = _("Withdrew {STR_VAR_2}\n{STR_VAR_1}.");
 static const u8 sText_NoRoomInBag[] = _("There is no more\nroom in the BAG.");
-static const u8 sText_TooImportantToToss[] = _("That's much too\nimportant to toss\nout!");
+static const u8 sText_TooImportantToToss[] = _("C'est trop\nimportant pour\nêtre jeté !");
 
 static const u8 *const sItemStorage_OptionDescriptions[] =
 {
@@ -1412,7 +1412,9 @@ static void ItemStorage_DoItemToss(u8 taskId)
     s16 *data = gTasks[taskId].data;
     u16 pos = gPlayerPCItemPageInfo.cursorPos + gPlayerPCItemPageInfo.itemsAbove;
 
-    if (!GetItemImportance(gSaveBlock1Ptr->pcItems[pos].itemId))
+    // Fakemon: the Ancestors' Spark cannot be tossed either
+    if (!GetItemImportance(gSaveBlock1Ptr->pcItems[pos].itemId)
+     && gSaveBlock1Ptr->pcItems[pos].itemId != ITEM_ANCESTORS_SPARK)
     {
         // Show toss confirmation prompt
         u8 *end = CopyItemNameHandlePlural(gSaveBlock1Ptr->pcItems[pos].itemId, gStringVar1, tQuantity);

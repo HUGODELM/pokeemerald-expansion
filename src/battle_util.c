@@ -564,7 +564,7 @@ void HandleAction_UseMove(void)
     {
         gCurrentMove = gChosenMove = GetMaxMove(gBattlerAttacker, gCurrentMove);
     }
-    // check ultimate move used (Fakemon: Mega Infernape)
+    // check ultimate move used (Fakemon: Ancestral Infernape)
     else if (gBattleStruct->gimmick.ultimateMovePending & (1u << gBattlerAttacker))
     {
         gCurrentMove = gChosenMove = GetUltimateMove(gBattlerAttacker);
@@ -8740,23 +8740,19 @@ bool32 CanUltraBurst(enum BattlerId battler)
     return FALSE;
 }
 
-// Fakemon: Mega Infernape's once-per-battle ultimate move.
+// Fakemon: once-per-battle ultimate move of ancestral forms.
 bool32 CanUseUltimateMove(enum BattlerId battler)
 {
-    // Check if Trainer has already used the ultimate move.
+    // Check if this party member has already used its ultimate move.
     if (HasTrainerUsedGimmick(battler, GIMMICK_ULTIMATE_MOVE))
         return FALSE;
 
-    // Check if battler has Mega Evolved during this battle (excludes Transform).
-    if (GetActiveGimmick(battler) != GIMMICK_MEGA)
+    // Check if battler is in an ancestral form.
+    if (!gSpeciesInfo[gBattleMons[battler].species].isAncestralForm)
         return FALSE;
 
-    // Check if battler is Mega Infernape.
-    if (gBattleMons[battler].species != SPECIES_INFERNAPE_MEGA)
-        return FALSE;
-
-    // Check if battler is still holding InfernapiteZ.
-    if (gBattleMons[battler].item != ITEM_INFERNAPITE_Z)
+    // Check if battler is transformed (Transform, Imposter): the ultimate move cannot be copied.
+    if (gBattleMons[battler].volatiles.transformed)
         return FALSE;
 
     // Check if battler is currently held by Sky Drop.

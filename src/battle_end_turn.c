@@ -1209,11 +1209,11 @@ static bool32 HandleEndTurnDraconicDawn(struct BattleCalcValues *cv, enum Battle
 
     if (IsAbilityOnField(ABILITY_DRACONIC_DAWN))
     {
-        gFieldTimers.draconicDawnTimer = 0; // Mega Infernape still on the field: unlimited
+        gFieldTimers.draconicDawnTimer = 0; // Ancestral Infernape still on the field: unlimited
     }
     else if (gFieldTimers.draconicDawnTimer == 0)
     {
-        gFieldTimers.draconicDawnTimer = 3; // Mega Infernape left: 3 more turns
+        gFieldTimers.draconicDawnTimer = 3; // Ancestral Infernape left: 3 more turns
         BattleScriptCall(BattleScript_DraconicDawnWeakens);
         effect = TRUE;
     }

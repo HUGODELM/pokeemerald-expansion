@@ -1087,9 +1087,7 @@ static const u16 sDeoxysFormSpeciesIdTable[] = {
 #if P_FAMILY_CHIMCHAR
 static const u16 sInfernapeFormSpeciesIdTable[] = {
     SPECIES_INFERNAPE,
-#if P_MEGA_EVOLUTIONS
-    SPECIES_INFERNAPE_MEGA,
-#endif
+    SPECIES_INFERNAPE_ANCESTRAL,
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_CHIMCHAR

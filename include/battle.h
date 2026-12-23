@@ -197,7 +197,7 @@ struct FieldTimer
     u8 terrainTimerTotal;
     u8 gravityTimer;
     u8 fairyLockTimer;
-    u8 draconicDawnTimer; // 0 = unlimited (Mega Infernape on the field), otherwise turns left
+    u8 draconicDawnTimer; // 0 = unlimited (Ancestral Infernape on the field), otherwise turns left
 };
 
 struct AI_SavedBattleMon
@@ -489,6 +489,7 @@ struct BattleGimmickData
     u8 activatedThisTurn;                                // stores whether a battler activated a gimmick this turn as bitfield
     u8 activeGimmick[MAX_BATTLE_TRAINERS][PARTY_SIZE];   // stores the active gimmick for each party member
     u8 ultimateMovePending;                              // Fakemon: battlers whose ultimate move replaces their chosen move this turn, as bitfield
+    u8 ultimateMoveUsed[MAX_BATTLE_TRAINERS];            // Fakemon: party members that used their ultimate move, as bitfield per trainer
     bool8 activated[MAX_BATTLERS_COUNT][GIMMICKS_COUNT]; // stores whether a trainer has used gimmick
 };
 

@@ -165,7 +165,7 @@ static const struct PokemonTemplate sDemoTeam[] =
       .moves = { MOVE_DRAGON_CLAW, MOVE_FLY, MOVE_EARTHQUAKE, MOVE_DRAGON_DANCE } },
     { .species = SPECIES_SWAMPERT, .level = 67, .heldItem = ITEM_LEFTOVERS, .nature = NATURE_ADAMANT,
       .moves = { MOVE_WATERFALL, MOVE_EARTHQUAKE, MOVE_ICE_BEAM, MOVE_PROTECT } },
-    { .species = SPECIES_INFERNAPE, .level = 67, .heldItem = ITEM_INFERNAPITE_Z, .nature = NATURE_JOLLY,
+    { .species = SPECIES_INFERNAPE, .level = 67, .heldItem = ITEM_ANCESTORS_SPARK, .nature = NATURE_JOLLY,
       .moves = { MOVE_FLARE_BLITZ, MOVE_CLOSE_COMBAT, MOVE_MACH_PUNCH, MOVE_THUNDER_PUNCH } },
     { .species = SPECIES_BLAZIKEN, .level = 66, .heldItem = ITEM_LIFE_ORB, .nature = NATURE_ADAMANT,
       .moves = { MOVE_BLAZE_KICK, MOVE_CLOSE_COMBAT, MOVE_BRAVE_BIRD, MOVE_SWORDS_DANCE } },

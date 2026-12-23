@@ -1359,7 +1359,7 @@ bool8 LoadChosenBattleElement(u8 caseId)
 
 void DrawTerrainTypeBattleBackground(void)
 {
-    // Draconic Dawn: its background wins while Mega Infernape is on the field (timer 0),
+    // Draconic Dawn: its background wins while Ancestral Infernape is on the field (timer 0),
     // a real terrain takes over once it is fading
     if ((gFieldStatuses & STATUS_FIELD_DRACONIC_DAWN)
      && (gFieldTimers.draconicDawnTimer == 0 || gFieldTimers.terrain == B_TERRAIN_NONE))

@@ -221,6 +221,7 @@ void GenerateMonFromTrainerMon(struct Pokemon *mon, const struct TrainerMon *tra
     }
 
     CalculateMonStats(mon);
+    TryFormChange(mon, FORM_CHANGE_ITEM_HOLD, B_TRAINER_PLAYER); // Fakemon: a held Ancestors' Spark gives the ancestral form
     SetMonData(mon, MON_DATA_OT_NAME, trainer->name);
     data = trainer->gender;
     SetMonData(mon, MON_DATA_OT_GENDER, &data);

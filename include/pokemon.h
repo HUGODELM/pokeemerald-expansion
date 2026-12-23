@@ -478,6 +478,7 @@ struct SpeciesInfo /*0xC4*/
     u32 isParadox:1;
     u32 isTotem:1;
     u32 isMegaEvolution:1;
+    u32 isAncestralForm:1; // Fakemon: permanent form kept while holding the Ancestors' Spark
     u32 isPrimalReversion:1;
     u32 isUltraBurst:1;
     u32 isGigantamax:1;
@@ -494,7 +495,7 @@ struct SpeciesInfo /*0xC4*/
     u32 isSkyBattleBanned:1;
     u32 isTelekinesisBanned:1;
     u32 isDynamaxBanned:1; // This species cannot Dynamax
-    u32 padding4:7;
+    u32 padding4:6;
     // Shadow settings
     s8 enemyShadowXOffset; // This determines the X-offset for an enemy Pokémon's shadow during battle; negative values point left, positive values point right.
     s8 enemyShadowYOffset; // This determines the Y-offset for an enemy Pokémon's shadow during battle; negative values point up, positive values point down.

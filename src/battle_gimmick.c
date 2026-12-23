@@ -88,6 +88,11 @@ bool32 ShouldTrainerBattlerUseGimmick(enum BattlerId battler, enum Gimmick gimmi
 // Returns whether a trainer has used a gimmick during a battle.
 bool32 HasTrainerUsedGimmick(enum BattlerId battler, enum Gimmick gimmick)
 {
+    // Fakemon: the ultimate move is once per battle for each party member, not for each trainer.
+    if (gimmick == GIMMICK_ULTIMATE_MOVE)
+        return (gBattleStruct->gimmick.ultimateMoveUsed[GetBattlerTrainer(battler)]
+                >> gBattlerPartyIndexes[battler]) & 1;
+
     if (IsDoubleBattle() && (IsPartnerMonFromSameTrainer(battler) || (gimmick == GIMMICK_DYNAMAX)))
     {
         enum BattlerId partner = GetPartnerBattler(battler);
@@ -103,6 +108,12 @@ bool32 HasTrainerUsedGimmick(enum BattlerId battler, enum Gimmick gimmick)
 void SetGimmickAsActivated(enum BattlerId battler, enum Gimmick gimmick)
 {
     gBattleStruct->gimmick.activatedThisTurn |= 1u << battler;
+    // Fakemon: the ultimate move is recorded for the party member only.
+    if (gimmick == GIMMICK_ULTIMATE_MOVE)
+    {
+        gBattleStruct->gimmick.ultimateMoveUsed[GetBattlerTrainer(battler)] |= 1u << gBattlerPartyIndexes[battler];
+        return;
+    }
     gBattleStruct->gimmick.activated[battler][gimmick] = TRUE;
     if (IsDoubleBattle() && (IsPartnerMonFromSameTrainer(battler) || (gimmick == GIMMICK_DYNAMAX)))
         gBattleStruct->gimmick.activated[GetPartnerBattler(battler)][gimmick] = TRUE;

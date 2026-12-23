@@ -440,8 +440,7 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .formChangeTable = sInfernapeFormChangeTable,
     },
     
-#if P_MEGA_EVOLUTIONS
-    [SPECIES_INFERNAPE_MEGA] =
+    [SPECIES_INFERNAPE_ANCESTRAL] =
     {
         .baseHP        = 76,
         .baseAttack    = 139,
@@ -475,15 +474,15 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
         .height = 14,
         .weight = 818,
         .description = COMPOUND_STRING(
-            "Des ailes de feu jaillissent de son dos\n"
-            "quand il méga-évolue. L'aube\n"
-            "draconique qu'il répand renforce tous\n"
-            "les Pokémon Feu et Dragon alentour."),
+            "Quand il canalise la force de ses\n"
+            "ancêtres, des ailes de feu jaillissent\n"
+            "de son dos. Son aube draconique\n"
+            "renforce les Pokémon Feu et Dragon."),
         .pokemonScale = 282,
         .pokemonOffset = 3,
         .trainerScale = 256,
         .trainerOffset = 0,
-        .frontPic = gMonFrontPic_InfernapeMega,
+        .frontPic = gMonFrontPic_InfernapeAncestral,
         .frontPicSize = MON_COORDS_SIZE(64, 64),
         .frontPicYOffset = 1,
         .frontAnimFrames = ANIM_FRAMES(
@@ -492,35 +491,32 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
             ANIMCMD_FRAME(0, 10),
         ),
         .frontAnimId = ANIM_V_STRETCH,
-        .backPic = gMonBackPic_InfernapeMega,
+        .backPic = gMonBackPic_InfernapeAncestral,
         .backPicSize = MON_COORDS_SIZE(64, 64),
         .backPicYOffset = 0,
         .backAnimId = BACK_ANIM_SHAKE_GLOW_RED,
-        .palette = gMonPalette_InfernapeMega,
-        .shinyPalette = gMonShinyPalette_InfernapeMega,
-        .iconSprite = gMonIcon_InfernapeMega,
+        .palette = gMonPalette_InfernapeAncestral,
+        .shinyPalette = gMonShinyPalette_InfernapeAncestral,
+        .iconSprite = gMonIcon_InfernapeAncestral,
         .iconPalIndex = 0,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(0, 9, SHADOW_SIZE_L)
         FOOTPRINT(Infernape)
-    #if OW_BATTLE_ONLY_FORMS
         OVERWORLD(
-            sPicTable_InfernapeMega,
+            sPicTable_InfernapeAncestral,
             SIZE_32x32,
             SHADOW_SIZE_M,
             TRACKS_FOOT,
             sAnimTable_Following,
-            gOverworldPalette_InfernapeMega,
-            gShinyOverworldPalette_InfernapeMega
+            gOverworldPalette_InfernapeAncestral,
+            gShinyOverworldPalette_InfernapeAncestral
         )
-    #endif //OW_BATTLE_ONLY_FORMS
-        .isMegaEvolution = TRUE,
+        .isAncestralForm = TRUE,
         .levelUpLearnset = sInfernapeLevelUpLearnset,
         .teachableLearnset = sInfernapeTeachableLearnset,
         .formSpeciesIdTable = sInfernapeFormSpeciesIdTable,
         .formChangeTable = sInfernapeFormChangeTable,
     },
-#endif //P_MEGA_EVOLUTIONS
 #endif //P_FAMILY_CHIMCHAR
 
 #if P_FAMILY_PIPLUP
