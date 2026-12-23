@@ -188,6 +188,7 @@ static void GiveDemoTeam(void)
         CreateMonFromTemplate(&mon, &monTemplate);
         GiveScriptedMonToPlayer(&mon, PARTY_SIZE);  // PARTY_SIZE = « première place libre »
     }
+    SetMoney(&gSaveBlock1Ptr->money, MAX_MONEY); // démo : argent au maximum (remplace les 3000 de départ)
     AddBagItem(ITEM_MEGA_RING, 1);      // débloque la méga-évolution
     AddBagItem(ITEM_Z_POWER_RING, 1);   // débloque les capacités Z
     AddBagItem(ITEM_MAX_REVIVE, 99);    // Rappel Max : ranime avec tous les PV
