@@ -22769,7 +22769,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             .moveEffect = MOVE_EFFECT_RECHARGE,
             .self = TRUE,
         }),
-        .battleAnimScript = gBattleAnimMove_BlueFlare, // placeholder until its own animation exists
+        .battleAnimScript = gBattleAnimMove_PolarBlaze,
     },
 
     // Z-Moves

@@ -24662,6 +24662,75 @@ FlamethrowerCreateFlames:
 	delay 2
 	return
 
+@ Fakemon: based on Blue Flare, with fire and ice colored flames and another background
+gBattleAnimMove_PolarBlaze::
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 0, 0, 16, RGB_BLACK
+	loopsewithpan SE_M_FLAME_WHEEL, SOUND_PAN_ATTACKER, 7, 9
+	createsprite gPolarBlazeFlameJabTemplate, ANIM_TARGET, 2, 1, 0, 0, -32, 16
+	delay 2
+	createsprite gPolarBlazeFlameJabTemplate, ANIM_TARGET, 2, 1, 0, 22, -22, 16
+	delay 2
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_TARGET, 1, 0, 9, RGB_RED
+	createsprite gPolarBlazeFlameJabTemplate, ANIM_TARGET, 2, 1, 0, 30, 0, 16
+	delay 2
+	createsprite gPolarBlazeFlameJabTemplate, ANIM_TARGET, 2, 1, 0, 20, 20, 16
+	delay 2
+	createsprite gPolarBlazeFlameJabTemplate, ANIM_TARGET, 2, 1, 0, 0, 28, 16
+	delay 2
+	createsprite gPolarBlazeFlameJabTemplate, ANIM_TARGET, 2, 1, 0, -19, 19, 16
+	delay 2
+	createsprite gPolarBlazeFlameJabTemplate, ANIM_TARGET, 2, 1, 0, -27, 0, 16
+	delay 2
+	createsprite gPolarBlazeFlameJabTemplate, ANIM_TARGET, 2, 1, 0, -18, -18, 16
+	delay 2
+	createsprite gPolarBlazeFlameJabTemplate, ANIM_TARGET, 2, 1, 0, 0, -25, 16
+	delay 2
+	createsprite gPolarBlazeFlameJabTemplate, ANIM_TARGET, 2, 1, 0, 17, -17, 16
+	delay 2
+	createsprite gPolarBlazeFlameJabTemplate, ANIM_TARGET, 2, 1, 0, 23, 0, 16
+	delay 2
+	createsprite gPolarBlazeFlameJabTemplate, ANIM_TARGET, 2, 1, 0, 16, 16, 16
+	waitforvisualfinish
+	playsewithpan SE_M_SACRED_FIRE2, SOUND_PAN_TARGET
+	call PolarBlazeFireSpin
+	call PolarBlazeFireSpin
+	call PolarBlazeFireSpin
+	fadetobg BG_ZMOVE_ACTIVATE
+	waitbgfadeout
+	createvisualtask AnimTask_StartSlidingBg, 5, 0, 0, 0, -1 @ does not slide: this background does not loop
+	waitbgfadein
+	playsewithpan SE_M_FLAME_WHEEL, SOUND_PAN_ATTACKER
+	call PolarBlazeFlameSpreadEffect
+	waitforvisualfinish
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 0, 0, 0, RGB_BLACK
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_TARGET, 1, 9, 0, RGB_RED
+	call UnsetBackground
+	waitforvisualfinish
+	end
+PolarBlazeFireSpin:
+	createsprite gPolarBlazeFlameSwirlTemplate, ANIM_TARGET, 2, 0, 28, 528, 30, 13, 50, 1
+	delay 2
+	createsprite gPolarBlazeFlameSwirlTemplate, ANIM_TARGET, 2, 0, 32, 480, 20, 16, -46, 1
+	delay 2
+	createsprite gPolarBlazeFlameSwirlTemplate, ANIM_TARGET, 2, 0, 33, 576, 20, 8, 42, 1
+	delay 2
+	createsprite gPolarBlazeFlameSwirlTemplate, ANIM_TARGET, 2, 0, 31, 400, 25, 11, -42, 1
+	delay 2
+	createsprite gPolarBlazeFlameSwirlTemplate, ANIM_TARGET, 2, 0, 28, 512, 25, 16, 46, 1
+	delay 2
+	createsprite gPolarBlazeFlameSwirlTemplate, ANIM_TARGET, 2, 0, 33, 464, 30, 15, -50, 1
+	delay 2
+	return
+PolarBlazeFlameSpreadEffect:
+	createsprite gPolarBlazeBurnTemplate, ANIM_TARGET, 1, 0, 10, 0, 176, 40
+	createsprite gPolarBlazeBurnTemplate, ANIM_TARGET, 1, 0, 10, -192, 240, 40
+	createsprite gPolarBlazeBurnTemplate, ANIM_TARGET, 1, 0, 10, 0, -160, 40
+	createsprite gPolarBlazeBurnTemplate, ANIM_TARGET, 1, 0, 10, -192, -112, 40
+	createsprite gPolarBlazeBurnTemplate, ANIM_TARGET, 1, 0, 10, 160, 48, 40
+	createsprite gPolarBlazeBurnTemplate, ANIM_TARGET, 1, 0, 10, -224, -32, 40
+	createsprite gPolarBlazeBurnTemplate, ANIM_TARGET, 1, 0, 10, 112, -128, 40
+	return
+
 gBattleAnimMove_AncestralBlaze::
 	@ Wind-up: the background turns dark red and the user trembles
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 0, 8, RGB(6, 1, 2)
