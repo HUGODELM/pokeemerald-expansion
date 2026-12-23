@@ -82,4 +82,10 @@ const struct UltimateMoveInfo gUltimateMovesInfo[] =
         .triggerSheet = &sSpriteSheet_AncestralBlazeTrigger,
         .triggerPal = &sSpritePalette_AncestralBlazeTrigger,
     },
+    {
+        .species = SPECIES_NINETALES_ANCESTRAL,
+        .move = MOVE_POLAR_BLAZE,
+        .triggerSheet = &sSpriteSheet_PolarBlazeTrigger,
+        .triggerPal = &sSpritePalette_PolarBlazeTrigger,
+    },
 };

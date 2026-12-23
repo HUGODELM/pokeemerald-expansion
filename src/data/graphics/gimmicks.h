@@ -5,6 +5,7 @@ static const u8 ALIGNED(4) sBurstTriggerGfx[] = INCGFX_U8("graphics/battle_inter
 static const u8 ALIGNED(4) sDynamaxTriggerGfx[] = INCGFX_U8("graphics/battle_interface/dynamax_trigger.png", ".4bpp");
 static const u8 ALIGNED(4) sTeraTriggerGfx[] = INCGFX_U8("graphics/battle_interface/tera_trigger.png", ".4bpp");
 static const u8 ALIGNED(4) sAncestralBlazeTriggerGfx[] = INCGFX_U8("graphics/battle_interface/ancestral_blaze_trigger.png", ".4bpp");
+static const u8 ALIGNED(4) sPolarBlazeTriggerGfx[] = INCGFX_U8("graphics/battle_interface/polar_blaze_trigger.png", ".4bpp");
 
 static const u16 sMegaTriggerPal[] = INCGFX_U16("graphics/battle_interface/mega_trigger.png", ".gbapal");
 static const u16 sZMoveTriggerPal[] = INCGFX_U16("graphics/battle_interface/z_move_trigger.png", ".gbapal");
@@ -12,6 +13,7 @@ static const u16 sBurstTriggerPal[] = INCGFX_U16("graphics/battle_interface/burs
 static const u16 sDynamaxTriggerPal[] = INCGFX_U16("graphics/battle_interface/dynamax_trigger.png", ".gbapal");
 static const u16 sTeraTriggerPal[] = INCGFX_U16("graphics/battle_interface/tera_trigger.png", ".gbapal");
 static const u16 sAncestralBlazeTriggerPal[] = INCGFX_U16("graphics/battle_interface/ancestral_blaze_trigger.png", ".gbapal");
+static const u16 sPolarBlazeTriggerPal[] = INCGFX_U16("graphics/battle_interface/polar_blaze_trigger.png", ".gbapal");
 
 static const struct SpriteSheet sSpriteSheet_MegaTrigger = {sMegaTriggerGfx, sizeof(sMegaTriggerGfx), TAG_GIMMICK_TRIGGER_TILE};
 static const struct SpriteSheet sSpriteSheet_ZMoveTrigger = {sZMoveTriggerGfx, sizeof(sZMoveTriggerGfx), TAG_GIMMICK_TRIGGER_TILE};
@@ -19,6 +21,7 @@ static const struct SpriteSheet sSpriteSheet_BurstTrigger = {sBurstTriggerGfx, s
 static const struct SpriteSheet sSpriteSheet_DynamaxTrigger = {sDynamaxTriggerGfx, sizeof(sDynamaxTriggerGfx), TAG_GIMMICK_TRIGGER_TILE};
 static const struct SpriteSheet sSpriteSheet_TeraTrigger = {sTeraTriggerGfx, sizeof(sTeraTriggerGfx), TAG_GIMMICK_TRIGGER_TILE};
 static const struct SpriteSheet sSpriteSheet_AncestralBlazeTrigger = {sAncestralBlazeTriggerGfx, sizeof(sAncestralBlazeTriggerGfx), TAG_GIMMICK_TRIGGER_TILE};
+static const struct SpriteSheet sSpriteSheet_PolarBlazeTrigger = {sPolarBlazeTriggerGfx, sizeof(sPolarBlazeTriggerGfx), TAG_GIMMICK_TRIGGER_TILE};
 
 static const struct SpritePalette sSpritePalette_MegaTrigger = {sMegaTriggerPal, TAG_GIMMICK_TRIGGER_TILE};
 static const struct SpritePalette sSpritePalette_ZMoveTrigger = {sZMoveTriggerPal, TAG_GIMMICK_TRIGGER_PAL};
@@ -26,6 +29,7 @@ static const struct SpritePalette sSpritePalette_BurstTrigger = {sBurstTriggerPa
 static const struct SpritePalette sSpritePalette_DynamaxTrigger = {sDynamaxTriggerPal, TAG_GIMMICK_TRIGGER_PAL};
 static const struct SpritePalette sSpritePalette_TeraTrigger = {sTeraTriggerPal, TAG_GIMMICK_TRIGGER_TILE};
 static const struct SpritePalette sSpritePalette_AncestralBlazeTrigger = {sAncestralBlazeTriggerPal, TAG_GIMMICK_TRIGGER_PAL};
+static const struct SpritePalette sSpritePalette_PolarBlazeTrigger = {sPolarBlazeTriggerPal, TAG_GIMMICK_TRIGGER_PAL};
 
 static const struct OamData sOamData_GimmickTrigger =
 {

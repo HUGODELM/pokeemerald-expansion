@@ -907,6 +907,7 @@ enum __attribute__((packed)) Move
 
     // Add any custom moves here, not further down!
     MOVE_ANCESTRAL_BLAZE, // Fakemon: Ancestral Infernape's ultimate move
+    MOVE_POLAR_BLAZE, // Fakemon: Ancestral Ninetales' ultimate move
 
     MOVES_COUNT,
 

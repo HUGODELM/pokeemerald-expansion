@@ -284,6 +284,7 @@ enum  BattleMoveEffects
     EFFECT_SCALE_SHOT,
     EFFECT_SECRET_POWER,
     EFFECT_ANCESTRAL_BLAZE, // Fakemon: Fire + Dragon, recoil if the target survives
+    EFFECT_POLAR_BLAZE, // Fakemon: Fire + Ice, inverted type effectiveness
     NUM_BATTLE_MOVE_EFFECTS,
 };
 

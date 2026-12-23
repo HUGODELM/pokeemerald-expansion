@@ -8275,9 +8275,15 @@ s32 CalculateMoveDamageVars(struct DamageContext *ctx)
     return DoMoveDamageCalcVars(ctx);
 }
 
+static uq4_12_t GetInverseTypeMultiplier(uq4_12_t multiplier);
+
 static inline void MulByTypeEffectiveness(struct DamageContext *ctx, uq4_12_t *modifier, enum Type defType)
 {
     uq4_12_t mod = GetTypeModifier(ctx->moveType, defType);
+
+    // Fakemon: Polar Blaze inverts the type chart for itself only
+    if (GetMoveEffect(ctx->move) == EFFECT_POLAR_BLAZE)
+        mod = GetInverseTypeMultiplier(mod);
 
     if (mod == UQ_4_12(0.0) && ctx->holdEffects[ctx->battlerDef] == HOLD_EFFECT_RING_TARGET)
     {
@@ -8482,7 +8488,10 @@ uq4_12_t CalcTypeEffectivenessMultiplier(struct DamageContext *ctx)
     if (!MoveIgnoresType(ctx))
     {
         modifier = CalcTypeEffectivenessMultiplierInternal(ctx, modifier);
-        if ((GetMoveEffect(ctx->move) == EFFECT_TWO_TYPED_MOVE || GetMoveEffect(ctx->move) == EFFECT_ANCESTRAL_BLAZE) && !ctx->isAnticipation)
+        if ((GetMoveEffect(ctx->move) == EFFECT_TWO_TYPED_MOVE
+          || GetMoveEffect(ctx->move) == EFFECT_ANCESTRAL_BLAZE
+          || GetMoveEffect(ctx->move) == EFFECT_POLAR_BLAZE)
+         && !ctx->isAnticipation)
         {
             enum Type primaryType = ctx->moveType;
 
