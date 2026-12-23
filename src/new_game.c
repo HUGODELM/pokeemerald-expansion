@@ -168,8 +168,8 @@ static const struct PokemonTemplate sDemoTeam[] =
       .moves = { MOVE_WATERFALL, MOVE_EARTHQUAKE, MOVE_ICE_BEAM, MOVE_PROTECT } },
     { .species = SPECIES_INFERNAPE, .level = 67, .heldItem = ITEM_ANCESTORS_SPARK, .nature = NATURE_JOLLY,
       .moves = { MOVE_FLARE_BLITZ, MOVE_CLOSE_COMBAT, MOVE_MACH_PUNCH, MOVE_THUNDER_PUNCH } },
-    { .species = SPECIES_BLAZIKEN, .level = 66, .heldItem = ITEM_LIFE_ORB, .nature = NATURE_ADAMANT,
-      .moves = { MOVE_BLAZE_KICK, MOVE_CLOSE_COMBAT, MOVE_BRAVE_BIRD, MOVE_SWORDS_DANCE } },
+    { .species = SPECIES_NINETALES, .level = 66, .heldItem = ITEM_ANCESTORS_SPARK, .nature = NATURE_TIMID,
+      .moves = { MOVE_FLAMETHROWER, MOVE_ICE_BEAM, MOVE_ENERGY_BALL, MOVE_NASTY_PLOT } },
     { .species = SPECIES_SCEPTILE, .level = 65, .heldItem = ITEM_CHOICE_SCARF, .nature = NATURE_TIMID,
       .moves = { MOVE_LEAF_BLADE, MOVE_DRAGON_PULSE, MOVE_FOCUS_BLAST, MOVE_SHADOW_BALL } },
 };
