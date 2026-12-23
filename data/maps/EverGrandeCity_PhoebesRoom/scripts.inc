@@ -59,26 +59,25 @@ EverGrandeCity_PhoebesRoom_EventScript_Defeated::
 	end
 
 EverGrandeCity_PhoebesRoom_Text_IntroSpeech:
-	.string "Ahahaha!\p"
-	.string "I'm PHOEBE of the ELITE FOUR.\n"
-	.string "I did my training on MT. PYRE.\p"
-	.string "While I trained, I gained the ability\n"
-	.string "to commune with GHOST-type POKéMON.\p"
-	.string "Yes, the bond I developed with POKéMON\n"
-	.string "is extremely tight.\p"
-	.string "So, come on, just try and see if you can\n"
-	.string "even inflict damage on my POKéMON!$"
+	.string "Ahahaha{NBSP}!\p"
+	.string "Je suis SPECTRA, du CONSEIL 4. Je me\n"
+	.string "suis entraînée au MONT MÉMORIA.\p"
+	.string "Là-bas, j'ai appris à communier avec les\n"
+	.string "POKéMON de type SPECTRE.\p"
+	.string "Oui, le lien qui m'unit à mes POKéMON est\n"
+	.string "vraiment très fort.\p"
+	.string "Alors vas-y, essaie donc de blesser mes\n"
+	.string "POKéMON, si tu y arrives{NBSP}!$"
 
 EverGrandeCity_PhoebesRoom_Text_Defeat:
-	.string "Oh, darn.\n"
-	.string "I've gone and lost.$"
+	.string "Oh, zut{NBSP}! Voilà que j'ai perdu.$"
 
 EverGrandeCity_PhoebesRoom_Text_PostBattleSpeech:
-	.string "There's a definite bond between you\n"
-	.string "and your POKéMON, too.\p"
-	.string "I didn't recognize it, so it's only\n"
-	.string "natural that I lost.\p"
-	.string "Yup, I'd like to see how far your bond\n"
-	.string "will carry you.\p"
-	.string "Go ahead, move on to the next room.$"
+	.string "Toi aussi, tu as un vrai lien avec tes\n"
+	.string "POKéMON.\p"
+	.string "Je ne l'avais pas vu. C'est donc normal\n"
+	.string "que j'aie perdu.\p"
+	.string "Oui, j'aimerais bien voir jusqu'où ce lien\n"
+	.string "te mènera.\p"
+	.string "Vas-y, passe dans la salle suivante.$"
 

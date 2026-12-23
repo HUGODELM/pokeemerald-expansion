@@ -304,20 +304,20 @@ EverGrandeCity_PokemonLeague_1F_EventScript_DemoExitClosed::
 
 
 EverGrandeCity_PokemonLeague_1F_Text_MustHaveAllGymBadges:
-	.string "Beyond this point, only those TRAINERS\n"
-	.string "who have collected all the GYM BADGES\l"
-	.string "are permitted to enter.\p"
-	.string "TRAINER, let us confirm that you have\n"
-	.string "all the GYM BADGES.$"
+	.string "Seuls les DRESSEURS qui ont réuni tous\n"
+	.string "les BADGES D'ARÈNE peuvent aller plus\l"
+	.string "loin.\p"
+	.string "DRESSEUR, laissez-nous vérifier que\n"
+	.string "vous avez tous les BADGES.$"
 
 EverGrandeCity_PokemonLeague_1F_Text_HaventObtainedAllBadges:
-	.string "You haven't obtained all the BADGES.\p"
-	.string "If you're bound for the POKéMON\n"
-	.string "LEAGUE, you must return with them.$"
+	.string "Vous n'avez pas tous les BADGES.\p"
+	.string "Pour entrer dans la LIGUE POKéMON,\n"
+	.string "revenez quand vous les aurez réunis.$"
 
 EverGrandeCity_PokemonLeague_1F_Text_GoForth:
-	.string "TRAINER! Believe in yourself and your\n"
-	.string "POKéMON, and go forth!$"
+	.string "DRESSEUR{NBSP}! Croyez en vous et en vos\n"
+	.string "POKéMON, et allez de l'avant{NBSP}!$"
 
 EverGrandeCity_PokemonLeague_1F_Text_DemoAccessClosed:
 	.string "Cet accès est fermé\n"
