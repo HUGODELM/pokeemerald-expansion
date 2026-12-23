@@ -477,6 +477,10 @@ enum Species GetEggSpecies(enum Species species)
     int i, j, k;
     bool8 found;
 
+    // Fakemon: an ancestral form breeds like its base form
+    if (gSpeciesInfo[species].isAncestralForm)
+        species = GetBaseSpecies(species);
+
     // Working backwards up to 5 times seems arbitrary, since the maximum number
     // of times would only be 3 for 3-stage evolutions.
     for (i = 0; i < 5; i++)

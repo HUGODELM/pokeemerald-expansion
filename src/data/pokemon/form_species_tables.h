@@ -178,6 +178,7 @@ static const u16 sNinetalesFormSpeciesIdTable[] = {
 #if P_ALOLAN_FORMS
     SPECIES_NINETALES_ALOLA,
 #endif
+    SPECIES_NINETALES_ANCESTRAL,
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_VULPIX

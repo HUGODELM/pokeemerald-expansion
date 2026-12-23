@@ -5972,7 +5972,11 @@ enum Species GetFormChangeTargetSpecies_Internal(struct FormChangeContext ctx)
                         break;
                     }
                 }
-                if (!currentItemForm)
+                // Fakemon: an ancestral form with two base forms reverts to a random one
+                if (!currentItemForm
+                 && !(targetSpecies != ctx.currentSpecies
+                      && gSpeciesInfo[ctx.currentSpecies].isAncestralForm
+                      && RandomPercentage(RNG_NONE, 50)))
                     targetSpecies = formChanges[i].targetSpecies;
             }
             break;

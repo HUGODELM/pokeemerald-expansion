@@ -5540,6 +5540,80 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .levelUpLearnset = sNinetalesLevelUpLearnset,
         .teachableLearnset = sNinetalesTeachableLearnset,
         .formSpeciesIdTable = sNinetalesFormSpeciesIdTable,
+        .formChangeTable = sNinetalesFormChangeTable,
+    },
+
+    [SPECIES_NINETALES_ANCESTRAL] =
+    {
+        .baseHP        = 73,
+        .baseAttack    = 46,
+        .baseDefense   = 92,
+        .baseSpeed     = 134,
+        .baseSpAttack  = 180,
+        .baseSpDefense = 80,
+        .types = MON_TYPES(TYPE_FIRE, TYPE_ICE),
+        .catchRate = 75,
+        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 177 : 178,
+        .evYield_Speed = 1,
+        .evYield_SpDefense = 1,
+        .genderRatio = PERCENT_FEMALE(75),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_MAGIC_GUARD, ABILITY_MAGIC_GUARD, ABILITY_MAGIC_GUARD }, // placeholder until its own ability exists
+        .bodyColor = BODY_COLOR_PURPLE,
+        .speciesName = _("Feunard"),
+        .cryId = CRY_NINETALES,
+        .natDexNum = NATIONAL_DEX_NINETALES,
+        .categoryName = _("Renard"),
+        .height = 13,
+        .weight = 240,
+        .description = COMPOUND_STRING(
+            "Né avant que les deux Feunard ne se\n"
+            "séparent, il unit le feu et la glace.\n"
+            "Quatre de ses queues brûlent, quatre\n"
+            "gèlent, et la dernière est de cendre."),
+        .pokemonScale = 339,
+        .pokemonOffset = 10,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_NinetalesAncestral,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 4,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 15),
+            ANIMCMD_FRAME(1, 20),
+            ANIMCMD_FRAME(0, 15),
+            ANIMCMD_FRAME(1, 20),
+            ANIMCMD_FRAME(0, 15),
+        ),
+        .frontAnimId = ANIM_GROW_VIBRATE,
+        .backPic = gMonBackPic_NinetalesAncestral,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_H_VIBRATE,
+        .palette = gMonPalette_NinetalesAncestral,
+        .shinyPalette = gMonShinyPalette_NinetalesAncestral,
+        .iconSprite = gMonIcon_NinetalesAncestral,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(-3, 6, SHADOW_SIZE_L)
+        FOOTPRINT(NinetalesAncestral)
+        OVERWORLD(
+            sPicTable_NinetalesAncestral,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_NinetalesAncestral,
+            gShinyOverworldPalette_NinetalesAncestral
+        )
+        .isAncestralForm = TRUE,
+        .levelUpLearnset = sNinetalesLevelUpLearnset,
+        .teachableLearnset = sNinetalesTeachableLearnset,
+        .formSpeciesIdTable = sNinetalesFormSpeciesIdTable,
+        .formChangeTable = sNinetalesAncestralFormChangeTable,
     },
 
 #if P_ALOLAN_FORMS
@@ -5684,6 +5758,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .levelUpLearnset = sNinetalesAlolaLevelUpLearnset,
         .teachableLearnset = sNinetalesAlolaTeachableLearnset,
         .formSpeciesIdTable = sNinetalesFormSpeciesIdTable,
+        .formChangeTable = sNinetalesFormChangeTable,
     },
 #endif //P_ALOLAN_FORMS
 #endif //P_FAMILY_VULPIX

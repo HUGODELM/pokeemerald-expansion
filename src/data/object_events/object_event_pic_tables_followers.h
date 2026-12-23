@@ -333,6 +333,9 @@ static const struct SpriteFrameImage sPicTable_Vulpix[] = {
 static const struct SpriteFrameImage sPicTable_Ninetales[] = {
     overworld_ascending_frames(gObjectEventPic_Ninetales, 4, 4),
 };
+static const struct SpriteFrameImage sPicTable_NinetalesAncestral[] = {
+    overworld_ascending_frames(gObjectEventPic_NinetalesAncestral, 4, 4),
+};
 #if P_ALOLAN_FORMS
 static const struct SpriteFrameImage sPicTable_VulpixAlola[] = {
     overworld_ascending_frames(gObjectEventPic_VulpixAlola, 4, 4),

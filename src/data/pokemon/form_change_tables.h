@@ -142,6 +142,26 @@ static const struct FormChange sClefableFormChangeTable[] =
 };
 #endif //P_FAMILY_CLEFAIRY
 
+#if P_FAMILY_VULPIX
+// Shared by both Ninetales. No ITEM_NONE line here: it would match any other held item.
+static const struct FormChange sNinetalesFormChangeTable[] =
+{
+    {FORM_CHANGE_ITEM_HOLD, SPECIES_NINETALES_ANCESTRAL, ITEM_ANCESTORS_SPARK},
+    {FORM_CHANGE_TERMINATOR},
+};
+
+// Fakemon: without the Ancestors' Spark, reverts to a random Ninetales (see GetFormChangeTargetSpecies_Internal)
+static const struct FormChange sNinetalesAncestralFormChangeTable[] =
+{
+    {FORM_CHANGE_ITEM_HOLD, SPECIES_NINETALES,           ITEM_NONE},
+#if P_ALOLAN_FORMS
+    {FORM_CHANGE_ITEM_HOLD, SPECIES_NINETALES_ALOLA,     ITEM_NONE},
+#endif
+    {FORM_CHANGE_ITEM_HOLD, SPECIES_NINETALES_ANCESTRAL, ITEM_ANCESTORS_SPARK},
+    {FORM_CHANGE_TERMINATOR},
+};
+#endif //P_FAMILY_VULPIX
+
 #if P_FAMILY_MEOWTH
 static const struct FormChange sMeowthFormChangeTable[] =
 {
