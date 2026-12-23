@@ -5610,7 +5610,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
             gShinyOverworldPalette_NinetalesAncestral
         )
         .isAncestralForm = TRUE,
-        .levelUpLearnset = sNinetalesLevelUpLearnset,
+        .levelUpLearnset = sNinetalesAncestralLevelUpLearnset,
         .teachableLearnset = sNinetalesTeachableLearnset,
         .formSpeciesIdTable = sNinetalesFormSpeciesIdTable,
         .formChangeTable = sNinetalesAncestralFormChangeTable,
