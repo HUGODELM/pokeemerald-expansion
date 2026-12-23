@@ -8751,6 +8751,10 @@ bool32 CanUseUltimateMove(enum BattlerId battler)
     if (!gSpeciesInfo[gBattleMons[battler].species].isAncestralForm)
         return FALSE;
 
+    // Check if this ancestral form has an ultimate move (gUltimateMovesInfo).
+    if (GetUltimateMove(battler) == MOVE_NONE)
+        return FALSE;
+
     // Check if battler is transformed (Transform, Imposter): the ultimate move cannot be copied.
     if (gBattleMons[battler].volatiles.transformed)
         return FALSE;
@@ -8760,12 +8764,6 @@ bool32 CanUseUltimateMove(enum BattlerId battler)
         return FALSE;
 
     return TRUE;
-}
-
-// Fakemon: the ultimate move launched by the GIMMICK_ULTIMATE_MOVE button.
-enum Move GetUltimateMove(enum BattlerId battler)
-{
-        return MOVE_ANCESTRAL_BLAZE;
 }
 
 // TRUE if the battler will use its ultimate move this turn, before or after the gimmick activation.

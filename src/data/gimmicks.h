@@ -63,12 +63,23 @@ const struct GimmickInfo gGimmicksInfo[GIMMICKS_COUNT] =
     },
     [GIMMICK_ULTIMATE_MOVE] =
     {
-        .triggerSheet = &sSpriteSheet_UltimateMoveTrigger,
-        .triggerPal = &sSpritePalette_UltimateMoveTrigger,
+        .triggerSheet = NULL, // depends on the species, see gUltimateMovesInfo
+        .triggerPal = NULL,
         .triggerTemplate = &sSpriteTemplate_GimmickTrigger,
         .CanActivate = CanUseUltimateMove,
         .ActivateGimmick = ActivateUltimateMove,
         .attackerSlideType = TRAINER_SLIDE_SELF_Z_MOVE,
         .opponentSlideType = TRAINER_SLIDE_OPPONENT_Z_MOVE,
     }
+};
+
+// Fakemon: one line per ancestral form. Without a line, the form has no ultimate move button.
+const struct UltimateMoveInfo gUltimateMovesInfo[] =
+{
+    {
+        .species = SPECIES_INFERNAPE_ANCESTRAL,
+        .move = MOVE_ANCESTRAL_BLAZE,
+        .triggerSheet = &sSpriteSheet_AncestralBlazeTrigger,
+        .triggerPal = &sSpritePalette_AncestralBlazeTrigger,
+    },
 };

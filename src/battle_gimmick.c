@@ -119,6 +119,25 @@ void SetGimmickAsActivated(enum BattlerId battler, enum Gimmick gimmick)
         gBattleStruct->gimmick.activated[GetPartnerBattler(battler)][gimmick] = TRUE;
 }
 
+// Fakemon: returns the ultimate move data of a battler's ancestral form, or NULL if it has none.
+static const struct UltimateMoveInfo *GetUltimateMoveInfo(enum BattlerId battler)
+{
+    for (u32 i = 0; i < ARRAY_COUNT(gUltimateMovesInfo); i++)
+    {
+        if (gUltimateMovesInfo[i].species == gBattleMons[battler].species)
+            return &gUltimateMovesInfo[i];
+    }
+    return NULL;
+}
+
+// Fakemon: the ultimate move launched by the GIMMICK_ULTIMATE_MOVE button, or MOVE_NONE.
+enum Move GetUltimateMove(enum BattlerId battler)
+{
+    const struct UltimateMoveInfo *ultimateMove = GetUltimateMoveInfo(battler);
+
+    return ultimateMove != NULL ? ultimateMove->move : MOVE_NONE;
+}
+
 #define SINGLES_GIMMICK_TRIGGER_POS_X_OPTIMAL (30)
 #define SINGLES_GIMMICK_TRIGGER_POS_X_PRIORITY (31)
 #define SINGLES_GIMMICK_TRIGGER_POS_X_SLIDE (15)
@@ -140,19 +159,33 @@ void ChangeGimmickTriggerSprite(u32 spriteId, u32 animId)
 void CreateGimmickTriggerSprite(enum BattlerId battler)
 {
     const struct GimmickInfo * gimmick = &gGimmicksInfo[gBattleStruct->gimmick.usableGimmick[battler]];
+    const struct SpriteSheet *triggerSheet = gimmick->triggerSheet;
+    const struct SpritePalette *triggerPal = gimmick->triggerPal;
+
+    // Fakemon: the logo of the ultimate move depends on the ancestral form.
+    if (gBattleStruct->gimmick.usableGimmick[battler] == GIMMICK_ULTIMATE_MOVE)
+    {
+        const struct UltimateMoveInfo *ultimateMove = GetUltimateMoveInfo(battler);
+
+        if (ultimateMove != NULL)
+        {
+            triggerSheet = ultimateMove->triggerSheet;
+            triggerPal = ultimateMove->triggerPal;
+        }
+    }
 
     // Exit if there shouldn't be a sprite produced.
     if (!IsOnPlayerSide(battler)
      || gBattleStruct->gimmick.usableGimmick[battler] == GIMMICK_NONE
-     || gimmick->triggerSheet == NULL
+     || triggerSheet == NULL
      || HasTrainerUsedGimmick(battler, gBattleStruct->gimmick.usableGimmick[battler]))
     {
         return;
     }
 
-    LoadSpritePalette(gimmick->triggerPal);
+    LoadSpritePalette(triggerPal);
     if (GetSpriteTileStartByTag(TAG_GIMMICK_TRIGGER_TILE) == 0xFFFF)
-        LoadSpriteSheet(gimmick->triggerSheet);
+        LoadSpriteSheet(triggerSheet);
 
     if (gBattleStruct->gimmick.triggerSpriteId == 0xFF)
     {
