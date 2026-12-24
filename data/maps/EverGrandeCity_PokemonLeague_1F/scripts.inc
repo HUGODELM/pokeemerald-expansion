@@ -1,12 +1,15 @@
 EverGrandeCity_PokemonLeague_1F_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, EverGrandeCity_PokemonLeague_1F_OnTransition
 	map_script MAP_SCRIPT_ON_RESUME, CableClub_OnResume
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, EverGrandeCity_PokemonLeague_1F_OnFrame
 	.byte 0
 
 EverGrandeCity_PokemonLeague_1F_OnTransition:
 	setrespawn HEAL_LOCATION_EVER_GRANDE_CITY_POKEMON_LEAGUE
 	setflag FLAG_LANDMARK_POKEMON_LEAGUE
 	call_if_unset FLAG_ENTERED_ELITE_FOUR, EverGrandeCity_PokemonLeague_1F_EventScript_GuardsBlockDoor
+	call_if_ne VAR_GAME_MODE, GAME_MODE_DEMO, EverGrandeCity_PokemonLeague_1F_EventScript_HideDemoGuide
+	call_if_eq VAR_GAME_MODE, GAME_MODE_DEMO, EverGrandeCity_PokemonLeague_1F_EventScript_SetUpDemoGuide
 	end
 
 EverGrandeCity_PokemonLeague_1F_EventScript_GuardsBlockDoor::
@@ -302,6 +305,179 @@ EverGrandeCity_PokemonLeague_1F_EventScript_DemoExitClosed::
 	releaseall
 	end
 
+@ Mode démo : MARC accueille le joueur avant son premier mouvement
+EverGrandeCity_PokemonLeague_1F_EventScript_HideDemoGuide::
+	setflag FLAG_TEMP_1
+	return
+
+EverGrandeCity_PokemonLeague_1F_EventScript_SetUpDemoGuide::
+	call_if_eq VAR_DEMO_INTRO_STATE, 2, EverGrandeCity_PokemonLeague_1F_EventScript_HideDemoGuide
+	call_if_eq VAR_DEMO_INTRO_STATE, 0, EverGrandeCity_PokemonLeague_1F_EventScript_PrepareDemoIntro
+	return
+
+EverGrandeCity_PokemonLeague_1F_EventScript_PrepareDemoIntro::
+	setvar VAR_DEMO_INTRO_STATE, 1
+	return
+
+EverGrandeCity_PokemonLeague_1F_OnFrame:
+	map_script_2 VAR_DEMO_INTRO_STATE, 1, EverGrandeCity_PokemonLeague_1F_EventScript_DemoIntro
+	.2byte 0
+
+EverGrandeCity_PokemonLeague_1F_EventScript_DemoIntro::
+	lockall
+	playse SE_PIN
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Common_Movement_FaceDown
+	applymovement LOCALID_LEAGUE_DEMO_GUIDE, EverGrandeCity_PokemonLeague_1F_Movement_DemoGuideApproach
+	waitmovement LOCALID_LEAGUE_DEMO_GUIDE
+	msgbox EverGrandeCity_PokemonLeague_1F_Text_DemoWelcome, MSGBOX_DEFAULT
+	call EverGrandeCity_PokemonLeague_1F_EventScript_ChooseLeagueLevel
+	call EverGrandeCity_PokemonLeague_1F_EventScript_ChooseBattleRules
+	msgbox EverGrandeCity_PokemonLeague_1F_Text_DemoSeeYou, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_LEAGUE_DEMO_GUIDE, EverGrandeCity_PokemonLeague_1F_Movement_DemoGuideLeave
+	applymovement LOCALID_PLAYER, EverGrandeCity_PokemonLeague_1F_Movement_PlayerWatchDemoGuideLeave
+	waitmovement LOCALID_LEAGUE_DEMO_GUIDE
+	playse SE_EXIT
+	removeobject LOCALID_LEAGUE_DEMO_GUIDE
+	waitmovement 0
+	setvar VAR_DEMO_INTRO_STATE, 2
+	releaseall
+	end
+
+@ Choix définitif : niveau des Pokémon de la Ligue (75, 90 ou 100)
+EverGrandeCity_PokemonLeague_1F_EventScript_ChooseLeagueLevel::
+	message EverGrandeCity_PokemonLeague_1F_Text_DemoChooseLevel
+	waitmessage
+	dynmultichoice 1, 1, TRUE, 3, 1, DYN_MULTICHOICE_CB_NONE, EverGrandeCity_PokemonLeague_1F_Text_LevelEasy, EverGrandeCity_PokemonLeague_1F_Text_LevelMedium, EverGrandeCity_PokemonLeague_1F_Text_LevelHard
+	setvar VAR_DEMO_LEAGUE_LEVEL, 75
+	call_if_eq VAR_RESULT, 1, EverGrandeCity_PokemonLeague_1F_EventScript_SetLevelMedium
+	call_if_eq VAR_RESULT, 2, EverGrandeCity_PokemonLeague_1F_EventScript_SetLevelHard
+	buffernumberstring STR_VAR_1, VAR_DEMO_LEAGUE_LEVEL
+	msgbox EverGrandeCity_PokemonLeague_1F_Text_DemoLevelChosen, MSGBOX_DEFAULT
+	return
+
+EverGrandeCity_PokemonLeague_1F_EventScript_SetLevelMedium::
+	setvar VAR_DEMO_LEAGUE_LEVEL, 90
+	return
+
+EverGrandeCity_PokemonLeague_1F_EventScript_SetLevelHard::
+	setvar VAR_DEMO_LEAGUE_LEVEL, 100
+	return
+
+@ Choix définitif : changement gratuit après un K.O. et objets en combat
+EverGrandeCity_PokemonLeague_1F_EventScript_ChooseBattleRules::
+	message EverGrandeCity_PokemonLeague_1F_Text_DemoChooseRules
+	waitmessage
+	dynmultichoice 1, 1, TRUE, 3, 1, DYN_MULTICHOICE_CB_NONE, EverGrandeCity_PokemonLeague_1F_Text_RulesEasy, EverGrandeCity_PokemonLeague_1F_Text_RulesMedium, EverGrandeCity_PokemonLeague_1F_Text_RulesHard
+	copyvar VAR_DEMO_BATTLE_RULES, VAR_RESULT
+	addvar VAR_DEMO_BATTLE_RULES, 1
+	call_if_ge VAR_DEMO_BATTLE_RULES, 2, EverGrandeCity_PokemonLeague_1F_EventScript_NoFreeSwitch
+	call_if_eq VAR_DEMO_BATTLE_RULES, 3, EverGrandeCity_PokemonLeague_1F_EventScript_NoBattleItems
+	msgbox EverGrandeCity_PokemonLeague_1F_Text_DemoRulesChosen, MSGBOX_DEFAULT
+	return
+
+EverGrandeCity_PokemonLeague_1F_EventScript_NoFreeSwitch::
+	callnative Script_DisableFreeSwitch, requests_effects=1
+	return
+
+EverGrandeCity_PokemonLeague_1F_EventScript_NoBattleItems::
+	setvar VAR_NO_BAG_USE, NO_BAG_AGAINST_TRAINER
+	return
+
+EverGrandeCity_PokemonLeague_1F_Movement_DemoGuideApproach:
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+@ MARC contourne le joueur par la droite et sort par la porte du Conseil 4
+EverGrandeCity_PokemonLeague_1F_Movement_DemoGuideLeave:
+	walk_right
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+EverGrandeCity_PokemonLeague_1F_Movement_PlayerWatchDemoGuideLeave:
+	delay_16
+	delay_8
+	face_right
+	delay_16
+	face_up
+	step_end
+
+EverGrandeCity_PokemonLeague_1F_Text_DemoWelcome:
+	.string "MARC{NBSP}: Bienvenue, {PLAYER}{NBSP}!\p"
+	.string "Je suis MARC, le MAÎTRE de la LIGUE,\n"
+	.string "et voici le mode démo.\p"
+	.string "Il est là pour vous donner une idée de\n"
+	.string "tout ce que ce jeu peut offrir.\p"
+	.string "D'abord, les POKéMON{NBSP}: les boîtes du\n"
+	.string "PC en contiennent de toutes les\l"
+	.string "régions, prêts à combattre.\p"
+	.string "Ensuite, les mécaniques de combat{NBSP}:\n"
+	.string "MÉGA-ÉVOLUTION, CAPACITÉS Z…\p"
+	.string "Certains membres de la LIGUE\n"
+	.string "maîtrisent même le TÉRACRISTAL.\p"
+	.string "Mais ce jeu possède aussi la sienne{NBSP}:\n"
+	.string "la FORME ANCESTRALE{NBSP}!\p"
+	.string "Grâce à l'Ancestors' Spark, certains\n"
+	.string "POKéMON retrouvent la puissance de\l"
+	.string "leurs ancêtres.\p"
+	.string "Ils y gagnent un nouveau talent et\n"
+	.string "une attaque ultime, utilisable une\l"
+	.string "seule fois par combat.\p"
+	.string "Trois POKéMON de votre équipe en sont\n"
+	.string "capables. À vous de les découvrir{NBSP}!$"
+
+EverGrandeCity_PokemonLeague_1F_Text_DemoChooseLevel:
+	.string "Avant de commencer, quel défi\n"
+	.string "voulez-vous relever{NBSP}?\p"
+	.string "Réfléchissez bien{NBSP}: ce choix est\n"
+	.string "définitif.$"
+
+EverGrandeCity_PokemonLeague_1F_Text_LevelEasy:
+	.string "FACILE (N. 75)$"
+
+EverGrandeCity_PokemonLeague_1F_Text_LevelMedium:
+	.string "MOYEN (N. 90)$"
+
+EverGrandeCity_PokemonLeague_1F_Text_LevelHard:
+	.string "DIFFICILE (N. 100)$"
+
+EverGrandeCity_PokemonLeague_1F_Text_DemoLevelChosen:
+	.string "Très bien{NBSP}! Les POKéMON de la LIGUE\n"
+	.string "seront au niveau {STR_VAR_1}.$"
+
+EverGrandeCity_PokemonLeague_1F_Text_DemoChooseRules:
+	.string "Et pour les règles du combat{NBSP}?\p"
+	.string "FACILE{NBSP}: changement gratuit après\n"
+	.string "un K.O., et objets autorisés.\p"
+	.string "MOYEN{NBSP}: pas de changement gratuit,\n"
+	.string "mais objets autorisés.\p"
+	.string "DIFFICILE{NBSP}: ni changement gratuit,\n"
+	.string "ni objets pendant les combats.\p"
+	.string "Là aussi, votre choix sera définitif.$"
+
+EverGrandeCity_PokemonLeague_1F_Text_RulesEasy:
+	.string "FACILE$"
+
+EverGrandeCity_PokemonLeague_1F_Text_RulesMedium:
+	.string "MOYEN$"
+
+EverGrandeCity_PokemonLeague_1F_Text_RulesHard:
+	.string "DIFFICILE$"
+
+EverGrandeCity_PokemonLeague_1F_Text_DemoRulesChosen:
+	.string "C'est noté{NBSP}! Vos règles sont fixées.$"
+
+EverGrandeCity_PokemonLeague_1F_Text_DemoSeeYou:
+	.string "Je vous attends au bout de la LIGUE.$"
 
 EverGrandeCity_PokemonLeague_1F_Text_MustHaveAllGymBadges:
 	.string "Seuls les DRESSEURS qui ont réuni tous\n"

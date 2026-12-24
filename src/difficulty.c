@@ -28,6 +28,13 @@ void SetCurrentDifficultyLevel(enum DifficultyLevel desiredDifficulty)
     VarSet(B_VAR_DIFFICULTY, desiredDifficulty);
 }
 
+// Demo mode: no free switch after a KO (battle style "Set")
+void Script_DisableFreeSwitch(void)
+{
+    Script_RequestEffects(SCREFF_V1 | SCREFF_SAVE);
+    gSaveBlock2Ptr->optionsBattleStyle = OPTIONS_BATTLE_STYLE_SET;
+}
+
 enum DifficultyLevel GetBattlePartnerDifficultyLevel(u16 partnerId)
 {
     enum DifficultyLevel difficulty = GetCurrentDifficultyLevel();

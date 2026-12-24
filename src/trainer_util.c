@@ -1,6 +1,7 @@
 #include "global.h"
 #include "main.h"
 #include "data.h"
+#include "event_data.h"
 #include "move.h"
 #include "random.h"
 #include "string_util.h"
@@ -8,6 +9,7 @@
 #include "text.h"
 
 #include "constants/battle_ai.h"
+#include "constants/gameMode.h"
 #include "constants/pokeball.h"
 
 rng_value_t GeneratePartySeed(const struct Trainer *trainer)
@@ -120,6 +122,20 @@ void MakePartnerGenerator(struct TrainerGenerator *trainerGen, const struct Trai
     trainerGen->localRngState = LocalRandomSeed(otID);
 }
 
+// Demo mode: the level picked by the player caps the level of every trainer's Pokémon
+static u32 GetTrainerMonLevel(const struct TrainerMon *trainerMon)
+{
+    u32 maxLevel;
+
+    if (TESTING || VarGet(VAR_GAME_MODE) != GAME_MODE_DEMO)
+        return trainerMon->lvl;
+
+    maxLevel = VarGet(VAR_DEMO_LEAGUE_LEVEL);
+    if (maxLevel != 0 && trainerMon->lvl > maxLevel)
+        return maxLevel;
+    return trainerMon->lvl;
+}
+
 void GenerateMonFromTrainerMon(struct Pokemon *mon, const struct TrainerMon *trainerMon, struct TrainerGenerator *trainer)
 {
     u32 data;
@@ -135,7 +151,7 @@ void GenerateMonFromTrainerMon(struct Pokemon *mon, const struct TrainerMon *tra
         errorf("Unkwown trainer mon gender value %d", trainerMon->gender);
     personality |= genderValue;
     ModifyPersonalityForNature(&personality, trainerMon->nature);
-    CreateMon(mon, trainerMon->species, trainerMon->lvl, personality, trainer->otID);
+    CreateMon(mon, trainerMon->species, GetTrainerMonLevel(trainerMon), personality, trainer->otID);
     if (trainerMon->nickname != NULL)
         SetMonData(mon, MON_DATA_NICKNAME, trainerMon->nickname);
     if (trainerMon->ev) //ev in struct TrainerMon are stored in Showdown order not vanilla Emerald order
