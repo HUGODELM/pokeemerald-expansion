@@ -4760,6 +4760,80 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Rock Slide
 - Earthquake
 
+=== TRAINER_PHOEBE ===
+Name: SPECTRA
+Class: Elite Four
+Pic: Elite Four Phoebe
+Gender: Female
+Music: Elite Four
+Difficulty: Demo
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Mugshot: Green
+
+Dusclops @ Eviolite
+Ability: Pressure
+Level: 100
+Relaxed Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
+EVs: 252 HP / 128 Def / 128 SpD
+- Trick Room
+- Will-O-Wisp
+- Night Shade
+- Shadow Sneak
+
+Marowak-Alola @ Thick Club
+Ability: Lightning Rod
+Level: 100
+Brave Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
+EVs: 252 HP / 252 Atk / 4 Def
+- Shadow Bone
+- Flare Blitz
+- Earthquake
+- Stone Edge
+
+Mimikyu @ Mimikium Z
+Ability: Disguise
+Level: 100
+Adamant Nature
+EVs: 252 HP / 252 Atk / 4 Def
+- Trick Room
+- Play Rough
+- Shadow Sneak
+- Shadow Claw
+
+Flutter Mane @ Focus Sash
+Ability: Protosynthesis
+Level: 100
+Timid Nature
+EVs: 4 Def / 252 SpA / 252 Spe
+- Moonblast
+- Shadow Ball
+- Power Gem
+- Mystical Fire
+
+Giratina-Origin @ Griseous Core
+Ability: Levitate
+Level: 100
+Adamant Nature
+EVs: 252 HP / 252 Atk / 4 Def
+- Poltergeist
+- Dragon Claw
+- Shadow Sneak
+- Earthquake
+
+Banette @ Banettite
+Ability: Cursed Body
+Level: 100
+Adamant Nature
+EVs: 252 HP / 252 Atk / 4 Def
+- Destiny Bond
+- Shadow Claw
+- Shadow Sneak
+- Knock Off
+
 === TRAINER_GLACIA ===
 Name: GLACIA
 Class: Elite Four
