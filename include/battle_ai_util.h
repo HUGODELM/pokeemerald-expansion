@@ -162,6 +162,9 @@ bool32 AI_MoveMakesContact(enum BattlerId battlerAtk, enum BattlerId battlerDef,
 bool32 AI_CanContactBypassProtect(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move);
 bool32 IsConsideringZMove(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move);
 bool32 ShouldUseZMove(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move chosenMove);
+bool32 ShouldUseUltimateMove(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move chosenMove);
+bool32 IsAncestralBlazeCostWorthIt(enum BattlerId battlerAtk, enum BattlerId battlerDef, u32 damage);
+bool32 IsSparklingChargeCostWorthIt(enum BattlerId battlerAtk, enum BattlerId battlerDef, u32 damage);
 void SetAIUsingGimmick(enum BattlerId battler, enum AIConsiderGimmick use);
 void DecideTerastal(enum BattlerId battler);
 bool32 CanEndureHit(enum BattlerId battler, enum BattlerId battlerTarget, enum Move move);

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "battle.h"
+#include "battle_ai_util.h"
 #include "battle_anim.h"
 #include "battle_controllers.h"
 #include "battle_interface.h"
@@ -120,7 +121,7 @@ void SetGimmickAsActivated(enum BattlerId battler, enum Gimmick gimmick)
 }
 
 // Fakemon: returns the ultimate move data of a battler's ancestral form, or NULL if it has none.
-static const struct UltimateMoveInfo *GetUltimateMoveInfo(enum BattlerId battler)
+const struct UltimateMoveInfo *GetUltimateMoveInfo(enum BattlerId battler)
 {
     for (u32 i = 0; i < ARRAY_COUNT(gUltimateMovesInfo); i++)
     {

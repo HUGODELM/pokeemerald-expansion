@@ -81,6 +81,7 @@ const struct UltimateMoveInfo gUltimateMovesInfo[] =
         .move = MOVE_ANCESTRAL_BLAZE,
         .triggerSheet = &sSpriteSheet_AncestralBlazeTrigger,
         .triggerPal = &sSpritePalette_AncestralBlazeTrigger,
+        .isCostWorthIt = IsAncestralBlazeCostWorthIt,
     },
     {
         .species = SPECIES_NINETALES_ANCESTRAL,
@@ -93,5 +94,6 @@ const struct UltimateMoveInfo gUltimateMovesInfo[] =
         .move = MOVE_SPARKLING_CHARGE,
         .triggerSheet = &sSpriteSheet_SparklingChargeTrigger,
         .triggerPal = &sSpritePalette_SparklingChargeTrigger,
+        .isCostWorthIt = IsSparklingChargeCostWorthIt,
     },
 };
