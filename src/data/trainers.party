@@ -6590,6 +6590,79 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Ice Beam
 - Toxic
 
+=== TRAINER_WALLACE ===
+Name: MARC
+Class: Champion
+Pic: Champion Wallace
+Gender: Male
+Music: Male
+Difficulty: Demo
+Items: Full Restore / Full Restore / Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Mugshot: Yellow
+
+Groudon @ Red Orb
+Ability: Drought
+Level: 100
+Adamant Nature
+EVs: 252 HP / 252 Atk / 4 SpD
+- Precipice Blades
+- Fire Punch
+- Stone Edge
+- Swords Dance
+
+Milotic @ Leftovers
+Ability: Marvel Scale
+Level: 100
+Bold Nature
+EVs: 252 HP / 252 Def / 4 SpD
+- Surf
+- Ice Beam
+- Dragon Pulse
+- Recover
+
+Deoxys-Attack @ Focus Sash
+Ability: Pressure
+Level: 100
+Naive Nature
+EVs: 4 Atk / 252 SpA / 252 Spe
+- Psycho Boost
+- Ice Beam
+- Extreme Speed
+- Superpower
+
+Latios @ Focus Sash
+Ability: Levitate
+Level: 100
+Timid Nature
+EVs: 4 HP / 252 SpA / 252 Spe
+- Dragon Pulse
+- Ice Beam
+- Psyshock
+- Aura Sphere
+
+Absol @ Absolite Z
+Ability: Pressure
+Level: 100
+Jolly Nature
+EVs: 4 HP / 252 Atk / 252 Spe
+- Night Slash
+- Shadow Claw
+- Close Combat
+- Sucker Punch
+
+Kyogre @ Blue Orb
+Ability: Drizzle
+Level: 100
+Modest Nature
+Tera Type: Steel
+EVs: 252 HP / 4 Def / 252 SpA
+- Surf
+- Ice Beam
+- Thunderbolt
+- Thunder
+
 === TRAINER_ANDREW ===
 Name: ANDREW
 Class: Fisherman
