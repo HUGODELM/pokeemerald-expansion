@@ -8369,7 +8369,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
             gShinyOverworldPalette_ArcanineAncestral
         )
         .isAncestralForm = TRUE,
-        .levelUpLearnset = sArcanineLevelUpLearnset,
+        .levelUpLearnset = sArcanineAncestralLevelUpLearnset,
         .teachableLearnset = sArcanineTeachableLearnset,
         .formSpeciesIdTable = sArcanineFormSpeciesIdTable,
         .formChangeTable = sArcanineAncestralFormChangeTable,
