@@ -22772,6 +22772,37 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_PolarBlaze,
     },
 
+    [MOVE_SPARKLING_CHARGE] =
+    {
+        .name = COMPOUND_STRING("Élan Scintillant"),
+        .description = COMPOUND_STRING(
+            "Électrik et Feu. Paralyse ou\n"
+            "brûle. Soigne au dernier K.O."),
+        .effect = EFFECT_SPARKLING_CHARGE,
+        .power = 200,
+        .type = TYPE_ELECTRIC,
+        .accuracy = 0,
+        .pp = 1,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .argument = { .type = TYPE_FIRE },
+        .mirrorMoveBanned = TRUE,
+        .meFirstBanned = TRUE,
+        .mimicBanned = TRUE,
+        .metronomeBanned = TRUE,
+        .copycatBanned = TRUE,
+        .assistBanned = TRUE,
+        .sleepTalkBanned = TRUE,
+        .instructBanned = TRUE,
+        .encoreBanned = TRUE,
+        .sketchBanned = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_PARALYSIS, // or burn, see HandleSetEffectNonVolatile
+        }),
+        .battleAnimScript = gBattleAnimMove_Thunder,
+    },
+
     // Z-Moves
     [MOVE_BREAKNECK_BLITZ] =
     {

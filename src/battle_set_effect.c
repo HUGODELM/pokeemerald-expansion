@@ -100,6 +100,12 @@ static void HandleSetEffectNonVolatile(struct BattleCalcValues *cv, struct SetEf
 
     gBattleStruct->battlerState[se->effectBattler].sleepClauseEffectExempt = IsBattlerAlly(cv->battlerAtk, se->effectBattler);
 
+    // Fakemon: the target is burned if it cannot be paralyzed
+    if (GetMoveEffect(cv->move) == EFFECT_SPARKLING_CHARGE
+     && se->moveEffect == MOVE_EFFECT_PARALYSIS
+     && !CanSetNonVolatile(cv, se, CHECK_TRIGGER))
+        se->moveEffect = MOVE_EFFECT_BURN;
+
     se->effectFailed = isSafeguardProtected || !CanSetNonVolatile(cv, se, CHECK_TRIGGER);
 
     if (!cv->onlyChecking)

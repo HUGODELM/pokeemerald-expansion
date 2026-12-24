@@ -3205,6 +3205,13 @@ BattleScript_AncestralAssaultCost::
 	tryfaintmon BS_ATTACKER
 	return
 
+BattleScript_SparklingChargeHeal::
+	healthbarupdate BS_ATTACKER
+	datahpupdate BS_ATTACKER, ASSURANCE_DOUBLE
+	printstring STRINGID_PKMNREGAINEDHEALTH
+	waitmessage B_WAIT_TIME_LONG
+	return
+
 BattleScript_ItemSteal::
 	playanimation BS_EFFECT_BATTLER, B_ANIM_ITEM_STEAL
 BattleScript_ItemStealNoAnim::

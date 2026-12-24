@@ -88,4 +88,10 @@ const struct UltimateMoveInfo gUltimateMovesInfo[] =
         .triggerSheet = &sSpriteSheet_PolarBlazeTrigger,
         .triggerPal = &sSpritePalette_PolarBlazeTrigger,
     },
+    {
+        .species = SPECIES_ARCANINE_ANCESTRAL,
+        .move = MOVE_SPARKLING_CHARGE,
+        .triggerSheet = &sSpriteSheet_SparklingChargeTrigger,
+        .triggerPal = &sSpritePalette_SparklingChargeTrigger,
+    },
 };

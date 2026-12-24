@@ -5000,6 +5000,32 @@ static enum MoveEndResult MoveEndMoveBlockRecoil(struct BattleCalcValues *cv)
             result = MOVEEND_RESULT_RUN_SCRIPT;
         }
         break;
+    case EFFECT_SPARKLING_CHARGE:
+        if (!IsBattlerAlive(cv->battlerAtk) || IsBattlerAlly(cv->battlerAtk, cv->battlerDef))
+            break;
+        // Fakemon: the last foe is beaten -> heals the user, who does not pay the cost of its ability.
+        if (NoAliveMonsForBattlerSide(cv->battlerDef))
+        {
+            if (!IsBattlerAtMaxHp(cv->battlerAtk))
+            {
+                SetHealAmount(cv->battlerAtk, GetNonDynamaxMaxHP(cv->battlerAtk) / 2);
+                BattleScriptCall(BattleScript_SparklingChargeHeal);
+                result = MOVEEND_RESULT_RUN_SCRIPT;
+            }
+            gBattleScripting.moveendState++;
+            return result;
+        }
+        // Fakemon: type immunity only (not Protect or a dodge) -> the target is burned.
+        if (IsBattlerAlive(cv->battlerDef)
+         && IsBattlerMoveResultSet(cv->battlerDef, MOVE_RESULT_DOESNT_AFFECT_FOE)
+         && !IsBattlerMoveResultSet(cv->battlerDef, MOVE_RESULT_MISSED | MOVE_RESULT_PROTECTED)
+         && CanBeBurned(cv->battlerAtk, cv->battlerDef, cv->abilities[cv->battlerDef]))
+        {
+            gBattleScripting.battler = cv->battlerDef;
+            BattleScriptCall(BattleScript_AncestralBlazeBurn);
+            result = MOVEEND_RESULT_RUN_SCRIPT;
+        }
+        break;
     default:
         break;
     }
