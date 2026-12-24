@@ -1694,6 +1694,7 @@ enum __attribute__((packed)) Species
     // Add any custom species between here and SPECIES_CUSTOM_END
     SPECIES_INFERNAPE_ANCESTRAL,
     SPECIES_NINETALES_ANCESTRAL,
+    SPECIES_ARCANINE_ANCESTRAL,
     SPECIES_CUSTOM_END,
 
     SPECIES_EGG = SPECIES_CUSTOM_END,

@@ -239,6 +239,7 @@ static const u16 sArcanineFormSpeciesIdTable[] = {
 #if P_HISUIAN_FORMS
     SPECIES_ARCANINE_HISUI,
 #endif
+    SPECIES_ARCANINE_ANCESTRAL,
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_GROWLITHE

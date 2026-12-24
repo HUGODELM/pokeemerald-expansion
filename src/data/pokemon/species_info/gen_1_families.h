@@ -8255,7 +8255,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .speciesName = _("Arcanin"),
         .cryId = CRY_ARCANINE,
         .natDexNum = NATIONAL_DEX_ARCANINE,
-        .categoryName = _("Legendary"),
+        .categoryName = _("Légendaire"),
         .height = 19,
         .weight = 1550,
         .description = COMPOUND_STRING(
@@ -8299,6 +8299,80 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .levelUpLearnset = sArcanineLevelUpLearnset,
         .teachableLearnset = sArcanineTeachableLearnset,
         .formSpeciesIdTable = sArcanineFormSpeciesIdTable,
+        .formChangeTable = sArcanineFormChangeTable,
+    },
+
+    [SPECIES_ARCANINE_ANCESTRAL] =
+    {
+        .baseHP        = 110,
+        .baseAttack    = 172,
+        .baseDefense   = 72,
+        .baseSpeed     = 181,
+        .baseSpAttack  = 48,
+        .baseSpDefense = 72,
+        .types = MON_TYPES(TYPE_FIRE, TYPE_ELECTRIC),
+        .catchRate = 75,
+        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 194 : 213,
+        .evYield_Attack = 2,
+        .genderRatio = PERCENT_FEMALE(25),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_LEVITATE, ABILITY_LEVITATE, ABILITY_LEVITATE },
+        .bodyColor = BODY_COLOR_RED,
+        .speciesName = _("Arcanin"),
+        .cryId = CRY_ARCANINE,
+        .natDexNum = NATIONAL_DEX_ARCANINE,
+        .categoryName = _("Légendaire"),
+        .height = 21,
+        .weight = 2093,
+        .description = COMPOUND_STRING(
+            "La foudre porte sa course : ses pattes\n"
+            "ne touchent plus le sol. Personne ne\n"
+            "le voit arriver, mais chaque assaut\n"
+            "consume un peu de ses forces."),
+        .pokemonScale = 256,
+        .pokemonOffset = 1,
+        .trainerScale = 312,
+        .trainerOffset = 4,
+        .frontPic = gMonFrontPic_ArcanineAncestral,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 2,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 12),
+            ANIMCMD_FRAME(1, 24),
+            ANIMCMD_FRAME(0, 12),
+            ANIMCMD_FRAME(1, 24),
+            ANIMCMD_FRAME(0, 12),
+        ),
+        .frontAnimId = ANIM_V_SHAKE,
+        .frontAnimDelay = 8,
+        .backPic = gMonBackPic_ArcanineAncestral,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_JOLT_RIGHT,
+        .palette = gMonPalette_ArcanineAncestral,
+        .shinyPalette = gMonShinyPalette_ArcanineAncestral,
+        .iconSprite = gMonIcon_ArcanineAncestral,
+        .iconPalIndex = 3,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(-4, 11, SHADOW_SIZE_XL_BATTLE_ONLY)
+        FOOTPRINT(ArcanineAncestral)
+        OVERWORLD(
+            sPicTable_ArcanineAncestral,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_ArcanineAncestral,
+            gShinyOverworldPalette_ArcanineAncestral
+        )
+        .isAncestralForm = TRUE,
+        .levelUpLearnset = sArcanineLevelUpLearnset,
+        .teachableLearnset = sArcanineTeachableLearnset,
+        .formSpeciesIdTable = sArcanineFormSpeciesIdTable,
+        .formChangeTable = sArcanineAncestralFormChangeTable,
     },
 
 #if P_HISUIAN_FORMS
@@ -8391,7 +8465,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .speciesName = _("Arcanin"),
         .cryId = CRY_ARCANINE,
         .natDexNum = NATIONAL_DEX_ARCANINE,
-        .categoryName = _("Legendary"),
+        .categoryName = _("Légendaire"),
         .height = 20,
         .weight = 1680,
         .description = COMPOUND_STRING(
@@ -8432,6 +8506,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .levelUpLearnset = sArcanineHisuiLevelUpLearnset,
         .teachableLearnset = sArcanineHisuiTeachableLearnset,
         .formSpeciesIdTable = sArcanineFormSpeciesIdTable,
+        .formChangeTable = sArcanineFormChangeTable,
     },
 #endif //P_HISUIAN_FORMS
 #endif //P_FAMILY_GROWLITHE

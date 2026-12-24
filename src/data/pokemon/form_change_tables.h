@@ -162,6 +162,26 @@ static const struct FormChange sNinetalesAncestralFormChangeTable[] =
 };
 #endif //P_FAMILY_VULPIX
 
+#if P_FAMILY_GROWLITHE
+// Shared by both Arcanine. No ITEM_NONE line here: it would match any other held item.
+static const struct FormChange sArcanineFormChangeTable[] =
+{
+    {FORM_CHANGE_ITEM_HOLD, SPECIES_ARCANINE_ANCESTRAL, ITEM_ANCESTORS_SPARK},
+    {FORM_CHANGE_TERMINATOR},
+};
+
+// Fakemon: without the Ancestors' Spark, reverts to a random Arcanine (see GetFormChangeTargetSpecies_Internal)
+static const struct FormChange sArcanineAncestralFormChangeTable[] =
+{
+    {FORM_CHANGE_ITEM_HOLD, SPECIES_ARCANINE,           ITEM_NONE},
+#if P_HISUIAN_FORMS
+    {FORM_CHANGE_ITEM_HOLD, SPECIES_ARCANINE_HISUI,     ITEM_NONE},
+#endif
+    {FORM_CHANGE_ITEM_HOLD, SPECIES_ARCANINE_ANCESTRAL, ITEM_ANCESTORS_SPARK},
+    {FORM_CHANGE_TERMINATOR},
+};
+#endif //P_FAMILY_GROWLITHE
+
 #if P_FAMILY_MEOWTH
 static const struct FormChange sMeowthFormChangeTable[] =
 {

@@ -508,6 +508,9 @@ static const struct SpriteFrameImage sPicTable_Growlithe[] = {
 static const struct SpriteFrameImage sPicTable_Arcanine[] = {
     overworld_ascending_frames(gObjectEventPic_Arcanine, 4, 4),
 };
+static const struct SpriteFrameImage sPicTable_ArcanineAncestral[] = {
+    overworld_ascending_frames(gObjectEventPic_ArcanineAncestral, 4, 4),
+};
 #if P_HISUIAN_FORMS
 static const struct SpriteFrameImage sPicTable_GrowlitheHisui[] = {
     overworld_ascending_frames(gObjectEventPic_GrowlitheHisui, 4, 4),
