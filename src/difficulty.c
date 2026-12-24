@@ -3,9 +3,14 @@
 #include "event_data.h"
 #include "script.h"
 #include "constants/battle.h"
+#include "constants/gameMode.h"
 
 enum DifficultyLevel GetCurrentDifficultyLevel(void)
 {
+    // Demo mode: trainers use their "Demo" party if they have one, else the normal one
+    if (!TESTING && VarGet(VAR_GAME_MODE) == GAME_MODE_DEMO)
+        return DIFFICULTY_DEMO;
+
     if (!B_VAR_DIFFICULTY)
         return DIFFICULTY_NORMAL;
 

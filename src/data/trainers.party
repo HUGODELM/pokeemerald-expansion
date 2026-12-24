@@ -4637,6 +4637,78 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Swords Dance
 - Slash
 
+=== TRAINER_SIDNEY ===
+Name: DAMIEN
+Class: Elite Four
+Pic: Elite Four Sidney
+Gender: Male
+Music: Elite Four
+Difficulty: Demo
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Mugshot: Purple
+
+Grimmsnarl @ Light Clay
+Ability: Prankster
+Level: 100
+Impish Nature
+EVs: 252 HP / 252 Def / 4 SpD
+- Reflect
+- Light Screen
+- Spirit Break
+- Parting Shot
+
+Incineroar @ Sitrus Berry
+Ability: Intimidate
+Level: 100
+Impish Nature
+EVs: 252 HP / 252 Def / 4 Atk
+- Fake Out
+- Knock Off
+- Earthquake
+- Parting Shot
+
+Crawdaunt @ Life Orb
+Ability: Adaptability
+Level: 100
+Adamant Nature
+EVs: 4 HP / 252 Atk / 252 Spe
+- Swords Dance
+- Crabhammer
+- Knock Off
+- Aqua Jet
+
+Chien-Pao @ Focus Sash
+Ability: Sword of Ruin
+Level: 100
+Jolly Nature
+EVs: 252 Atk / 4 Def / 252 Spe
+- Icicle Crash
+- Sacred Sword
+- Sucker Punch
+- Ice Shard
+
+Yveltal @ Darkinium Z
+Ability: Dark Aura
+Level: 100
+Modest Nature
+EVs: 252 HP / 4 Def / 252 SpA
+- Dark Pulse
+- Oblivion Wing
+- Heat Wave
+- Roost
+
+Absol @ Absolite Z
+Ability: Justified
+Level: 100
+Jolly Nature
+EVs: 4 HP / 252 Atk / 252 Spe
+- Night Slash
+- Play Rough
+- Close Combat
+- Sucker Punch
+
 === TRAINER_PHOEBE ===
 Name: SPECTRA
 Class: Elite Four
