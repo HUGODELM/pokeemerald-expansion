@@ -4896,6 +4896,12 @@ static enum MoveEndResult MoveEndDefrost(struct BattleCalcValues *cv)
     return MOVEEND_RESULT_CONTINUE;
 }
 
+// Fakemon: 20 % of max HP, rounded up, so the user faints on its 5th attack
+static s32 GetAncestralAssaultCost(enum BattlerId battler)
+{
+    return (GetNonDynamaxMaxHP(battler) + 4) / 5;
+}
+
 static enum MoveEndResult MoveEndMoveBlockRecoil(struct BattleCalcValues *cv)
 {
     enum MoveEndResult result = MOVEEND_RESULT_CONTINUE;
@@ -4954,7 +4960,10 @@ static enum MoveEndResult MoveEndMoveBlockRecoil(struct BattleCalcValues *cv)
             }
             else
             {
-                SetPassiveDamageAmount(cv->battlerAtk, gBattleStruct->accumulatedDamage * max(1, GetMoveRecoil(cv->move)) / 100);
+                s32 recoil = gBattleStruct->accumulatedDamage * max(1, GetMoveRecoil(cv->move)) / 100;
+                if (cv->abilities[cv->battlerAtk] == ABILITY_ANCESTRAL_ASSAULT)
+                    recoil += GetAncestralAssaultCost(cv->battlerAtk);
+                SetPassiveDamageAmount(cv->battlerAtk, recoil);
             }
             TryUpdateEvolutionTracker(IF_RECOIL_DAMAGE_GE, gBattleStruct->passiveHpUpdate[cv->battlerAtk], MOVE_NONE);
             BattleScriptCall(BattleScript_MoveEffectRecoil);
@@ -4993,6 +5002,17 @@ static enum MoveEndResult MoveEndMoveBlockRecoil(struct BattleCalcValues *cv)
         break;
     default:
         break;
+    }
+
+    if (result == MOVEEND_RESULT_CONTINUE
+     && cv->abilities[cv->battlerAtk] == ABILITY_ANCESTRAL_ASSAULT
+     && IsBattlerAlive(cv->battlerAtk)
+     && IsAnyTargetTurnDamaged(cv->battlerAtk, INCLUDING_SUBSTITUTES))
+    {
+        gBattlerAbility = cv->battlerAtk;
+        SetPassiveDamageAmount(cv->battlerAtk, GetAncestralAssaultCost(cv->battlerAtk));
+        BattleScriptCall(BattleScript_AncestralAssaultCost);
+        result = MOVEEND_RESULT_RUN_SCRIPT;
     }
 
     gBattleScripting.moveendState++;

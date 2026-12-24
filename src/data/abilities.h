@@ -2577,4 +2577,12 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 10,
         .breakable = TRUE,
     },
+
+    [ABILITY_ANCESTRAL_ASSAULT] =
+    {
+        .name = _("Assaut Ancestral"),
+        .description = COMPOUND_STRING("Évite Sol/Roche. Atq +10%."),
+        .aiRating = 8,
+        .breakable = TRUE,
+    },
 };

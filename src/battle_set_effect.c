@@ -1685,7 +1685,7 @@ static bool32 ShouldGroundAirborneBattler(enum BattlerId battler, enum Ability a
     enum SemiInvulnerableState state = gBattleMons[battler].volatiles.semiInvulnerable;
 
     if (IS_BATTLER_OF_TYPE(battler, TYPE_FLYING)
-     || ability == ABILITY_LEVITATE
+     || HasAbilityEffect(ability, ABILITY_LEVITATE)
      || ability == ABILITY_EELEVATE
      || state == STATE_ON_AIR
      || state == STATE_SKY_DROP_ATTACKER

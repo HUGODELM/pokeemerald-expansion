@@ -3198,6 +3198,13 @@ BattleScript_AncestralBlazeBurn::
 	seteffectprimary BS_ATTACKER, BS_SCRIPTING, MOVE_EFFECT_BURN
 	return
 
+BattleScript_AncestralAssaultCost::
+	call BattleScript_AbilityPopUp
+	healthbarupdate BS_ATTACKER
+	datahpupdate BS_ATTACKER, ASSURANCE_DOUBLE
+	tryfaintmon BS_ATTACKER
+	return
+
 BattleScript_ItemSteal::
 	playanimation BS_EFFECT_BATTLER, B_ANIM_ITEM_STEAL
 BattleScript_ItemStealNoAnim::
