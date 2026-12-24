@@ -200,6 +200,7 @@ static void GiveDemoTeam(void)
     FlagSet(FLAG_SYS_POKEMON_GET);      // affiche « POKéMON » dans le menu Start
     FlagSet(FLAG_SYS_POKENAV_GET);      // affiche « POKéNAV » dans le menu Start (carte de Hoenn)
     FlagSet(FLAG_RECEIVED_POKENAV);     // comme si M. Rochard l'avait déjà donné (Devon SARL)
+    FlagSet(FLAG_SYS_B_DASH);           // Chaussures de Sport : courir en maintenant B
 
     for (i = FLAG_BADGE01_GET; i <= FLAG_BADGE08_GET; i++)
         FlagSet(i);  
