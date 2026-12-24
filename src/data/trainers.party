@@ -5008,6 +5008,77 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Rock Slide
 - Crunch
 
+=== TRAINER_DRAKE ===
+Name: ARAGON
+Class: Elite Four
+Pic: Elite Four Drake
+Gender: Male
+Music: Elite Four
+Difficulty: Demo
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Mugshot: Blue
+
+Infernape @ Ancestors Spark
+Level: 100
+Naive Nature
+EVs: 4 HP / 252 Atk / 252 Spe
+- Swords Dance
+- Flare Blitz
+- Dragon Pulse
+- Earthquake
+
+Salamence @ Focus Sash
+Ability: Intimidate
+Level: 100
+Jolly Nature
+EVs: 4 HP / 252 Atk / 252 Spe
+- Dragon Dance
+- Dragon Claw
+- Earthquake
+- Dual Wingbeat
+
+Dragapult @ Focus Sash
+Ability: Clear Body
+Level: 100
+Adamant Nature
+EVs: 4 HP / 252 Atk / 252 Spe
+- Dragon Dance
+- Dragon Darts
+- Sucker Punch
+- U-turn
+
+Kingdra @ Dragonium Z
+Ability: Sniper
+Level: 100
+Modest Nature
+EVs: 4 HP / 252 SpA / 252 Spe
+- Hydro Pump
+- Draco Meteor
+- Ice Beam
+- Surf
+
+Palkia-Origin @ Lustrous Globe
+Ability: Pressure
+Level: 100
+Timid Nature
+EVs: 4 HP / 252 SpA / 252 Spe
+- Hydro Pump
+- Spacial Rend
+- Ice Beam
+- Earth Power
+
+Garchomp @ Garchompite Z
+Ability: Rough Skin
+Level: 100
+Timid Nature
+EVs: 4 HP / 252 SpA / 252 Spe
+- Dragon Pulse
+- Earth Power
+- Flamethrower
+- Draco Meteor
+
 === TRAINER_ROXANNE_1 ===
 Name: ROXANNE
 Class: Leader
