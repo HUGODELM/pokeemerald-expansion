@@ -22801,7 +22801,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .additionalEffects = ADDITIONAL_EFFECTS({
             .moveEffect = MOVE_EFFECT_PARALYSIS, // or burn, see HandleSetEffectNonVolatile
         }),
-        .battleAnimScript = gBattleAnimMove_Thunder,
+        .battleAnimScript = gBattleAnimMove_SparklingCharge,
     },
 
     // Z-Moves
