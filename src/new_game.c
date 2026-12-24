@@ -155,24 +155,33 @@ static void WarpToPokemonLeague(void)
     WarpIntoMap();
 }
 
-// Mode démo : équipe fixe, niveaux 65 à 70, IV au maximum
+// Mode démo : équipe fixe, IV au maximum, EV et attaques choisis pour le combat
 #define DEMO_IVS { 31, 31, 31, 31, 31, 31 }
 
 static const struct PokemonTemplate sDemoTeam[] =
 {
-    { .species = SPECIES_ARCANINE, .level = 68, .heldItem = ITEM_ANCESTORS_SPARK, .nature = NATURE_ADAMANT,
-      .moves = { MOVE_FLARE_BLITZ, MOVE_VOLT_TACKLE, MOVE_THUNDER_FANG, MOVE_EXTREME_SPEED } },
-    { .species = SPECIES_METAGROSS, .level = 70, .heldItem = ITEM_METAGROSSITE, .nature = NATURE_ADAMANT,
-      .moves = { MOVE_METEOR_MASH, MOVE_ZEN_HEADBUTT, MOVE_EARTHQUAKE, MOVE_BULLET_PUNCH } },
-    { .species = SPECIES_SALAMENCE, .level = 68, .heldItem = ITEM_DRAGONIUM_Z, .nature = NATURE_ADAMANT,
-      .moves = { MOVE_DRAGON_CLAW, MOVE_FLY, MOVE_EARTHQUAKE, MOVE_DRAGON_DANCE } },
-    { .species = SPECIES_SWAMPERT, .level = 67, .heldItem = ITEM_LEFTOVERS, .nature = NATURE_ADAMANT,
-      .moves = { MOVE_WATERFALL, MOVE_EARTHQUAKE, MOVE_ICE_BEAM, MOVE_PROTECT } },
-    { .species = SPECIES_INFERNAPE, .level = 67, .heldItem = ITEM_ANCESTORS_SPARK, .nature = NATURE_JOLLY,
-      .moves = { MOVE_FLARE_BLITZ, MOVE_CLOSE_COMBAT, MOVE_MACH_PUNCH, MOVE_THUNDER_PUNCH } },
-    { .species = SPECIES_NINETALES, .level = 66, .heldItem = ITEM_ANCESTORS_SPARK, .nature = NATURE_TIMID,
+    // EV dans l'ordre : PV, Attaque, Défense, Vitesse, Attaque Spé, Défense Spé
+    { .species = SPECIES_INFERNAPE, .level = 100, .heldItem = ITEM_ANCESTORS_SPARK, .nature = NATURE_NAIVE,
+      .evs = { 4, 252, 0, 252, 0, 0 },
+      .moves = { MOVE_SWORDS_DANCE, MOVE_FLARE_BLITZ, MOVE_DRAGON_PULSE, MOVE_EARTHQUAKE } },
+    { .species = SPECIES_NINETALES, .level = 100, .heldItem = ITEM_ANCESTORS_SPARK, .nature = NATURE_TIMID,
       .isShiny = SHINY_MODE_ALWAYS, .doNotUseDefaultShinyness = TRUE,
-      .moves = { MOVE_FLAMETHROWER, MOVE_ICE_BEAM, MOVE_ENERGY_BALL, MOVE_NASTY_PLOT } },
+      .evs = { 4, 0, 0, 252, 252, 0 },
+      .moves = { MOVE_SUNNY_DAY, MOVE_FLAMETHROWER, MOVE_ICE_BEAM, MOVE_ENERGY_BALL } },
+    { .species = SPECIES_ARCANINE, .level = 100, .heldItem = ITEM_ANCESTORS_SPARK, .nature = NATURE_ADAMANT,
+      .evs = { 252, 252, 4, 0, 0, 0 },
+      .moves = { MOVE_FLARE_BLITZ, MOVE_ZING_ZAP, MOVE_PLAY_ROUGH, MOVE_EXTREME_SPEED } },
+    // Pas de méga-gemme : Rayquaza méga-évolue s'il connaît Draco-Ascension
+    { .species = SPECIES_RAYQUAZA, .level = 100, .heldItem = ITEM_LIFE_ORB, .nature = NATURE_ADAMANT,
+      .isShiny = SHINY_MODE_ALWAYS, .doNotUseDefaultShinyness = TRUE,
+      .evs = { 4, 252, 0, 252, 0, 0 },
+      .moves = { MOVE_DRAGON_ASCENT, MOVE_EXTREME_SPEED, MOVE_EARTHQUAKE, MOVE_DRAGON_DANCE } },
+    { .species = SPECIES_ROARING_MOON, .level = 100, .heldItem = ITEM_BOOSTER_ENERGY, .nature = NATURE_JOLLY,
+      .evs = { 4, 252, 0, 252, 0, 0 },
+      .moves = { MOVE_KNOCK_OFF, MOVE_ACROBATICS, MOVE_EARTHQUAKE, MOVE_DRAGON_DANCE } },
+    { .species = SPECIES_METAGROSS, .level = 100, .heldItem = ITEM_STEELIUM_Z, .nature = NATURE_ADAMANT,
+      .evs = { 252, 252, 4, 0, 0, 0 },
+      .moves = { MOVE_METEOR_MASH, MOVE_EARTHQUAKE, MOVE_BULLET_PUNCH, MOVE_STEALTH_ROCK } },
 };
 
 static void GiveDemoTeam(void)
