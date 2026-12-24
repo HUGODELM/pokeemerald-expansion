@@ -160,9 +160,8 @@ static void WarpToPokemonLeague(void)
 
 static const struct PokemonTemplate sDemoTeam[] =
 {
-    { .species = SPECIES_NINETALES, .level = 66, .heldItem = ITEM_ANCESTORS_SPARK, .nature = NATURE_TIMID,
-      .isShiny = SHINY_MODE_ALWAYS, .doNotUseDefaultShinyness = TRUE,
-      .moves = { MOVE_FLAMETHROWER, MOVE_ICE_BEAM, MOVE_ENERGY_BALL, MOVE_NASTY_PLOT } },
+    { .species = SPECIES_ARCANINE, .level = 68, .heldItem = ITEM_ANCESTORS_SPARK, .nature = NATURE_ADAMANT,
+      .moves = { MOVE_FLARE_BLITZ, MOVE_VOLT_TACKLE, MOVE_THUNDER_FANG, MOVE_EXTREME_SPEED } },
     { .species = SPECIES_METAGROSS, .level = 70, .heldItem = ITEM_METAGROSSITE, .nature = NATURE_ADAMANT,
       .moves = { MOVE_METEOR_MASH, MOVE_ZEN_HEADBUTT, MOVE_EARTHQUAKE, MOVE_BULLET_PUNCH } },
     { .species = SPECIES_SALAMENCE, .level = 68, .heldItem = ITEM_DRAGONIUM_Z, .nature = NATURE_ADAMANT,
@@ -171,8 +170,9 @@ static const struct PokemonTemplate sDemoTeam[] =
       .moves = { MOVE_WATERFALL, MOVE_EARTHQUAKE, MOVE_ICE_BEAM, MOVE_PROTECT } },
     { .species = SPECIES_INFERNAPE, .level = 67, .heldItem = ITEM_ANCESTORS_SPARK, .nature = NATURE_JOLLY,
       .moves = { MOVE_FLARE_BLITZ, MOVE_CLOSE_COMBAT, MOVE_MACH_PUNCH, MOVE_THUNDER_PUNCH } },
-    { .species = SPECIES_SCEPTILE, .level = 65, .heldItem = ITEM_CHOICE_SCARF, .nature = NATURE_TIMID,
-      .moves = { MOVE_LEAF_BLADE, MOVE_DRAGON_PULSE, MOVE_FOCUS_BLAST, MOVE_SHADOW_BALL } },
+    { .species = SPECIES_NINETALES, .level = 66, .heldItem = ITEM_ANCESTORS_SPARK, .nature = NATURE_TIMID,
+      .isShiny = SHINY_MODE_ALWAYS, .doNotUseDefaultShinyness = TRUE,
+      .moves = { MOVE_FLAMETHROWER, MOVE_ICE_BEAM, MOVE_ENERGY_BALL, MOVE_NASTY_PLOT } },
 };
 
 static void GiveDemoTeam(void)
