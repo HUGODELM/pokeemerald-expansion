@@ -4885,6 +4885,78 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Ice Beam
 - Sheer Cold
 
+=== TRAINER_GLACIA ===
+Name: GLACIA
+Class: Elite Four
+Pic: Elite Four Glacia
+Gender: Female
+Music: Elite Four
+Difficulty: Demo
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Mugshot: Pink
+
+Walrein @ Assault Vest
+Ability: Thick Fat
+Level: 100
+Modest Nature
+Tera Type: Water
+EVs: 252 HP / 4 Def / 252 SpA
+- Surf
+- Ice Beam
+- Earthquake
+- Body Slam
+
+Iron Bundle @ Waterium Z
+Ability: Quark Drive
+Level: 100
+Timid Nature
+EVs: 4 Def / 252 SpA / 252 Spe
+- Hydro Pump
+- Ice Beam
+- Freeze-Dry
+- Flip Turn
+
+Mamoswine @ Focus Sash
+Ability: Thick Fat
+Level: 100
+Adamant Nature
+EVs: 4 HP / 252 Atk / 252 Spe
+- Earthquake
+- Icicle Crash
+- Ice Shard
+- Stone Edge
+
+Kyurem-White @ Assault Vest
+Ability: Turboblaze
+Level: 100
+Modest Nature
+EVs: 252 HP / 4 Def / 252 SpA
+- Dragon Pulse
+- Ice Beam
+- Earth Power
+- Fusion Flare
+
+Ninetales @ Ancestors Spark
+Level: 100
+Timid Nature
+EVs: 4 HP / 252 SpA / 252 Spe
+- Nasty Plot
+- Flamethrower
+- Ice Beam
+- Energy Ball
+
+Baxcalibur @ Baxcalibrite
+Ability: Thermal Exchange
+Level: 100
+Adamant Nature
+EVs: 4 HP / 252 Atk / 252 Spe
+- Dragon Dance
+- Dragon Claw
+- Icicle Crash
+- Earthquake
+
 === TRAINER_DRAKE ===
 Name: ARAGON
 Class: Elite Four
