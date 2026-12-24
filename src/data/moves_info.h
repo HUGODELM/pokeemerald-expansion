@@ -22787,6 +22787,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .priority = 0,
         .category = DAMAGE_CATEGORY_PHYSICAL,
         .argument = { .type = TYPE_FIRE },
+        .makesContact = TRUE,
         .mirrorMoveBanned = TRUE,
         .meFirstBanned = TRUE,
         .mimicBanned = TRUE,

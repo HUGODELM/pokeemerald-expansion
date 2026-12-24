@@ -172,6 +172,19 @@ DOUBLE_BATTLE_TEST("Sparkling Charge only heals in a double battle if both foes 
     }
 }
 
+SINGLE_BATTLE_TEST("Sparkling Charge makes contact")
+{
+    GIVEN {
+        ASSUME(gItemsInfo[ITEM_ROCKY_HELMET].holdEffect == HOLD_EFFECT_ROCKY_HELMET);
+        PLAYER(SPECIES_ARCANINE_ANCESTRAL) { Ability(ABILITY_ANCESTRAL_ASSAULT); Moves(MOVE_SPARKLING_CHARGE); HP(185); MaxHP(185); }
+        OPPONENT(SPECIES_WOBBUFFET) { HP(999); MaxHP(999); Item(ITEM_ROCKY_HELMET); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_SPARKLING_CHARGE); }
+    } THEN {
+        EXPECT_EQ(player->hp, 185 - 185 / 6 - 37);
+    }
+}
+
 SINGLE_BATTLE_TEST("Sparkling Charge replaces the chosen move when the ultimate move button is used")
 {
     GIVEN {
