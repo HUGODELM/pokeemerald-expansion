@@ -164,10 +164,9 @@ static const struct PokemonTemplate sDemoTeam[] =
     { .species = SPECIES_INFERNAPE, .level = 100, .heldItem = ITEM_ANCESTORS_SPARK, .nature = NATURE_NAIVE,
       .evs = { 4, 252, 0, 252, 0, 0 },
       .moves = { MOVE_SWORDS_DANCE, MOVE_FLARE_BLITZ, MOVE_DRAGON_PULSE, MOVE_EARTHQUAKE } },
-    { .species = SPECIES_NINETALES, .level = 100, .heldItem = ITEM_ANCESTORS_SPARK, .nature = NATURE_TIMID,
-      .isShiny = SHINY_MODE_ALWAYS, .doNotUseDefaultShinyness = TRUE,
-      .evs = { 4, 0, 0, 252, 252, 0 },
-      .moves = { MOVE_SUNNY_DAY, MOVE_FLAMETHROWER, MOVE_ICE_BEAM, MOVE_ENERGY_BALL } },
+    { .species = SPECIES_MIMIKYU_DISGUISED, .level = 100, .heldItem = ITEM_MIMIKIUM_Z, .nature = NATURE_ADAMANT,
+      .evs = { 4, 252, 0, 252, 0, 0 },
+      .moves = { MOVE_SWORDS_DANCE, MOVE_PLAY_ROUGH, MOVE_SHADOW_SNEAK, MOVE_SHADOW_CLAW } },
     { .species = SPECIES_ARCANINE, .level = 100, .heldItem = ITEM_ANCESTORS_SPARK, .nature = NATURE_ADAMANT,
       .evs = { 252, 252, 4, 0, 0, 0 },
       .moves = { MOVE_FLARE_BLITZ, MOVE_ZING_ZAP, MOVE_PLAY_ROUGH, MOVE_EXTREME_SPEED } },
@@ -179,9 +178,10 @@ static const struct PokemonTemplate sDemoTeam[] =
     { .species = SPECIES_ROARING_MOON, .level = 100, .heldItem = ITEM_BOOSTER_ENERGY, .nature = NATURE_JOLLY,
       .evs = { 4, 252, 0, 252, 0, 0 },
       .moves = { MOVE_KNOCK_OFF, MOVE_ACROBATICS, MOVE_EARTHQUAKE, MOVE_DRAGON_DANCE } },
-    { .species = SPECIES_METAGROSS, .level = 100, .heldItem = ITEM_STEELIUM_Z, .nature = NATURE_ADAMANT,
-      .evs = { 252, 252, 4, 0, 0, 0 },
-      .moves = { MOVE_METEOR_MASH, MOVE_EARTHQUAKE, MOVE_BULLET_PUNCH, MOVE_STEALTH_ROCK } },
+    // En combat, l'épée donne la forme Épée Suprême et change Tête de Fer en Gladius Maximus
+    { .species = SPECIES_ZACIAN_HERO, .level = 100, .heldItem = ITEM_RUSTED_SWORD, .nature = NATURE_JOLLY,
+      .evs = { 4, 252, 0, 252, 0, 0 },
+      .moves = { MOVE_IRON_HEAD, MOVE_PLAY_ROUGH, MOVE_CLOSE_COMBAT, MOVE_SWORDS_DANCE } },
 };
 
 static void GiveDemoTeam(void)
@@ -220,6 +220,44 @@ static void GiveDemoTeam(void)
 
 #include "data/demo_boxes.h"
 
+// À partir de cette Vitesse de base, un attaquant mise sur la Vitesse plutôt que sur les PV
+#define DEMO_FAST_BASE_SPEED 80
+
+// Mode démo : 252 EV dans deux statistiques et 4 dans une troisième, selon la nature du Pokémon
+static void SetDemoBoxMonEvs(struct PokemonTemplate *monTemplate)
+{
+    const struct SpeciesInfo *species = &gSpeciesInfo[monTemplate->species];
+    const struct NatureInfo *nature = &gNaturesInfo[monTemplate->nature];
+    enum Stat first = nature->statUp;
+    enum Stat second = STAT_HP;
+
+    if (first == STAT_SPEED)
+    {
+        // Nature rapide : l'attaque que la nature ne baisse pas, sinon la plus haute
+        if (nature->statDown == STAT_ATK)
+            second = STAT_SPATK;
+        else if (nature->statDown == STAT_SPATK || species->baseAttack >= species->baseSpAttack)
+            second = STAT_ATK;
+        else
+            second = STAT_SPATK;
+    }
+    else if ((first == STAT_ATK || first == STAT_SPATK)
+          && nature->statDown != STAT_SPEED
+          && species->baseSpeed >= DEMO_FAST_BASE_SPEED)
+    {
+        second = STAT_SPEED;
+    }
+
+    monTemplate->evs[first] = 252;
+    monTemplate->evs[second] = 252;
+    if (second != STAT_HP)
+        monTemplate->evs[STAT_HP] = 4;
+    else if (first != STAT_DEF)
+        monTemplate->evs[STAT_DEF] = 4;
+    else
+        monTemplate->evs[STAT_SPDEF] = 4;
+}
+
 static void GiveDemoBoxes(void)
 {
     struct Pokemon mon;
@@ -255,6 +293,7 @@ static void GiveDemoBoxes(void)
                 }
             }
             memcpy(monTemplate.moves, boxMon->moves, sizeof(monTemplate.moves));
+            SetDemoBoxMonEvs(&monTemplate);
             CreateMonFromTemplate(&mon, &monTemplate); // donne aussi la forme liée à l'objet tenu
             SetBoxMonAt(boxId, i, &mon.box);
             HandleSetPokedexFlagFromMon(&mon, FLAG_SET_SEEN);

@@ -432,8 +432,10 @@ EverGrandeCity_PokemonLeague_1F_Text_DemoWelcome:
 	.string "Ils y gagnent un nouveau talent et\n"
 	.string "une attaque ultime, utilisable une\l"
 	.string "seule fois par combat.\p"
-	.string "Trois POKéMON de votre équipe en sont\n"
-	.string "capables. À vous de les découvrir{NBSP}!$"
+	.string "Deux POKéMON de votre équipe en sont\n"
+	.string "capables. À vous de les découvrir{NBSP}!\p"
+	.string "Et qui sait{NBSP}? D'autres surprises se\n"
+	.string "cachent peut-être dans le PC…$"
 
 EverGrandeCity_PokemonLeague_1F_Text_DemoChooseLevel:
 	.string "Avant de commencer, quel défi\n"
