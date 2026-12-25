@@ -42,10 +42,10 @@ AI_SINGLE_BATTLE_TEST("Taunt lasts for 3-5 turns (Gen 4)")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TAUNT, player);
         for (count = 0; count < turns - 1; ++count)
         {
-            NOT MESSAGE("The opposing Wobbuffet's Taunt wore off!");
+            NOT MESSAGE("L'effet (Provoc) se dissipe pour Qulbutoké ennemi !");
             ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         }
-        MESSAGE("The opposing Wobbuffet's Taunt wore off!");
+        MESSAGE("L'effet (Provoc) se dissipe pour Qulbutoké ennemi !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
     }
 }

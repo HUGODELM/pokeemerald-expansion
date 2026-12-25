@@ -18,16 +18,16 @@ DOUBLE_BATTLE_TEST("Beak Blast's charging message is shown before other moves ar
         TURN { MOVE(playerLeft, MOVE_BEAK_BLAST, target: opponentLeft); }
     } SCENE {
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_BEAK_BLAST_SETUP, playerLeft);
-        MESSAGE("Wynaut started heating up its beak!");
+        MESSAGE("Okéoké fait chauffer son bec !");
 
-        MESSAGE("Wobbuffet used Celebrate!");
+        MESSAGE("Qulbutoké utilise Célébration !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, playerRight);
-        MESSAGE("The opposing Wobbuffet used Celebrate!");
+        MESSAGE("Qulbutoké ennemi utilise Célébration !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponentRight);
-        MESSAGE("The opposing Wobbuffet used Celebrate!");
+        MESSAGE("Qulbutoké ennemi utilise Célébration !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponentLeft);
 
-        MESSAGE("Wynaut used Beak Blast!");
+        MESSAGE("Okéoké utilise Bec-Canon !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BEAK_BLAST, playerLeft);
         HP_BAR(opponentLeft);
     }
@@ -46,26 +46,26 @@ DOUBLE_BATTLE_TEST("Beak Blast burns all who make contact with the Pokémon")
         TURN { MOVE(opponentLeft, MOVE_SCRATCH, target: playerLeft); MOVE(opponentRight, MOVE_SCRATCH, target: playerLeft); MOVE(playerLeft, MOVE_BEAK_BLAST, target: opponentLeft); }
     } SCENE {
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_BEAK_BLAST_SETUP, playerLeft);
-        MESSAGE("Wynaut started heating up its beak!");
+        MESSAGE("Okéoké fait chauffer son bec !");
 
-        MESSAGE("Wobbuffet used Celebrate!");
+        MESSAGE("Qulbutoké utilise Célébration !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, playerRight);
 
-        MESSAGE("The opposing Wobbuffet used Scratch!");
+        MESSAGE("Qulbutoké ennemi utilise Griffe !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponentLeft);
         HP_BAR(playerLeft);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_BRN, opponentLeft);
-        MESSAGE("The opposing Wobbuffet was burned!");
+        MESSAGE("Qulbutoké ennemi est brûlé !");
         STATUS_ICON(opponentLeft, burn: TRUE);
 
-        MESSAGE("The opposing Wobbuffet used Scratch!");
+        MESSAGE("Qulbutoké ennemi utilise Griffe !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponentRight);
         HP_BAR(playerLeft);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_BRN, opponentRight);
-        MESSAGE("The opposing Wobbuffet was burned!");
+        MESSAGE("Qulbutoké ennemi est brûlé !");
         STATUS_ICON(opponentRight, burn: TRUE);
 
-        MESSAGE("Wynaut used Beak Blast!");
+        MESSAGE("Okéoké utilise Bec-Canon !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BEAK_BLAST, playerLeft);
         HP_BAR(opponentLeft);
     }
@@ -89,23 +89,23 @@ SINGLE_BATTLE_TEST("Beak Blast burns only when contact moves are used")
         TURN { MOVE(opponent, move); MOVE(player, MOVE_BEAK_BLAST); }
     } SCENE {
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_BEAK_BLAST_SETUP, player);
-        MESSAGE("Wobbuffet started heating up its beak!");
+        MESSAGE("Qulbutoké fait chauffer son bec !");
         ANIMATION(ANIM_TYPE_MOVE, move, opponent);
 
         if (burn) {
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_BRN, opponent);
-            MESSAGE("The opposing Wobbuffet was burned!");
+            MESSAGE("Qulbutoké ennemi est brûlé !");
             STATUS_ICON(opponent, burn: TRUE);
         }
         else {
             NONE_OF {
                 ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_BRN, opponent);
-                MESSAGE("The opposing Wobbuffet was burned!");
+                MESSAGE("Qulbutoké ennemi est brûlé !");
                 STATUS_ICON(opponent, burn: TRUE);
             }
         }
 
-        MESSAGE("Wobbuffet used Beak Blast!");
+        MESSAGE("Qulbutoké utilise Bec-Canon !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BEAK_BLAST, player);
         HP_BAR(opponent);
     }
@@ -128,13 +128,13 @@ SINGLE_BATTLE_TEST("Beak Blast doesn't burn when charging a two turn move")
         TURN { MOVE(opponent, move); MOVE(player, MOVE_BEAK_BLAST); }
     } SCENE {
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_BEAK_BLAST_SETUP, player);
-        MESSAGE("Wobbuffet started heating up its beak!");
+        MESSAGE("Qulbutoké fait chauffer son bec !");
         ANIMATION(ANIM_TYPE_MOVE, move, opponent);
 
         NONE_OF {
             HP_BAR(player);
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_BRN, opponent);
-            MESSAGE("The opposing Wobbuffet was burned!");
+            MESSAGE("Qulbutoké ennemi est brûlé !");
             STATUS_ICON(opponent, burn: TRUE);
         }
     }
@@ -232,9 +232,9 @@ SINGLE_BATTLE_TEST("Beak Blast doesn't burn even if the target fails to connect 
         TURN { MOVE(opponent, MOVE_BEAK_BLAST); MOVE(player, MOVE_UPPER_HAND); }
     } SCENE {
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_BEAK_BLAST_SETUP, opponent);
-        MESSAGE("The opposing Toucannon started heating up its beak!");
+        MESSAGE("Bazoucan ennemi fait chauffer son bec !");
         NONE_OF {
-            MESSAGE("Urshifu was burned!");
+            MESSAGE("Shifours est brûlé !");
             STATUS_ICON(player, STATUS1_BURN);
         }
     }
@@ -251,8 +251,8 @@ SINGLE_BATTLE_TEST("Beak Blast burns even if the target has Unseen Fist")
         TURN { MOVE(opponent, MOVE_BEAK_BLAST); MOVE(player, MOVE_SURGING_STRIKES); }
     } SCENE {
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_BEAK_BLAST_SETUP, opponent);
-        MESSAGE("The opposing Toucannon started heating up its beak!");
-        MESSAGE("Urshifu was burned!");
+        MESSAGE("Bazoucan ennemi fait chauffer son bec !");
+        MESSAGE("Shifours est brûlé !");
     }
 }
 
@@ -267,9 +267,9 @@ SINGLE_BATTLE_TEST("Beak Blast takes effect after HP drain effects and before ab
         TURN { MOVE(opponent, MOVE_BEAK_BLAST); MOVE(player, MOVE_DRAIN_PUNCH); }
     } SCENE {
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_BEAK_BLAST_SETUP, opponent);
-        MESSAGE("The opposing Garchomp started heating up its beak!");
-        MESSAGE("The opposing Garchomp had its energy drained!");
-        MESSAGE("Urshifu was burned!");
+        MESSAGE("Carchacrok ennemi fait chauffer son bec !");
+        MESSAGE("Carchacrok ennemi se fait drainer son énergie !");
+        MESSAGE("Shifours est brûlé !");
         ABILITY_POPUP(opponent, ABILITY_ROUGH_SKIN);
     }
 }
@@ -285,10 +285,10 @@ SINGLE_BATTLE_TEST("Beak Blast's charging message is shown regardless if it woul
         TURN { MOVE(opponent, MOVE_BEAK_BLAST, hit: FALSE); MOVE(player, MOVE_POUND); }
     } SCENE {
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_BEAK_BLAST_SETUP, opponent);
-        MESSAGE("The opposing Toucannon started heating up its beak!");
-        MESSAGE("Wobbuffet was burned!");
+        MESSAGE("Bazoucan ennemi fait chauffer son bec !");
+        MESSAGE("Qulbutoké est brûlé !");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_BEAK_BLAST, opponent);
-        MESSAGE("Wobbuffet avoided the attack!");
+        MESSAGE("Qulbutoké évite l'attaque !");
     }
 }
 
@@ -304,8 +304,8 @@ SINGLE_BATTLE_TEST("Beak Blast still shows its charged state when Encored into a
         TURN { MOVE(player, MOVE_ENCORE); MOVE(opponent, MOVE_BEAK_BLAST); }
     } SCENE {
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_BEAK_BLAST_SETUP, opponent);
-        MESSAGE("The opposing Toucannon started heating up its beak!");
-        MESSAGE("The opposing Toucannon used Celebrate!");
+        MESSAGE("Bazoucan ennemi fait chauffer son bec !");
+        MESSAGE("Bazoucan ennemi utilise Célébration !");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_BEAK_BLAST, opponent);
     }
 }
@@ -326,7 +326,7 @@ DOUBLE_BATTLE_TEST("Beak Blast fails when Encored into it from a different move 
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ENCORE, playerLeft);
         NONE_OF {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_BEAK_BLAST_SETUP, opponentLeft);
-            MESSAGE("The opposing Toucannon started heating up its beak!");
+            MESSAGE("Bazoucan ennemi fait chauffer son bec !");
             ANIMATION(ANIM_TYPE_MOVE, MOVE_BEAK_BLAST, opponentLeft);
         }
     }
@@ -347,8 +347,8 @@ DOUBLE_BATTLE_TEST("Beak Blast connects when Encored into it (Champions)")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ENCORE, playerLeft);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_BEAK_BLAST_SETUP, opponentLeft);
-        MESSAGE("The opposing Toucannon started heating up its beak!");
-        MESSAGE("The opposing Toucannon used Beak Blast!");
+        MESSAGE("Bazoucan ennemi fait chauffer son bec !");
+        MESSAGE("Bazoucan ennemi utilise Bec-Canon !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BEAK_BLAST, opponentLeft);
     }
 }
@@ -367,10 +367,10 @@ DOUBLE_BATTLE_TEST("Beak Blast doesn't repeat its charging animation when Encore
         TURN { MOVE(playerLeft, MOVE_ENCORE, target: opponentLeft); MOVE(opponentLeft, MOVE_BEAK_BLAST, target: playerLeft); }
     } SCENE {
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_BEAK_BLAST_SETUP, opponentLeft);
-        MESSAGE("The opposing Toucannon started heating up its beak!");
+        MESSAGE("Bazoucan ennemi fait chauffer son bec !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ENCORE, playerLeft);
         NOT ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_BEAK_BLAST_SETUP, opponentLeft);
-        MESSAGE("The opposing Toucannon used Beak Blast!");
+        MESSAGE("Bazoucan ennemi utilise Bec-Canon !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BEAK_BLAST, opponentLeft);
     }
 }
@@ -386,11 +386,11 @@ SINGLE_BATTLE_TEST("Beak Blast is blocked by Bulletproof but not to the burn it 
         TURN { MOVE(player, MOVE_POUND); MOVE(opponent, MOVE_BEAK_BLAST); }
     } SCENE {
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_BEAK_BLAST_SETUP, opponent);
-        MESSAGE("The opposing Toucannon started heating up its beak!");
-        MESSAGE("Chesnaught was burned!");
+        MESSAGE("Bazoucan ennemi fait chauffer son bec !");
+        MESSAGE("Blindépique est brûlé !");
         STATUS_ICON(player, STATUS1_BURN);
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_BEAK_BLAST, opponent);
         ABILITY_POPUP(player, ABILITY_BULLETPROOF);
-        MESSAGE("It doesn't affect Chesnaught…");
+        MESSAGE("Ça n'affecte pas Blindépique…");
     }
 }

@@ -872,9 +872,9 @@ bool32 IsAITest(void);
 #define APPEND_COMMA_TRUE(a) , a, TRUE
 #define R_APPEND_TRUE(...) __VA_OPT__(FIRST(__VA_ARGS__), TRUE RECURSIVELY(R_FOR_EACH(APPEND_COMMA_TRUE, EXCEPT_1(__VA_ARGS__))))
 
-#define AI_TRAINER_NAME "{PKMN} TRAINER LEAF"
-#define AI_TRAINER_2_NAME "{PKMN} TRAINER RED"
-#define AI_PARTNER_NAME "{PKMN} TRAINER 1"
+#define AI_TRAINER_NAME "DRESSEUR {PKMN} LEAF"
+#define AI_TRAINER_2_NAME "DRESSEUR {PKMN} RED"
+#define AI_PARTNER_NAME "DRESSEUR {PKMN} 1"
 
 /* Test */
 
@@ -1242,17 +1242,17 @@ void GivePlayerItem(u32 sourceLine, enum Item, u32 quantity);
 #define ITEM_POPUP(battler, ...) QueueItem(__LINE__, battler, (struct ItemEventContext) { __VA_ARGS__ })
 
 #define SWITCH_OUT_MESSAGE(name) ONE_OF {                                         \
-                                     MESSAGE(name ", that's enough! Come back!"); \
-                                     MESSAGE(name ", come back!");                \
-                                     MESSAGE(name ", OK! Come back!");            \
-                                     MESSAGE(name ", good! Come back!");          \
+                                     MESSAGE("Ça suffit, " name " ! Reviens !");  \
+                                     MESSAGE(name ", reviens !");                 \
+                                     MESSAGE("OK, " name " ! Reviens !");         \
+                                     MESSAGE("Bien joué, " name " ! Reviens !");  \
                                  }
 
 #define SEND_IN_MESSAGE(name)    ONE_OF {                                                   \
-                                     MESSAGE("Go! " name "!");                              \
-                                     MESSAGE("You're in charge, " name "!");                \
-                                     MESSAGE("Go for it, " name "!");                       \
-                                     MESSAGE("Your opponent's weak! Get 'em, " name "!");   \
+                                     MESSAGE("En avant, " name " !");                       \
+                                     MESSAGE("À toi de jouer, " name " !");                 \
+                                     MESSAGE("Vas-y, " name " !");                          \
+                                     MESSAGE("L'adversaire est affaibli ! C'est le moment, " name " !"); \
                                  }
 #define EFFECTIVENESS_SE(battler, ...) QueueEffectivenessSound(__LINE__, battler, (struct EffectivenessEventContext) { __VA_ARGS__ })
 

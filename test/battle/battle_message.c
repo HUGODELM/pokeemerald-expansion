@@ -17,13 +17,13 @@ SINGLE_BATTLE_TEST("Battle Message: Send-in message depends on foe HP")
         TURN { SWITCH(player, 1); }
     } SCENE {
         if (hp > 69)
-            MESSAGE("Go! Wynaut!");
+            MESSAGE("En avant, Okéoké !");
         else if (hp > 39)
-            MESSAGE("You're in charge, Wynaut!");
+            MESSAGE("À toi de jouer, Okéoké !");
         else if (hp > 9)
-            MESSAGE("Go for it, Wynaut!");
+            MESSAGE("Vas-y, Okéoké !");
         else
-            MESSAGE("Your opponent's weak! Get 'em, Wynaut!");
+            MESSAGE("L'adversaire est affaibli ! C'est le moment, Okéoké !");
     }
 }
 
@@ -36,11 +36,11 @@ SINGLE_BATTLE_TEST("Battle Message: STRINGID_INTROMSG, STRINGID_INTROSENDOUT, ST
     } WHEN {
         TURN { SWITCH(opponent, 1); }
     } SCENE {
-        MESSAGE("You are challenged by 2!");
-        MESSAGE("2 sent out Wobbuffet!");
-        MESSAGE("Go! Gastly!");
-        MESSAGE("2 withdrew Wobbuffet!");
-        MESSAGE("2 sent out Girafarig!");
+        MESSAGE("Un combat est lancé par 2 !");
+        MESSAGE("2 envoie Qulbutoké !");
+        MESSAGE("En avant, Fantominus !");
+        MESSAGE("2 rappelle Qulbutoké !");
+        MESSAGE("2 envoie Girafarig !");
     }
 }
 
@@ -54,11 +54,11 @@ AI_SINGLE_BATTLE_TEST("Battle Message: STRINGID_INTROMSG, STRINGID_INTROSENDOUT,
     } WHEN {
         TURN { EXPECT_SWITCH(opponent, 1); }
     } SCENE {
-        MESSAGE("You are challenged by " AI_TRAINER_NAME "!");
-        MESSAGE(AI_TRAINER_NAME " sent out Wobbuffet!");
-        MESSAGE("Go! Gastly!");
-        MESSAGE(AI_TRAINER_NAME " withdrew Wobbuffet!");
-        MESSAGE(AI_TRAINER_NAME " sent out Girafarig!");
+        MESSAGE("Un combat est lancé par " AI_TRAINER_NAME " !");
+        MESSAGE(AI_TRAINER_NAME " envoie Qulbutoké !");
+        MESSAGE("En avant, Fantominus !");
+        MESSAGE(AI_TRAINER_NAME " rappelle Qulbutoké !");
+        MESSAGE(AI_TRAINER_NAME " envoie Girafarig !");
     }
 }
 
@@ -77,13 +77,13 @@ DOUBLE_BATTLE_TEST("Battle Message: STRINGID_INTROMSG, STRINGID_INTROSENDOUT, ST
             SWITCH(opponentRight, 2);
         }
     } SCENE {
-        MESSAGE("You are challenged by 2!");
-        MESSAGE("2 sent out Wobbuffet and Wynaut!");
-        MESSAGE("Go! Gastly and Haunter!");
-        MESSAGE("2 withdrew Wobbuffet!");
-        MESSAGE("2 sent out Farigiraf!");
-        MESSAGE("2 withdrew Wynaut!");
-        MESSAGE("2 sent out Girafarig!");
+        MESSAGE("Un combat est lancé par 2 !");
+        MESSAGE("2 envoie Qulbutoké et Okéoké !");
+        MESSAGE("En avant, Fantominus et Spectrum !");
+        MESSAGE("2 rappelle Qulbutoké !");
+        MESSAGE("2 envoie Farigiraf !");
+        MESSAGE("2 rappelle Okéoké !");
+        MESSAGE("2 envoie Girafarig !");
     }
 }
 
@@ -103,13 +103,13 @@ AI_DOUBLE_BATTLE_TEST("Battle Message: STRINGID_INTROMSG, STRINGID_INTROSENDOUT,
             EXPECT_SWITCH(opponentRight, 2);
         }
     } SCENE {
-        MESSAGE("You are challenged by " AI_TRAINER_NAME "!");
-        MESSAGE(AI_TRAINER_NAME " sent out Wobbuffet and Wynaut!");
-        MESSAGE("Go! Gastly and Haunter!");
-        MESSAGE(AI_TRAINER_NAME " withdrew Wobbuffet!");
-        MESSAGE(AI_TRAINER_NAME " sent out Farigiraf!");
-        MESSAGE(AI_TRAINER_NAME " withdrew Wynaut!");
-        MESSAGE(AI_TRAINER_NAME " sent out Girafarig!");
+        MESSAGE("Un combat est lancé par " AI_TRAINER_NAME " !");
+        MESSAGE(AI_TRAINER_NAME " envoie Qulbutoké et Okéoké !");
+        MESSAGE("En avant, Fantominus et Spectrum !");
+        MESSAGE(AI_TRAINER_NAME " rappelle Qulbutoké !");
+        MESSAGE(AI_TRAINER_NAME " envoie Farigiraf !");
+        MESSAGE(AI_TRAINER_NAME " rappelle Okéoké !");
+        MESSAGE(AI_TRAINER_NAME " envoie Girafarig !");
     }
 }
 
@@ -130,15 +130,15 @@ MULTI_BATTLE_TEST("Battle Message: STRINGID_INTROMSG, STRINGID_INTROSENDOUT, STR
             SWITCH(opponentRight, 1);
         }
     } SCENE {
-        MESSAGE("You are challenged by 2 and 4!");
-        MESSAGE("2 sent out Wobbuffet! 4 sent out Wynaut!");
-        MESSAGE("3 sent out Haunter! Go, Gastly!");
-        MESSAGE("2 withdrew Wobbuffet!");
-        MESSAGE("2 sent out Farigiraf!");
-        MESSAGE("3 withdrew Haunter!");
-        MESSAGE("3 sent out Gengar!");
-        MESSAGE("4 withdrew Wynaut!");
-        MESSAGE("4 sent out Girafarig!");
+        MESSAGE("Un combat est lancé par 2 et 4 !");
+        MESSAGE("2 envoie Qulbutoké ! 4 envoie Okéoké !");
+        MESSAGE("3 envoie Spectrum ! En avant, Fantominus !");
+        MESSAGE("2 rappelle Qulbutoké !");
+        MESSAGE("2 envoie Farigiraf !");
+        MESSAGE("3 rappelle Spectrum !");
+        MESSAGE("3 envoie Ectoplasma !");
+        MESSAGE("4 rappelle Okéoké !");
+        MESSAGE("4 envoie Girafarig !");
     }
 }
 
@@ -160,15 +160,15 @@ AI_MULTI_BATTLE_TEST("Battle Message: STRINGID_INTROMSG, STRINGID_INTROSENDOUT, 
             EXPECT_SWITCH(opponentRight, 1);
         }
     } SCENE {
-        MESSAGE("You are challenged by " AI_TRAINER_NAME " and " AI_TRAINER_2_NAME "!");
-        MESSAGE(AI_TRAINER_NAME " sent out Wobbuffet! " AI_TRAINER_2_NAME " sent out Wynaut!");
-        MESSAGE(AI_PARTNER_NAME " sent out Haunter! Go, Gastly!");
-        MESSAGE(AI_TRAINER_NAME " withdrew Wobbuffet!");
-        MESSAGE(AI_TRAINER_NAME " sent out Farigiraf!");
-        MESSAGE(AI_PARTNER_NAME " withdrew Haunter!");
-        MESSAGE(AI_PARTNER_NAME " sent out Gengar!");
-        MESSAGE(AI_TRAINER_2_NAME " withdrew Wynaut!");
-        MESSAGE(AI_TRAINER_2_NAME " sent out Girafarig!");
+        MESSAGE("Un combat est lancé par " AI_TRAINER_NAME " et " AI_TRAINER_2_NAME " !");
+        MESSAGE(AI_TRAINER_NAME " envoie Qulbutoké ! " AI_TRAINER_2_NAME " envoie Okéoké !");
+        MESSAGE(AI_PARTNER_NAME " envoie Spectrum ! En avant, Fantominus !");
+        MESSAGE(AI_TRAINER_NAME " rappelle Qulbutoké !");
+        MESSAGE(AI_TRAINER_NAME " envoie Farigiraf !");
+        MESSAGE(AI_PARTNER_NAME " rappelle Spectrum !");
+        MESSAGE(AI_PARTNER_NAME " envoie Ectoplasma !");
+        MESSAGE(AI_TRAINER_2_NAME " rappelle Okéoké !");
+        MESSAGE(AI_TRAINER_2_NAME " envoie Girafarig !");
     }
 }
 
@@ -189,15 +189,15 @@ TWO_VS_ONE_BATTLE_TEST("Battle Message: STRINGID_INTROMSG, STRINGID_INTROSENDOUT
             SWITCH(opponentRight, 2);
         }
     } SCENE {
-        MESSAGE("You are challenged by 2!");
-        MESSAGE("2 sent out Wobbuffet and Wynaut!");
-        MESSAGE("3 sent out Haunter! Go, Gastly!");
-        MESSAGE("2 withdrew Wobbuffet!");
-        MESSAGE("2 sent out Farigiraf!");
-        MESSAGE("2 withdrew Wynaut!");
-        MESSAGE("2 sent out Girafarig!");
-        MESSAGE("3 withdrew Haunter!");
-        MESSAGE("3 sent out Gengar!");
+        MESSAGE("Un combat est lancé par 2 !");
+        MESSAGE("2 envoie Qulbutoké et Okéoké !");
+        MESSAGE("3 envoie Spectrum ! En avant, Fantominus !");
+        MESSAGE("2 rappelle Qulbutoké !");
+        MESSAGE("2 envoie Farigiraf !");
+        MESSAGE("2 rappelle Okéoké !");
+        MESSAGE("2 envoie Girafarig !");
+        MESSAGE("3 rappelle Spectrum !");
+        MESSAGE("3 envoie Ectoplasma !");
     }
 }
 
@@ -219,15 +219,15 @@ AI_TWO_VS_ONE_BATTLE_TEST("Battle Message: STRINGID_INTROMSG, STRINGID_INTROSEND
             EXPECT_SWITCH(opponentRight, 2);
         }
     } SCENE {
-        MESSAGE("You are challenged by " AI_TRAINER_NAME "!");
-        MESSAGE(AI_TRAINER_NAME " sent out Wobbuffet and Wynaut!");
-        MESSAGE(AI_PARTNER_NAME " sent out Haunter! Go, Gastly!");
-        MESSAGE(AI_TRAINER_NAME " withdrew Wobbuffet!");
-        MESSAGE(AI_TRAINER_NAME " sent out Farigiraf!");
-        MESSAGE(AI_TRAINER_NAME " withdrew Wynaut!");
-        MESSAGE(AI_TRAINER_NAME " sent out Girafarig!");
-        MESSAGE(AI_PARTNER_NAME " withdrew Haunter!");
-        MESSAGE(AI_PARTNER_NAME " sent out Gengar!");
+        MESSAGE("Un combat est lancé par " AI_TRAINER_NAME " !");
+        MESSAGE(AI_TRAINER_NAME " envoie Qulbutoké et Okéoké !");
+        MESSAGE(AI_PARTNER_NAME " envoie Spectrum ! En avant, Fantominus !");
+        MESSAGE(AI_TRAINER_NAME " rappelle Qulbutoké !");
+        MESSAGE(AI_TRAINER_NAME " envoie Farigiraf !");
+        MESSAGE(AI_TRAINER_NAME " rappelle Okéoké !");
+        MESSAGE(AI_TRAINER_NAME " envoie Girafarig !");
+        MESSAGE(AI_PARTNER_NAME " rappelle Spectrum !");
+        MESSAGE(AI_PARTNER_NAME " envoie Ectoplasma !");
     }
 }
 
@@ -246,13 +246,13 @@ ONE_VS_TWO_BATTLE_TEST("Battle Message: STRINGID_INTROMSG, STRINGID_INTROSENDOUT
             SWITCH(opponentRight, 1);
         }
     } SCENE {
-        MESSAGE("You are challenged by 2 and 4!");
-        MESSAGE("2 sent out Wobbuffet! 4 sent out Wynaut!");
-        MESSAGE("Go! Gastly and Haunter!");
-        MESSAGE("2 withdrew Wobbuffet!");
-        MESSAGE("2 sent out Farigiraf!");
-        MESSAGE("4 withdrew Wynaut!");
-        MESSAGE("4 sent out Girafarig!");
+        MESSAGE("Un combat est lancé par 2 et 4 !");
+        MESSAGE("2 envoie Qulbutoké ! 4 envoie Okéoké !");
+        MESSAGE("En avant, Fantominus et Spectrum !");
+        MESSAGE("2 rappelle Qulbutoké !");
+        MESSAGE("2 envoie Farigiraf !");
+        MESSAGE("4 rappelle Okéoké !");
+        MESSAGE("4 envoie Girafarig !");
     }
 }
 
@@ -272,13 +272,13 @@ AI_ONE_VS_TWO_BATTLE_TEST("Battle Message: STRINGID_INTROMSG, STRINGID_INTROSEND
             EXPECT_SWITCH(opponentRight, 1);
         }
     } SCENE {
-        MESSAGE("You are challenged by " AI_TRAINER_NAME " and " AI_TRAINER_2_NAME "!");
-        MESSAGE(AI_TRAINER_NAME " sent out Wobbuffet! " AI_TRAINER_2_NAME " sent out Wynaut!");
-        MESSAGE("Go! Gastly and Haunter!");
-        MESSAGE(AI_TRAINER_NAME " withdrew Wobbuffet!");
-        MESSAGE(AI_TRAINER_NAME " sent out Farigiraf!");
-        MESSAGE(AI_TRAINER_2_NAME " withdrew Wynaut!");
-        MESSAGE(AI_TRAINER_2_NAME " sent out Girafarig!");
+        MESSAGE("Un combat est lancé par " AI_TRAINER_NAME " et " AI_TRAINER_2_NAME " !");
+        MESSAGE(AI_TRAINER_NAME " envoie Qulbutoké ! " AI_TRAINER_2_NAME " envoie Okéoké !");
+        MESSAGE("En avant, Fantominus et Spectrum !");
+        MESSAGE(AI_TRAINER_NAME " rappelle Qulbutoké !");
+        MESSAGE(AI_TRAINER_NAME " envoie Farigiraf !");
+        MESSAGE(AI_TRAINER_2_NAME " rappelle Okéoké !");
+        MESSAGE(AI_TRAINER_2_NAME " envoie Girafarig !");
     }
 }
 
@@ -292,12 +292,12 @@ TO_DO_BATTLE_TEST("Battle Message: Switch-out message changes based on condition
         TURN { SWITCH(player, 1); }
     } SCENE {
         if (???)
-            MESSAGE("Wynaut, that's enough! Come back!");
+            MESSAGE("Ça suffit, Okéoké ! Reviens !");
         else if (???)
-            MESSAGE("Wynaut, come back!");
+            MESSAGE("Okéoké, reviens !");
         else if (???)
-            MESSAGE("Wynaut, OK! Come back!");
+            MESSAGE("OK, Okéoké ! Reviens !");
         else
-            MESSAGE("Wynaut, good! Come back!");
+            MESSAGE("Bien joué, Okéoké ! Reviens !");
     }
 }*/

@@ -21,9 +21,9 @@ SINGLE_BATTLE_TEST("Berserk Gene sharply raises attack at the start of a single 
         if (item == ITEM_BERSERK_GENE)
         {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-            MESSAGE("Wobbuffet's Attack rose sharply!");
+            MESSAGE("Qulbutoké gagne beaucoup en Attaque !");
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_CONFUSION, player);
-            MESSAGE("Wobbuffet became confused!");
+            MESSAGE("Qulbutoké devient confus !");
         }
         HP_BAR(opponent, captureDamage: &results[i].damage);
     } FINALLY {
@@ -48,9 +48,9 @@ DOUBLE_BATTLE_TEST("Berserk Gene sharply raises attack at the start of a double 
         if (item == ITEM_BERSERK_GENE)
         {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerRight);
-            MESSAGE("Wobbuffet's Attack rose sharply!");
+            MESSAGE("Qulbutoké gagne beaucoup en Attaque !");
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_CONFUSION, playerRight);
-            MESSAGE("Wobbuffet became confused!");
+            MESSAGE("Qulbutoké devient confus !");
         }
         HP_BAR(opponentLeft, captureDamage: &results[i].damage);
     } FINALLY {
@@ -75,9 +75,9 @@ SINGLE_BATTLE_TEST("Berserk Gene activates on switch in", s16 damage)
         if (item == ITEM_BERSERK_GENE)
         {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-            MESSAGE("Wobbuffet's Attack rose sharply!");
+            MESSAGE("Qulbutoké gagne beaucoup en Attaque !");
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_CONFUSION, player);
-            MESSAGE("Wobbuffet became confused!");
+            MESSAGE("Qulbutoké devient confus !");
         }
         HP_BAR(opponent, captureDamage: &results[i].damage);
     } FINALLY {
@@ -102,12 +102,12 @@ SINGLE_BATTLE_TEST("Berserk Gene does not confuse a Pokemon with Own Tempo but s
         if (item == ITEM_BERSERK_GENE)
         {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-            MESSAGE("Slowbro's Attack rose sharply!");
+            MESSAGE("Flagadoss gagne beaucoup en Attaque !");
             ABILITY_POPUP(player, ABILITY_OWN_TEMPO);
-            MESSAGE("Slowbro cannot be confused!");
+            MESSAGE("Flagadoss ne peut pas être confus !");
         }
         HP_BAR(opponent, captureDamage: &results[i].damage);
-        NOT MESSAGE("Slowbro became confused!");
+        NOT MESSAGE("Flagadoss devient confus !");
     } FINALLY {
         EXPECT_MUL_EQ(results[0].damage, Q_4_12(2.0), results[1].damage);
     }
@@ -140,12 +140,12 @@ DOUBLE_BATTLE_TEST("Berserk Gene does not confuse a Pokemon with Own Tempo but s
         if (item == ITEM_BERSERK_GENE)
         {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, (positionLeft) ? playerLeft : playerRight);
-            MESSAGE("Slowbro's Attack rose sharply!");
+            MESSAGE("Flagadoss gagne beaucoup en Attaque !");
             ABILITY_POPUP(positionLeft ? playerLeft : playerRight, ABILITY_OWN_TEMPO);
-            MESSAGE("Slowbro cannot be confused!");
+            MESSAGE("Flagadoss ne peut pas être confus !");
         }
         HP_BAR(opponentLeft, captureDamage: &results[i].damage);
-        NOT MESSAGE("Slowbro became confused!");
+        NOT MESSAGE("Flagadoss devient confus !");
     } FINALLY {
         EXPECT_MUL_EQ(results[0].damage, Q_4_12(2.0), results[1].damage);
         EXPECT_MUL_EQ(results[0].damage, Q_4_12(2.0), results[2].damage);
@@ -165,8 +165,8 @@ SINGLE_BATTLE_TEST("Berserk Gene does not confuse on Misty Terrain but still rai
         }
     } SCENE {
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Tapu Fini's Attack rose sharply!");
-        NOT MESSAGE("Tapu Fini became confused!");
+        MESSAGE("Tokopisco gagne beaucoup en Attaque !");
+        NOT MESSAGE("Tokopisco devient confus !");
     }
 }
 
@@ -181,9 +181,9 @@ SINGLE_BATTLE_TEST("Berserk Gene does not confuse when Safeguard is active")
         TURN { SWITCH(player, 1); }
     } SCENE {
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Wobbuffet's Attack rose sharply!");
-        MESSAGE("Wobbuffet is protected by Safeguard!");
-        NOT MESSAGE("Wobbuffet became confused!");
+        MESSAGE("Qulbutoké gagne beaucoup en Attaque !");
+        MESSAGE("Qulbutoké est protégé par Rune Protect !");
+        NOT MESSAGE("Qulbutoké devient confus !");
     }
 }
 
@@ -200,7 +200,7 @@ SINGLE_BATTLE_TEST("Berserk Gene causes confusion for more than 5 turns") // how
         TURN {}
         TURN {}
     } SCENE {
-        NOT MESSAGE("Wobbuffet snapped out of confusion!");
+        NOT MESSAGE("Qulbutoké n'est plus confus !");
     }
 }
 
@@ -236,7 +236,7 @@ SINGLE_BATTLE_TEST("Berserk Gene does not cause an infinite loop")
         TURN { MOVE(player, MOVE_BESTOW); }
     } SCENE {
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        MESSAGE("The opposing Wobbuffet's Attack rose sharply!");
+        MESSAGE("Qulbutoké ennemi gagne beaucoup en Attaque !");
     }
 }
 
@@ -264,7 +264,7 @@ SINGLE_BATTLE_TEST("Berserk Gene confusion can be healed with bag items")
         ITEM_POPUP(player, ITEM_BERSERK_GENE);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_CONFUSION, player);
-        MESSAGE("Wobbuffet snapped out of its confusion!");
+        MESSAGE("Qulbutoké n'est plus confus !");
     } THEN {
         EXPECT(player->volatiles.confusionTimer == 0);
     }

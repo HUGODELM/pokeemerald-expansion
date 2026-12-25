@@ -16,7 +16,7 @@ SINGLE_BATTLE_TEST("Imprison fails before Gen 5 if the user shares no moves with
         TURN { MOVE(player, MOVE_IMPRISON); MOVE(opponent, MOVE_POUND); }
     } SCENE {
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_IMPRISON, player);
-        MESSAGE("But it failed!");
+        MESSAGE("Mais cela échoue !");
     } THEN {
         EXPECT(!player->volatiles.imprison);
     }
@@ -32,7 +32,7 @@ SINGLE_BATTLE_TEST("Imprison succeeds before Gen 5 if the user shares a move wit
         TURN { MOVE(player, MOVE_IMPRISON); MOVE(opponent, MOVE_POUND); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_IMPRISON, player);
-        MESSAGE("Wobbuffet sealed any moves its target shares with it!");
+        MESSAGE("Qulbutoké bloque les attaques qu'il partage avec sa cible !");
     } THEN {
         EXPECT(player->volatiles.imprison);
     }
@@ -49,9 +49,9 @@ SINGLE_BATTLE_TEST("Imprison succeeds without a shared move from Gen 5 onward an
         TURN { MOVE(player, MOVE_IMPRISON); MOVE(opponent, MOVE_POUND); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_IMPRISON, player);
-        MESSAGE("Wobbuffet sealed any moves its target shares with it!");
+        MESSAGE("Qulbutoké bloque les attaques qu'il partage avec sa cible !");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_IMPRISON, player);
-        MESSAGE("But it failed!");
+        MESSAGE("Mais cela échoue !");
     } THEN {
         EXPECT(player->volatiles.imprison);
     }
@@ -70,7 +70,7 @@ SINGLE_BATTLE_TEST("Baton Pass doesn't pass Imprison's effect")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_IMPRISON, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BATON_PASS, player);
-        SEND_IN_MESSAGE("Wynaut");
+        SEND_IN_MESSAGE("Okéoké");
     } THEN {
         EXPECT(!player->volatiles.imprison);
     }

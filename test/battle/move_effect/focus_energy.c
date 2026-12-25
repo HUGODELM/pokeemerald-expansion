@@ -36,7 +36,7 @@ SINGLE_BATTLE_TEST("Focus Energy increases the user's critical hit ratio by 1 st
         if (useFocusEnergy)
             ANIMATION(ANIM_TYPE_MOVE, MOVE_FOCUS_ENERGY, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
-        MESSAGE("A critical hit!");
+        MESSAGE("Coup critique !");
     }
 }
 
@@ -63,7 +63,7 @@ SINGLE_BATTLE_TEST("Focus Energy multiplies crit chance by 4 with gen 1 crit cha
         if (useFocusEnergy)
             ANIMATION(ANIM_TYPE_MOVE, MOVE_FOCUS_ENERGY, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
-        MESSAGE("A critical hit!");
+        MESSAGE("Coup critique !");
     }
 }
 
@@ -81,9 +81,9 @@ DOUBLE_BATTLE_TEST("Focus Energy fails if critical hit stage was already increas
         }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DRAGON_CHEER, playerLeft);
-        MESSAGE("Wobbuffet is getting pumped!");
+        MESSAGE("Qulbutoké se gonfle !");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_FOCUS_ENERGY, playerRight);
-        MESSAGE("But it failed!");
+        MESSAGE("Mais cela échoue !");
     } THEN {
         EXPECT_EQ((u32)playerRight->volatiles.criticalHitBoost, CRIT_BOOST_ONE_STAGE);
     }
@@ -102,7 +102,7 @@ SINGLE_BATTLE_TEST("Baton Pass passes Focus Energy's effect")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FOCUS_ENERGY, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BATON_PASS, player);
-        SEND_IN_MESSAGE("Wynaut");
+        SEND_IN_MESSAGE("Okéoké");
     } THEN {
         EXPECT_EQ((u32)player->volatiles.criticalHitBoost, CRIT_BOOST_TWO_STAGES);
     }

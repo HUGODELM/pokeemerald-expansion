@@ -11,8 +11,8 @@ SINGLE_BATTLE_TEST("Quick Draw has a 30% chance of going first")
         TURN { MOVE(player, MOVE_SCRATCH); }
     } SCENE {
         ABILITY_POPUP(player, ABILITY_QUICK_DRAW);
-        MESSAGE("Slowbro used Scratch!");
-        MESSAGE("The opposing Wobbuffet used Celebrate!");
+        MESSAGE("Flagadoss utilise Griffe !");
+        MESSAGE("Qulbutoké ennemi utilise Célébration !");
     }
 }
 
@@ -26,7 +26,7 @@ SINGLE_BATTLE_TEST("Quick Draw does not activate 70% of the time")
         TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_SCRATCH); }
     } SCENE {
         NOT ABILITY_POPUP(player, ABILITY_QUICK_DRAW);
-        MESSAGE("The opposing Wobbuffet used Celebrate!");
-        MESSAGE("Slowbro used Scratch!");
+        MESSAGE("Qulbutoké ennemi utilise Célébration !");
+        MESSAGE("Flagadoss utilise Griffe !");
     }
 }

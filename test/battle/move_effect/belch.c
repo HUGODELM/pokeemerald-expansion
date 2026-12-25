@@ -68,8 +68,8 @@ SINGLE_BATTLE_TEST("Belch can still be used after switching out")
         TURN { MOVE(player, MOVE_BELCH); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STUFF_CHEEKS, player);
-        SWITCH_OUT_MESSAGE("Greedent");
-        SWITCH_OUT_MESSAGE("Skwovet");
+        SWITCH_OUT_MESSAGE("Rongrigou");
+        SWITCH_OUT_MESSAGE("Rongourmand");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BELCH, player);
     }
 }
@@ -92,7 +92,7 @@ SINGLE_BATTLE_TEST("Belch can still be used after fainting")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STUFF_CHEEKS, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FISSURE, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_REVIVAL_BLESSING, player);
-        SWITCH_OUT_MESSAGE("Skwovet");
+        SWITCH_OUT_MESSAGE("Rongourmand");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BELCH, player);
     }
 }
@@ -136,7 +136,7 @@ SINGLE_BATTLE_TEST("Belch fails if the user has not eaten a berry (Champions)")
         }
     } SCENE {
         if (item == ITEM_NONE) {
-            MESSAGE("Skwovet hasn't eaten any held Berries, so it can't possibly belch!");
+            MESSAGE("Rongourmand n'a pas mangé de Baie, il ne peut donc pas éructer !");
         }
         else {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_STUFF_CHEEKS, player);

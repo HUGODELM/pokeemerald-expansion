@@ -17,7 +17,7 @@ SINGLE_BATTLE_TEST("(TERA) Conversion fails if used by a Terastallized Pokemon")
     } WHEN {
         TURN { MOVE(player, MOVE_CONVERSION, gimmick: GIMMICK_TERA); }
     } SCENE {
-        MESSAGE("Wobbuffet used Conversion!");
-        MESSAGE("But it failed!");
+        MESSAGE("Qulbutoké utilise Conversion !");
+        MESSAGE("Mais cela échoue !");
     }
 }

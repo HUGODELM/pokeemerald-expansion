@@ -33,7 +33,7 @@ DOUBLE_BATTLE_TEST("Delta Stream ends before Drizzle starts rain")
             ANIMATION(ANIM_TYPE_MOVE, move, playerLeft);
         }
 
-        MESSAGE("The mysterious strong winds have dissipated!");
+        MESSAGE("Le vent mystérieux se dissipe !");
         ABILITY_POPUP(playerLeft, ABILITY_DRIZZLE);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_RAIN_CONTINUES);
         if (move == MOVE_DOODLE) {
@@ -78,16 +78,16 @@ DOUBLE_BATTLE_TEST("Delta Stream persists when another holder sustains it during
             ANIMATION(ANIM_TYPE_MOVE, move, playerLeft);
         }
 
-        NOT MESSAGE("The mysterious strong winds have dissipated!");
+        NOT MESSAGE("Le vent mystérieux se dissipe !");
         ABILITY_POPUP(playerLeft, ABILITY_DRIZZLE);
         if (move == MOVE_DOODLE) {
-            NOT MESSAGE("The mysterious strong winds have dissipated!");
+            NOT MESSAGE("Le vent mystérieux se dissipe !");
             ABILITY_POPUP(playerRight, ABILITY_DRIZZLE);
         }
 
-        NOT MESSAGE("The mysterious strong winds have dissipated!");
+        NOT MESSAGE("Le vent mystérieux se dissipe !");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STRONG_WINDS);
-        NOT MESSAGE("The mysterious strong winds have dissipated!");
+        NOT MESSAGE("Le vent mystérieux se dissipe !");
     }
 }
 
@@ -109,10 +109,10 @@ DOUBLE_BATTLE_TEST("Delta Stream doesn't activate if there's already strong wind
         }
     } SCENE {
         ABILITY_POPUP(opponentLeft, ABILITY_DELTA_STREAM);
-        MESSAGE("Mysterious strong winds are protecting Flying-type Pokémon!");
+        MESSAGE("Un vent mystérieux protège les Pokémon de type Vol !");
         NONE_OF {
             ABILITY_POPUP(playerLeft, ABILITY_DELTA_STREAM);
-            MESSAGE("Mysterious strong winds are protecting Flying-type Pokémon!");
+            MESSAGE("Un vent mystérieux protège les Pokémon de type Vol !");
         }
     }
 }
@@ -135,7 +135,7 @@ DOUBLE_BATTLE_TEST("Strong winds continue as long as there's a Pokémon with Del
         ABILITY_POPUP(playerLeft, ABILITY_DELTA_STREAM);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponentLeft);
         HP_BAR(playerLeft);
-        NOT MESSAGE("The mysterious strong winds have dissipated!");
+        NOT MESSAGE("Le vent mystérieux se dissipe !");
     } THEN {
         EXPECT(gBattleWeather & B_WEATHER_STRONG_WINDS);
     }
@@ -152,7 +152,7 @@ SINGLE_BATTLE_TEST("Delta Stream fails if overworld weather is present (Gen9)")
         TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); }
     } SCENE {
         ABILITY_POPUP(player, ABILITY_DELTA_STREAM);
-        MESSAGE("But it failed!");
+        MESSAGE("Mais cela échoue !");
     } THEN {
         EXPECT(gBattleWeather & B_WEATHER_SUN);
         ResetStartingStatuses();

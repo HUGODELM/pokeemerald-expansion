@@ -33,17 +33,17 @@ SINGLE_BATTLE_TEST("Electric Seed raises the holder's Defense on Electric Terrai
     } SCENE {
         ITEM_POPUP(player, ITEM_ELECTRIC_SEED);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Wobbuffet's Defense rose!");
+        MESSAGE("Qulbutoké gagne en Défense !");
         if (item == ITEM_ELECTRIC_SEED) {
             ITEM_POPUP(opponent, ITEM_ELECTRIC_SEED);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-            MESSAGE("The opposing Tapu Koko's Defense rose!");
+            MESSAGE("Tokorico ennemi gagne en Défense !");
         }
-        SWITCH_OUT_MESSAGE("Wobbuffet");
-        SEND_IN_MESSAGE("Wobbuffet");
+        SWITCH_OUT_MESSAGE("Qulbutoké");
+        SEND_IN_MESSAGE("Qulbutoké");
         ITEM_POPUP(player, ITEM_ELECTRIC_SEED);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Wobbuffet's Defense rose!");
+        MESSAGE("Qulbutoké gagne en Défense !");
     } THEN {
         EXPECT_EQ(player->statStages[STAT_DEF], DEFAULT_STAT_STAGE + 1);
     }
@@ -68,17 +68,17 @@ SINGLE_BATTLE_TEST("Grassy Seed raises the holder's Defense on Grassy Terrain")
     } SCENE {
         ITEM_POPUP(player, ITEM_GRASSY_SEED);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Wobbuffet's Defense rose!");
+        MESSAGE("Qulbutoké gagne en Défense !");
         if (item == ITEM_GRASSY_SEED) {
             ITEM_POPUP(opponent, ITEM_GRASSY_SEED);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-            MESSAGE("The opposing Tapu Bulu's Defense rose!");
+            MESSAGE("Tokotoro ennemi gagne en Défense !");
         }
-        SWITCH_OUT_MESSAGE("Wobbuffet");
-        SEND_IN_MESSAGE("Wobbuffet");
+        SWITCH_OUT_MESSAGE("Qulbutoké");
+        SEND_IN_MESSAGE("Qulbutoké");
         ITEM_POPUP(player, ITEM_GRASSY_SEED);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Wobbuffet's Defense rose!");
+        MESSAGE("Qulbutoké gagne en Défense !");
     } THEN {
         EXPECT_EQ(player->statStages[STAT_DEF], DEFAULT_STAT_STAGE + 1);
     }
@@ -103,17 +103,17 @@ SINGLE_BATTLE_TEST("Misty Seed raises the holder's Sp. Defense on Misty Terrain"
     } SCENE {
         ITEM_POPUP(player, ITEM_MISTY_SEED);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Wobbuffet's Sp. Def rose!");
+        MESSAGE("Qulbutoké gagne en Déf. Spé. !");
         if (item == ITEM_MISTY_SEED) {
             ITEM_POPUP(opponent, ITEM_MISTY_SEED);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-            MESSAGE("The opposing Tapu Fini's Sp. Def rose!");
+            MESSAGE("Tokopisco ennemi gagne en Déf. Spé. !");
         }
-        SWITCH_OUT_MESSAGE("Wobbuffet");
-        SEND_IN_MESSAGE("Wobbuffet");
+        SWITCH_OUT_MESSAGE("Qulbutoké");
+        SEND_IN_MESSAGE("Qulbutoké");
         ITEM_POPUP(player, ITEM_MISTY_SEED);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Wobbuffet's Sp. Def rose!");
+        MESSAGE("Qulbutoké gagne en Déf. Spé. !");
     } THEN {
         EXPECT_EQ(player->statStages[STAT_SPDEF], DEFAULT_STAT_STAGE + 1);
     }
@@ -138,17 +138,17 @@ SINGLE_BATTLE_TEST("Psychic Seed raises the holder's Sp. Defense on Psychic Terr
     } SCENE {
         ITEM_POPUP(player, ITEM_PSYCHIC_SEED);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Wobbuffet's Sp. Def rose!");
+        MESSAGE("Qulbutoké gagne en Déf. Spé. !");
         if (item == ITEM_PSYCHIC_SEED) {
             ITEM_POPUP(opponent, ITEM_PSYCHIC_SEED);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-            MESSAGE("The opposing Tapu Lele's Sp. Def rose!");
+            MESSAGE("Tokopiyon ennemi gagne en Déf. Spé. !");
         }
-        SWITCH_OUT_MESSAGE("Wobbuffet");
-        SEND_IN_MESSAGE("Wobbuffet");
+        SWITCH_OUT_MESSAGE("Qulbutoké");
+        SEND_IN_MESSAGE("Qulbutoké");
         ITEM_POPUP(player, ITEM_PSYCHIC_SEED);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Wobbuffet's Sp. Def rose!");
+        MESSAGE("Qulbutoké gagne en Déf. Spé. !");
     } THEN {
         EXPECT_EQ(player->statStages[STAT_SPDEF], DEFAULT_STAT_STAGE + 1);
     }
@@ -189,10 +189,10 @@ SINGLE_BATTLE_TEST("Electric Seed is consumed on Electric Terrain before other a
         ABILITY_POPUP(opponent, ABILITY_ELECTRIC_SURGE);
         ITEM_POPUP(opponent, ITEM_ELECTRIC_SEED);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        MESSAGE("The opposing Tapu Koko's Defense rose!");
+        MESSAGE("Tokorico ennemi gagne en Défense !");
         ITEM_POPUP(player, ITEM_ELECTRIC_SEED);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Tapu Bulu's Defense rose!");
+        MESSAGE("Tokotoro gagne en Défense !");
         ABILITY_POPUP(player, ABILITY_GRASSY_SURGE);
     }
 }
@@ -207,12 +207,12 @@ SINGLE_BATTLE_TEST("Electric Seed doesn't activate on existing Electric Terrain 
         TURN { SWITCH(player, 1); }
     } SCENE {
         ABILITY_POPUP(opponent, ABILITY_ELECTRIC_SURGE);
-        SWITCH_OUT_MESSAGE("Wobbuffet");
-        SEND_IN_MESSAGE("Tapu Bulu");
+        SWITCH_OUT_MESSAGE("Qulbutoké");
+        SEND_IN_MESSAGE("Tokotoro");
         NONE_OF {
             ITEM_POPUP(player, ITEM_ELECTRIC_SEED);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-            MESSAGE("Tapu Bulu's Defense rose!");
+            MESSAGE("Tokotoro gagne en Défense !");
         }
         ABILITY_POPUP(player, ABILITY_GRASSY_SURGE);
     }

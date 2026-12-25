@@ -15,13 +15,13 @@ SINGLE_BATTLE_TEST("Magician gets self-damage recoil after stealing Life Orb")
         // 1st turn
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
         ABILITY_POPUP(player, ABILITY_MAGICIAN);
-        MESSAGE("Delphox stole the opposing Wobbuffet's Life Orb!");
+        MESSAGE("Goupelin vole l'objet Orbe Vie à Qulbutoké ennemi !");
         HP_BAR(player);
-        MESSAGE("Delphox lost some of its HP!");
+        MESSAGE("Goupelin perd des PV !");
         // 2nd turn - Life Orb recoil happens now
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
         HP_BAR(player);
-        MESSAGE("Delphox lost some of its HP!");
+        MESSAGE("Goupelin perd des PV !");
     } THEN {
         EXPECT_EQ(player->item, ITEM_LIFE_ORB);
         EXPECT_EQ(opponent->item, ITEM_NONE);
@@ -210,7 +210,7 @@ SINGLE_BATTLE_TEST("Magician steals before switching with U-turn")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_U_TURN, player);
         HP_BAR(opponent);
         ABILITY_POPUP(player, ABILITY_MAGICIAN);
-        SEND_IN_MESSAGE("Wynaut");
+        SEND_IN_MESSAGE("Okéoké");
     } THEN {
         EXPECT_EQ(opponent->item, ITEM_NONE);
     }
@@ -247,7 +247,7 @@ SINGLE_BATTLE_TEST("Magician allows activation of stolen Throat Spray")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_HYPER_VOICE, player);
         ABILITY_POPUP(player, ABILITY_MAGICIAN);
-        MESSAGE("Delphox stole the opposing Wobbuffet's Throat Spray!");
+        MESSAGE("Goupelin vole l'objet Spray Gorge à Qulbutoké ennemi !");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
     } THEN {
         EXPECT_EQ(player->item, ITEM_NONE);

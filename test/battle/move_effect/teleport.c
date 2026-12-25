@@ -15,7 +15,7 @@ SINGLE_BATTLE_TEST("Teleport fails to switch out when there is no Pokémon to sw
     } WHEN {
         TURN { MOVE(opponent, MOVE_TELEPORT); }
     } SCENE {
-        MESSAGE("But it failed!");
+        MESSAGE("Mais cela échoue !");
     }
 }
 
@@ -29,7 +29,7 @@ SINGLE_BATTLE_TEST("Teleport fails to switch out the user when there no alive Po
     } WHEN {
         TURN { MOVE(opponent, MOVE_TELEPORT); }
     } SCENE {
-        MESSAGE("But it failed!");
+        MESSAGE("Mais cela échoue !");
     }
 }
 
@@ -43,12 +43,12 @@ SINGLE_BATTLE_TEST("Teleport fails in Trainer Battles (Gen 1-7)")
     } WHEN {
         TURN { MOVE(opponent, MOVE_TELEPORT); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Teleport!");
+        MESSAGE("Qulbutoké ennemi utilise Téléport !");
         NONE_OF {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_TELEPORT, opponent);
-            MESSAGE("2 sent out Wynaut!");
+            MESSAGE("2 envoie Okéoké !");
         }
-        MESSAGE("But it failed!");
+        MESSAGE("Mais cela échoue !");
     }
 }
 
@@ -63,7 +63,7 @@ SINGLE_BATTLE_TEST("Teleport forces the Pokémon to switch out in Trainer Battle
         TURN { MOVE(opponent, MOVE_TELEPORT); SEND_OUT(opponent, 1); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TELEPORT, opponent);
-        MESSAGE("2 sent out Wynaut!");
+        MESSAGE("2 envoie Okéoké !");
     }
 }
 
@@ -79,6 +79,6 @@ SINGLE_BATTLE_TEST("Teleport does not fail if the user is trapped")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FIRE_SPIN, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TELEPORT, opponent);
-        MESSAGE("2 sent out Wynaut!");
+        MESSAGE("2 envoie Okéoké !");
     }
 }

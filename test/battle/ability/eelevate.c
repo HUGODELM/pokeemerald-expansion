@@ -11,7 +11,7 @@ SINGLE_BATTLE_TEST("Eelevate activates when targeted by ground type moves")
         TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); MOVE(opponent, MOVE_MUD_SLAP); }
     } SCENE {
         ABILITY_POPUP(player, ABILITY_EELEVATE);
-        MESSAGE("It doesn't affect Eelektross…");
+        MESSAGE("Ça n'affecte pas Ohmassacre…");
     }
 }
 
@@ -165,8 +165,8 @@ SINGLE_BATTLE_TEST("Eelevate doesn't trigger if user is fainted")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DESTINY_BOND, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         NOT ABILITY_POPUP(opponent, ABILITY_EELEVATE);
-        SEND_IN_MESSAGE("Wynaut");
-        MESSAGE("2 sent out Wobbuffet!");
+        SEND_IN_MESSAGE("Okéoké");
+        MESSAGE("2 envoie Qulbutoké !");
     }
 }
 

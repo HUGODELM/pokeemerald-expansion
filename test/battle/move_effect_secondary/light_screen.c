@@ -24,11 +24,11 @@ SINGLE_BATTLE_TEST("Glitzy Glow sets up Light Screen if it was successful")
         if (moveSuccess == TRUE)
         {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_GLITZY_GLOW, player);
-            MESSAGE("Light Screen made your side stronger against special moves!");
+            MESSAGE("Mur Lumière protège votre équipe contre les attaques spéciales !");
         } else {
             NONE_OF {
                 ANIMATION(ANIM_TYPE_MOVE, MOVE_GLITZY_GLOW, player);
-                MESSAGE("Light Screen made your side stronger against special moves!");
+                MESSAGE("Mur Lumière protège votre équipe contre les attaques spéciales !");
             }
         }
     }

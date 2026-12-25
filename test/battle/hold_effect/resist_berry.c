@@ -125,7 +125,7 @@ SINGLE_BATTLE_TEST("Weakness berries do not decrease the power of Struggle", s16
         NONE_OF {
             ITEM_POPUP(opponent, ITEM_CHILAN_BERRY);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, opponent);
-            MESSAGE("The Chilan Berry weakened the damage to the opposing Wobbuffet!");
+            MESSAGE("Qulbutoké ennemi subit moins de dégâts grâce à l'objet Baie Zalis !");
         }
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STRUGGLE, player);
         HP_BAR(opponent, captureDamage: &results[i].damage);
@@ -148,7 +148,7 @@ SINGLE_BATTLE_TEST("Weakness berries do not activate if Disguise blocks the dama
         NONE_OF {
             ITEM_POPUP(opponent, ITEM_BABIRI_BERRY);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, opponent);
-            MESSAGE("The Babiri Berry weakened the damage to the opposing Mimikyu!");
+            MESSAGE("Mimiqui ennemi subit moins de dégâts grâce à l'objet Baie Babiri !");
         }
         ANIMATION(ANIM_TYPE_MOVE, MOVE_METAL_CLAW, player);
     }

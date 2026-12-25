@@ -48,45 +48,45 @@ SINGLE_BATTLE_TEST("Bug Bite eats the target's berry and immediately gains its e
     } SCENE {
         if (item == ITEM_CHESTO_BERRY)
         {
-            MESSAGE("Wobbuffet used Sleep Talk!");
+            MESSAGE("Qulbutoké utilise Blabla Dodo !");
         }
-        MESSAGE("Wobbuffet used Bug Bite!");
+        MESSAGE("Qulbutoké utilise Piqûre !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BUG_BITE, player);
         HP_BAR(opponent);
         if (status1 != STATUS1_NONE) {
             if (status1 == STATUS1_BURN) {
-                MESSAGE("Wobbuffet's Rawst Berry cured its burn!");
+                MESSAGE("Qulbutoké n'est plus brûlé grâce à l'objet Baie Fraive !");
             } else if (status1 == STATUS1_SLEEP) {
-                MESSAGE("Wobbuffet's Chesto Berry woke it up!");
+                MESSAGE("Qulbutoké se réveille grâce à l'objet Baie Maron !");
             } else if (status1 == STATUS1_PARALYSIS) {
-                MESSAGE("Wobbuffet's Cheri Berry cured its paralysis!");
+                MESSAGE("Qulbutoké n'est plus paralysé grâce à l'objet Baie Ceriz !");
             } else if (status1 == STATUS1_TOXIC_POISON || status1 == STATUS1_POISON) {
-                MESSAGE("Wobbuffet's Pecha Berry cured its poison!");
+                MESSAGE("Qulbutoké n'est plus empoisonné grâce à l'objet Baie Pêcha !");
             } else if (status1 == STATUS1_FROSTBITE) {
-                MESSAGE("Wobbuffet's Aspear Berry cured its frostbite!");
+                MESSAGE("Qulbutoké n'a plus d'engelures grâce à l'objet Baie Willia !");
             }
             NOT STATUS_ICON(player, status1);
         }
         else if (statId != 0) {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
             if (statId == STAT_ATK) {
-                MESSAGE("Wobbuffet's Attack rose!");
+                MESSAGE("Qulbutoké gagne en Attaque !");
             } else if (statId == STAT_DEF) {
                 if (item == ITEM_GANLON_BERRY) {
-                    MESSAGE("Wobbuffet's Defense rose!");
+                    MESSAGE("Qulbutoké gagne en Défense !");
                 } else {
-                    MESSAGE("Wobbuffet's Defense rose!");
+                    MESSAGE("Qulbutoké gagne en Défense !");
                 }
             } else if (statId == STAT_SPDEF) {
                 if (item == ITEM_APICOT_BERRY) {
-                    MESSAGE("Wobbuffet's Sp. Def rose!");
+                    MESSAGE("Qulbutoké gagne en Déf. Spé. !");
                 } else {
-                    MESSAGE("Wobbuffet's Sp. Def rose!");
+                    MESSAGE("Qulbutoké gagne en Déf. Spé. !");
                 }
             } else if (statId == STAT_SPEED) {
-                MESSAGE("Wobbuffet's Speed rose!");
+                MESSAGE("Qulbutoké gagne en Vitesse !");
             } else if (statId == STAT_SPATK) {
-                MESSAGE("Wobbuffet's Sp. Atk rose!");
+                MESSAGE("Qulbutoké gagne en Atq. Spé. !");
             }
         }
     } THEN {
@@ -114,11 +114,11 @@ SINGLE_BATTLE_TEST("Tanga Berry activates before Bug Bite")
     } WHEN {
         TURN { MOVE(player, MOVE_BUG_BITE); }
     } SCENE {
-        MESSAGE("Wobbuffet used Bug Bite!");
+        MESSAGE("Qulbutoké utilise Piqûre !");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BUG_BITE, player);
         HP_BAR(opponent);
-        MESSAGE("The opposing Wobbuffet's Tanga Berry lessened the damage it took!");
+        MESSAGE("Qulbutoké ennemi subit moins de dégâts grâce à l'objet Baie Panga !");
     } THEN {
         EXPECT_EQ(player->item, ITEM_NONE);
     }

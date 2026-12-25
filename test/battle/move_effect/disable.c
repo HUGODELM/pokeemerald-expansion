@@ -18,11 +18,11 @@ DOUBLE_BATTLE_TEST("Disable works even if the target's last move failed")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FOLLOW_ME, playerRight);
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_SUCKER_PUNCH, opponentLeft);
-        MESSAGE("But it failed!");
+        MESSAGE("Mais cela échoue !");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_SUCKER_PUNCH, opponentRight);
-        MESSAGE("But it failed!");
+        MESSAGE("Mais cela échoue !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, playerLeft);
-        MESSAGE("The opposing Wobbuffet's Sucker Punch was disabled!");
+        MESSAGE("L'attaque Coup Bas est mise sous entrave pour Qulbutoké ennemi !");
     }
 }
 
@@ -54,8 +54,8 @@ SINGLE_BATTLE_TEST("Disable prevents the target from using the last move used (G
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, player);
-        MESSAGE("The opposing Wynaut's Scratch was disabled!");
-        MESSAGE("The opposing Wynaut's Scratch is disabled!");
+        MESSAGE("L'attaque Griffe est mise sous entrave pour Okéoké ennemi !");
+        MESSAGE("Griffe est sous entrave ! Okéoké ennemi ne peut pas l'utiliser !");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
     }
 }
@@ -77,10 +77,10 @@ SINGLE_BATTLE_TEST("Disable fails if one of the target's moves is already disabl
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, player);
-        MESSAGE("The opposing Wynaut's Scratch was disabled!");
+        MESSAGE("L'attaque Griffe est mise sous entrave pour Okéoké ennemi !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, player);
-        MESSAGE("But it failed!");
+        MESSAGE("Mais cela échoue !");
     }
 }
 
@@ -95,11 +95,11 @@ SINGLE_BATTLE_TEST("Disable fails if the target haven't used a move yet (Gen 2+)
         TURN { MOVE(player, MOVE_DISABLE); MOVE(opponent, MOVE_SCRATCH); }
     } SCENE {
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, player);
-        MESSAGE("But it failed!");
+        MESSAGE("Mais cela échoue !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, player);
-        MESSAGE("The opposing Wynaut's Scratch was disabled!");
-        MESSAGE("The opposing Wynaut's Scratch is disabled!");
+        MESSAGE("L'attaque Griffe est mise sous entrave pour Okéoké ennemi !");
+        MESSAGE("Griffe est sous entrave ! Okéoké ennemi ne peut pas l'utiliser !");
     }
 }
 
@@ -118,9 +118,9 @@ SINGLE_BATTLE_TEST("Disable fails if the last move used was Struggle (Gen 2+)")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STRUGGLE, opponent);
         NONE_OF {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, player);
-            MESSAGE("The opposing Wynaut's Scratch was disabled!");
+            MESSAGE("L'attaque Griffe est mise sous entrave pour Okéoké ennemi !");
         }
-        MESSAGE("But it failed!");
+        MESSAGE("Mais cela échoue !");
     }
 }
 
@@ -136,9 +136,9 @@ SINGLE_BATTLE_TEST("Disable fails if the last move used was a Max Move")
     } SCENE {
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_DYNAMAX_GROWTH, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_MAX_GUARD, opponent);
-        MESSAGE("Wobbuffet used Disable!");
+        MESSAGE("Qulbutoké utilise Entrave !");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, player);
-        MESSAGE("But it failed!");
+        MESSAGE("Mais cela échoue !");
     }
 }
 
@@ -154,12 +154,12 @@ SINGLE_BATTLE_TEST("Disabled moves can still be used via Sleep Talk")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, player);
-        MESSAGE("The opposing Wynaut's Scratch was disabled!");
+        MESSAGE("L'attaque Griffe est mise sous entrave pour Okéoké ennemi !");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_SLEEP_TALK, opponent);
-        MESSAGE("But it failed!");
+        MESSAGE("Mais cela échoue !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SLEEP_TALK, opponent);
-        NOT MESSAGE("The opposing Wynaut's Scratch is disabled!");
+        NOT MESSAGE("Griffe est sous entrave ! Okéoké ennemi ne peut pas l'utiliser !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
     }
 }
@@ -175,10 +175,10 @@ SINGLE_BATTLE_TEST("Disabled moves can still be used via Metronome")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, player);
-        MESSAGE("The opposing Wynaut used Metronome!");
-        NOT MESSAGE("But it failed!");
+        MESSAGE("Okéoké ennemi utilise Métronome !");
+        NOT MESSAGE("Mais cela échoue !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_METRONOME, opponent);
-        MESSAGE("Waggling a finger let it use Scratch!");
+        MESSAGE("Métronome lance Griffe !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
     }
 }
@@ -192,18 +192,18 @@ SINGLE_BATTLE_TEST("Disabled moves can still be used via Mirror Move")
         TURN { MOVE(opponent, MOVE_DISABLE); MOVE(player, MOVE_DISABLE); }
         TURN { MOVE(opponent, MOVE_MIRROR_MOVE); MOVE(player, MOVE_DISABLE); }
     } SCENE {
-        MESSAGE("The opposing Wynaut used Disable!");
+        MESSAGE("Okéoké ennemi utilise Entrave !");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, opponent);
-        MESSAGE("But it failed!");
+        MESSAGE("Mais cela échoue !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, player);
-        MESSAGE("The opposing Wynaut's Disable was disabled!");
-        MESSAGE("The opposing Wynaut used Mirror Move!");
-        NOT MESSAGE("But it failed!");
+        MESSAGE("L'attaque Entrave est mise sous entrave pour Okéoké ennemi !");
+        MESSAGE("Okéoké ennemi utilise Mimique !");
+        NOT MESSAGE("Mais cela échoue !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_MIRROR_MOVE, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, opponent);
-        MESSAGE("Wobbuffet's Disable was disabled!");
+        MESSAGE("L'attaque Entrave est mise sous entrave pour Qulbutoké !");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, player);
-        MESSAGE("Wobbuffet's Disable is disabled!");
+        MESSAGE("Entrave est sous entrave ! Qulbutoké ne peut pas l'utiliser !");
     }
 }
 
@@ -224,15 +224,15 @@ SINGLE_BATTLE_TEST("Disable lasts 0-7 turns (Gen 1)")
         TURN {}
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, player);
-        MESSAGE("The opposing Wynaut's Scratch was disabled!");
-        MESSAGE("The opposing Wynaut's Scratch is disabled!");
+        MESSAGE("L'attaque Griffe est mise sous entrave pour Okéoké ennemi !");
+        MESSAGE("Griffe est sous entrave ! Okéoké ennemi ne peut pas l'utiliser !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
-        MESSAGE("The opposing Wynaut's move is no longer disabled!");
+        MESSAGE("L'attaque de Okéoké ennemi n'est plus sous entrave !");
     }
 }
 
@@ -247,8 +247,8 @@ SINGLE_BATTLE_TEST("Disable has a 1 in 8 chance for the target to still use its 
         TURN { MOVE(player, MOVE_DISABLE, WITH_RNG(RNG_DISABLE_MOVE, 0)); MOVE(opponent, MOVE_SCRATCH); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, player);
-        MESSAGE("The opposing Wynaut's Scratch was disabled!");
-        NOT MESSAGE("The opposing Wynaut's Scratch is disabled!");
+        MESSAGE("L'attaque Griffe est mise sous entrave pour Okéoké ennemi !");
+        NOT MESSAGE("Griffe est sous entrave ! Okéoké ennemi ne peut pas l'utiliser !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
     }
 }
@@ -273,16 +273,16 @@ SINGLE_BATTLE_TEST("Disable lasts 1-7 turns (Gen 2)")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, player);
-        MESSAGE("The opposing Wynaut's Scratch was disabled!");
+        MESSAGE("L'attaque Griffe est mise sous entrave pour Okéoké ennemi !");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent); // 0 turns
-        MESSAGE("The opposing Wynaut's Scratch is disabled!");
+        MESSAGE("Griffe est sous entrave ! Okéoké ennemi ne peut pas l'utiliser !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
-        MESSAGE("The opposing Wynaut's move is no longer disabled!"); // 7 turns
+        MESSAGE("L'attaque de Okéoké ennemi n'est plus sous entrave !"); // 7 turns
     }
 }
 
@@ -304,15 +304,15 @@ SINGLE_BATTLE_TEST("Disable lasts 2-5 turns (Gen 3)")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, player);
-        MESSAGE("The opposing Wynaut's Scratch was disabled!");
+        MESSAGE("L'attaque Griffe est mise sous entrave pour Okéoké ennemi !");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent); // 0 turns
-        MESSAGE("The opposing Wynaut's Scratch is disabled!");
-        NOT MESSAGE("The opposing Wynaut's move is no longer disabled!"); // 1 turn
+        MESSAGE("Griffe est sous entrave ! Okéoké ennemi ne peut pas l'utiliser !");
+        NOT MESSAGE("L'attaque de Okéoké ennemi n'est plus sous entrave !"); // 1 turn
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
-        MESSAGE("The opposing Wynaut's move is no longer disabled!"); // 5 turns
+        MESSAGE("L'attaque de Okéoké ennemi n'est plus sous entrave !"); // 5 turns
     }
 }
 
@@ -336,19 +336,19 @@ SINGLE_BATTLE_TEST("Disable lasts 4-7 turns (Gen 4)")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, player);
-        MESSAGE("The opposing Wynaut's Scratch was disabled!");
+        MESSAGE("L'attaque Griffe est mise sous entrave pour Okéoké ennemi !");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent); // 0 turns
-        MESSAGE("The opposing Wynaut's Scratch is disabled!");
-        NOT MESSAGE("The opposing Wynaut's move is no longer disabled!"); // 1 turn
+        MESSAGE("Griffe est sous entrave ! Okéoké ennemi ne peut pas l'utiliser !");
+        NOT MESSAGE("L'attaque de Okéoké ennemi n'est plus sous entrave !"); // 1 turn
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
-        NOT MESSAGE("The opposing Wynaut's move is no longer disabled!"); // 2 turns
+        NOT MESSAGE("L'attaque de Okéoké ennemi n'est plus sous entrave !"); // 2 turns
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
-        NOT MESSAGE("The opposing Wynaut's move is no longer disabled!"); // 3 turns
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
+        NOT MESSAGE("L'attaque de Okéoké ennemi n'est plus sous entrave !"); // 3 turns
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
-        MESSAGE("The opposing Wynaut's move is no longer disabled!");
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
+        MESSAGE("L'attaque de Okéoké ennemi n'est plus sous entrave !");
     }
 }
 
@@ -369,16 +369,16 @@ SINGLE_BATTLE_TEST("Disable lasts 4 turns (Gen 5+)")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, player);
-        MESSAGE("The opposing Wynaut's Scratch was disabled!");
+        MESSAGE("L'attaque Griffe est mise sous entrave pour Okéoké ennemi !");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent); // 0 turns
-        MESSAGE("The opposing Wynaut's Scratch is disabled!");
-        NOT MESSAGE("The opposing Wynaut's move is no longer disabled!"); // 1 turn
+        MESSAGE("Griffe est sous entrave ! Okéoké ennemi ne peut pas l'utiliser !");
+        NOT MESSAGE("L'attaque de Okéoké ennemi n'est plus sous entrave !"); // 1 turn
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
-        NOT MESSAGE("The opposing Wynaut's move is no longer disabled!"); // 2 turns
+        NOT MESSAGE("L'attaque de Okéoké ennemi n'est plus sous entrave !"); // 2 turns
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
-        NOT MESSAGE("The opposing Wynaut's move is no longer disabled!"); // 3 turns
+        NOT MESSAGE("L'attaque de Okéoké ennemi n'est plus sous entrave !"); // 3 turns
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
-        MESSAGE("The opposing Wynaut's move is no longer disabled!");
+        MESSAGE("L'attaque de Okéoké ennemi n'est plus sous entrave !");
     }
 }
 
@@ -410,15 +410,15 @@ SINGLE_BATTLE_TEST("Disable's timer only counts down when trying to use a move (
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, player);
-        MESSAGE("The opposing Wynaut's Scratch was disabled!");
+        MESSAGE("L'attaque Griffe est mise sous entrave pour Okéoké ennemi !");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent); // 0 turns
-        MESSAGE("The opposing Wynaut's Scratch is disabled!");
-        NOT MESSAGE("The opposing Wynaut's move is no longer disabled!"); // 1 turn
+        MESSAGE("Griffe est sous entrave ! Okéoké ennemi ne peut pas l'utiliser !");
+        NOT MESSAGE("L'attaque de Okéoké ennemi n'est plus sous entrave !"); // 1 turn
         ANIMATION(ANIM_TYPE_MOVE, move, player);
         if (move == MOVE_SCRATCH)
-            MESSAGE("The opposing Wynaut's move is no longer disabled!"); // 2 turns
+            MESSAGE("L'attaque de Okéoké ennemi n'est plus sous entrave !"); // 2 turns
         else
-            NOT MESSAGE("The opposing Wynaut's move is no longer disabled!"); // 2 turns
+            NOT MESSAGE("L'attaque de Okéoké ennemi n'est plus sous entrave !"); // 2 turns
     }
 }
 
@@ -440,10 +440,10 @@ DOUBLE_BATTLE_TEST("Disable's timer does not count down if a faster battler make
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FAKE_OUT, playerLeft);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, playerRight);
-        MESSAGE("The opposing Wobbuffet's Scratch was disabled!");
-        NOT MESSAGE("The opposing Wobbuffet's move is no longer disabled!");
+        MESSAGE("L'attaque Griffe est mise sous entrave pour Qulbutoké ennemi !");
+        NOT MESSAGE("L'attaque de Qulbutoké ennemi n'est plus sous entrave !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STRUGGLE, opponentLeft);
-        MESSAGE("The opposing Wobbuffet's move is no longer disabled!");
+        MESSAGE("L'attaque de Qulbutoké ennemi n'est plus sous entrave !");
     }
 }
 
@@ -461,10 +461,10 @@ SINGLE_BATTLE_TEST("Disable's timer counts a turn spent fully paralyzed (Gen 2)"
         ANIMATION(ANIM_TYPE_MOVE, MOVE_THUNDER_WAVE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, player);
-        MESSAGE("The opposing Wynaut's Scratch was disabled!");
-        MESSAGE("The opposing Wynaut's Scratch is disabled!");
-        MESSAGE("The opposing Wynaut couldn't move because it's paralyzed!");
-        MESSAGE("The opposing Wynaut's move is no longer disabled!");
+        MESSAGE("L'attaque Griffe est mise sous entrave pour Okéoké ennemi !");
+        MESSAGE("Griffe est sous entrave ! Okéoké ennemi ne peut pas l'utiliser !");
+        MESSAGE("Okéoké ennemi est paralysé ! Il ne peut pas attaquer !");
+        MESSAGE("L'attaque de Okéoké ennemi n'est plus sous entrave !");
     }
 }
 
@@ -480,10 +480,10 @@ SINGLE_BATTLE_TEST("Disable's timer counts a forced move attempt after a slower 
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ROLLOUT, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, player);
-        MESSAGE("The opposing Wynaut's Rollout was disabled!");
-        NOT MESSAGE("The opposing Wynaut's move is no longer disabled!");
-        MESSAGE("The opposing Wynaut's Rollout is disabled!");
-        MESSAGE("The opposing Wynaut's move is no longer disabled!");
+        MESSAGE("L'attaque Roulade est mise sous entrave pour Okéoké ennemi !");
+        NOT MESSAGE("L'attaque de Okéoké ennemi n'est plus sous entrave !");
+        MESSAGE("Roulade est sous entrave ! Okéoké ennemi ne peut pas l'utiliser !");
+        MESSAGE("L'attaque de Okéoké ennemi n'est plus sous entrave !");
     }
 }
 
@@ -520,12 +520,12 @@ SINGLE_BATTLE_TEST("Disable's timer counts down regardless of the action (Gen 3+
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, player);
-        MESSAGE("The opposing Wynaut's Scratch was disabled!");
+        MESSAGE("L'attaque Griffe est mise sous entrave pour Okéoké ennemi !");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent); // 0 turns
-        MESSAGE("The opposing Wynaut's Scratch is disabled!");
-        NOT MESSAGE("The opposing Wynaut's move is no longer disabled!"); // 1 turn
+        MESSAGE("Griffe est sous entrave ! Okéoké ennemi ne peut pas l'utiliser !");
+        NOT MESSAGE("L'attaque de Okéoké ennemi n'est plus sous entrave !"); // 1 turn
         ANIMATION(ANIM_TYPE_MOVE, move, player);
-        MESSAGE("The opposing Wynaut's move is no longer disabled!"); // 2 turns
+        MESSAGE("L'attaque de Okéoké ennemi n'est plus sous entrave !"); // 2 turns
     }
 }
 
@@ -543,17 +543,17 @@ SINGLE_BATTLE_TEST("Baton Pass doesn't pass Disable's effect")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, player);
-        MESSAGE("The opposing Wynaut's Scratch was disabled!");
-        MESSAGE("The opposing Wynaut used Baton Pass!");
+        MESSAGE("L'attaque Griffe est mise sous entrave pour Okéoké ennemi !");
+        MESSAGE("Okéoké ennemi utilise Relais !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BATON_PASS, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
-        MESSAGE("The opposing Wynaut used Scratch!");
+        MESSAGE("Okéoké ennemi utilise Griffe !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
-        MESSAGE("The opposing Wynaut used Scratch!");
+        MESSAGE("Okéoké ennemi utilise Griffe !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
-        NOT MESSAGE("The opposing Wynaut's move is no longer disabled!"); // 4 turns
+        NOT MESSAGE("L'attaque de Okéoké ennemi n'est plus sous entrave !"); // 4 turns
     }
 }
 

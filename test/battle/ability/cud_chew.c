@@ -159,7 +159,7 @@ SINGLE_BATTLE_TEST("Cud Chew does not activate after consuming a non-Berry item"
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
         NOT ABILITY_POPUP(player, ABILITY_CUD_CHEW);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_RECYCLE, player);
-        MESSAGE("Tauros found one White Herb!");
+        MESSAGE("Tauros trouve l'objet Herbe Blanche !");
     } THEN {
         EXPECT_EQ(player->item, ITEM_WHITE_HERB);
     }

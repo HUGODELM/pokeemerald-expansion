@@ -21,8 +21,8 @@ SINGLE_BATTLE_TEST("Forced abilities activate on switch-in")
     } SCENE {
         ABILITY_POPUP(opponent, ABILITY_ELECTRIC_SURGE);
         ABILITY_POPUP(player, ABILITY_QUARK_DRIVE);
-        MESSAGE("The Electric Terrain activated Kadabra's Quark Drive!");
-        MESSAGE("Kadabra's Sp. Atk was heightened!");
+        MESSAGE("Le champ électrifié active le talent Charge Quantique de Kadabra !");
+        MESSAGE("Kadabra est renforcé en Atq. Spé. !");
     }
 }
 

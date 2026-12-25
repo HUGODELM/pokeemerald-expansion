@@ -18,7 +18,7 @@ SINGLE_BATTLE_TEST("Pixilate turns a Normal-type move into a Fairy-type move")
     } SCENE {
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_MEGA_EVOLUTION, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
-        MESSAGE("It's super effective!");
+        MESSAGE("C'est super efficace !");
     }
 }
 
@@ -67,7 +67,7 @@ SINGLE_BATTLE_TEST("Pixilate doesn't affect Weather Ball's type", s16 damage)
     } SCENE {
         HP_BAR(opponent, captureDamage: &results[i].damage);
         if (move == MOVE_SUNNY_DAY)
-            MESSAGE("It's super effective!");
+            MESSAGE("C'est super efficace !");
     } FINALLY {
         EXPECT_MUL_EQ(results[0].damage, Q_4_12(6.0), results[1].damage); // double base power + type effectiveness + sun 50% boost
         EXPECT_MUL_EQ(results[2].damage, Q_4_12(6.0), results[3].damage);
@@ -91,7 +91,7 @@ SINGLE_BATTLE_TEST("Pixilate doesn't affect Natural Gift's type")
         TURN { MOVE(player, MOVE_NATURAL_GIFT); }
     } SCENE {
         NOT { ANIMATION(ANIM_TYPE_MOVE, MOVE_NATURAL_GIFT, player); }
-        MESSAGE("It doesn't affect the opposing Beldum…");
+        MESSAGE("Ça n'affecte pas Terhal ennemi…");
     }
 }
 
@@ -119,7 +119,7 @@ SINGLE_BATTLE_TEST("Pixilate doesn't affect Judgment / Techno Blast / Multi-Atta
         TURN { MOVE(player, move); }
     } SCENE {
         NOT { ANIMATION(ANIM_TYPE_MOVE, move, player); }
-        MESSAGE("It doesn't affect the opposing Diglett…");
+        MESSAGE("Ça n'affecte pas Taupiqueur ennemi…");
     }
 }
 
@@ -135,7 +135,7 @@ SINGLE_BATTLE_TEST("Pixilate doesn't affect Hidden Power's type")
         TURN { MOVE(player, MOVE_HIDDEN_POWER); }
     } SCENE {
         NOT { ANIMATION(ANIM_TYPE_MOVE, MOVE_HIDDEN_POWER, player); }
-        MESSAGE("It doesn't affect the opposing Diglett…");
+        MESSAGE("Ça n'affecte pas Taupiqueur ennemi…");
     }
 }
 
@@ -151,7 +151,7 @@ SINGLE_BATTLE_TEST("Pixilate doesn't override Electrify")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ELECTRIFY, opponent);
         NOT { ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player); }
-        MESSAGE("It doesn't affect the opposing Sandshrew…");
+        MESSAGE("Ça n'affecte pas Sabelette ennemi…");
     }
 }
 
@@ -167,7 +167,7 @@ SINGLE_BATTLE_TEST("Pixilate overrides Ion Deluge")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ION_DELUGE, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
-        MESSAGE("It's super effective!");
+        MESSAGE("C'est super efficace !");
     }
 }
 
@@ -183,7 +183,7 @@ SINGLE_BATTLE_TEST("Pixilate changes Tera Blast's type when not Terastallized")
         TURN { MOVE(player, MOVE_TERA_BLAST); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TERA_BLAST, player);
-        MESSAGE("It's super effective!");
+        MESSAGE("C'est super efficace !");
     }
 }
 
@@ -199,7 +199,7 @@ SINGLE_BATTLE_TEST("Pixilate doesn't change Tera Blast's type when Terastallized
         TURN { MOVE(player, MOVE_TERA_BLAST, gimmick: GIMMICK_TERA); }
     } SCENE {
         NOT { ANIMATION(ANIM_TYPE_MOVE, MOVE_TERA_BLAST, player); }
-        MESSAGE("It doesn't affect the opposing Misdreavus…");
+        MESSAGE("Ça n'affecte pas Feuforêve ennemi…");
     }
 }
 
@@ -217,7 +217,7 @@ SINGLE_BATTLE_TEST("Pixilate doesn't affect Terrain Pulse's type")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ELECTRIC_TERRAIN, opponent);
         NOT { ANIMATION(ANIM_TYPE_MOVE, MOVE_TERRAIN_PULSE, player); }
-        MESSAGE("It doesn't affect the opposing Sandshrew…");
+        MESSAGE("Ça n'affecte pas Sabelette ennemi…");
     }
 }
 
@@ -233,7 +233,7 @@ SINGLE_BATTLE_TEST("Pixilate doesn't affect damaging Z-Move types")
     } SCENE {
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_ZMOVE_ACTIVATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BREAKNECK_BLITZ, player);
-        NOT { MESSAGE("It's super effective!"); }
+        NOT { MESSAGE("C'est super efficace !"); }
     }
 }
 

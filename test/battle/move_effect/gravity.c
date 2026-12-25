@@ -23,9 +23,9 @@ DOUBLE_BATTLE_TEST("Gravity causes all battlers to become grounded")
         TURN { MOVE(playerLeft, MOVE_EARTHQUAKE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_GRAVITY, playerLeft);
-        MESSAGE("Pidgey fell from the sky due to the gravity!");
-        MESSAGE("The opposing Pidgey fell from the sky due to the gravity!");
-        MESSAGE("The opposing Flygon fell from the sky due to the gravity!");
+        MESSAGE("La gravité fait tomber Roucool !");
+        MESSAGE("La gravité fait tomber Roucool ennemi !");
+        MESSAGE("La gravité fait tomber Libégon ennemi !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_EARTHQUAKE, playerLeft);
         HP_BAR(opponentLeft);
         HP_BAR(playerRight);
@@ -46,9 +46,9 @@ SINGLE_BATTLE_TEST("Gravity causes a Pokemon in the sky to fall down")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FLY, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_GRAVITY, player);
-        MESSAGE("Gravity intensified!");
-        MESSAGE("Wobbuffet fell from the sky due to the gravity!");
-        MESSAGE("The opposing Pidgey fell from the sky due to the gravity!");
+        MESSAGE("La gravité s'intensifie !");
+        MESSAGE("La gravité fait tomber Qulbutoké !");
+        MESSAGE("La gravité fait tomber Roucool ennemi !");
     }
 }
 
@@ -67,18 +67,18 @@ DOUBLE_BATTLE_TEST("Gravity cancels Fly and Sky Drop if they are in the air")
         TURN { MOVE(playerLeft, MOVE_GRAVITY); SKIP_TURN(opponentRight); SKIP_TURN(opponentLeft); }
     } SCENE {
         // turn 1
-        MESSAGE("The opposing Pidgey used Sky Drop!");
-        MESSAGE("The opposing Pidgey took Wynaut into the sky!");
+        MESSAGE("Roucool ennemi utilise Chute Libre !");
+        MESSAGE("Roucool ennemi emporte Okéoké dans les airs !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SKY_DROP, opponentLeft);
-        MESSAGE("The opposing Rookidee used Fly!");
-        MESSAGE("The opposing Rookidee flew up high!");
+        MESSAGE("Minisange ennemi utilise Vol !");
+        MESSAGE("Minisange ennemi s'envole !");
         // turn 2
-        MESSAGE("Wobbuffet used Gravity!");
-        MESSAGE("Gravity intensified!");
-        MESSAGE("The opposing Pidgey fell from the sky due to the gravity!");
-        MESSAGE("The opposing Rookidee fell from the sky due to the gravity!");
-        MESSAGE("The opposing Pidgey can't use Sky Drop because of gravity!");
-        MESSAGE("The opposing Rookidee can't use Fly because of gravity!");
+        MESSAGE("Qulbutoké utilise Gravité !");
+        MESSAGE("La gravité s'intensifie !");
+        MESSAGE("La gravité fait tomber Roucool ennemi !");
+        MESSAGE("La gravité fait tomber Minisange ennemi !");
+        MESSAGE("La gravité empêche Roucool ennemi d'utiliser Chute Libre !");
+        MESSAGE("La gravité empêche Minisange ennemi d'utiliser Vol !");
     } THEN {
         // all battlers should be visible. assign to var first because expect_eq not working with bitfield address
         visibility = gBattleSpritesDataPtr->battlerData[0].invisible;

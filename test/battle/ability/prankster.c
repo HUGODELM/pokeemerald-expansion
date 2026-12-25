@@ -23,7 +23,7 @@ SINGLE_BATTLE_TEST("Prankster-affected moves don't affect Dark-type Pokémon (Ge
             ANIMATION(ANIM_TYPE_MOVE, MOVE_CONFUSE_RAY, opponent);
         } else {
             NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_CONFUSE_RAY, opponent);
-            MESSAGE("It doesn't affect Umbreon…");
+            MESSAGE("Ça n'affecte pas Noctali…");
         }
     }
 }
@@ -39,7 +39,7 @@ SINGLE_BATTLE_TEST("Prankster-affected moves don't affect Dark-type Pokémon aft
         TURN { SWITCH(player, 1); MOVE(opponent, MOVE_CONFUSE_RAY); }
     } SCENE {
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_CONFUSE_RAY, opponent);
-        MESSAGE("It doesn't affect Umbreon…");
+        MESSAGE("Ça n'affecte pas Noctali…");
     }
 }
 
@@ -54,7 +54,7 @@ DOUBLE_BATTLE_TEST("Prankster-affected moves affect Ally Dark-type Pokémon")
         TURN { MOVE(playerLeft, MOVE_CONFUSE_RAY, target: playerRight); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CONFUSE_RAY, playerLeft);
-        NOT MESSAGE("It doesn't affect Umbreon…");
+        NOT MESSAGE("Ça n'affecte pas Noctali…");
     }
 }
 
@@ -75,7 +75,7 @@ SINGLE_BATTLE_TEST("Prankster-affected moves called via Assist don't affect Dark
             ANIMATION(ANIM_TYPE_MOVE, MOVE_CONFUSE_RAY, opponent);
         } else {
             NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_CONFUSE_RAY, opponent);
-            MESSAGE("It doesn't affect Umbreon…");
+            MESSAGE("Ça n'affecte pas Noctali…");
         }
     }
 }
@@ -104,15 +104,15 @@ DOUBLE_BATTLE_TEST("Prankster-affected moves called via Instruct do not affect D
             ANIMATION(ANIM_TYPE_MOVE, MOVE_CONFUSE_RAY, playerLeft);
         } else {
             NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_CONFUSE_RAY, playerLeft);
-            MESSAGE("It doesn't affect the opposing Umbreon…");
+            MESSAGE("Ça n'affecte pas Noctali ennemi…");
         }
-        MESSAGE("Wobbuffet used Instruct!");
-        MESSAGE("Volbeat used Confuse Ray!");
+        MESSAGE("Qulbutoké utilise Sommation !");
+        MESSAGE("Muciole utilise Onde Folie !");
         if (gen == GEN_6) {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_CONFUSE_RAY, playerLeft);
         } else {
             NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_CONFUSE_RAY, playerLeft);
-            MESSAGE("It doesn't affect the opposing Umbreon…");
+            MESSAGE("Ça n'affecte pas Noctali ennemi…");
         }
     }
 }
@@ -142,11 +142,11 @@ DOUBLE_BATTLE_TEST("Moves called via Prankster-affected After you affect Dark-ty
                MOVE(playerRight, MOVE_CONFUSE_RAY, target: opponentLeft);
         }
     } SCENE {
-        MESSAGE("Volbeat used After You!");
+        MESSAGE("Muciole utilise Après Vous !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_AFTER_YOU, playerLeft);
-        MESSAGE("Wobbuffet used Confuse Ray!");
+        MESSAGE("Qulbutoké utilise Onde Folie !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CONFUSE_RAY, playerRight);
-        MESSAGE("The opposing Umbreon became confused!");
+        MESSAGE("Noctali ennemi devient confus !");
     }
 }
 
@@ -160,7 +160,7 @@ SINGLE_BATTLE_TEST("Prankster is blocked by Quick Guard in Gen5+")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_QUICK_GUARD, player);
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_CONFUSE_RAY, opponent);
-        MESSAGE("Wobbuffet protected itself!");
+        MESSAGE("Qulbutoké se protège !");
     }
 }
 
@@ -188,10 +188,10 @@ SINGLE_BATTLE_TEST("Prankster-affected moves can still be bounced back by Dark-t
         TURN { MOVE(player, MOVE_MAGIC_COAT); MOVE(opponent, MOVE_CONFUSE_RAY); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_MAGIC_COAT, player);
-        MESSAGE("The opposing Volbeat used Confuse Ray!");
-        MESSAGE("Umbreon bounced the Confuse Ray back!");
+        MESSAGE("Muciole ennemi utilise Onde Folie !");
+        MESSAGE("Noctali renvoie Onde Folie !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CONFUSE_RAY, player);
-        MESSAGE("The opposing Volbeat became confused!");
+        MESSAGE("Muciole ennemi devient confus !");
     }
 }
 
@@ -209,16 +209,16 @@ SINGLE_BATTLE_TEST("Prankster-affected moves which are reflected by Magic Coat c
     } WHEN {
         TURN { MOVE(player, MOVE_MAGIC_COAT); MOVE(opponent, MOVE_CONFUSE_RAY); }
     } SCENE {
-        MESSAGE("Sableye used Magic Coat!");
+        MESSAGE("Ténéfix utilise Reflet Magik !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_MAGIC_COAT, player);
-        MESSAGE("The opposing Murkrow used Confuse Ray!");
-        MESSAGE("Sableye bounced the Confuse Ray back!");
+        MESSAGE("Cornèbre ennemi utilise Onde Folie !");
+        MESSAGE("Ténéfix renvoie Onde Folie !");
         if (sableyeAbility == ABILITY_PRANKSTER) {
             NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_CONFUSE_RAY, player);
-            MESSAGE("It doesn't affect the opposing Murkrow…");
+            MESSAGE("Ça n'affecte pas Cornèbre ennemi…");
         } else {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_CONFUSE_RAY, player);
-            MESSAGE("The opposing Murkrow became confused!");
+            MESSAGE("Cornèbre ennemi devient confus !");
         }
     }
 }
@@ -231,7 +231,7 @@ SINGLE_BATTLE_TEST("Prankster-affected moves can still be bounced back by a Dark
     } WHEN {
         TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); MOVE(opponent, MOVE_CONFUSE_RAY); }
     } SCENE {
-        MESSAGE("The opposing Volbeat's Confuse Ray was bounced back!");
+        MESSAGE("Onde Folie est renvoyée par Muciole ennemi !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CONFUSE_RAY, player);
     }
 }
@@ -244,9 +244,9 @@ SINGLE_BATTLE_TEST("Prankster-affected moves that are bounced back by Magic Boun
     } WHEN {
         TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); MOVE(opponent, MOVE_CONFUSE_RAY); }
     } SCENE {
-        MESSAGE("The opposing Murkrow's Confuse Ray was bounced back!");
+        MESSAGE("Onde Folie est renvoyée par Cornèbre ennemi !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CONFUSE_RAY, player);
-        MESSAGE("The opposing Murkrow became confused!");
+        MESSAGE("Cornèbre ennemi devient confus !");
     }
 }
 

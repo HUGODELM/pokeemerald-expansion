@@ -23,7 +23,7 @@ SINGLE_BATTLE_TEST("Clear Amulet prevents Intimidate")
         ABILITY_POPUP(player, ABILITY_INTIMIDATE);
         NOT ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
         ITEM_POPUP(opponent, ITEM_CLEAR_AMULET);
-        MESSAGE("The effects of the Clear Amulet held by the opposing Wobbuffet prevents its stats from being lowered!");
+        MESSAGE("L'objet Talisman Sain tenu par Qulbutoké ennemi empêche ses stats de baisser !");
         HP_BAR(player, captureDamage: &turnTwoHit);
     } THEN {
         EXPECT_EQ(turnOneHit, turnTwoHit);
@@ -57,7 +57,7 @@ SINGLE_BATTLE_TEST("Clear Amulet prevents stat reducing effects")
     } SCENE {
         NOT ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
         ITEM_POPUP(opponent, ITEM_CLEAR_AMULET);
-        MESSAGE("The effects of the Clear Amulet held by the opposing Wobbuffet prevents its stats from being lowered!");
+        MESSAGE("L'objet Talisman Sain tenu par Qulbutoké ennemi empêche ses stats de baisser !");
     }
 }
 
@@ -87,7 +87,7 @@ SINGLE_BATTLE_TEST("Clear Amulet prevents secondary effects that reduce stats")
         NONE_OF {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
             ITEM_POPUP(opponent, ITEM_CLEAR_AMULET);
-            MESSAGE("The effects of the Clear Amulet held by the opposing Wobbuffet prevents its stats from being lowered!");
+            MESSAGE("L'objet Talisman Sain tenu par Qulbutoké ennemi empêche ses stats de baisser !");
         }
     }
 }
@@ -113,11 +113,11 @@ SINGLE_BATTLE_TEST("Clear Amulet protects from Protect's secondary effects")
         NONE_OF {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
             if (move == MOVE_KINGS_SHIELD) {
-                MESSAGE("Wobbuffet's Attack fell!");
+                MESSAGE("Qulbutoké perd en Attaque !");
             } else if (move == MOVE_SILK_TRAP) {
-                MESSAGE("Wobbuffet's Speed fell!");
+                MESSAGE("Qulbutoké perd en Vitesse !");
             } else if (move == MOVE_OBSTRUCT) {
-                MESSAGE("Wobbuffet's Defense harshly fell!");
+                MESSAGE("Qulbutoké perd beaucoup en Défense !");
             }
         }
     }

@@ -29,9 +29,9 @@ SINGLE_BATTLE_TEST("Frisk triggers in a Single Battle")
         TURN {}
     } SCENE {
         ABILITY_POPUP(player, ABILITY_FRISK);
-        MESSAGE("The opposing Sentret was frisked, revealing its Potion!");
+        MESSAGE("Fouinette ennemi est fouillé ! Il tient l'objet Potion !");
         ABILITY_POPUP(opponent, ABILITY_FRISK);
-        MESSAGE("Furret was frisked, revealing its Potion!");
+        MESSAGE("Fouinar est fouillé ! Il tient l'objet Potion !");
     }
 }
 
@@ -51,10 +51,10 @@ DOUBLE_BATTLE_TEST("Frisk triggers for player in a Double Battle after switching
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_POUND, target: target); SEND_OUT(target, 2); }
     } SCENE {
-        MESSAGE("The opposing Wynaut used Pound!");
-        MESSAGE("Wobbuffet fainted!");
+        MESSAGE("Okéoké ennemi utilise Écras'Face !");
+        MESSAGE("Qulbutoké est K.O. !");
         ABILITY_POPUP(target, ABILITY_FRISK);
-        MESSAGE("The opposing Wynaut was frisked, revealing its Potion!");
+        MESSAGE("Okéoké ennemi est fouillé ! Il tient l'objet Potion !");
     }
 }
 
@@ -74,9 +74,9 @@ DOUBLE_BATTLE_TEST("Frisk triggers for opponent in a Double Battle after switchi
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_POUND, target: target); SEND_OUT(target, 2); }
     } SCENE {
-        MESSAGE("Wynaut used Pound!");
-        MESSAGE("The opposing Wobbuffet fainted!");
+        MESSAGE("Okéoké utilise Écras'Face !");
+        MESSAGE("Qulbutoké ennemi est K.O. !");
         ABILITY_POPUP(target, ABILITY_FRISK);
-        MESSAGE("Wynaut was frisked, revealing its Potion!");
+        MESSAGE("Okéoké est fouillé ! Il tient l'objet Potion !");
     }
 }

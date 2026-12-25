@@ -12,7 +12,7 @@ SINGLE_BATTLE_TEST("Sandstorm deals 1/16 damage per turn")
     } WHEN {
         TURN { MOVE(player, MOVE_SANDSTORM); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet is buffeted by the sandstorm!");
+        MESSAGE("Qulbutoké ennemi est fouetté par la tempête de sable !");
         HP_BAR(opponent, captureDamage: &sandstormDamage);
    } THEN { EXPECT_EQ(sandstormDamage, opponent->maxHP / 16); }
 }
@@ -58,13 +58,13 @@ SINGLE_BATTLE_TEST("Sandstorm damage does not hurt Ground, Rock, and Steel-type 
         switch (mon)
         {
         case SPECIES_SANDSLASH:
-            NOT MESSAGE("The opposing Sandslash is buffeted by the sandstorm!");
+            NOT MESSAGE("Sablaireau ennemi est fouetté par la tempête de sable !");
             break;
         case SPECIES_NOSEPASS:
-            NOT MESSAGE("The opposing Nosepass is buffeted by the sandstorm!");
+            NOT MESSAGE("Tarinor ennemi est fouetté par la tempête de sable !");
             break;
         case SPECIES_REGISTEEL:
-            NOT MESSAGE("The opposing Registeel is buffeted by the sandstorm!");
+            NOT MESSAGE("Registeel ennemi est fouetté par la tempête de sable !");
             break;
         }
     }

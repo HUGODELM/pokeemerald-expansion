@@ -34,7 +34,7 @@ SINGLE_BATTLE_TEST("Enigma Berry does nothing if not hit by super effective move
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BITE, opponent);
         NONE_OF {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, player);
-            MESSAGE("Mightyena restored its health using its Enigma Berry!");
+            MESSAGE("Grahyèna récupère des PV grâce à l'objet Baie Enigma !");
         }
     }
 }
@@ -53,7 +53,7 @@ SINGLE_BATTLE_TEST("Enigma Berry does nothing if Heal Block applies")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BITE, opponent);
         NONE_OF {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, player);
-            MESSAGE("Wynaut restored its health using its Enigma Berry!");
+            MESSAGE("Okéoké récupère des PV grâce à l'objet Baie Enigma !");
         }
     }
 }

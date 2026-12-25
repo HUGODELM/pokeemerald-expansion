@@ -118,7 +118,7 @@ DOUBLE_BATTLE_TEST("Unseen Fist does not print a protection bypass message when 
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PROTECT, opponentLeft);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, playerLeft);
         HP_BAR(opponentRight);
-        NOT MESSAGE("The opposing Wynaut couldn't fully protect itself and got hurt!");
+        NOT MESSAGE("Okéoké ennemi ne se protège pas complètement et subit des dégâts !");
     }
 }
 
@@ -227,7 +227,7 @@ SINGLE_BATTLE_TEST("Unseen Fist KOs protected targets with OHKO moves (Champions
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PROTECT, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_HORN_DRILL, player);
         HP_BAR(opponent);
-        MESSAGE("The opposing Wobbuffet fainted!");
+        MESSAGE("Qulbutoké ennemi est K.O. !");
     }
 }
 

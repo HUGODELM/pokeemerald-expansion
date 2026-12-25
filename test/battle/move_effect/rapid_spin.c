@@ -19,7 +19,7 @@ SINGLE_BATTLE_TEST("Rapid Spin activates after Toxic Debris")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_RAPID_SPIN, opponent);
         ABILITY_POPUP(player, ABILITY_TOXIC_DEBRIS);
-        MESSAGE("The toxic spikes disappeared from the ground around the opposing side!");
+        MESSAGE("Les pics toxiques autour de l'équipe adverse disparaissent !");
     }
 }
 
@@ -39,10 +39,10 @@ SINGLE_BATTLE_TEST("Rapid Spin blows away Wrap, hazards and raises Speed (Gen 8+
         ANIMATION(ANIM_TYPE_MOVE, MOVE_RAPID_SPIN, player);
     #if B_SPEED_BUFFING_RAPID_SPIN >= GEN_8
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Wobbuffet's Speed rose!");
+        MESSAGE("Qulbutoké gagne en Vitesse !");
     #endif
-        MESSAGE("Wobbuffet was freed from Wrap!");
-        MESSAGE("The pointed stones disappeared from your side!");
+        MESSAGE("Qulbutoké est libéré de l'attaque Ligotage !");
+        MESSAGE("Les pierres pointues autour de votre équipe disparaissent !");
     }
 }
 
@@ -58,10 +58,10 @@ SINGLE_BATTLE_TEST("Rapid Spin: Mortal Spin blows away Wrap, hazards and poisons
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STEALTH_ROCK, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_MORTAL_SPIN, player);
-        MESSAGE("The opposing Wobbuffet was poisoned!");
+        MESSAGE("Qulbutoké ennemi est empoisonné !");
         STATUS_ICON(opponent, poison: TRUE);
-        MESSAGE("Wobbuffet was freed from Wrap!");
-        MESSAGE("The pointed stones disappeared from your side!");
+        MESSAGE("Qulbutoké est libéré de l'attaque Ligotage !");
+        MESSAGE("Les pierres pointues autour de votre équipe disparaissent !");
     }
 }
 
@@ -79,10 +79,10 @@ SINGLE_BATTLE_TEST("Rapid Spin blows away all hazards")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STEALTH_ROCK, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_RAPID_SPIN, player);
 
-        MESSAGE("The spikes disappeared from the ground around your side!");
-        MESSAGE("The sticky web has disappeared from the ground on your side!");
-        MESSAGE("The toxic spikes disappeared from the ground around your side!");
-        MESSAGE("The pointed stones disappeared from your side!");
+        MESSAGE("Les picots autour de votre équipe disparaissent !");
+        MESSAGE("La toile gluante autour de votre équipe disparaît !");
+        MESSAGE("Les pics toxiques autour de votre équipe disparaissent !");
+        MESSAGE("Les pierres pointues autour de votre équipe disparaissent !");
     } THEN {
         EXPECT_EQ(gBattleStruct->hazardsQueue[0][0], HAZARDS_NONE);
         EXPECT_EQ(gBattleStruct->hazardsQueue[0][1], HAZARDS_NONE);
@@ -108,8 +108,8 @@ SINGLE_BATTLE_TEST("Rapid Spin blows away Wrap and hazards but doesn't raise Spe
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STEALTH_ROCK, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_RAPID_SPIN, player);
         NOT ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Tauros was freed from Wrap!");
-        MESSAGE("The pointed stones disappeared from your side!");
+        MESSAGE("Tauros est libéré de l'attaque Ligotage !");
+        MESSAGE("Les pierres pointues autour de votre équipe disparaissent !");
     } THEN {
         EXPECT_EQ(player->statStages[STAT_SPEED], DEFAULT_STAT_STAGE);
         for (u32 i = 0; i < ARRAY_COUNT(gBattleStruct->hazardsQueue[B_SIDE_PLAYER]); i++)
@@ -163,10 +163,10 @@ SINGLE_BATTLE_TEST("Rapid Spin doesn't blow away Wrap, hazards or raise Speed wh
         NONE_OF {
         #if B_SPEED_BUFFING_RAPID_SPIN >= GEN_8
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-            MESSAGE("Tauros's Speed rose!");
+            MESSAGE("Tauros gagne en Vitesse !");
         #endif
-            MESSAGE("Tauros was freed from Wrap!");
-            MESSAGE("The pointed stones disappeared from your side!");
+            MESSAGE("Tauros est libéré de l'attaque Ligotage !");
+            MESSAGE("Les pierres pointues autour de votre équipe disparaissent !");
         }
     }
 }
@@ -210,7 +210,7 @@ SINGLE_BATTLE_TEST("Rapid Spin and Mortal Spin remove Leech Seed")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_LEECH_SEED, opponent);
         ANIMATION(ANIM_TYPE_MOVE, move, player);
-        MESSAGE("Wobbuffet was freed from Leech Seed!");
+        MESSAGE("Qulbutoké est libéré de Vampigraine !");
     }
 }
 
@@ -231,7 +231,7 @@ SINGLE_BATTLE_TEST("Rapid Spin and Mortal Spin don't remove hazards if the user 
         ANIMATION(ANIM_TYPE_MOVE, move, player);
         ABILITY_POPUP(opponent, ABILITY_ROUGH_SKIN);
         NONE_OF {
-            MESSAGE("The pointed stones disappeared from your side!");
+            MESSAGE("Les pierres pointues autour de votre équipe disparaissent !");
         }
     }
 }
@@ -252,6 +252,6 @@ SINGLE_BATTLE_TEST("Rapid Spin and Mortal Spin remove hazards even if the user f
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, move, player);
         ABILITY_POPUP(opponent, ABILITY_ROUGH_SKIN);
-        MESSAGE("The pointed stones disappeared from your side!");
+        MESSAGE("Les pierres pointues autour de votre équipe disparaissent !");
     }
 }

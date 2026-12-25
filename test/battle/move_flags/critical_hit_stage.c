@@ -19,7 +19,7 @@ SINGLE_BATTLE_TEST("criticalHitStage set to 1 increases critical hits occur at a
     } WHEN {
         TURN { MOVE(player, MOVE_SLASH); }
     } SCENE {
-        MESSAGE("A critical hit!");
+        MESSAGE("Coup critique !");
     }
 }
 
@@ -39,13 +39,13 @@ DOUBLE_BATTLE_TEST("Critical hits mention each affected target")
         TURN { MOVE(playerLeft, MOVE_DAZZLING_GLEAM); }
     } SCENE {
         // Surf against all targets
-        MESSAGE("A critical hit on Wobbuffet!");
-        MESSAGE("A critical hit on the opposing Wynaut!");
-        MESSAGE("A critical hit on the opposing Wobbuffet!");
+        MESSAGE("Coup critique sur Qulbutoké !");
+        MESSAGE("Coup critique sur Okéoké ennemi !");
+        MESSAGE("Coup critique sur Qulbutoké ennemi !");
         // Surf against one opponent and one partner
-        MESSAGE("A critical hit on Wobbuffet!");
-        MESSAGE("A critical hit on the opposing Wobbuffet!");
+        MESSAGE("Coup critique sur Qulbutoké !");
+        MESSAGE("Coup critique sur Qulbutoké ennemi !");
         // Dazzling Gleam against one target
-        MESSAGE("A critical hit!");
+        MESSAGE("Coup critique !");
     }
 }

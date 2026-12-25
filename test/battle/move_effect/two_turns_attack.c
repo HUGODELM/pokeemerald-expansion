@@ -23,8 +23,8 @@ SINGLE_BATTLE_TEST("Razor Wind needs a charging turn")
         TURN { MOVE(player, MOVE_RAZOR_WIND); }
         TURN { SKIP_TURN(player); }
     } SCENE {
-        MESSAGE("Wobbuffet used Razor Wind!");
-        MESSAGE("Wobbuffet whipped up a whirlwind!");
+        MESSAGE("Qulbutoké utilise Coupe-Vent !");
+        MESSAGE("Qulbutoké déclenche un cyclone !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_RAZOR_WIND, player);
         NOT HP_BAR(opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_RAZOR_WIND, player);
@@ -59,8 +59,8 @@ DOUBLE_BATTLE_TEST("Razor Wind successfully KOs both opponents")
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, playerLeft);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_RAZOR_WIND, playerLeft);
         HP_BAR(opponentLeft);
-        MESSAGE("The opposing Wobbuffet fainted!");
-        MESSAGE("The opposing Wynaut fainted!");
+        MESSAGE("Qulbutoké ennemi est K.O. !");
+        MESSAGE("Okéoké ennemi est K.O. !");
     }
 }
 
@@ -73,9 +73,9 @@ SINGLE_BATTLE_TEST("Skull Bash needs a charging turn")
         TURN { MOVE(player, MOVE_SKULL_BASH); }
         TURN { SKIP_TURN(player); }
     } SCENE {
-        MESSAGE("Wobbuffet used Skull Bash!");
+        MESSAGE("Qulbutoké utilise Coud'Krâne !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SKULL_BASH, player);
-        MESSAGE("Wobbuffet tucked in its head!");
+        MESSAGE("Qulbutoké baisse la tête !");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
         NOT HP_BAR(opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SKULL_BASH, player);
@@ -106,8 +106,8 @@ SINGLE_BATTLE_TEST("Sky Attack needs a charging turn")
         TURN { MOVE(player, MOVE_SKY_ATTACK); }
         TURN { SKIP_TURN(player); }
     } SCENE {
-        MESSAGE("Wobbuffet used Sky Attack!");
-        MESSAGE("Wobbuffet became cloaked in a harsh light!");
+        MESSAGE("Qulbutoké utilise Piqué !");
+        MESSAGE("Qulbutoké s'entoure d'une lumière intense !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SKY_ATTACK, player);
         NOT HP_BAR(opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SKY_ATTACK, player);
@@ -144,20 +144,20 @@ SINGLE_BATTLE_TEST("Solar Beam and Solar Blade can be used instantly in Sunlight
         TURN { SKIP_TURN(player); }
     } SCENE {
         if (move2 == MOVE_SOLAR_BEAM) {
-            MESSAGE("Wobbuffet used Solar Beam!");
+            MESSAGE("Qulbutoké utilise Lance-Soleil !");
         } else {
-            MESSAGE("Wobbuffet used Solar Blade!");
+            MESSAGE("Qulbutoké utilise Lame Solaire !");
         }
-        MESSAGE("Wobbuffet absorbed light!");
+        MESSAGE("Qulbutoké absorbe la lumière !");
 
         if (move2 == MOVE_SOLAR_BEAM) {
             if (move1 == MOVE_SPLASH) {
-                MESSAGE("Wobbuffet used Solar Beam!");
+                MESSAGE("Qulbutoké utilise Lance-Soleil !");
             }
             ANIMATION(ANIM_TYPE_MOVE, move2, player);
         } else {
             if (move1 == MOVE_SPLASH) {
-                MESSAGE("Wobbuffet used Solar Blade!");
+                MESSAGE("Qulbutoké utilise Lame Solaire !");
             }
             ANIMATION(ANIM_TYPE_MOVE, move2, player);
         }
@@ -179,7 +179,7 @@ SINGLE_BATTLE_TEST("Solar Beam and Solar Blade still need a charging turn in Sun
         TURN { SKIP_TURN(player); MOVE(opponent, MOVE_CELEBRATE); }
     } SCENE {
         // Charging turn
-        MESSAGE("Wobbuffet absorbed light!");
+        MESSAGE("Qulbutoké absorbe la lumière !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
         // Attack turn
         ANIMATION(ANIM_TYPE_MOVE, move, player);
@@ -341,13 +341,13 @@ SINGLE_BATTLE_TEST("Electro Shot needs a charging Turn")
         TURN { SKIP_TURN(player); }
     } SCENE {
         // Charging turn
-        MESSAGE("Wobbuffet used Electro Shot!");
+        MESSAGE("Qulbutoké utilise Fulgurayon !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ELECTRO_SHOT, player);
-        MESSAGE("Wobbuffet absorbed electricity!");
+        MESSAGE("Qulbutoké absorbe l'électricité !");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Wobbuffet's Sp. Atk rose!");
+        MESSAGE("Qulbutoké gagne en Atq. Spé. !");
         // Attack turn
-        MESSAGE("Wobbuffet used Electro Shot!");
+        MESSAGE("Qulbutoké utilise Fulgurayon !");
         HP_BAR(opponent);
     } THEN {
         EXPECT_EQ(player->statStages[STAT_SPATK], DEFAULT_STAT_STAGE + 1);
@@ -363,13 +363,13 @@ SINGLE_BATTLE_TEST("Electro Shot doesn't need to charge when it's raining")
         TURN { MOVE(opponent, MOVE_RAIN_DANCE); MOVE(player, MOVE_ELECTRO_SHOT); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_RAIN_DANCE, opponent);
-        MESSAGE("Wobbuffet used Electro Shot!");
+        MESSAGE("Qulbutoké utilise Fulgurayon !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ELECTRO_SHOT, player);
-        MESSAGE("Wobbuffet absorbed electricity!");
+        MESSAGE("Qulbutoké absorbe l'électricité !");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Wobbuffet's Sp. Atk rose!");
+        MESSAGE("Qulbutoké gagne en Atq. Spé. !");
         NONE_OF {
-            MESSAGE("Wobbuffet used Electro Shot!");
+            MESSAGE("Qulbutoké utilise Fulgurayon !");
         }
         HP_BAR(opponent);
     }
@@ -399,7 +399,7 @@ SINGLE_BATTLE_TEST("Electro Shot still needs a charging turn in Rain with Utilit
         TURN { SKIP_TURN(player); MOVE(opponent, MOVE_CELEBRATE); }
     } SCENE {
         // Charging turn
-        MESSAGE("Wobbuffet absorbed electricity!");
+        MESSAGE("Qulbutoké absorbe l'électricité !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
         // Attack turn
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ELECTRO_SHOT, player);
@@ -415,15 +415,15 @@ SINGLE_BATTLE_TEST("Electro Shot doesn't need to charge with Power Herb")
     } WHEN {
         TURN { MOVE(player, MOVE_ELECTRO_SHOT); }
     } SCENE {
-        MESSAGE("Wobbuffet used Electro Shot!");
+        MESSAGE("Qulbutoké utilise Fulgurayon !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ELECTRO_SHOT, player);
-        MESSAGE("Wobbuffet absorbed electricity!");
+        MESSAGE("Qulbutoké absorbe l'électricité !");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Wobbuffet's Sp. Atk rose!");
+        MESSAGE("Qulbutoké gagne en Atq. Spé. !");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-        MESSAGE("Wobbuffet became fully charged due to its Power Herb!");
+        MESSAGE("Qulbutoké est entièrement chargé grâce à l'objet Herbe Pouvoir !");
         NONE_OF {
-            MESSAGE("Wobbuffet used Electro Shot!");
+            MESSAGE("Qulbutoké utilise Fulgurayon !");
         }
         HP_BAR(opponent);
     }

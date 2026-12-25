@@ -85,16 +85,16 @@ SINGLE_BATTLE_TEST("Sleep Clause: Sleep moves fail when sleep clause is active")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
-        MESSAGE("The opposing Wobbuffet fell asleep!");
+        MESSAGE("Qulbutoké ennemi s'endort !");
         STATUS_ICON(opponent, sleep: TRUE);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
         NONE_OF {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
-            MESSAGE("The opposing Wobbuffet fell asleep!");
+            MESSAGE("Qulbutoké ennemi s'endort !");
             STATUS_ICON(opponent, sleep: TRUE);
         }
-        MESSAGE("Sleep Clause kept the opposing Wobbuffet awake!");
+        MESSAGE("La clause Sommeil empêche Qulbutoké ennemi de s'endormir !");
     }
 }
 
@@ -113,15 +113,15 @@ DOUBLE_BATTLE_TEST("Sleep Clause: Sleep moves fail when sleep clause is active (
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, playerLeft);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponentRight);
-        MESSAGE("The opposing Wobbuffet fell asleep!");
+        MESSAGE("Qulbutoké ennemi s'endort !");
         STATUS_ICON(opponentRight, sleep: TRUE);
         NONE_OF {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, playerRight);
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponentLeft);
-            MESSAGE("The opposing Wobbuffet fell asleep!");
+            MESSAGE("Qulbutoké ennemi s'endort !");
             STATUS_ICON(opponentLeft, sleep: TRUE);
         }
-        MESSAGE("Sleep Clause kept the opposing Wobbuffet awake!");
+        MESSAGE("La clause Sommeil empêche Qulbutoké ennemi de s'endormir !");
     }
 }
 
@@ -141,7 +141,7 @@ SINGLE_BATTLE_TEST("Sleep Clause: Rest does not activate sleep clause")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
-        MESSAGE("The opposing Wobbuffet fell asleep!");
+        MESSAGE("Qulbutoké ennemi s'endort !");
         STATUS_ICON(opponent, sleep: TRUE);
     }
 }
@@ -164,7 +164,7 @@ DOUBLE_BATTLE_TEST("Sleep Clause: Rest does not activate sleep clause (Doubles)"
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponentLeft);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, playerLeft);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponentRight);
-        MESSAGE("The opposing Wobbuffet fell asleep!");
+        MESSAGE("Qulbutoké ennemi s'endort !");
         STATUS_ICON(opponentRight, sleep: TRUE);
     }
 }
@@ -186,7 +186,7 @@ SINGLE_BATTLE_TEST("Sleep Clause: Rest can still be used when sleep clause is ac
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
-        MESSAGE("The opposing Wobbuffet fell asleep!");
+        MESSAGE("Qulbutoké ennemi s'endort !");
         STATUS_ICON(opponent, sleep: TRUE);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
         STATUS_ICON(opponent, sleep: TRUE);
@@ -210,7 +210,7 @@ DOUBLE_BATTLE_TEST("Sleep Clause: Rest can still be used when sleep clause is ac
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, playerLeft);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponentRight);
-        MESSAGE("The opposing Wobbuffet fell asleep!");
+        MESSAGE("Qulbutoké ennemi s'endort !");
         STATUS_ICON(opponentRight, sleep: TRUE);
         STATUS_ICON(opponentLeft, sleep: TRUE);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponentLeft);
@@ -240,7 +240,7 @@ SINGLE_BATTLE_TEST("Sleep Clause: Psycho Shift'ing sleep will fail if sleep clau
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
             STATUS_ICON(opponent, sleep: TRUE);
         }
-        MESSAGE("Sleep Clause kept the opposing Wobbuffet awake!");
+        MESSAGE("La clause Sommeil empêche Qulbutoké ennemi de s'endormir !");
     }
 }
 
@@ -268,10 +268,10 @@ SINGLE_BATTLE_TEST("Sleep Clause: Psycho Shift'ing sleep will activate sleep cla
         NONE_OF {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
-            MESSAGE("The opposing Wobbuffet fell asleep!");
+            MESSAGE("Qulbutoké ennemi s'endort !");
             STATUS_ICON(opponent, sleep: TRUE);
         }
-        MESSAGE("Sleep Clause kept Zigzagoon awake!");
+        MESSAGE("La clause Sommeil empêche Zigzaton de s'endormir !");
     }
 }
 
@@ -332,14 +332,14 @@ SINGLE_BATTLE_TEST("Sleep Clause: Yawn will fail when sleep clause is active")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_YAWN, opponent);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, player);
-        MESSAGE("Wobbuffet fell asleep!");
+        MESSAGE("Qulbutoké s'endort !");
         STATUS_ICON(player, sleep: TRUE);
         NONE_OF {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_YAWN, opponent);
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, player);
             STATUS_ICON(player, sleep: TRUE);
         }
-        MESSAGE("Sleep Clause kept Wobbuffet awake!");
+        MESSAGE("La clause Sommeil empêche Qulbutoké de s'endormir !");
     }
 }
 
@@ -363,7 +363,7 @@ SINGLE_BATTLE_TEST("Sleep Clause: Effect Spore causes sleep 11% (Gen5+) of the t
     } SCENE {
         ABILITY_POPUP(opponent, ABILITY_EFFECT_SPORE);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, player);
-        MESSAGE("Wobbuffet fell asleep!");
+        MESSAGE("Qulbutoké s'endort !");
         STATUS_ICON(player, sleep: TRUE);
     }
 }
@@ -386,11 +386,11 @@ DOUBLE_BATTLE_TEST("Sleep Clause: Effect Spore causes sleep 11% (Gen5+) of the t
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, opponentLeft);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, playerRight);
-        MESSAGE("Wobbuffet fell asleep!");
+        MESSAGE("Qulbutoké s'endort !");
         STATUS_ICON(playerRight, sleep: TRUE);
         ABILITY_POPUP(opponentLeft, ABILITY_EFFECT_SPORE);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, playerLeft);
-        MESSAGE("Wobbuffet fell asleep!");
+        MESSAGE("Qulbutoké s'endort !");
         STATUS_ICON(playerLeft, sleep: TRUE);
     }
 }
@@ -415,11 +415,11 @@ SINGLE_BATTLE_TEST("Sleep Clause: Sleep from Effect Spore will not activate slee
     } SCENE {
         ABILITY_POPUP(opponent, ABILITY_EFFECT_SPORE);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, player);
-        MESSAGE("Wobbuffet fell asleep!");
+        MESSAGE("Qulbutoké s'endort !");
         STATUS_ICON(player, sleep: TRUE);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, opponent);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, player);
-        MESSAGE("Wobbuffet fell asleep!");
+        MESSAGE("Qulbutoké s'endort !");
         STATUS_ICON(player, sleep: TRUE);
     }
 }
@@ -442,11 +442,11 @@ DOUBLE_BATTLE_TEST("Sleep Clause: Sleep from Effect Spore will not activate slee
     } SCENE {
         ABILITY_POPUP(opponentLeft, ABILITY_EFFECT_SPORE);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, playerLeft);
-        MESSAGE("Wobbuffet fell asleep!");
+        MESSAGE("Qulbutoké s'endort !");
         STATUS_ICON(playerLeft, sleep: TRUE);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, opponentLeft);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, playerRight);
-        MESSAGE("Wobbuffet fell asleep!");
+        MESSAGE("Qulbutoké s'endort !");
         STATUS_ICON(playerRight, sleep: TRUE);
     }
 }
@@ -470,11 +470,11 @@ SINGLE_BATTLE_TEST("Sleep Clause: Moves with sleep effect chance will activate s
         HP_BAR(opponent);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
         STATUS_ICON(opponent, sleep: TRUE);
-        MESSAGE("Wobbuffet used Spore!");
+        MESSAGE("Qulbutoké utilise Spore !");
         NONE_OF {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
-            MESSAGE("The opposing Wobbuffet fell asleep!");
+            MESSAGE("Qulbutoké ennemi s'endort !");
             STATUS_ICON(opponent, sleep: TRUE);
         }
     }
@@ -502,7 +502,7 @@ SINGLE_BATTLE_TEST("Sleep Clause: Moves with sleep effect chance will still do d
         HP_BAR(opponent);
         NONE_OF {
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
-            MESSAGE("The opposing Wobbuffet fell asleep!");
+            MESSAGE("Qulbutoké ennemi s'endort !");
             STATUS_ICON(opponent, sleep: TRUE);
         }
     }
@@ -530,7 +530,7 @@ SINGLE_BATTLE_TEST("Sleep Clause: Dire Claw cannot sleep a mon when sleep clause
         HP_BAR(opponent);
         NONE_OF {
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
-            MESSAGE("The opposing Wobbuffet fell asleep!");
+            MESSAGE("Qulbutoké ennemi s'endort !");
             STATUS_ICON(opponent, sleep: TRUE);
         }
     }
@@ -552,12 +552,12 @@ DOUBLE_BATTLE_TEST("Sleep Clause: Dark Void can only sleep one opposing mon if s
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DARK_VOID, playerLeft);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponentLeft);
-        MESSAGE("The opposing Wobbuffet fell asleep!");
+        MESSAGE("Qulbutoké ennemi s'endort !");
         STATUS_ICON(opponentLeft, sleep: TRUE);
         NONE_OF {
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponentRight);
             STATUS_ICON(opponentRight, sleep: TRUE);
-            MESSAGE("The opposing Wobbuffet fell asleep!");
+            MESSAGE("Qulbutoké ennemi s'endort !");
         }
     }
 }
@@ -576,14 +576,14 @@ DOUBLE_BATTLE_TEST("Sleep Clause: G-Max Befuddle can only sleep one opposing mon
         TURN { MOVE(playerLeft, MOVE_BUG_BITE, target: opponentLeft, gimmick: GIMMICK_DYNAMAX,
                WITH_RNG(RNG_G_MAX_BEFUDDLE, STATUS1_SLEEP)); }
     } SCENE {
-        MESSAGE("Butterfree used G-Max Befuddle!");
+        MESSAGE("Papilusion utilise Illusion G-Max !");
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponentLeft);
-        MESSAGE("The opposing Wobbuffet fell asleep!");
+        MESSAGE("Qulbutoké ennemi s'endort !");
         STATUS_ICON(opponentLeft, sleep: TRUE);
         NONE_OF {
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponentRight);
             STATUS_ICON(opponentRight, sleep: TRUE);
-            MESSAGE("The opposing Wobbuffet fell asleep!");
+            MESSAGE("Qulbutoké ennemi s'endort !");
         }
     }
 }
@@ -604,10 +604,10 @@ SINGLE_BATTLE_TEST("Sleep Clause: Sleep clause is deactivated when a sleeping mo
         TURN {}
         TURN { MOVE(player, MOVE_SPORE); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet woke up!");
-        MESSAGE("Wobbuffet used Spore!");
+        MESSAGE("Qulbutoké ennemi se réveille !");
+        MESSAGE("Qulbutoké utilise Spore !");
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
-        MESSAGE("The opposing Wobbuffet fell asleep!");
+        MESSAGE("Qulbutoké ennemi s'endort !");
         STATUS_ICON(opponent, sleep: TRUE);
     }
 }
@@ -645,39 +645,39 @@ DOUBLE_BATTLE_TEST("Sleep Clause: Sleep clause is deactivated when a sleeping mo
         else
             TURN { SWITCH(sporedSlot, switchIndex); MOVE(healingSlot, move); MOVE(playerLeft, MOVE_SPORE, target:sporedSlot); }
     } SCENE {
-        MESSAGE("Zigzagoon used Spore!");
+        MESSAGE("Zigzaton utilise Spore !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, playerLeft);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, sporedSlot);
-        MESSAGE("The opposing Zigzagoon fell asleep!");
+        MESSAGE("Zigzaton ennemi s'endort !");
         STATUS_ICON(sporedSlot, sleep: TRUE);
-        MESSAGE("Zigzagoon used Spore!");
+        MESSAGE("Zigzaton utilise Spore !");
         NONE_OF {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, playerLeft);
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, healingSlot);
             STATUS_ICON(healingSlot, sleep: TRUE);
-            MESSAGE("The opposing Zigzagoon fell asleep!");
+            MESSAGE("Zigzaton ennemi s'endort !");
         }
-        MESSAGE("Sleep Clause kept the opposing Zigzagoon awake!");
+        MESSAGE("La clause Sommeil empêche Zigzaton ennemi de s'endormir !");
         if (move == MOVE_AROMATHERAPY)
         {
-            MESSAGE("The opposing Zigzagoon used Aromatherapy!");
+            MESSAGE("Zigzaton ennemi utilise Aromathérapie !");
             ANIMATION(ANIM_TYPE_MOVE, MOVE_AROMATHERAPY, healingSlot);
         }
         else if (move == MOVE_HEAL_BELL)
         {
-            MESSAGE("The opposing Zigzagoon used Heal Bell!");
+            MESSAGE("Zigzaton ennemi utilise Glas de Soin !");
             ANIMATION(ANIM_TYPE_MOVE, MOVE_HEAL_BELL, healingSlot);
         }
         else
         {
-            MESSAGE("The opposing Zigzagoon used Sparkly Swirl!");
+            MESSAGE("Zigzaton ennemi utilise Évo-Fabulo !");
             ANIMATION(ANIM_TYPE_MOVE, MOVE_SPARKLY_SWIRL, healingSlot);
         }
         STATUS_ICON(sporedSlot, sleep: FALSE);
-        MESSAGE("Zigzagoon used Spore!");
+        MESSAGE("Zigzaton utilise Spore !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, playerLeft);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, sporedSlot);
-        MESSAGE("The opposing Zigzagoon fell asleep!");
+        MESSAGE("Zigzaton ennemi s'endort !");
     }
 }
 
@@ -699,27 +699,27 @@ DOUBLE_BATTLE_TEST("Sleep Clause: Sleep clause is deactivated when a sleeping mo
         TURN { SWITCH(opponentLeft, 0); MOVE(playerLeft, MOVE_WAKE_UP_SLAP, target:opponentLeft); }
         TURN { MOVE(playerLeft, MOVE_SPORE, target:opponentLeft); }
     } SCENE {
-        MESSAGE("Zigzagoon used Spore!");
+        MESSAGE("Zigzaton utilise Spore !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, playerLeft);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponentLeft);
-        MESSAGE("The opposing Zigzagoon fell asleep!");
+        MESSAGE("Zigzaton ennemi s'endort !");
         STATUS_ICON(opponentLeft, sleep: TRUE);
-        MESSAGE("Zigzagoon used Spore!");
+        MESSAGE("Zigzaton utilise Spore !");
         NONE_OF {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, playerLeft);
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponentRight);
             STATUS_ICON(opponentRight, sleep: TRUE);
-            MESSAGE("The opposing Zigzagoon fell asleep!");
+            MESSAGE("Zigzaton ennemi s'endort !");
         }
-        MESSAGE("Sleep Clause kept the opposing Zigzagoon awake!");
-        MESSAGE("Zigzagoon used Wake-Up Slap!");
+        MESSAGE("La clause Sommeil empêche Zigzaton ennemi de s'endormir !");
+        MESSAGE("Zigzaton utilise Réveil Forcé !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_WAKE_UP_SLAP, playerLeft);
-        MESSAGE("The opposing Zigzagoon woke up!");
+        MESSAGE("Zigzaton ennemi se réveille !");
         STATUS_ICON(opponentLeft, sleep: FALSE);
-        MESSAGE("Zigzagoon used Spore!");
+        MESSAGE("Zigzaton utilise Spore !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, playerLeft);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponentLeft);
-        MESSAGE("The opposing Zigzagoon fell asleep!");
+        MESSAGE("Zigzaton ennemi s'endort !");
         STATUS_ICON(opponentLeft, sleep: TRUE);
     }
 }
@@ -743,22 +743,22 @@ DOUBLE_BATTLE_TEST("Sleep Clause: Sleep clause is deactivated when a sleeping mo
                MOVE(opponentRight, MOVE_ROAR, target: playerRight); }
         TURN { MOVE(playerLeft, MOVE_SPORE, target: opponentLeft); }
     } SCENE {
-        MESSAGE("Zigzagoon used Spore!");
+        MESSAGE("Zigzaton utilise Spore !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, playerLeft);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponentLeft);
-        MESSAGE("The opposing Zigzagoon fell asleep!");
+        MESSAGE("Zigzaton ennemi s'endort !");
         STATUS_ICON(opponentLeft, sleep: TRUE);
-        MESSAGE("Zigzagoon used Uproar!");
+        MESSAGE("Zigzaton utilise Brouhaha !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_UPROAR, playerRight);
-        MESSAGE("Zigzagoon caused an uproar!");
-        MESSAGE("The opposing Zigzagoon woke up!");
+        MESSAGE("Zigzaton fait un brouhaha !");
+        MESSAGE("Zigzaton ennemi se réveille !");
         STATUS_ICON(opponentLeft, sleep: FALSE);
-        MESSAGE("The opposing Zigzagoon used Roar!");
+        MESSAGE("Zigzaton ennemi utilise Hurlement !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ROAR, opponentRight);
-        MESSAGE("Zigzagoon used Spore!");
+        MESSAGE("Zigzaton utilise Spore !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, playerLeft);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponentLeft);
-        MESSAGE("The opposing Zigzagoon fell asleep!");
+        MESSAGE("Zigzaton ennemi s'endort !");
         STATUS_ICON(opponentLeft, sleep: TRUE);
     }
 }
@@ -789,38 +789,38 @@ SINGLE_BATTLE_TEST("Sleep Clause: Sleep clause is deactivated when a sleeping mo
         TURN { MOVE(player, MOVE_SPORE); MOVE(opponent, MOVE_SLEEP_TALK); }
         TURN { MOVE(player, MOVE_SPORE); MOVE(opponent, move); }
     } SCENE {
-        MESSAGE("Zigzagoon used Spore!");
+        MESSAGE("Zigzaton utilise Spore !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
-        MESSAGE("The opposing Zigzagoon fell asleep!");
-        MESSAGE("The opposing Zigzagoon used Sleep Talk!");
+        MESSAGE("Zigzaton ennemi s'endort !");
+        MESSAGE("Zigzaton ennemi utilise Blabla Dodo !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SLEEP_TALK, opponent);
         if (move == MOVE_PSYCHO_SHIFT)
         {
-            MESSAGE("The opposing Zigzagoon used Psycho Shift!");
+            MESSAGE("Zigzaton ennemi utilise Échange Psy !");
             ANIMATION(ANIM_TYPE_MOVE, MOVE_PSYCHO_SHIFT, opponent);
         }
         else if (move == MOVE_JUNGLE_HEALING)
         {
-            MESSAGE("The opposing Zigzagoon used Jungle Healing!");
+            MESSAGE("Zigzaton ennemi utilise Selve Salvatrice !");
             ANIMATION(ANIM_TYPE_MOVE, MOVE_JUNGLE_HEALING, opponent);
         }
         else if (move == MOVE_LUNAR_BLESSING)
         {
-            MESSAGE("The opposing Zigzagoon used Lunar Blessing!");
+            MESSAGE("Zigzaton ennemi utilise Prière Lunaire !");
             ANIMATION(ANIM_TYPE_MOVE, MOVE_LUNAR_BLESSING, opponent);
         }
         else if (move == MOVE_TAKE_HEART)
         {
-            MESSAGE("The opposing Zigzagoon used Take Heart!");
+            MESSAGE("Zigzaton ennemi utilise Extravaillance !");
             ANIMATION(ANIM_TYPE_MOVE, MOVE_TAKE_HEART, opponent);
         }
         else if (move == MOVE_AROMATHERAPY)
         {
-            MESSAGE("The opposing Zigzagoon used Aromatherapy!");
+            MESSAGE("Zigzaton ennemi utilise Aromathérapie !");
             ANIMATION(ANIM_TYPE_MOVE, MOVE_AROMATHERAPY, opponent);
         }
-        MESSAGE("Zigzagoon used Spore!");
+        MESSAGE("Zigzaton utilise Spore !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
     }
@@ -838,16 +838,16 @@ SINGLE_BATTLE_TEST("Sleep Clause: Sleep clause is deactivated when a sleeping mo
         TURN { MOVE(player, MOVE_SPORE); }
         TURN { MOVE(player, MOVE_SPORE); }
     } SCENE {
-        MESSAGE("Pelipper used Spore!");
+        MESSAGE("Bekipan utilise Spore !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
-        MESSAGE("The opposing Luvdisc fell asleep!");
-        MESSAGE("The opposing Luvdisc woke up!");
+        MESSAGE("Lovdisc ennemi s'endort !");
+        MESSAGE("Lovdisc ennemi se réveille !");
         STATUS_ICON(opponent, sleep: FALSE);
-        MESSAGE("Pelipper used Spore!");
+        MESSAGE("Bekipan utilise Spore !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
-        MESSAGE("The opposing Luvdisc fell asleep!");
+        MESSAGE("Lovdisc ennemi s'endort !");
     }
 }
 
@@ -865,16 +865,16 @@ SINGLE_BATTLE_TEST("Sleep Clause: Sleep clause is deactivated when a sleeping mo
         TURN { SWITCH(opponent, 1); }
         TURN { SWITCH(opponent, 0); MOVE(player, MOVE_SPORE); }
     } SCENE {
-        MESSAGE("Zigzagoon used Spore!");
+        MESSAGE("Zigzaton utilise Spore !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
-        MESSAGE("The opposing Swablu fell asleep!");
-        MESSAGE("2 withdrew Swablu!");
-        MESSAGE("2 sent out Swablu!");
-        MESSAGE("Zigzagoon used Spore!");
+        MESSAGE("Tylton ennemi s'endort !");
+        MESSAGE("2 rappelle Tylton !");
+        MESSAGE("2 envoie Tylton !");
+        MESSAGE("Zigzaton utilise Spore !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
-        MESSAGE("The opposing Swablu fell asleep!");
+        MESSAGE("Tylton ennemi s'endort !");
     }
 }
 
@@ -897,15 +897,15 @@ SINGLE_BATTLE_TEST("Sleep Clause: Sleep clause is deactivated when a sleeping mo
         TURN { MOVE(player, MOVE_SPORE); }
         TURN { MOVE(player, MOVE_SPORE); }
     } SCENE {
-        MESSAGE("Zigzagoon used Spore!");
+        MESSAGE("Zigzaton utilise Spore !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
-        MESSAGE("The opposing Dratini fell asleep!");
-        MESSAGE("The opposing Dratini woke up!");
-        MESSAGE("Zigzagoon used Spore!");
+        MESSAGE("Minidraco ennemi s'endort !");
+        MESSAGE("Minidraco ennemi se réveille !");
+        MESSAGE("Zigzaton utilise Spore !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
-        MESSAGE("The opposing Dratini fell asleep!");
+        MESSAGE("Minidraco ennemi s'endort !");
     }
 }
 
@@ -924,15 +924,15 @@ DOUBLE_BATTLE_TEST("Sleep Clause: Sleep clause is deactivated when a sleeping mo
         TURN { MOVE(playerLeft, MOVE_SPORE, target:opponentLeft); }
         TURN { MOVE(playerLeft, MOVE_SPORE, target:opponentLeft); }
     } SCENE {
-        MESSAGE("Zigzagoon used Spore!");
+        MESSAGE("Zigzaton utilise Spore !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, playerLeft);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponentLeft);
-        MESSAGE("The opposing Zigzagoon fell asleep!");
-        MESSAGE("The opposing Zigzagoon woke up!");
-        MESSAGE("Zigzagoon used Spore!");
+        MESSAGE("Zigzaton ennemi s'endort !");
+        MESSAGE("Zigzaton ennemi se réveille !");
+        MESSAGE("Zigzaton utilise Spore !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, playerLeft);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponentLeft);
-        MESSAGE("The opposing Zigzagoon fell asleep!");
+        MESSAGE("Zigzaton ennemi s'endort !");
     }
 }
 
@@ -953,18 +953,18 @@ SINGLE_BATTLE_TEST("Sleep Clause: Sleep clause is deactivated when a sleeping mo
         TURN { MOVE(player, MOVE_SPORE); }
         TURN { MOVE(player, MOVE_SPORE); }
     } SCENE {
-        MESSAGE("Zigzagoon used Spore!");
+        MESSAGE("Zigzaton utilise Spore !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
-        MESSAGE("The opposing Zigzagoon fell asleep!");
+        MESSAGE("Zigzaton ennemi s'endort !");
         if (heldItem == ITEM_CHESTO_BERRY)
-            MESSAGE("The opposing Zigzagoon's Chesto Berry woke it up!");
+            MESSAGE("Zigzaton ennemi se réveille grâce à l'objet Baie Maron !");
         else
-            MESSAGE("The opposing Zigzagoon's Lum Berry woke it up!");
-        MESSAGE("Zigzagoon used Spore!");
+            MESSAGE("Zigzaton ennemi se réveille grâce à l'objet Baie Prine !");
+        MESSAGE("Zigzaton utilise Spore !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
-        MESSAGE("The opposing Zigzagoon fell asleep!");
+        MESSAGE("Zigzaton ennemi s'endort !");
     }
 }
 
@@ -988,20 +988,20 @@ DOUBLE_BATTLE_TEST("Sleep Clause: Sleep clause is deactivated when a sleeping mo
         TURN { MOVE(playerLeft, MOVE_SPORE, target: opponentLeft); MOVE(playerRight, MOVE_FLING, target: opponentLeft); }
         TURN { MOVE(playerLeft, MOVE_SPORE, target: opponentLeft); }
     } SCENE {
-        MESSAGE("Zigzagoon used Spore!");
+        MESSAGE("Zigzaton utilise Spore !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, playerLeft);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponentLeft);
-        MESSAGE("The opposing Zigzagoon fell asleep!");
-        MESSAGE("Zigzagoon used Fling!");
+        MESSAGE("Zigzaton ennemi s'endort !");
+        MESSAGE("Zigzaton utilise Dégommage !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FLING, playerRight);
         if (heldItem == ITEM_CHESTO_BERRY)
-            MESSAGE("The opposing Zigzagoon's Chesto Berry woke it up!");
+            MESSAGE("Zigzaton ennemi se réveille grâce à l'objet Baie Maron !");
         else
-            MESSAGE("The opposing Zigzagoon's Lum Berry woke it up!");
-        MESSAGE("Zigzagoon used Spore!");
+            MESSAGE("Zigzaton ennemi se réveille grâce à l'objet Baie Prine !");
+        MESSAGE("Zigzaton utilise Spore !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, playerLeft);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponentLeft);
-        MESSAGE("The opposing Zigzagoon fell asleep!");
+        MESSAGE("Zigzaton ennemi s'endort !");
     }
 }
 
@@ -1018,15 +1018,15 @@ SINGLE_BATTLE_TEST("Sleep Clause: Sleep clause is deactivated when a sleeping mo
         TURN { MOVE(player, MOVE_SPORE); }
         TURN { USE_ITEM(opponent, ITEM_AWAKENING, partyIndex: 0); MOVE(player, MOVE_SPORE); }
     } SCENE {
-        MESSAGE("Zigzagoon used Spore!");
+        MESSAGE("Zigzaton utilise Spore !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
-        MESSAGE("The opposing Zigzagoon fell asleep!");
-        MESSAGE("The opposing Zigzagoon woke up!");
-        MESSAGE("Zigzagoon used Spore!");
+        MESSAGE("Zigzaton ennemi s'endort !");
+        MESSAGE("Zigzaton ennemi se réveille !");
+        MESSAGE("Zigzaton utilise Spore !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
-        MESSAGE("The opposing Zigzagoon fell asleep!");
+        MESSAGE("Zigzaton ennemi s'endort !");
     }
 }
 
@@ -1044,15 +1044,15 @@ SINGLE_BATTLE_TEST("Sleep Clause: Sleep clause is deactivated when a sleeping mo
         TURN { MOVE(player, MOVE_SCRATCH); SEND_OUT(opponent, 1); }
         TURN { MOVE(player, MOVE_SPORE); }
     } SCENE {
-        MESSAGE("Zigzagoon used Spore!");
+        MESSAGE("Zigzaton utilise Spore !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
-        MESSAGE("The opposing Zigzagoon fell asleep!");
-        MESSAGE("The opposing Zigzagoon fainted!");
-        MESSAGE("Zigzagoon used Spore!");
+        MESSAGE("Zigzaton ennemi s'endort !");
+        MESSAGE("Zigzaton ennemi est K.O. !");
+        MESSAGE("Zigzaton utilise Spore !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
-        MESSAGE("The opposing Zigzagoon fell asleep!");
+        MESSAGE("Zigzaton ennemi s'endort !");
     }
 }
 
@@ -1070,15 +1070,15 @@ DOUBLE_BATTLE_TEST("Sleep Clause: Sleep clause is deactivated when a sleeping mo
         TURN { MOVE(playerLeft, MOVE_SPORE, target: opponentLeft); MOVE(playerRight, MOVE_SCRATCH, target: opponentLeft); }
         TURN { MOVE(playerLeft, MOVE_SPORE, target: opponentRight); }
     } SCENE {
-        MESSAGE("Zigzagoon used Spore!");
+        MESSAGE("Zigzaton utilise Spore !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, playerLeft);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponentLeft);
-        MESSAGE("The opposing Zigzagoon fell asleep!");
-        MESSAGE("The opposing Zigzagoon fainted!");
-        MESSAGE("Zigzagoon used Spore!");
+        MESSAGE("Zigzaton ennemi s'endort !");
+        MESSAGE("Zigzaton ennemi est K.O. !");
+        MESSAGE("Zigzaton utilise Spore !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, playerLeft);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponentRight);
-        MESSAGE("The opposing Zigzagoon fell asleep!");
+        MESSAGE("Zigzaton ennemi s'endort !");
     }
 }
 
@@ -1098,21 +1098,21 @@ SINGLE_BATTLE_TEST("Sleep Clause: Sleep clause is deactivated when a sleeping mo
         TURN { MOVE(opponent, MOVE_SKILL_SWAP); }
         TURN { MOVE(player, MOVE_SPORE); MOVE(opponent, MOVE_SKILL_SWAP); }
     } SCENE {
-        MESSAGE("Delibird used Spore!");
+        MESSAGE("Cadoizo utilise Spore !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
-        MESSAGE("The opposing Zigzagoon fell asleep!");
-        MESSAGE("The opposing Zigzagoon used Sleep Talk!");
+        MESSAGE("Zigzaton ennemi s'endort !");
+        MESSAGE("Zigzaton ennemi utilise Blabla Dodo !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SLEEP_TALK, opponent);
-        MESSAGE("The opposing Zigzagoon used Skill Swap!");
+        MESSAGE("Zigzaton ennemi utilise Échange !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SKILL_SWAP, opponent);
-        MESSAGE("The opposing Zigzagoon woke up!");
-        MESSAGE("The opposing Zigzagoon used Skill Swap!");
+        MESSAGE("Zigzaton ennemi se réveille !");
+        MESSAGE("Zigzaton ennemi utilise Échange !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SKILL_SWAP, opponent);
-        MESSAGE("Delibird used Spore!");
+        MESSAGE("Cadoizo utilise Spore !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
-        MESSAGE("The opposing Zigzagoon fell asleep!");
+        MESSAGE("Zigzaton ennemi s'endort !");
     }
 }
 
@@ -1136,18 +1136,18 @@ SINGLE_BATTLE_TEST("Sleep Clause: Sleep clause is deactivated when a sleeping mo
         TURN { SWITCH(opponent, 0); }
         TURN { SWITCH(opponent, 1); MOVE(player, MOVE_SPORE); }
     } SCENE {
-        MESSAGE("Zigzagoon used Spore!");
+        MESSAGE("Zigzaton utilise Spore !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
-        MESSAGE("The opposing Ralts fell asleep!");
-        MESSAGE("2 sent out Zigzagoon!");
-        MESSAGE("2 sent out Ralts!");
-        MESSAGE("The opposing Ralts woke up!");
-        MESSAGE("2 sent out Zigzagoon!");
-        MESSAGE("Delibird used Spore!");
+        MESSAGE("Tarsal ennemi s'endort !");
+        MESSAGE("2 envoie Zigzaton !");
+        MESSAGE("2 envoie Tarsal !");
+        MESSAGE("Tarsal ennemi se réveille !");
+        MESSAGE("2 envoie Zigzaton !");
+        MESSAGE("Cadoizo utilise Spore !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
-        MESSAGE("The opposing Zigzagoon fell asleep!");
+        MESSAGE("Zigzaton ennemi s'endort !");
     }
 }
 
@@ -1172,19 +1172,19 @@ SINGLE_BATTLE_TEST("Sleep Clause: Sleep clause is deactivated when a sleeping mo
         TURN { SWITCH(opponent, 0); }
         TURN { SWITCH(opponent, 1); MOVE(player, MOVE_SPORE); }
     } SCENE {
-        MESSAGE("The opposing Ditto transformed into Zigzagoon using Imposter!");
-        MESSAGE("Zigzagoon used Spore!");
+        MESSAGE("Métamorph ennemi prend l'apparence de Zigzaton !");
+        MESSAGE("Zigzaton utilise Spore !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
-        MESSAGE("The opposing Ditto fell asleep!");
-        MESSAGE("2 sent out Zigzagoon!");
-        MESSAGE("2 sent out Ditto!");
-        MESSAGE("The opposing Ditto woke up!");
-        MESSAGE("2 sent out Zigzagoon!");
-        MESSAGE("Delibird used Spore!");
+        MESSAGE("Métamorph ennemi s'endort !");
+        MESSAGE("2 envoie Zigzaton !");
+        MESSAGE("2 envoie Métamorph !");
+        MESSAGE("Métamorph ennemi se réveille !");
+        MESSAGE("2 envoie Zigzaton !");
+        MESSAGE("Cadoizo utilise Spore !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
-        MESSAGE("The opposing Zigzagoon fell asleep!");
+        MESSAGE("Zigzaton ennemi s'endort !");
     }
 }
 
@@ -1220,15 +1220,15 @@ DOUBLE_BATTLE_TEST("Sleep Clause: Sleep clause is deactivated when a sleeping mo
         TURN { MOVE(playerLeft, MOVE_VINE_WHIP, target: opponentLeft, gimmick: GIMMICK_DYNAMAX); }
         TURN { MOVE(opponentRight, MOVE_SPORE, target: playerRight); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Spore!");
+        MESSAGE("Qulbutoké ennemi utilise Spore !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, opponentRight);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, playerRight);
-        MESSAGE("Wobbuffet fell asleep!");
-        MESSAGE("Appletun used G-Max Sweetness!");
-        MESSAGE("The opposing Wobbuffet used Spore!");
+        MESSAGE("Qulbutoké s'endort !");
+        MESSAGE("Dratatin utilise Nectar G-Max !");
+        MESSAGE("Qulbutoké ennemi utilise Spore !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, opponentRight);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, playerRight);
-        MESSAGE("Wobbuffet fell asleep!");
+        MESSAGE("Qulbutoké s'endort !");
     }
 }
 
@@ -1246,7 +1246,7 @@ SINGLE_BATTLE_TEST("Sleep Clause: Pre-existing sleep condition doesn't activate 
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
-        MESSAGE("The opposing Zigzagoon fell asleep!");
+        MESSAGE("Zigzaton ennemi s'endort !");
         STATUS_ICON(opponent, sleep: TRUE);
     }
 }
@@ -1272,19 +1272,19 @@ SINGLE_BATTLE_TEST("Sleep Clause: Sleep caused by Effect Spore does not prevent 
     } SCENE {
         ABILITY_POPUP(opponent, ABILITY_EFFECT_SPORE);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, player);
-        MESSAGE("Zigzagoon fell asleep!");
+        MESSAGE("Zigzaton s'endort !");
         STATUS_ICON(player, sleep: TRUE);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, opponent);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, player);
-        MESSAGE("Zigzagoon fell asleep!");
+        MESSAGE("Zigzaton s'endort !");
         STATUS_ICON(player, sleep: TRUE);
         NONE_OF {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, opponent);
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, player);
-            MESSAGE("Zigzagoon fell asleep!");
+            MESSAGE("Zigzaton s'endort !");
             STATUS_ICON(player, sleep: TRUE);
         }
-        MESSAGE("Sleep Clause kept Zigzagoon awake!");
+        MESSAGE("La clause Sommeil empêche Zigzaton de s'endormir !");
     }
 }
 
@@ -1312,19 +1312,19 @@ SINGLE_BATTLE_TEST("Sleep Clause: Waking up after Effect Spore doesn't deactivat
     } SCENE {
         ABILITY_POPUP(opponent, ABILITY_EFFECT_SPORE);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, player);
-        MESSAGE("Zigzagoon fell asleep!");
+        MESSAGE("Zigzaton s'endort !");
         STATUS_ICON(player, sleep: TRUE);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, opponent);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, player);
-        MESSAGE("Zigzagoon fell asleep!");
+        MESSAGE("Zigzaton s'endort !");
         STATUS_ICON(player, sleep: TRUE);
         NONE_OF {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, opponent);
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, player);
-            MESSAGE("Zigzagoon fell asleep!");
+            MESSAGE("Zigzaton s'endort !");
             STATUS_ICON(player, sleep: TRUE);
         }
-        MESSAGE("Sleep Clause kept Zigzagoon awake!");
+        MESSAGE("La clause Sommeil empêche Zigzaton de s'endormir !");
     }
 }
 
@@ -1350,24 +1350,24 @@ DOUBLE_BATTLE_TEST("Sleep Clause: Waking up after Effect Spore doesn't deactivat
     } SCENE {
         ABILITY_POPUP(opponentLeft, ABILITY_EFFECT_SPORE);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, playerLeft);
-        MESSAGE("Zigzagoon fell asleep!");
+        MESSAGE("Zigzaton s'endort !");
         STATUS_ICON(playerLeft, sleep: TRUE);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, opponentRight);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, playerRight);
-        MESSAGE("Zigzagoon fell asleep!");
+        MESSAGE("Zigzaton s'endort !");
         STATUS_ICON(playerRight, sleep: TRUE);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_AROMATHERAPY, playerLeft);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, opponentRight);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, playerRight);
-        MESSAGE("Zigzagoon fell asleep!");
+        MESSAGE("Zigzaton s'endort !");
         STATUS_ICON(playerRight, sleep: TRUE);
         NONE_OF {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, opponentLeft);
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, playerLeft);
-            MESSAGE("Zigzagoon fell asleep!");
+            MESSAGE("Zigzaton s'endort !");
             STATUS_ICON(playerLeft, sleep: TRUE);
         }
-        MESSAGE("Sleep Clause kept Zigzagoon awake!");
+        MESSAGE("La clause Sommeil empêche Zigzaton de s'endormir !");
     }
 }
 
@@ -1389,21 +1389,21 @@ SINGLE_BATTLE_TEST("Sleep Clause: Waking up after Rest doesn't deactivate sleep 
         TURN { MOVE(opponent, MOVE_SPORE); }
         TURN { SWITCH(player, 1); MOVE(opponent, MOVE_SPORE); }
     } SCENE {
-        MESSAGE("Zigzagoon slept and restored its HP!");
+        MESSAGE("Zigzaton a récupéré en dormant !");
         STATUS_ICON(player, sleep: TRUE);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, player);
-        MESSAGE("Zigzagoon woke up!");
+        MESSAGE("Zigzaton se réveille !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, opponent);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, player);
-        MESSAGE("Zigzagoon fell asleep!");
+        MESSAGE("Zigzaton s'endort !");
         STATUS_ICON(player, sleep: TRUE);
         NONE_OF {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, opponent);
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, player);
-            MESSAGE("Zigzagoon fell asleep!");
+            MESSAGE("Zigzaton s'endort !");
             STATUS_ICON(player, sleep: TRUE);
         }
-        MESSAGE("Sleep Clause kept Zigzagoon awake!");
+        MESSAGE("La clause Sommeil empêche Zigzaton de s'endormir !");
     }
 }
 
@@ -1426,20 +1426,20 @@ DOUBLE_BATTLE_TEST("Sleep Clause: Waking up after Rest doesn't deactivate sleep 
         TURN {}
         TURN { MOVE(opponentRight, MOVE_SPORE, target:playerRight); }
     } SCENE {
-        MESSAGE("Zigzagoon slept and restored its HP!");
+        MESSAGE("Zigzaton a récupéré en dormant !");
         STATUS_ICON(playerLeft, sleep: TRUE);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, playerLeft);
-        MESSAGE("The opposing Zigzagoon used Spore!");
+        MESSAGE("Zigzaton ennemi utilise Spore !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, opponentRight);
-        MESSAGE("Zigzagoon fell asleep!");
+        MESSAGE("Zigzaton s'endort !");
         STATUS_ICON(playerRight, sleep: TRUE);
-        MESSAGE("Zigzagoon woke up!");
+        MESSAGE("Zigzaton se réveille !");
         NONE_OF {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, opponentRight);
-            MESSAGE("Zigzagoon fell asleep!");
+            MESSAGE("Zigzaton s'endort !");
             STATUS_ICON(playerRight, sleep: TRUE);
         }
-        MESSAGE("Sleep Clause kept Zigzagoon awake!");
+        MESSAGE("La clause Sommeil empêche Zigzaton de s'endormir !");
     }
 }
 
@@ -1464,12 +1464,12 @@ SINGLE_BATTLE_TEST("Sleep Clause: Suppressing and then sleeping Vital Spirit / I
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
-        MESSAGE("The opposing Delibird fell asleep!");
+        MESSAGE("Cadoizo ennemi s'endort !");
         STATUS_ICON(opponent, sleep: TRUE);
-        MESSAGE("Sleep Clause kept the opposing Zigzagoon awake!");
+        MESSAGE("La clause Sommeil empêche Zigzaton ennemi de s'endormir !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
-        MESSAGE("The opposing Zigzagoon fell asleep!");
+        MESSAGE("Zigzaton ennemi s'endort !");
         STATUS_ICON(opponent, sleep: TRUE);
     }
 }
@@ -1494,12 +1494,12 @@ SINGLE_BATTLE_TEST("Sleep Clause: Mold Breaker Pokémon sleeping Vital Spirit / 
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
-        MESSAGE("The opposing Delibird fell asleep!");
+        MESSAGE("Cadoizo ennemi s'endort !");
         STATUS_ICON(opponent, sleep: TRUE);
         ABILITY_POPUP(opponent, ability);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
-        MESSAGE("The opposing Zigzagoon fell asleep!");
+        MESSAGE("Zigzaton ennemi s'endort !");
         STATUS_ICON(opponent, sleep: TRUE);
     }
 }
@@ -1522,14 +1522,14 @@ SINGLE_BATTLE_TEST("Sleep Clause: Yawn'd Pokémon slept due to Effect Spore befo
         TURN { MOVE(opponent, MOVE_SCRATCH); }
         TURN { SWITCH(opponent, 1); MOVE(player, MOVE_SPORE); }
     } SCENE {
-        MESSAGE("The opposing Zigzagoon grew drowsy!");
+        MESSAGE("Zigzaton ennemi commence à somnoler !");
         ABILITY_POPUP(player, ABILITY_EFFECT_SPORE);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
-        MESSAGE("The opposing Zigzagoon fell asleep!");
+        MESSAGE("Zigzaton ennemi s'endort !");
         STATUS_ICON(opponent, sleep: TRUE);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
-        MESSAGE("The opposing Zigzagoon fell asleep!");
+        MESSAGE("Zigzaton ennemi s'endort !");
         STATUS_ICON(opponent, sleep: TRUE);
     }
 }
@@ -1549,14 +1549,14 @@ DOUBLE_BATTLE_TEST("Sleep Clause: Yawn'd Pokémon who's partner is slept before 
         TURN { MOVE(playerLeft, MOVE_YAWN, target: opponentLeft); MOVE(playerRight, MOVE_YAWN, target: opponentRight); }
         TURN { MOVE(playerLeft, MOVE_SPORE, target: opponentLeft); }
     } SCENE {
-        MESSAGE("The opposing Zigzagoon grew drowsy!");
-        MESSAGE("The opposing Zigzagoon grew drowsy!");
+        MESSAGE("Zigzaton ennemi commence à somnoler !");
+        MESSAGE("Zigzaton ennemi commence à somnoler !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, playerLeft);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponentLeft);
-        MESSAGE("The opposing Zigzagoon fell asleep!");
+        MESSAGE("Zigzaton ennemi s'endort !");
         STATUS_ICON(opponentLeft, sleep: TRUE);
         NONE_OF {
-            MESSAGE( "The opposing Zigzagoon fell asleep!");
+            MESSAGE( "Zigzaton ennemi s'endort !");
             STATUS_ICON(opponentRight, sleep: TRUE);
         }
     }
@@ -1577,12 +1577,12 @@ DOUBLE_BATTLE_TEST("Sleep Clause: If both Pokémon on one side are Yawn'd at the
         TURN { MOVE(playerLeft, MOVE_YAWN, target: opponentLeft); MOVE(playerRight, MOVE_YAWN, target: opponentRight); }
         TURN {}
     } SCENE {
-        MESSAGE("The opposing Zigzagoon grew drowsy!");
-        MESSAGE("The opposing Zigzagoon grew drowsy!");
-        MESSAGE("The opposing Zigzagoon fell asleep!");
+        MESSAGE("Zigzaton ennemi commence à somnoler !");
+        MESSAGE("Zigzaton ennemi commence à somnoler !");
+        MESSAGE("Zigzaton ennemi s'endort !");
         STATUS_ICON(opponentLeft, sleep: TRUE);
         NONE_OF {
-            MESSAGE( "The opposing Zigzagoon fell asleep!");
+            MESSAGE( "Zigzaton ennemi s'endort !");
             STATUS_ICON(opponentRight, sleep: TRUE);
         }
     }
@@ -1606,11 +1606,11 @@ SINGLE_BATTLE_TEST("Sleep Clause: Reflection moves (ie. Magic Coat) fail if slee
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
-        MESSAGE("The opposing Zigzagoon fell asleep!");
+        MESSAGE("Zigzaton ennemi s'endort !");
         STATUS_ICON(opponent, sleep: TRUE);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_MAGIC_COAT, player);
-        MESSAGE("Zigzagoon bounced the Spore back!");
-        MESSAGE("Sleep Clause kept the opposing Zigzagoon awake!");
+        MESSAGE("Zigzaton renvoie Spore !");
+        MESSAGE("La clause Sommeil empêche Zigzaton ennemi de s'endormir !");
     }
 }
 
@@ -1631,16 +1631,16 @@ SINGLE_BATTLE_TEST("Sleep Clause: Reflection moves (ie. Magic Coat) that reflect
         TURN { MOVE(player, MOVE_SPORE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_MAGIC_COAT, player);
-        MESSAGE("Zigzagoon bounced the Spore back!");
-        MESSAGE("The opposing Zigzagoon fell asleep!");
+        MESSAGE("Zigzaton renvoie Spore !");
+        MESSAGE("Zigzaton ennemi s'endort !");
         STATUS_ICON(opponent, sleep: TRUE);
         NONE_OF {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
-            MESSAGE("The opposing Zigzagoon fell asleep!");
+            MESSAGE("Zigzaton ennemi s'endort !");
             STATUS_ICON(opponent, sleep: TRUE);
         }
-        MESSAGE("Sleep Clause kept the opposing Zigzagoon awake!");
+        MESSAGE("La clause Sommeil empêche Zigzaton ennemi de s'endormir !");
     }
 }
 
@@ -1660,12 +1660,12 @@ DOUBLE_BATTLE_TEST("Sleep Clause: Reflection moves (ie. Magic Coat) that reflect
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DARK_VOID, playerLeft);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponentLeft);
-        MESSAGE("The opposing Darkrai fell asleep!");
+        MESSAGE("Darkrai ennemi s'endort !");
         STATUS_ICON(opponentLeft, sleep: TRUE);
         NONE_OF {
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponentRight);
             STATUS_ICON(opponentRight, sleep: TRUE);
-            MESSAGE("The opposing Darkrai fell asleep!");
+            MESSAGE("Darkrai ennemi s'endort !");
         }
     }
 }
@@ -1685,17 +1685,17 @@ SINGLE_BATTLE_TEST("Sleep Clause: Magic Bounce'ing a sleep move activates sleep 
         TURN { SWITCH(opponent, 1); }
         TURN { MOVE(opponent, MOVE_SPORE); }
     } SCENE {
-        MESSAGE("The opposing Zigzagoon's Spore was bounced back!");
+        MESSAGE("Spore est renvoyée par Zigzaton ennemi !");
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
-        MESSAGE("The opposing Zigzagoon fell asleep!");
+        MESSAGE("Zigzaton ennemi s'endort !");
         STATUS_ICON(opponent, sleep: TRUE);
-        MESSAGE("The opposing Zigzagoon's Spore was bounced back!");
+        MESSAGE("Spore est renvoyée par Zigzaton ennemi !");
         NONE_OF {
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
-            MESSAGE("The opposing Zigzagoon fell asleep!");
+            MESSAGE("Zigzaton ennemi s'endort !");
             STATUS_ICON(opponent, sleep: TRUE);
         }
-        MESSAGE("Sleep Clause kept the opposing Zigzagoon awake!");
+        MESSAGE("La clause Sommeil empêche Zigzaton ennemi de s'endormir !");
     }
 }
 
@@ -1712,14 +1712,14 @@ DOUBLE_BATTLE_TEST("Sleep Clause: Magic Bounce reflecting Dark Void only sleeps 
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_DARK_VOID); }
     } SCENE {
-        MESSAGE("The opposing Darkrai's Dark Void was bounced back!");
+        MESSAGE("Trou Noir est renvoyée par Darkrai ennemi !");
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponentLeft);
-        MESSAGE("The opposing Darkrai fell asleep!");
+        MESSAGE("Darkrai ennemi s'endort !");
         STATUS_ICON(opponentLeft, sleep: TRUE);
         NONE_OF {
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponentRight);
             STATUS_ICON(opponentRight, sleep: TRUE);
-            MESSAGE("The opposing Darkrai fell asleep!");
+            MESSAGE("Darkrai ennemi s'endort !");
         }
     }
 }
@@ -1747,23 +1747,23 @@ DOUBLE_BATTLE_TEST("Sleep Clause: Sleep Clause does not prevent sleeping your pa
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, playerLeft);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, playerRight);
-        MESSAGE("Zigzagoon fell asleep!");
+        MESSAGE("Zigzaton s'endort !");
         STATUS_ICON(playerRight, sleep: TRUE);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, playerLeft);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, playerRight);
-        MESSAGE("Zigzagoon fell asleep!");
+        MESSAGE("Zigzaton s'endort !");
         STATUS_ICON(playerRight, sleep: TRUE);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, playerLeft);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, playerRight);
-        MESSAGE("Zigzagoon fell asleep!");
+        MESSAGE("Zigzaton s'endort !");
         STATUS_ICON(playerRight, sleep: TRUE);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, playerLeft);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, playerRight);
-        MESSAGE("Zigzagoon fell asleep!");
+        MESSAGE("Zigzaton s'endort !");
         STATUS_ICON(playerRight, sleep: TRUE);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, playerLeft);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, playerRight);
-        MESSAGE("Zigzagoon fell asleep!");
+        MESSAGE("Zigzaton s'endort !");
         STATUS_ICON(playerRight, sleep: TRUE);
     }
 }
@@ -1794,19 +1794,19 @@ DOUBLE_BATTLE_TEST("Sleep Clause: Sleep Clause does not prevent sleeping your pa
         TURN {}
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_YAWN, playerLeft);
-        MESSAGE("Zigzagoon grew drowsy!");
+        MESSAGE("Zigzaton commence à somnoler !");
         STATUS_ICON(playerRight, sleep: TRUE);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_YAWN, playerLeft);
-        MESSAGE("Zigzagoon grew drowsy!");
+        MESSAGE("Zigzaton commence à somnoler !");
         STATUS_ICON(playerRight, sleep: TRUE);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_YAWN, playerLeft);
-        MESSAGE("Zigzagoon grew drowsy!");
+        MESSAGE("Zigzaton commence à somnoler !");
         STATUS_ICON(playerRight, sleep: TRUE);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_YAWN, playerLeft);
-        MESSAGE("Zigzagoon grew drowsy!");
+        MESSAGE("Zigzaton commence à somnoler !");
         STATUS_ICON(playerRight, sleep: TRUE);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_YAWN, playerLeft);
-        MESSAGE("Zigzagoon grew drowsy!");
+        MESSAGE("Zigzaton commence à somnoler !");
         STATUS_ICON(playerRight, sleep: TRUE);
     }
 }
@@ -1829,14 +1829,14 @@ DOUBLE_BATTLE_TEST("Sleep Clause: Sleep moves used after being Encore'd are prev
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, opponentLeft);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, playerLeft);
-        MESSAGE("Zigzagoon fell asleep!");
+        MESSAGE("Zigzaton s'endort !");
         STATUS_ICON(playerLeft, sleep: TRUE);
-        MESSAGE("Zigzagoon used Encore!");
-        MESSAGE("Go! Zigzagoon!");
+        MESSAGE("Zigzaton utilise Encore !");
+        MESSAGE("En avant, Zigzaton !");
         NONE_OF {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, opponentLeft);
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, playerLeft);
-            MESSAGE("Zigzagoon fell asleep!");
+            MESSAGE("Zigzaton s'endort !");
             STATUS_ICON(playerLeft, sleep: TRUE);
         }
     }
@@ -1861,22 +1861,22 @@ DOUBLE_BATTLE_TEST("Sleep Clause: Spore'ing opponent after Yawn'ing partner does
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, playerLeft);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, playerRight);
-        MESSAGE("Zigzagoon fell asleep!");
+        MESSAGE("Zigzaton s'endort !");
         STATUS_ICON(playerRight, sleep: TRUE);
-        MESSAGE("Go! Zigzagoon!");
+        MESSAGE("En avant, Zigzaton !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_YAWN, playerLeft);
-        MESSAGE("Zigzagoon grew drowsy!");
+        MESSAGE("Zigzaton commence à somnoler !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, playerLeft);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponentLeft);
-        MESSAGE("The opposing Zigzagoon fell asleep!");
+        MESSAGE("Zigzaton ennemi s'endort !");
         STATUS_ICON(opponentLeft, sleep: TRUE);
         NONE_OF {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, playerRight);
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponentRight);
-            MESSAGE("The opposing Zigzagoon fell asleep!");
+            MESSAGE("Zigzaton ennemi s'endort !");
             STATUS_ICON(opponentRight, sleep: TRUE);
         }
-        MESSAGE("Zigzagoon fell asleep!");
+        MESSAGE("Zigzaton s'endort !");
     }
 }
 
@@ -1897,18 +1897,18 @@ DOUBLE_BATTLE_TEST("Sleep Clause: Opponent Spore'ing player's partner after part
         TURN { MOVE(opponentLeft, MOVE_SPORE, target: playerRight); MOVE(opponentRight, MOVE_SPORE, target:playerLeft); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_YAWN, playerLeft);
-        MESSAGE("Zigzagoon grew drowsy!");
+        MESSAGE("Zigzaton commence à somnoler !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, opponentLeft);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, playerRight);
-        MESSAGE("Zigzagoon fell asleep!");
+        MESSAGE("Zigzaton s'endort !");
         STATUS_ICON(playerRight, sleep: TRUE);
         NONE_OF {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, opponentRight);
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, playerLeft);
-            MESSAGE("Zigzagoon fell asleep!");
+            MESSAGE("Zigzaton s'endort !");
             STATUS_ICON(playerLeft, sleep: TRUE);
         }
-        MESSAGE("Sleep Clause kept Zigzagoon awake!");
+        MESSAGE("La clause Sommeil empêche Zigzaton de s'endormir !");
     }
 }
 
@@ -1961,7 +1961,7 @@ SINGLE_BATTLE_TEST("Sleep Clause: Poke Flute allows a Pokemon to be put to sleep
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
-        MESSAGE("The Pokémon hearing the flute awoke!");
+        MESSAGE("Le Pokémon qui entend la flûte se réveille !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
     }

@@ -66,7 +66,7 @@ SINGLE_BATTLE_TEST("Clangorous Soul fails if Attack, Defense, Sp. Attack, Sp. De
         for (u32 j = 0; j < 3; j++)
             ANIMATION(ANIM_TYPE_MOVE, MOVE_CLANGOROUS_SOUL, player);
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_CLANGOROUS_SOUL, player);
-        MESSAGE("But it failed!");
+        MESSAGE("Mais cela échoue !");
     } THEN {
         EXPECT_EQ(player->hp, player->maxHP);
         EXPECT_EQ(player->statStages[STAT_ATK], MAX_STAT_STAGE);

@@ -15,9 +15,9 @@ SINGLE_BATTLE_TEST("Quash fails if the target has already moved")
         TURN { MOVE(player, MOVE_QUASH); MOVE(opponent, MOVE_CELEBRATE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
-        MESSAGE("Wobbuffet used Quash!");
+        MESSAGE("Qulbutoké utilise À la Queue !");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_QUASH, player);
-        MESSAGE("But it failed!");
+        MESSAGE("Mais cela échoue !");
     }
 }
 
@@ -82,7 +82,7 @@ DOUBLE_BATTLE_TEST("Quash calculates correct turn order if only one Pokémon is 
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponentRight);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STONE_EDGE, playerRight);
         HP_BAR(opponentLeft);
-        MESSAGE("The opposing Pidgeot fainted!");
+        MESSAGE("Roucarnage ennemi est K.O. !");
 
         ANIMATION(ANIM_TYPE_MOVE, MOVE_QUASH, playerLeft);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponentRight);

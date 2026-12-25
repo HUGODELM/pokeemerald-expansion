@@ -107,7 +107,7 @@ SINGLE_BATTLE_TEST("Shell Bell does not activate on Future Sight if the original
         TURN {}
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FUTURE_SIGHT, player);
-        MESSAGE("The opposing Wynaut took the Future Sight attack!");
+        MESSAGE("Okéoké ennemi subit les effets de l'attaque Prescience !");
         HP_BAR(opponent);
         NONE_OF {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
@@ -142,7 +142,7 @@ SINGLE_BATTLE_TEST("Shell Bell doesn't restore HP for damage dealt by a foreseen
         TURN {}
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FUTURE_SIGHT, player);
-        MESSAGE("The opposing Wobbuffet took the Future Sight attack!");
+        MESSAGE("Qulbutoké ennemi subit les effets de l'attaque Prescience !");
         HP_BAR(opponent);
         NONE_OF {
             HP_BAR(player);
@@ -162,7 +162,7 @@ SINGLE_BATTLE_TEST("Shell Bell does not activate on Future Sight if the original
         TURN {}
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FUTURE_SIGHT, player);
-        MESSAGE("The opposing Wynaut took the Future Sight attack!");
+        MESSAGE("Okéoké ennemi subit les effets de l'attaque Prescience !");
         HP_BAR(opponent);
         NONE_OF {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
@@ -187,7 +187,7 @@ SINGLE_BATTLE_TEST("Shell Bell does not activate on Future Sight if the original
         TURN { MOVE(player, MOVE_DRAGON_RAGE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FUTURE_SIGHT, player);
-        MESSAGE("The opposing Wynaut took the Future Sight attack!");
+        MESSAGE("Okéoké ennemi subit les effets de l'attaque Prescience !");
         HP_BAR(opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DRAGON_RAGE, player);
         HP_BAR(opponent, captureDamage: &damage);
@@ -304,7 +304,7 @@ SINGLE_BATTLE_TEST("A Pokémon that steals a Shell Bell with Thief or Covet reco
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, move, player);
         HP_BAR(opponent, captureDamage: &results[i].damage);
-        MESSAGE("Wobbuffet stole the opposing Wobbuffet's Shell Bell!");
+        MESSAGE("Qulbutoké vole l'objet Grelot Coque à Qulbutoké ennemi !");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
         HP_BAR(player, captureDamage: &results[i].recovery);
     } THEN {
@@ -328,7 +328,7 @@ SINGLE_BATTLE_TEST("A Pokémon that steals a Shell Bell with Magician recovers H
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
         HP_BAR(opponent, captureDamage: &damage);
         ABILITY_POPUP(player, ABILITY_MAGICIAN);
-        MESSAGE("Delphox stole the opposing Wobbuffet's Shell Bell!");
+        MESSAGE("Goupelin vole l'objet Grelot Coque à Qulbutoké ennemi !");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
         HP_BAR(player, captureDamage: &recovery);
     } THEN {

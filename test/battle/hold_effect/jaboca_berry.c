@@ -54,7 +54,7 @@ SINGLE_BATTLE_TEST("Jaboca Berry triggers before Bug Bite can steal it")
         ITEM_POPUP(opponent, ITEM_JABOCA_BERRY);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, opponent);
         HP_BAR(player);
-        NOT MESSAGE("Wynaut stole and ate the opposing Wobbuffet's Jaboca Berry!");
+        NOT MESSAGE("Okéoké vole et mange l'objet Baie Jaboca de sa cible !");
     }
 }
 

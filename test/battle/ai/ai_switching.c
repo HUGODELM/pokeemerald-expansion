@@ -74,7 +74,7 @@ AI_SINGLE_BATTLE_TEST("AI revives the best fainted ally with Revival Blessing") 
         TURN { EXPECT_MOVE(opponent, MOVE_REVIVAL_BLESSING); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_REVIVAL_BLESSING, opponent);
-        MESSAGE("Pidgey was revived and is ready to fight again!");
+        MESSAGE("Roucool est ranimé et prêt à se battre !");
     }
 }
 
@@ -103,14 +103,14 @@ AI_MULTI_BATTLE_TEST("AI will not revive a partner's party member with Revival B
         TURN { EXPECT_MOVE(playerRight, move2); } // EXPECT_MOVE makes battler2 AI-controlled
     } SCENE {
         if (user == opponentLeft) {
-            MESSAGE("The opposing Wobbuffet used Revival Blessing!");
-            MESSAGE("But it failed!");
+            MESSAGE("Qulbutoké ennemi utilise Second Souffle !");
+            MESSAGE("Mais cela échoue !");
         } else if (user == playerRight) {
-            MESSAGE("Clefairy used Revival Blessing!");
-            MESSAGE("But it failed!");
+            MESSAGE("Mélofée utilise Second Souffle !");
+            MESSAGE("Mais cela échoue !");
         } else {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_REVIVAL_BLESSING, opponentRight);
-            MESSAGE("Wynaut was revived and is ready to fight again!");
+            MESSAGE("Okéoké est ranimé et prêt à se battre !");
         }
     }
 }
@@ -184,7 +184,7 @@ AI_SINGLE_BATTLE_TEST("AI switches if Perish Song is about to kill")
             TURN {}
             TURN { EXPECT_SWITCH(opponent, 1); }
     } SCENE {
-        MESSAGE(AI_TRAINER_NAME " sent out Crobat!");
+        MESSAGE(AI_TRAINER_NAME " envoie Nostenfer !");
     }
 }
 
@@ -230,11 +230,11 @@ AI_DOUBLE_BATTLE_TEST("AI will not try to switch for the same Pokémon for 2 spo
     } WHEN {
         TURN { EXPECT_SWITCH(opponentLeft, 2); }
     } SCENE {
-        MESSAGE(AI_TRAINER_NAME " withdrew Gengar!");
-        MESSAGE(AI_TRAINER_NAME " sent out Raticate!");
+        MESSAGE(AI_TRAINER_NAME " rappelle Ectoplasma !");
+        MESSAGE(AI_TRAINER_NAME " envoie Rattatac !");
         NONE_OF {
-            MESSAGE(AI_TRAINER_NAME " withdrew Haunter!");
-            MESSAGE(AI_TRAINER_NAME " sent out Raticate!");
+            MESSAGE(AI_TRAINER_NAME " rappelle Spectrum !");
+            MESSAGE(AI_TRAINER_NAME " envoie Rattatac !");
         }
     }
 }
@@ -259,11 +259,11 @@ AI_DOUBLE_BATTLE_TEST("AI will not try to switch for the same Pokémon for 2 spo
     } WHEN {
         TURN { EXPECT_SWITCH(opponentRight, 2); }
     } SCENE {
-        MESSAGE(AI_TRAINER_NAME " withdrew Haunter!");
-        MESSAGE(AI_TRAINER_NAME " sent out Raticate!");
+        MESSAGE(AI_TRAINER_NAME " rappelle Spectrum !");
+        MESSAGE(AI_TRAINER_NAME " envoie Rattatac !");
         NONE_OF {
-            MESSAGE(AI_TRAINER_NAME " withdrew Gengar!");
-            MESSAGE(AI_TRAINER_NAME " sent out Raticate!");
+            MESSAGE(AI_TRAINER_NAME " rappelle Ectoplasma !");
+            MESSAGE(AI_TRAINER_NAME " envoie Rattatac !");
         }
     }
 }
@@ -291,11 +291,11 @@ AI_MULTI_BATTLE_TEST("AI partner will not switch mid-turn into a player Pokémon
     } WHEN {
         TURN { EXPECT_SWITCH(playerRight, 2); }
     } SCENE {
-        MESSAGE(AI_PARTNER_NAME " withdrew Gengar!");
-        MESSAGE(AI_PARTNER_NAME " sent out Raticate!");
+        MESSAGE(AI_PARTNER_NAME " rappelle Ectoplasma !");
+        MESSAGE(AI_PARTNER_NAME " envoie Rattatac !");
         NONE_OF {
-            MESSAGE(AI_PARTNER_NAME " withdrew Gengar!");
-            MESSAGE(AI_PARTNER_NAME " sent out Rattata!");
+            MESSAGE(AI_PARTNER_NAME " rappelle Ectoplasma !");
+            MESSAGE(AI_PARTNER_NAME " envoie Rattata !");
         }
     }
 }
@@ -323,11 +323,11 @@ AI_TWO_VS_ONE_BATTLE_TEST("AI partner will not switch mid-turn into a player Pok
     } WHEN {
         TURN { EXPECT_SWITCH(playerRight, 2); }
     } SCENE {
-        MESSAGE(AI_PARTNER_NAME " withdrew Gengar!");
-        MESSAGE(AI_PARTNER_NAME " sent out Raticate!");
+        MESSAGE(AI_PARTNER_NAME " rappelle Ectoplasma !");
+        MESSAGE(AI_PARTNER_NAME " envoie Rattatac !");
         NONE_OF {
-            MESSAGE(AI_PARTNER_NAME " withdrew Gengar!");
-            MESSAGE(AI_PARTNER_NAME " sent out Rattata!");
+            MESSAGE(AI_PARTNER_NAME " rappelle Ectoplasma !");
+            MESSAGE(AI_PARTNER_NAME " envoie Rattata !");
         }
     }
 }
@@ -355,9 +355,9 @@ AI_MULTI_BATTLE_TEST("AI partner will not switch into a player Pokémon after fa
     } WHEN {
         TURN { EXPECT_MOVE(playerRight, MOVE_CELEBRATE); EXPECT_SEND_OUT(playerRight, 2); }
     } SCENE {
-        MESSAGE(AI_PARTNER_NAME " sent out Haunter!");
+        MESSAGE(AI_PARTNER_NAME " envoie Spectrum !");
         NONE_OF {
-            MESSAGE(AI_PARTNER_NAME " sent out Rattata!");
+            MESSAGE(AI_PARTNER_NAME " envoie Rattata !");
         }
     }
 }
@@ -385,9 +385,9 @@ AI_TWO_VS_ONE_BATTLE_TEST("AI partner will not switch into a player Pokémon aft
     } WHEN {
         TURN { EXPECT_MOVE(playerRight, MOVE_CELEBRATE); EXPECT_SEND_OUT(playerRight, 2); }
     } SCENE {
-        MESSAGE(AI_PARTNER_NAME " sent out Haunter!");
+        MESSAGE(AI_PARTNER_NAME " envoie Spectrum !");
         NONE_OF {
-            MESSAGE(AI_PARTNER_NAME " sent out Rattata!");
+            MESSAGE(AI_PARTNER_NAME " envoie Rattata !");
         }
     }
 }
@@ -415,9 +415,9 @@ AI_MULTI_BATTLE_TEST("AI partner will not switch into a player Pokémon (multi)"
         TURN { MOVE(playerLeft, MOVE_AURA_SPHERE, target:playerRight); EXPECT_SWITCH(playerRight, 1); EXPECT_SEND_OUT(playerRight, 0); }
         TURN { EXPECT_MOVE(playerRight, MOVE_SHADOW_BALL, target:opponentLeft); }
     } SCENE {
-        MESSAGE(AI_PARTNER_NAME " sent out Raticate!");
+        MESSAGE(AI_PARTNER_NAME " envoie Rattatac !");
         NONE_OF {
-            MESSAGE(AI_PARTNER_NAME " sent out Rattata!");
+            MESSAGE(AI_PARTNER_NAME " envoie Rattata !");
         }
     }
 }
@@ -445,9 +445,9 @@ AI_TWO_VS_ONE_BATTLE_TEST("AI partner will not switch into a player Pokémon (2v
         TURN { MOVE(playerLeft, MOVE_AURA_SPHERE, target:playerRight); EXPECT_SWITCH(playerRight, 1); EXPECT_SEND_OUT(playerRight, 0); }
         TURN { EXPECT_MOVE(playerRight, MOVE_SHADOW_BALL, target:opponentLeft); }
     } SCENE {
-        MESSAGE(AI_PARTNER_NAME " sent out Raticate!");
+        MESSAGE(AI_PARTNER_NAME " envoie Rattatac !");
         NONE_OF {
-            MESSAGE(AI_PARTNER_NAME " sent out Rattata!");
+            MESSAGE(AI_PARTNER_NAME " envoie Rattata !");
         }
     }
 }
@@ -474,15 +474,15 @@ AI_TWO_VS_ONE_BATTLE_TEST("AI will not try to switch for the same pokemon for 2 
     } WHEN {
         TURN { EXPECT_SWITCH(opponentLeft, 3); }
     } SCENE {
-        MESSAGE(AI_TRAINER_NAME " withdrew Gengar!");
-        MESSAGE(AI_TRAINER_NAME " sent out Raticate!");
+        MESSAGE(AI_TRAINER_NAME " rappelle Ectoplasma !");
+        MESSAGE(AI_TRAINER_NAME " envoie Rattatac !");
         if (flags & AI_FLAG_SMART_SWITCHING)
         {
-            MESSAGE(AI_TRAINER_NAME " withdrew Haunter!");
-            MESSAGE(AI_TRAINER_NAME " sent out Gastly!");
+            MESSAGE(AI_TRAINER_NAME " rappelle Spectrum !");
+            MESSAGE(AI_TRAINER_NAME " envoie Fantominus !");
         }
         NONE_OF {
-            MESSAGE(AI_TRAINER_NAME " sent out Raticate!");
+            MESSAGE(AI_TRAINER_NAME " envoie Rattatac !");
         }
     }
 }
@@ -511,13 +511,13 @@ AI_TWO_VS_ONE_BATTLE_TEST("AI will not try to switch for the same pokemon for 2 
     } SCENE {
         if (flags & AI_FLAG_SMART_SWITCHING)
         {
-            MESSAGE(AI_TRAINER_NAME " withdrew Gengar!");
-            MESSAGE(AI_TRAINER_NAME " sent out Gastly!");
+            MESSAGE(AI_TRAINER_NAME " rappelle Ectoplasma !");
+            MESSAGE(AI_TRAINER_NAME " envoie Fantominus !");
         }
-        MESSAGE(AI_TRAINER_NAME " withdrew Haunter!");
-        MESSAGE(AI_TRAINER_NAME " sent out Raticate!");
+        MESSAGE(AI_TRAINER_NAME " rappelle Spectrum !");
+        MESSAGE(AI_TRAINER_NAME " envoie Rattatac !");
         NONE_OF {
-            MESSAGE(AI_TRAINER_NAME " sent out Raticate!");
+            MESSAGE(AI_TRAINER_NAME " envoie Rattatac !");
         }
     }
 }
@@ -543,11 +543,11 @@ AI_ONE_VS_TWO_BATTLE_TEST("AI will not switch into a partner Pokémon in a 1v2 b
     } WHEN {
         TURN { EXPECT_SWITCH(opponentRight, 2); }
     } SCENE {
-        MESSAGE(AI_TRAINER_2_NAME " withdrew Gengar!");
-        MESSAGE(AI_TRAINER_2_NAME " sent out Raticate!");
+        MESSAGE(AI_TRAINER_2_NAME " rappelle Ectoplasma !");
+        MESSAGE(AI_TRAINER_2_NAME " envoie Rattatac !");
         NONE_OF {
-            MESSAGE(AI_TRAINER_NAME " withdrew Haunter!");
-            MESSAGE(AI_TRAINER_NAME " sent out Raticate!");
+            MESSAGE(AI_TRAINER_NAME " rappelle Spectrum !");
+            MESSAGE(AI_TRAINER_NAME " envoie Rattatac !");
         }
     }
 }
@@ -627,11 +627,11 @@ AI_DOUBLE_BATTLE_TEST("AI will not try to switch for the same Pokémon for 2 spo
     } WHEN {
         TURN { EXPECT_SWITCH(opponentLeft, 3); }
     } SCENE {
-        MESSAGE(AI_TRAINER_NAME " withdrew Linoone!");
-        MESSAGE(AI_TRAINER_NAME " sent out Gengar!");
+        MESSAGE(AI_TRAINER_NAME " rappelle Linéon !");
+        MESSAGE(AI_TRAINER_NAME " envoie Ectoplasma !");
         NONE_OF {
-            MESSAGE(AI_TRAINER_NAME "sent out Linoone!");
-            MESSAGE(AI_TRAINER_NAME " sent out Gengar!");
+            MESSAGE(AI_TRAINER_NAME " envoie Linéon !");
+            MESSAGE(AI_TRAINER_NAME " envoie Ectoplasma !");
         }
     }
 }
@@ -652,11 +652,11 @@ AI_DOUBLE_BATTLE_TEST("AI will not try to switch for the same Pokémon for 2 spo
     } WHEN {
         TURN { EXPECT_SWITCH(opponentRight, 3); }
     } SCENE {
-        MESSAGE(AI_TRAINER_NAME " withdrew Zigzagoon!");
-        MESSAGE(AI_TRAINER_NAME " sent out Gengar!");
+        MESSAGE(AI_TRAINER_NAME " rappelle Zigzaton !");
+        MESSAGE(AI_TRAINER_NAME " envoie Ectoplasma !");
         NONE_OF {
-            MESSAGE(AI_TRAINER_NAME "sent out Zigzagoon!");
-            MESSAGE(AI_TRAINER_NAME " sent out Gengar!");
+            MESSAGE(AI_TRAINER_NAME " envoie Zigzaton !");
+            MESSAGE(AI_TRAINER_NAME " envoie Ectoplasma !");
         }
     }
 }
@@ -800,7 +800,7 @@ AI_SINGLE_BATTLE_TEST("AI_FLAG_SMART_MON_CHOICES: Number of hits to KO calculati
     } WHEN {
             TURN { MOVE(player, MOVE_SCRATCH); EXPECT_MOVES(opponent, MOVE_ZIPPY_ZAP, MOVE_EXTREME_SPEED, MOVE_IRON_TAIL, MOVE_KNOCK_OFF); }
     } SCENE {
-        MESSAGE("Venusaur fainted!");
+        MESSAGE("Florizarre est K.O. !");
     }
 }
 
@@ -817,7 +817,7 @@ AI_SINGLE_BATTLE_TEST("AI_FLAG_SMART_MON_CHOICES: Number of hits to KO calculati
     } WHEN {
             TURN { MOVE(player, MOVE_SWORDS_DANCE); EXPECT_MOVES(opponent, MOVE_SCRATCH); }
     } SCENE {
-        MESSAGE("Bulbasaur fainted!");
+        MESSAGE("Bulbizarre est K.O. !");
     }
 }
 
@@ -862,11 +862,11 @@ AI_SINGLE_BATTLE_TEST("AI_FLAG_SMART_MON_CHOICES: AI will not switch in a Pokemo
     } WHEN {
             TURN { MOVE(player, MOVE_NIGHT_SLASH) ; EXPECT_SEND_OUT(opponent, alakazamFirst ? 1 : 2); } // AI doesn't send out Alakazam if it gets outsped
     } SCENE {
-        MESSAGE("The opposing Kadabra fainted!");
+        MESSAGE("Kadabra ennemi est K.O. !");
         if (alakazamFirst) {
-            MESSAGE(AI_TRAINER_NAME " sent out Alakazam!");
+            MESSAGE(AI_TRAINER_NAME " envoie Alakazam !");
         } else {
-            MESSAGE(AI_TRAINER_NAME " sent out Blastoise!");
+            MESSAGE(AI_TRAINER_NAME " envoie Tortank !");
         }
     }
 }

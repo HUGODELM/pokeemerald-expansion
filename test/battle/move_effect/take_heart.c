@@ -32,7 +32,7 @@ SINGLE_BATTLE_TEST("Take Heart does not print cure messages for a healthy user")
         TURN { MOVE(player, MOVE_TAKE_HEART); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TAKE_HEART, player);
-        NOT MESSAGE("Wobbuffet was cured of paralysis!");
+        NOT MESSAGE("Qulbutoké n'est plus paralysé !");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
     } THEN {
         EXPECT_EQ(player->status1, 0);
@@ -66,19 +66,19 @@ SINGLE_BATTLE_TEST("Take Heart cures status conditions")
         switch (status1)
         {
             case STATUS1_POISON:
-                MESSAGE("Wobbuffet was cured of its poisoning!");
+                MESSAGE("Qulbutoké n'est plus empoisonné !");
                 break;
             case STATUS1_BURN:
-                MESSAGE("Wobbuffet's burn was cured!");
+                MESSAGE("Qulbutoké n'est plus brûlé !");
                 break;
             case STATUS1_PARALYSIS:
-                MESSAGE("Wobbuffet was cured of paralysis!");
+                MESSAGE("Qulbutoké n'est plus paralysé !");
                 break;
             case STATUS1_TOXIC_POISON:
-                MESSAGE("Wobbuffet was cured of its poisoning!");
+                MESSAGE("Qulbutoké n'est plus empoisonné !");
                 break;
             case STATUS1_FROSTBITE:
-                MESSAGE("Wobbuffet's frostbite was cured!");
+                MESSAGE("Qulbutoké n'a plus d'engelures !");
                 break;
         }
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
@@ -122,15 +122,15 @@ SINGLE_BATTLE_TEST("Take Heart cures sleep when used by Sleep Talk")
     } WHEN {
         TURN { MOVE(player, MOVE_SPORE); MOVE(opponent, MOVE_SLEEP_TALK); }
     } SCENE {
-        MESSAGE("Wobbuffet used Spore!");
+        MESSAGE("Qulbutoké utilise Spore !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, player);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponent);
-        MESSAGE("The opposing Wobbuffet fell asleep!");
-        MESSAGE("The opposing Wobbuffet used Sleep Talk!");
+        MESSAGE("Qulbutoké ennemi s'endort !");
+        MESSAGE("Qulbutoké ennemi utilise Blabla Dodo !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SLEEP_TALK, opponent);
-        MESSAGE("The opposing Wobbuffet used Take Heart!");
+        MESSAGE("Qulbutoké ennemi utilise Extravaillance !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TAKE_HEART, opponent);
         STATUS_ICON(opponent, none: TRUE);
-        MESSAGE("The opposing Wobbuffet woke up!");
+        MESSAGE("Qulbutoké ennemi se réveille !");
     }
 }

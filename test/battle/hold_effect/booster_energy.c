@@ -22,18 +22,18 @@ SINGLE_BATTLE_TEST("Booster Energy will activate Quark Drive after Electric Terr
         NONE_OF {
             ITEM_POPUP(player, ITEM_BOOSTER_ENERGY);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-            MESSAGE("Iron Moth used its Booster Energy to activate Quark Drive!");
-            MESSAGE("Iron Moth's Sp. Atk was heightened!");
+            MESSAGE("Mite-de-Fer active son talent Charge Quantique grâce à l'objet Énergie Booster !");
+            MESSAGE("Mite-de-Fer est renforcé en Atq. Spé. !");
         }
         ABILITY_POPUP(player, ABILITY_QUARK_DRIVE);
-        MESSAGE("The Electric Terrain activated Iron Moth's Quark Drive!");
-        MESSAGE("Iron Moth's Sp. Atk was heightened!");
-        MESSAGE("The electricity disappeared from the battlefield.");
+        MESSAGE("Le champ électrifié active le talent Charge Quantique de Mite-de-Fer !");
+        MESSAGE("Mite-de-Fer est renforcé en Atq. Spé. !");
+        MESSAGE("L'électricité disparaît du terrain.");
         ITEM_POPUP(player, ITEM_BOOSTER_ENERGY);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
         ABILITY_POPUP(player, ABILITY_QUARK_DRIVE);
-        MESSAGE("Iron Moth used its Booster Energy to activate Quark Drive!");
-        MESSAGE("Iron Moth's Sp. Atk was heightened!");
+        MESSAGE("Mite-de-Fer active son talent Charge Quantique grâce à l'objet Énergie Booster !");
+        MESSAGE("Mite-de-Fer est renforcé en Atq. Spé. !");
     }
 }
 
@@ -54,18 +54,18 @@ SINGLE_BATTLE_TEST("Booster Energy will activate Protosynthesis after harsh sunl
         NONE_OF {
             ITEM_POPUP(player, ITEM_BOOSTER_ENERGY);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-            MESSAGE("Raging Bolt used its Booster Energy to activate Protosynthesis!");
-            MESSAGE("Raging Bolt's Sp. Atk was heightened!");
+            MESSAGE("Ire-Foudre active son talent Paléosynthèse grâce à l'objet Énergie Booster !");
+            MESSAGE("Ire-Foudre est renforcé en Atq. Spé. !");
         }
         ABILITY_POPUP(player, ABILITY_PROTOSYNTHESIS);
-        MESSAGE("The harsh sunlight activated Raging Bolt's Protosynthesis!");
-        MESSAGE("Raging Bolt's Sp. Atk was heightened!");
-        MESSAGE("The sunlight faded.");
+        MESSAGE("Le soleil active le talent Paléosynthèse de Ire-Foudre !");
+        MESSAGE("Ire-Foudre est renforcé en Atq. Spé. !");
+        MESSAGE("Le soleil est redevenu normal.");
         ITEM_POPUP(player, ITEM_BOOSTER_ENERGY);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
         ABILITY_POPUP(player, ABILITY_PROTOSYNTHESIS);
-        MESSAGE("Raging Bolt used its Booster Energy to activate Protosynthesis!");
-        MESSAGE("Raging Bolt's Sp. Atk was heightened!");
+        MESSAGE("Ire-Foudre active son talent Paléosynthèse grâce à l'objet Énergie Booster !");
+        MESSAGE("Ire-Foudre est renforcé en Atq. Spé. !");
     }
 }
 
@@ -84,10 +84,10 @@ SINGLE_BATTLE_TEST("Booster Energy's Protosynthesis boost is preserved when weat
     } SCENE {
         ITEM_POPUP(player, ITEM_BOOSTER_ENERGY);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-        MESSAGE("Raging Bolt used its Booster Energy to activate Protosynthesis!");
-        MESSAGE("Raging Bolt's Attack was heightened!");
+        MESSAGE("Ire-Foudre active son talent Paléosynthèse grâce à l'objet Énergie Booster !");
+        MESSAGE("Ire-Foudre est renforcé en Attaque !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SUNNY_DAY, opponent);
-        MESSAGE("The sunlight faded.");
+        MESSAGE("Le soleil est redevenu normal.");
     } THEN {
         EXPECT(gBattleMons[B_POSITION_PLAYER_LEFT].volatiles.paradoxBoostedStat == STAT_ATK);
     }
@@ -112,17 +112,17 @@ SINGLE_BATTLE_TEST("Booster Energy activates Protosynthesis and increases highes
         ITEM_POPUP(player, ITEM_BOOSTER_ENERGY);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
         ABILITY_POPUP(player, ABILITY_PROTOSYNTHESIS);
-        MESSAGE("Raging Bolt used its Booster Energy to activate Protosynthesis!");
+        MESSAGE("Ire-Foudre active son talent Paléosynthèse grâce à l'objet Énergie Booster !");
         if (attack == 110)
-            MESSAGE("Raging Bolt's Attack was heightened!");
+            MESSAGE("Ire-Foudre est renforcé en Attaque !");
         else if (defense == 110)
-            MESSAGE("Raging Bolt's Defense was heightened!");
+            MESSAGE("Ire-Foudre est renforcé en Défense !");
         else if (speed == 110)
-            MESSAGE("Raging Bolt's Speed was heightened!");
+            MESSAGE("Ire-Foudre est renforcé en Vitesse !");
         else if (spAttack == 110)
-            MESSAGE("Raging Bolt's Sp. Atk was heightened!");
+            MESSAGE("Ire-Foudre est renforcé en Atq. Spé. !");
         else if (spDefense == 110)
-            MESSAGE("Raging Bolt's Sp. Def was heightened!");
+            MESSAGE("Ire-Foudre est renforcé en Déf. Spé. !");
     } THEN {
         EXPECT(player->item == ITEM_NONE);
     }
@@ -147,15 +147,15 @@ SINGLE_BATTLE_TEST("Booster Energy activates Quark Drive and increases highest s
         ITEM_POPUP(player, ITEM_BOOSTER_ENERGY);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
         if (attack == 110)
-            MESSAGE("Iron Moth's Attack was heightened!");
+            MESSAGE("Mite-de-Fer est renforcé en Attaque !");
         else if (defense == 110)
-            MESSAGE("Iron Moth's Defense was heightened!");
+            MESSAGE("Mite-de-Fer est renforcé en Défense !");
         else if (speed == 110)
-            MESSAGE("Iron Moth's Speed was heightened!");
+            MESSAGE("Mite-de-Fer est renforcé en Vitesse !");
         else if (spAttack == 110)
-            MESSAGE("Iron Moth's Sp. Atk was heightened!");
+            MESSAGE("Mite-de-Fer est renforcé en Atq. Spé. !");
         else if (spDefense == 110)
-            MESSAGE("Iron Moth's Sp. Def was heightened!");
+            MESSAGE("Mite-de-Fer est renforcé en Déf. Spé. !");
     } THEN {
         EXPECT(player->item == ITEM_NONE);
     }
@@ -176,10 +176,10 @@ SINGLE_BATTLE_TEST("Booster Energy's Quark Drive boost is preserved when terrain
     } SCENE {
         ITEM_POPUP(player, ITEM_BOOSTER_ENERGY);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-        MESSAGE("Iron Moth used its Booster Energy to activate Quark Drive!");
-        MESSAGE("Iron Moth's Attack was heightened!");
+        MESSAGE("Mite-de-Fer active son talent Charge Quantique grâce à l'objet Énergie Booster !");
+        MESSAGE("Mite-de-Fer est renforcé en Attaque !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_GRASSY_TERRAIN, opponent);
-        MESSAGE("The grass disappeared from the battlefield.");
+        MESSAGE("L'herbe disparaît du terrain.");
     } THEN {
         EXPECT(gBattleMons[B_POSITION_PLAYER_LEFT].volatiles.paradoxBoostedStat == STAT_ATK);
     }
@@ -248,7 +248,7 @@ SINGLE_BATTLE_TEST("Booster Energy can't be tricked if a Paradox species is invo
         TURN { MOVE(opponent, MOVE_TRICK); }
     } SCENE {
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_TRICK, opponent);
-        MESSAGE("But it failed!");
+        MESSAGE("Mais cela échoue !");
     }
 }
 

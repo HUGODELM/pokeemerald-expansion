@@ -18,7 +18,7 @@ SINGLE_BATTLE_TEST("Life Orb activates when users attack is successful")
         HP_BAR(opponent);
         ITEM_POPUP(player, ITEM_LIFE_ORB);
         HP_BAR(player);
-        MESSAGE("Wobbuffet lost some of its HP!");
+        MESSAGE("Qulbutoké perd des PV !");
     }
 }
 
@@ -34,7 +34,7 @@ SINGLE_BATTLE_TEST("Life Orb activates if it hits a Substitute")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TACKLE, player);
         ITEM_POPUP(player, ITEM_LIFE_ORB);
         HP_BAR(player);
-        MESSAGE("Wobbuffet lost some of its HP!");
+        MESSAGE("Qulbutoké perd des PV !");
     }
 }
 
@@ -52,7 +52,7 @@ SINGLE_BATTLE_TEST("Life Orb does not activate if using status move on a Substit
         NONE_OF {
             ITEM_POPUP(player, ITEM_LIFE_ORB);
             HP_BAR(player);
-            MESSAGE("Wobbuffet lost some of its HP!");
+            MESSAGE("Qulbutoké perd des PV !");
         }
     }
 }
@@ -69,7 +69,7 @@ SINGLE_BATTLE_TEST("Life Orb does not activate if using a status move")
         NONE_OF {
             ITEM_POPUP(player, ITEM_LIFE_ORB);
             HP_BAR(player);
-            MESSAGE("Wobbuffet lost some of its HP!");
+            MESSAGE("Qulbutoké perd des PV !");
         }
     }
 }
@@ -87,7 +87,7 @@ SINGLE_BATTLE_TEST("Life Orb doesn't cause any HP loss if user is unable to atta
             HP_BAR(opponent);
             ITEM_POPUP(player, ITEM_LIFE_ORB);
             HP_BAR(player);
-            MESSAGE("Wobbuffet lost some of its HP!");
+            MESSAGE("Qulbutoké perd des PV !");
         }
     }
 }
@@ -107,7 +107,7 @@ SINGLE_BATTLE_TEST("Life Orb does not activate if on a confusion hit")
             HP_BAR(opponent);
             ITEM_POPUP(player, ITEM_LIFE_ORB);
             HP_BAR(player);
-            MESSAGE("Wobbuffet lost some of its HP!");
+            MESSAGE("Qulbutoké perd des PV !");
         }
     }
 }
@@ -126,7 +126,7 @@ SINGLE_BATTLE_TEST("Life Orb does not activate if move was absorbed by target")
             HP_BAR(opponent);
             ITEM_POPUP(player, ITEM_LIFE_ORB);
             HP_BAR(player);
-            MESSAGE("Wobbuffet lost some of its HP!");
+            MESSAGE("Qulbutoké perd des PV !");
         }
     }
 }
@@ -142,7 +142,7 @@ SINGLE_BATTLE_TEST("Life Orb activates if move connected but no damage was dealt
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FALSE_SWIPE, player);
         ITEM_POPUP(player, ITEM_LIFE_ORB);
         HP_BAR(player);
-        MESSAGE("Wobbuffet lost some of its HP!");
+        MESSAGE("Qulbutoké perd des PV !");
     }
 }
 
@@ -159,7 +159,7 @@ SINGLE_BATTLE_TEST("Life Orb does not activate on a charge turn")
         NONE_OF {
             ITEM_POPUP(player, ITEM_LIFE_ORB);
             HP_BAR(player);
-            MESSAGE("Wobbuffet lost some of its HP!");
+            MESSAGE("Qulbutoké perd des PV !");
         }
         HP_BAR(opponent);
         HP_BAR(player); // Lief Orb

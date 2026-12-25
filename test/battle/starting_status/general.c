@@ -46,75 +46,75 @@ SINGLE_BATTLE_TEST("SetStartingStatus messages work as intended")
         switch (status)
         {
         case STARTING_STATUS_ELECTRIC_TERRAIN_TEMPORARY:
-            MESSAGE("An electric current is running across the battlefield!");
+            MESSAGE("De l'électricité parcourt le terrain !");
             break;
         case STARTING_STATUS_MISTY_TERRAIN_TEMPORARY:
-            MESSAGE("Mist swirls around the battlefield!");
+            MESSAGE("La brume recouvre le terrain !");
             break;
         case STARTING_STATUS_GRASSY_TERRAIN_TEMPORARY:
-            MESSAGE("The battlefield is covered with grass!");
+            MESSAGE("Le terrain est couvert d'herbe !");
             break;
         case STARTING_STATUS_PSYCHIC_TERRAIN_TEMPORARY:
-            MESSAGE("The battlefield seems weird!");
+            MESSAGE("Le terrain semble étrange !");
             break;
         case STARTING_STATUS_TRICK_ROOM_TEMPORARY:
-            MESSAGE("The dimensions were twisted!");
+            MESSAGE("Les dimensions sont faussées !");
             break;
         case STARTING_STATUS_MAGIC_ROOM_TEMPORARY:
-            MESSAGE("A bizarre area was created in which Pokémon's held items lose their effects!");
+            MESSAGE("Une zone bizarre annule les effets des objets tenus !");
             break;
         case STARTING_STATUS_WONDER_ROOM_TEMPORARY:
-            MESSAGE("A bizarre area was created in which Defense and Sp. Def stats are swapped!");
+            MESSAGE("Une zone bizarre échange la Défense et la Défense Spéciale des Pokémon !");
             break;
         case STARTING_STATUS_TAILWIND_OPPONENT_TEMPORARY:
-            MESSAGE("A tailwind started blowing on the opposing side!");
+            MESSAGE("Un vent arrière souffle derrière l'équipe adverse !");
             break;
         case STARTING_STATUS_RAINBOW_OPPONENT_TEMPORARY:
-            MESSAGE("A rainbow appeared in the sky on the opposing side!");
+            MESSAGE("Un arc-en-ciel apparaît au-dessus de l'équipe adverse !");
             break;
         case STARTING_STATUS_SEA_OF_FIRE_OPPONENT_TEMPORARY:
-            MESSAGE("A sea of fire enveloped the opposing side!");
+            MESSAGE("Une mer de feu entoure l'équipe adverse !");
             break;
         case STARTING_STATUS_SWAMP_OPPONENT_TEMPORARY:
-            MESSAGE("A swamp enveloped the opposing side!");
+            MESSAGE("Un marécage entoure l'équipe adverse !");
             break;
         case STARTING_STATUS_SPIKES_OPPONENT_L3:
-            MESSAGE("Spikes were scattered on the ground all around the opposing side!");
-            MESSAGE("The opposing Wobbuffet was hurt by the spikes!");
+            MESSAGE("Des picots s'éparpillent autour de l'équipe adverse !");
+            MESSAGE("Qulbutoké ennemi est blessé par les picots !");
             break;
         case STARTING_STATUS_TOXIC_SPIKES_OPPONENT_L2:
-            MESSAGE("Toxic spikes were scattered on the ground all around the opposing side!");
-            MESSAGE("The opposing Wobbuffet was badly poisoned!");
+            MESSAGE("Des pics toxiques s'éparpillent autour de l'équipe adverse !");
+            MESSAGE("Qulbutoké ennemi est gravement empoisonné !");
             break;
         case STARTING_STATUS_STICKY_WEB_OPPONENT:
-            MESSAGE("A sticky web has been laid out on the ground on the opposing side!");
-            MESSAGE("The opposing Wobbuffet was caught in a sticky web!");
+            MESSAGE("Une toile gluante s'étend autour de l'équipe adverse !");
+            MESSAGE("Qulbutoké ennemi est pris dans une toile gluante !");
             break;
         case STARTING_STATUS_STEALTH_ROCK_OPPONENT:
-            MESSAGE("Pointed stones float in the air on the opposing side!");
-            MESSAGE("Pointed stones dug into the opposing Wobbuffet!");
+            MESSAGE("Des pierres pointues lévitent autour de l'équipe adverse !");
+            MESSAGE("Des pierres pointues transpercent Qulbutoké ennemi !");
             break;
         case STARTING_STATUS_SHARP_STEEL_OPPONENT:
-            MESSAGE("Sharp-pointed pieces of steel started floating around the opposing Pokémon!");
-            MESSAGE("The sharp steel bit into the opposing Wobbuffet!");
+            MESSAGE("Des lames d'acier lévitent autour de l'équipe adverse !");
+            MESSAGE("Les lames d'acier transpercent Qulbutoké ennemi !");
             break;
         case STARTING_STATUS_WEATHER_SUN_TEMPORARY:
-            MESSAGE("The sunlight turned harsh!");
+            MESSAGE("Le soleil brille !");
             break;
         case STARTING_STATUS_WEATHER_RAIN_TEMPORARY:
-            MESSAGE("It started to rain!");
+            MESSAGE("Il commence à pleuvoir !");
             break;
         case STARTING_STATUS_WEATHER_SANDSTORM_TEMPORARY:
-            MESSAGE("A sandstorm kicked up!");
+            MESSAGE("Une tempête de sable se prépare !");
             break;
         case STARTING_STATUS_WEATHER_HAIL_TEMPORARY:
-            MESSAGE("It started to hail!");
+            MESSAGE("Il commence à grêler !");
             break;
         case STARTING_STATUS_WEATHER_SNOW_TEMPORARY:
-            MESSAGE("It started to snow!");
+            MESSAGE("Il commence à neiger !");
             break;
         case STARTING_STATUS_WEATHER_FOG_TEMPORARY:
-            MESSAGE("Fog crept up as thick as soup!");
+            MESSAGE("Un brouillard épais se lève !");
             break;
         }
 
@@ -122,25 +122,25 @@ SINGLE_BATTLE_TEST("SetStartingStatus messages work as intended")
         switch (status)
         {
         case STARTING_STATUS_SEA_OF_FIRE_OPPONENT_TEMPORARY:
-            MESSAGE("The opposing Wobbuffet was hurt by the sea of fire!");
+            MESSAGE("Qulbutoké ennemi est blessé par la mer de feu !");
             break;
         case STARTING_STATUS_WEATHER_SUN_TEMPORARY:
-            MESSAGE("The sunlight is strong.");
+            MESSAGE("Le soleil brille fort.");
             break;
         case STARTING_STATUS_WEATHER_RAIN_TEMPORARY:
-            MESSAGE("Rain continues to fall.");
+            MESSAGE("La pluie continue de tomber.");
             break;
         case STARTING_STATUS_WEATHER_SANDSTORM_TEMPORARY:
-            MESSAGE("The sandstorm is raging.");
+            MESSAGE("La tempête de sable fait rage.");
             break;
         case STARTING_STATUS_WEATHER_HAIL_TEMPORARY: 
-            MESSAGE("The hail is crashing down.");
+            MESSAGE("La grêle continue de tomber.");
             break;
         case STARTING_STATUS_WEATHER_SNOW_TEMPORARY: 
-            MESSAGE("Snow continues to fall.");
+            MESSAGE("La neige continue de tomber.");
             break;
         case STARTING_STATUS_WEATHER_FOG_TEMPORARY: 
-            MESSAGE("The fog is deep…");
+            MESSAGE("Le brouillard est épais…");
             break;
         }
 
@@ -148,19 +148,19 @@ SINGLE_BATTLE_TEST("SetStartingStatus messages work as intended")
         switch (status)
         {
         case STARTING_STATUS_SPIKES_OPPONENT_L3:
-            MESSAGE("The spikes disappeared from the ground around the opposing side!");
+            MESSAGE("Les picots autour de l'équipe adverse disparaissent !");
             break;
         case STARTING_STATUS_TOXIC_SPIKES_OPPONENT_L2:
-            MESSAGE("The toxic spikes disappeared from the ground around the opposing side!");
+            MESSAGE("Les pics toxiques autour de l'équipe adverse disparaissent !");
             break;
         case STARTING_STATUS_STICKY_WEB_OPPONENT:
-            MESSAGE("The sticky web has disappeared from the ground on the opposing side!");
+            MESSAGE("La toile gluante autour de l'équipe adverse disparaît !");
             break;
         case STARTING_STATUS_STEALTH_ROCK_OPPONENT:
-            MESSAGE("The pointed stones disappeared from the opposing side!");
+            MESSAGE("Les pierres pointues autour de l'équipe adverse disparaissent !");
             break;
         case STARTING_STATUS_SHARP_STEEL_OPPONENT:
-            MESSAGE("The pieces of steel surrounding the opposing Pokémon disappeared!");
+            MESSAGE("Les lames d'acier autour de l'équipe adverse disparaissent !");
             break;
         }
 
@@ -168,16 +168,16 @@ SINGLE_BATTLE_TEST("SetStartingStatus messages work as intended")
         switch (status)
         {
         case STARTING_STATUS_TAILWIND_OPPONENT_TEMPORARY:
-            MESSAGE("The opposing side's tailwind petered out!");
+            MESSAGE("Le vent arrière cesse de souffler derrière l'équipe adverse !");
             break;
         case STARTING_STATUS_RAINBOW_OPPONENT_TEMPORARY:
-            MESSAGE("The rainbow on the opposing side disappeared!");
+            MESSAGE("L'arc-en-ciel disparaît au-dessus de l'équipe adverse !");
             break;
         case STARTING_STATUS_SEA_OF_FIRE_OPPONENT_TEMPORARY:
-            MESSAGE("The sea of fire around the opposing side disappeared!");
+            MESSAGE("La mer de feu autour de l'équipe adverse disparaît !");
             break;
         case STARTING_STATUS_SWAMP_OPPONENT_TEMPORARY:
-            MESSAGE("The swamp around the opposing side disappeared!");
+            MESSAGE("Le marécage autour de l'équipe adverse disparaît !");
             break;
         }
 
@@ -185,34 +185,34 @@ SINGLE_BATTLE_TEST("SetStartingStatus messages work as intended")
         switch (status)
         {
         case STARTING_STATUS_ELECTRIC_TERRAIN_TEMPORARY:
-            MESSAGE("The electricity disappeared from the battlefield.");
+            MESSAGE("L'électricité disparaît du terrain.");
             break;
         case STARTING_STATUS_TRICK_ROOM_TEMPORARY:
-            MESSAGE("The twisted dimensions returned to normal!");
+            MESSAGE("Les dimensions redeviennent normales !");
             break;
         case STARTING_STATUS_WONDER_ROOM_TEMPORARY:
-            MESSAGE("Wonder Room wore off, and Defense and Sp. Def stats returned to normal!");
+            MESSAGE("L'effet de Zone Étrange se dissipe ! La Défense et la Défense Spéciale redeviennent normales !");
             break;
         case STARTING_STATUS_MAGIC_ROOM_TEMPORARY:
-            MESSAGE("Magic Room wore off, and held items' effects returned to normal!");
+            MESSAGE("L'effet de Zone Magique se dissipe ! Les objets tenus fonctionnent à nouveau !");
             break;
         case STARTING_STATUS_WEATHER_SUN_TEMPORARY:
-            MESSAGE("The sunlight faded.");
+            MESSAGE("Le soleil est redevenu normal.");
             break;
         case STARTING_STATUS_WEATHER_RAIN_TEMPORARY:
-            MESSAGE("The rain stopped.");
+            MESSAGE("La pluie s'arrête.");
             break;
         case STARTING_STATUS_WEATHER_SANDSTORM_TEMPORARY:
-            MESSAGE("The sandstorm subsided.");
+            MESSAGE("La tempête de sable se calme.");
             break;
         case STARTING_STATUS_WEATHER_HAIL_TEMPORARY: 
-            MESSAGE("The hail stopped.");
+            MESSAGE("La grêle s'arrête.");
             break;
         case STARTING_STATUS_WEATHER_SNOW_TEMPORARY: 
-            MESSAGE("The snow stopped.");
+            MESSAGE("La neige s'arrête.");
             break;
         case STARTING_STATUS_WEATHER_FOG_TEMPORARY: 
-            MESSAGE("The fog lifted.");
+            MESSAGE("Le brouillard se dissipe.");
             break;
         }
     } THEN {

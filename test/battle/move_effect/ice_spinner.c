@@ -43,16 +43,16 @@ SINGLE_BATTLE_TEST("Ice Spinner and Steel Roller remove a terrain from field")
         switch (terrainMove)
         {
         case MOVE_ELECTRIC_TERRAIN:
-            MESSAGE("The electricity disappeared from the battlefield.");
+            MESSAGE("L'électricité disparaît du terrain.");
             break;
         case MOVE_PSYCHIC_TERRAIN:
-            MESSAGE("The weirdness disappeared from the battlefield!");
+            MESSAGE("L'étrangeté disparaît du terrain !");
             break;
         case MOVE_GRASSY_TERRAIN:
-            MESSAGE("The grass disappeared from the battlefield.");
+            MESSAGE("L'herbe disparaît du terrain.");
             break;
         case MOVE_MISTY_TERRAIN:
-            MESSAGE("The mist disappeared from the battlefield.");
+            MESSAGE("La brume disparaît du terrain.");
             break;
         default:
             break;
@@ -80,8 +80,8 @@ SINGLE_BATTLE_TEST("Ice Spinner and Steel Roller cancel the removed terrain's ti
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_GRASSY_TERRAIN, player);
         ANIMATION(ANIM_TYPE_MOVE, move, player);
-        MESSAGE("The grass disappeared from the battlefield.");
-        NOT MESSAGE("Mist swirled around the battlefield!");
+        MESSAGE("L'herbe disparaît du terrain.");
+        NOT MESSAGE("La brume recouvre le terrain !");
     } THEN {
         EXPECT_EQ((u32)gFieldTimers.terrain, B_TERRAIN_NONE);
         EXPECT_EQ((u32)gFieldTimers.terrainTimer, 0);
@@ -102,7 +102,7 @@ SINGLE_BATTLE_TEST("Ice Spinner fails to remove terrain if user faints during at
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ELECTRIC_TERRAIN, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ICE_SPINNER, opponent);
-        NOT MESSAGE("The electricity disappeared from the battlefield.");
+        NOT MESSAGE("L'électricité disparaît du terrain.");
     }
 }
 
@@ -120,7 +120,7 @@ SINGLE_BATTLE_TEST("Ice Spinner removes terrain if user faints during attack exe
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ELECTRIC_TERRAIN, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ICE_SPINNER, opponent);
-        MESSAGE("The electricity disappeared from the battlefield.");
+        MESSAGE("L'électricité disparaît du terrain.");
     }
 }
 
@@ -140,7 +140,7 @@ SINGLE_BATTLE_TEST("Ice Spinner will not remove terrain if user is switched out 
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ELECTRIC_TERRAIN, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ICE_SPINNER, opponent);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-        NOT MESSAGE("The electricity disappeared from the battlefield.");
+        NOT MESSAGE("L'électricité disparaît du terrain.");
     }
 }
 
@@ -154,8 +154,8 @@ SINGLE_BATTLE_TEST("Ice Spinner doesn't fail if there is no terrain on the field
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ICE_SPINNER, player);
         NONE_OF {
-            MESSAGE("But it failed!");
-            MESSAGE("Mist swirled around the battlefield!");
+            MESSAGE("Mais cela échoue !");
+            MESSAGE("La brume recouvre le terrain !");
         }
     }
 }

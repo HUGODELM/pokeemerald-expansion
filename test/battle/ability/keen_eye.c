@@ -27,11 +27,11 @@ SINGLE_BATTLE_TEST("Keen Eye, Gen9+ Illuminate & Minds Eye prevent accuracy stag
         ABILITY_POPUP(opponent, ability);
         NOT ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
         if (species == SPECIES_HITMONCHAN)
-            MESSAGE("The opposing Hitmonchan's accuracy was not lowered!");
+            MESSAGE("Tygnon ennemi ne peut pas perdre en Précision !");
         else if (species == SPECIES_STARYU)
-            MESSAGE("The opposing Staryu's accuracy was not lowered!");
+            MESSAGE("Stari ennemi ne peut pas perdre en Précision !");
         else
-            MESSAGE("The opposing Ursaluna's accuracy was not lowered!");
+            MESSAGE("Ursaking ennemi ne peut pas perdre en Précision !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
     }
 }
@@ -114,22 +114,22 @@ SINGLE_BATTLE_TEST("Keen Eye, Gen9+ Illuminate & Minds Eye don't prevent Topsy-T
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_HONE_CLAWS, opponent);
         if (species == SPECIES_HITMONCHAN) {
-            MESSAGE("The opposing Hitmonchan's Attack rose!");
-            MESSAGE("The opposing Hitmonchan's accuracy rose!");
+            MESSAGE("Tygnon ennemi gagne en Attaque !");
+            MESSAGE("Tygnon ennemi gagne en Précision !");
         } else if (species == SPECIES_STARYU) {
-            MESSAGE("The opposing Staryu's Attack rose!");
-            MESSAGE("The opposing Staryu's accuracy rose!");
+            MESSAGE("Stari ennemi gagne en Attaque !");
+            MESSAGE("Stari ennemi gagne en Précision !");
         } else {
-            MESSAGE("The opposing Ursaluna's Attack rose!");
-            MESSAGE("The opposing Ursaluna's accuracy rose!");
+            MESSAGE("Ursaking ennemi gagne en Attaque !");
+            MESSAGE("Ursaking ennemi gagne en Précision !");
         }
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TOPSY_TURVY, player);
         if (species == SPECIES_HITMONCHAN)
-            MESSAGE("All stat changes on the opposing Hitmonchan were inverted!");
+            MESSAGE("Les changements de stats de Tygnon ennemi sont inversés !");
         else if (species == SPECIES_STARYU)
-            MESSAGE("All stat changes on the opposing Staryu were inverted!");
+            MESSAGE("Les changements de stats de Stari ennemi sont inversés !");
         else
-            MESSAGE("All stat changes on the opposing Ursaluna were inverted!");
+            MESSAGE("Les changements de stats de Ursaking ennemi sont inversés !");
     } THEN {
         EXPECT_EQ(opponent->statStages[STAT_ACC], DEFAULT_STAT_STAGE - 1);
     }
@@ -158,11 +158,11 @@ SINGLE_BATTLE_TEST("Keen Eye, Gen9+ Illuminate & Minds Eye don't prevent receivi
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SAND_ATTACK, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BATON_PASS, opponent);
         if (species == SPECIES_HITMONCHAN)
-            MESSAGE("2 sent out Hitmonchan!");
+            MESSAGE("2 envoie Tygnon !");
         else if (species == SPECIES_STARYU)
-            MESSAGE("2 sent out Staryu!");
+            MESSAGE("2 envoie Stari !");
         else
-            MESSAGE("2 sent out Ursaluna!");
+            MESSAGE("2 envoie Ursaking !");
     } THEN {
         EXPECT_EQ(opponent->statStages[STAT_ACC], DEFAULT_STAT_STAGE - 1);
     }
@@ -188,15 +188,15 @@ SINGLE_BATTLE_TEST("Keen Eye & Gen9+ Illuminate don't prevent Spectral Thief fro
         ANIMATION(ANIM_TYPE_MOVE, MOVE_HONE_CLAWS, opponent);
         if (species == SPECIES_HITMONCHAN)
         {
-            MESSAGE("The opposing Hitmonchan's Attack rose!");
-            MESSAGE("The opposing Hitmonchan's accuracy rose!");
+            MESSAGE("Tygnon ennemi gagne en Attaque !");
+            MESSAGE("Tygnon ennemi gagne en Précision !");
         }
         else
         {
-            MESSAGE("The opposing Staryu's Attack rose!");
-            MESSAGE("The opposing Staryu's accuracy rose!");
+            MESSAGE("Stari ennemi gagne en Attaque !");
+            MESSAGE("Stari ennemi gagne en Précision !");
         }
-        MESSAGE("Wobbuffet stole the target's boosted stats!");
+        MESSAGE("Qulbutoké vole les augmentations de stats de sa cible !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPECTRAL_THIEF, player);
     } THEN {
         EXPECT_EQ(opponent->statStages[STAT_ACC], DEFAULT_STAT_STAGE);

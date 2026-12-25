@@ -27,7 +27,7 @@ DOUBLE_BATTLE_TEST("Desolate Land ending reverts Castform before the replacement
             ANIMATION(ANIM_TYPE_MOVE, move, playerLeft);
         }
 
-        MESSAGE("The extremely harsh sunlight faded!");
+        MESSAGE("Le soleil cesse de briller intensément !");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_FORM_CHANGE, opponentRight);
         ABILITY_POPUP(playerLeft, ABILITY_DRIZZLE);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_RAIN_CONTINUES);
@@ -66,16 +66,16 @@ DOUBLE_BATTLE_TEST("Desolate Land persists when another holder sustains it durin
             ANIMATION(ANIM_TYPE_MOVE, move, playerLeft);
         }
 
-        NOT MESSAGE("The extremely harsh sunlight faded!");
+        NOT MESSAGE("Le soleil cesse de briller intensément !");
         ABILITY_POPUP(playerLeft, ABILITY_DRIZZLE);
         if (move == MOVE_DOODLE) {
-            NOT MESSAGE("The extremely harsh sunlight faded!");
+            NOT MESSAGE("Le soleil cesse de briller intensément !");
             ABILITY_POPUP(playerRight, ABILITY_DRIZZLE);
         }
 
-        NOT MESSAGE("The extremely harsh sunlight faded!");
+        NOT MESSAGE("Le soleil cesse de briller intensément !");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_SUN_CONTINUES);
-        NOT MESSAGE("The extremely harsh sunlight faded!");
+        NOT MESSAGE("Le soleil cesse de briller intensément !");
     }
 }
 
@@ -94,13 +94,13 @@ SINGLE_BATTLE_TEST("Desolate Land blocks damaging Water-type moves")
         TURN { MOVE(opponent, MOVE_WATER_GUN); }
         TURN { MOVE(opponent, MOVE_WATER_GUN); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Water Gun!");
+        MESSAGE("Qulbutoké ennemi utilise Pistolet à O !");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_WATER_GUN, opponent);
-        MESSAGE("The Water-type attack evaporated in the extremely harsh sunlight!");
+        MESSAGE("L'attaque Eau s'évapore sous le soleil intense !");
         NOT HP_BAR(player);
-        MESSAGE("The opposing Wobbuffet used Water Gun!");
+        MESSAGE("Qulbutoké ennemi utilise Pistolet à O !");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_WATER_GUN, opponent);
-        MESSAGE("The Water-type attack evaporated in the extremely harsh sunlight!");
+        MESSAGE("L'attaque Eau s'évapore sous le soleil intense !");
         NOT HP_BAR(player);
     } THEN {
         EXPECT_EQ(player->hp, player->maxHP);
@@ -120,10 +120,10 @@ DOUBLE_BATTLE_TEST("Desolate Land blocks damaging Water-type moves and prints th
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_SURF); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Surf!");
+        MESSAGE("Qulbutoké ennemi utilise Surf !");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_SURF, opponentLeft);
-        MESSAGE("The Water-type attack evaporated in the extremely harsh sunlight!");
-        NOT MESSAGE("The Water-type attack evaporated in the extremely harsh sunlight!");
+        MESSAGE("L'attaque Eau s'évapore sous le soleil intense !");
+        NOT MESSAGE("L'attaque Eau s'évapore sous le soleil intense !");
     } THEN {
         EXPECT_EQ(playerLeft->hp, playerLeft->maxHP);
         EXPECT_EQ(playerRight->hp, playerRight->maxHP);
@@ -139,8 +139,8 @@ SINGLE_BATTLE_TEST("Desolate Land does not block a move if Pokémon is asleep an
     } WHEN {
         TURN { MOVE(opponent, MOVE_WATER_GUN); }
     } SCENE {
-        NOT MESSAGE("The Water-type attack evaporated in the extremely harsh sunlight!");
-        MESSAGE("The opposing Wobbuffet is fast asleep.");
+        NOT MESSAGE("L'attaque Eau s'évapore sous le soleil intense !");
+        MESSAGE("Qulbutoké ennemi dort profondément.");
     }
 }
 
@@ -172,8 +172,8 @@ SINGLE_BATTLE_TEST("Desolate Land is removed immediately if user faints")
         TURN { MOVE(opponent, MOVE_POUND); SEND_OUT(player, 1); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_POUND, opponent);
-        NOT MESSAGE("The sunlight is strong.");
-        MESSAGE("The extremely harsh sunlight faded!");
+        NOT MESSAGE("Le soleil brille fort.");
+        MESSAGE("Le soleil cesse de briller intensément !");
     }
 }
 
@@ -235,7 +235,7 @@ SINGLE_BATTLE_TEST("Desolate Land can be replaced by Delta Stream")
         TURN { MOVE(opponent, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); }
     } SCENE {
         ABILITY_POPUP(opponent, ABILITY_DELTA_STREAM);
-        MESSAGE("Mysterious strong winds are protecting Flying-type Pokémon!");
+        MESSAGE("Un vent mystérieux protège les Pokémon de type Vol !");
     } THEN {
         EXPECT(gBattleWeather & B_WEATHER_STRONG_WINDS);
     }
@@ -251,7 +251,7 @@ SINGLE_BATTLE_TEST("Desolate Land can be replaced by Primordial Sea")
         TURN { SWITCH(opponent, 1); }
     } SCENE {
         ABILITY_POPUP(opponent, ABILITY_PRIMORDIAL_SEA);
-        MESSAGE("A heavy rain began to fall!");
+        MESSAGE("Une pluie battante se met à tomber !");
     } THEN {
         EXPECT(gBattleWeather & B_WEATHER_RAIN_PRIMAL);
     }
@@ -268,7 +268,7 @@ SINGLE_BATTLE_TEST("Desolate Land fails if overworld weather is present (Gen9)")
         TURN {}
     } SCENE {
         ABILITY_POPUP(player, ABILITY_DESOLATE_LAND);
-        MESSAGE("But it failed!");
+        MESSAGE("Mais cela échoue !");
     } THEN {
         EXPECT(gBattleWeather & B_WEATHER_SUN);
         ResetStartingStatuses();

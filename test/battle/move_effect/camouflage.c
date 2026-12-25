@@ -104,7 +104,7 @@ SINGLE_BATTLE_TEST("Camouflage fails if the user already has the environment's t
         TURN { MOVE(player, MOVE_CAMOUFLAGE); }
     } SCENE {
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_CAMOUFLAGE, player);
-        MESSAGE("But it failed!");
+        MESSAGE("Mais cela échoue !");
     }
 }
 
@@ -118,6 +118,6 @@ SINGLE_BATTLE_TEST("Camouflage fails if the user is Terastallized")
         TURN { MOVE(player, MOVE_CAMOUFLAGE, gimmick: GIMMICK_TERA); }
     } SCENE {
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_CAMOUFLAGE, player);
-        MESSAGE("But it failed!");
+        MESSAGE("Mais cela échoue !");
     }
 }

@@ -17,8 +17,8 @@ DOUBLE_BATTLE_TEST("Doodle gives the target's ability to user and ally")
         TURN { MOVE(playerLeft, MOVE_DOODLE, target: opponentLeft); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DOODLE, playerLeft);
-        MESSAGE("Wynaut copied the opposing Torchic's Ability!");
-        MESSAGE("Wynaut copied the opposing Torchic's Ability!");
+        MESSAGE("Okéoké copie le talent de Poussifeu ennemi !");
+        MESSAGE("Okéoké copie le talent de Poussifeu ennemi !");
     } THEN {
         EXPECT(playerLeft->ability == ABILITY_BLAZE);
         EXPECT(playerRight->ability == ABILITY_BLAZE);
@@ -37,8 +37,8 @@ DOUBLE_BATTLE_TEST("Doodle can't copy a banned ability")
     } SCENE {
         NONE_OF {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_DOODLE, playerLeft);
-            MESSAGE("Wynaut copied the opposing Great Tusk's Ability!");
-            MESSAGE("Wynaut copied the opposing Great Tusk's Ability!");
+            MESSAGE("Okéoké copie le talent de Fort-Ivoire ennemi !");
+            MESSAGE("Okéoké copie le talent de Fort-Ivoire ennemi !");
         }
     } THEN {
         EXPECT(playerLeft->ability != ABILITY_PROTOSYNTHESIS);
@@ -57,7 +57,7 @@ DOUBLE_BATTLE_TEST("Doodle fails if both user and partner have a banned ability"
         TURN { MOVE(playerLeft, MOVE_DOODLE, target: opponentLeft); }
     } SCENE {
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_DOODLE, playerLeft);
-        MESSAGE("But it failed!");
+        MESSAGE("Mais cela échoue !");
     } THEN {
         EXPECT(playerLeft->ability == ABILITY_GULP_MISSILE);
         EXPECT(playerRight->ability == ABILITY_GULP_MISSILE);
@@ -90,8 +90,8 @@ DOUBLE_BATTLE_TEST("Doodle will change either user's or partner's ability if one
         TURN { MOVE(playerLeft, MOVE_DOODLE, target: opponentLeft); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DOODLE, playerLeft);
-        MESSAGE("Wynaut copied the opposing Torchic's Ability!");
-        NOT MESSAGE("Cramorant copied the opposing Torchic's Ability!");
+        MESSAGE("Okéoké copie le talent de Poussifeu ennemi !");
+        NOT MESSAGE("Nigosier copie le talent de Poussifeu ennemi !");
     } THEN {
         if (speciesAtk == SPECIES_WYNAUT) {
             EXPECT(playerLeft->ability == ABILITY_BLAZE);
@@ -121,11 +121,11 @@ DOUBLE_BATTLE_TEST("Doodle doesn't change the ability if user or partner have an
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DOODLE, playerLeft);
         if (itemAttacker == ITEM_ABILITY_SHIELD) {
-            MESSAGE("Wynaut copied the opposing Torchic's Ability!");
-            NOT MESSAGE("Wobbuffet copied the opposing Torchic's Ability!");
+            MESSAGE("Okéoké copie le talent de Poussifeu ennemi !");
+            NOT MESSAGE("Qulbutoké copie le talent de Poussifeu ennemi !");
         } else {
-            NOT MESSAGE("Wynaut copied the opposing Torchic's Ability!");
-            MESSAGE("Wobbuffet copied the opposing Torchic's Ability!");
+            NOT MESSAGE("Okéoké copie le talent de Poussifeu ennemi !");
+            MESSAGE("Qulbutoké copie le talent de Poussifeu ennemi !");
         }
     } THEN {
         if (itemAttacker == ITEM_ABILITY_SHIELD) {

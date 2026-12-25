@@ -18,10 +18,10 @@ SINGLE_BATTLE_TEST("Psychic Noise blocks healing moves for 2 turns")
         TURN { MOVE(opponent, MOVE_RECOVER); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PSYCHIC_NOISE, player);
-        MESSAGE("The opposing Wobbuffet was prevented from healing!");
-        MESSAGE("The opposing Wobbuffet was prevented from healing!");
+        MESSAGE("Qulbutoké ennemi ne peut plus guérir !");
+        MESSAGE("Qulbutoké ennemi ne peut pas guérir !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STRUGGLE, opponent);
-        MESSAGE("The opposing Wobbuffet is no longer prevented from healing!");
+        MESSAGE("Qulbutoké ennemi peut de nouveau guérir !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_RECOVER, opponent);
     }
 }
@@ -35,7 +35,7 @@ SINGLE_BATTLE_TEST("Psychic Noise is blocked by Soundproof")
         TURN { MOVE(player, MOVE_PSYCHIC_NOISE); MOVE(opponent, MOVE_RECOVER); }
     } SCENE {
         ABILITY_POPUP(opponent, ABILITY_SOUNDPROOF);
-        MESSAGE("It doesn't affect the opposing Voltorb…");
+        MESSAGE("Ça n'affecte pas Voltorbe ennemi…");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_RECOVER, opponent);
     }
 }
@@ -50,7 +50,7 @@ SINGLE_BATTLE_TEST("Psychic Noise heal block effect is blocked by Aroma Veil")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PSYCHIC_NOISE, player);
         ABILITY_POPUP(opponent, ABILITY_AROMA_VEIL);
-        MESSAGE("The opposing Milcery is protected by an aromatic veil!");
+        MESSAGE("Crèmy ennemi est protégé par un voile aromatique !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_RECOVER, opponent);
     }
 }
@@ -67,7 +67,7 @@ DOUBLE_BATTLE_TEST("Psychic Noise heal block effect is blocked by partners Aroma
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PSYCHIC_NOISE, playerLeft);
         ABILITY_POPUP(opponentRight, ABILITY_AROMA_VEIL);
-        MESSAGE("The opposing Wobbuffet is protected by an aromatic veil!");
+        MESSAGE("Qulbutoké ennemi est protégé par un voile aromatique !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_RECOVER, opponentLeft);
     }
 }

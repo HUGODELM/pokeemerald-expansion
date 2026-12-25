@@ -21,7 +21,7 @@ DOUBLE_BATTLE_TEST("Pickpocket checks contact/effect per target for spread moves
         TURN { MOVE(playerLeft, MOVE_BREAKING_SWIPE); }
     } SCENE {
         ABILITY_POPUP(opponentLeft, ABILITY_PICKPOCKET);
-        MESSAGE("The opposing Sneasel stole Wobbuffet's Magost Berry!");
+        MESSAGE("Farfuret ennemi vole l'objet Baie Mangou à Qulbutoké !");
     } THEN {
         EXPECT(opponentLeft->item == ITEM_MAGOST_BERRY);
         EXPECT(playerLeft->item == ITEM_NONE);
@@ -40,7 +40,7 @@ DOUBLE_BATTLE_TEST("Pickpocket activates for the fastest itemless target when bo
         TURN { MOVE(playerLeft, MOVE_BREAKING_SWIPE); }
     } SCENE {
         ABILITY_POPUP(opponentLeft, ABILITY_PICKPOCKET);
-        MESSAGE("The opposing Sneasel stole Wobbuffet's Magost Berry!");
+        MESSAGE("Farfuret ennemi vole l'objet Baie Mangou à Qulbutoké !");
     } THEN {
         EXPECT(opponentLeft->item == ITEM_MAGOST_BERRY);
         EXPECT(opponentRight->item == ITEM_NONE);
@@ -62,11 +62,11 @@ SINGLE_BATTLE_TEST("Pickpocket steals the attacker's item unless it already has 
         if (targetHasItem) {
             NONE_OF {
                 ABILITY_POPUP(opponent, ABILITY_PICKPOCKET);
-                MESSAGE("The opposing Sneasel stole Wobbuffet's Magost Berry!");
+                MESSAGE("Farfuret ennemi vole l'objet Baie Mangou à Qulbutoké !");
             }
         } else {
             ABILITY_POPUP(opponent, ABILITY_PICKPOCKET);
-            MESSAGE("The opposing Sneasel stole Wobbuffet's Magost Berry!");
+            MESSAGE("Farfuret ennemi vole l'objet Baie Mangou à Qulbutoké !");
         }
     } THEN {
         if (targetHasItem) {
@@ -90,9 +90,9 @@ SINGLE_BATTLE_TEST("Pickpocket does not activate if the user faints")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
         NONE_OF {
             ABILITY_POPUP(opponent, ABILITY_PICKPOCKET);
-            MESSAGE("The opposing Sneasel stole Wobbuffet's Magost Berry!");
+            MESSAGE("Farfuret ennemi vole l'objet Baie Mangou à Qulbutoké !");
         }
-        MESSAGE("The opposing Sneasel fainted!");
+        MESSAGE("Farfuret ennemi est K.O. !");
     } THEN {
         EXPECT(opponent->item == ITEM_NONE);
         EXPECT(player->item == ITEM_MAGOST_BERRY);
@@ -109,7 +109,7 @@ SINGLE_BATTLE_TEST("Pickpocket cannot steal from Sticky Hold")
     } SCENE {
         ABILITY_POPUP(opponent, ABILITY_PICKPOCKET);
         ABILITY_POPUP(player, ABILITY_STICKY_HOLD);
-        MESSAGE("Grimer's item cannot be removed!");
+        MESSAGE("L'objet de Tadmorv ne peut pas être retiré !");
     } THEN {
         EXPECT(opponent->item == ITEM_NONE);
         EXPECT(player->item == ITEM_MAGOST_BERRY);
@@ -147,9 +147,9 @@ SINGLE_BATTLE_TEST("Pickpocket activates after the final hit of a multi-strike m
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FURY_SWIPES, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FURY_SWIPES, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FURY_SWIPES, player);
-        MESSAGE("The Pokémon was hit 3 times!");
+        MESSAGE("Touché 3 fois !");
         ABILITY_POPUP(opponent, ABILITY_PICKPOCKET);
-        MESSAGE("The opposing Sneasel stole Wobbuffet's Magost Berry!");
+        MESSAGE("Farfuret ennemi vole l'objet Baie Mangou à Qulbutoké !");
     } THEN {
         EXPECT(opponent->item == ITEM_MAGOST_BERRY);
         EXPECT(player->item == ITEM_NONE);
@@ -165,9 +165,9 @@ SINGLE_BATTLE_TEST("Pickpocket activates after Magician steals an item")
         TURN { MOVE(player, MOVE_SCRATCH); }
     } SCENE {
         ABILITY_POPUP(player, ABILITY_MAGICIAN);
-        MESSAGE("Delphox stole the opposing Sneasel's Magost Berry!");
+        MESSAGE("Goupelin vole l'objet Baie Mangou à Farfuret ennemi !");
         ABILITY_POPUP(opponent, ABILITY_PICKPOCKET);
-        MESSAGE("The opposing Sneasel stole Delphox's Magost Berry!");
+        MESSAGE("Farfuret ennemi vole l'objet Baie Mangou à Goupelin !");
     } THEN {
         EXPECT(opponent->item == ITEM_MAGOST_BERRY);
         EXPECT(player->item == ITEM_NONE);
@@ -183,9 +183,9 @@ SINGLE_BATTLE_TEST("Pickpocket activates after Sticky Barb transfers")
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); }
     } SCENE {
-        MESSAGE("The Sticky Barb attached itself to Wobbuffet!");
+        MESSAGE("L'objet Piquants s'attache à Qulbutoké !");
         ABILITY_POPUP(opponent, ABILITY_PICKPOCKET);
-        MESSAGE("The opposing Sneasel stole Wobbuffet's Sticky Barb!");
+        MESSAGE("Farfuret ennemi vole l'objet Piquants à Qulbutoké !");
     } THEN {
         EXPECT(opponent->item == ITEM_STICKY_BARB);
         EXPECT(player->item == ITEM_NONE);
@@ -205,9 +205,9 @@ SINGLE_BATTLE_TEST("Pickpocket activates after Thief or Covet steals an item")
     } WHEN {
         TURN { MOVE(player, move); }
     } SCENE {
-        MESSAGE("Wobbuffet stole the opposing Sneasel's Magost Berry!");
+        MESSAGE("Qulbutoké vole l'objet Baie Mangou à Farfuret ennemi !");
         ABILITY_POPUP(opponent, ABILITY_PICKPOCKET);
-        MESSAGE("The opposing Sneasel stole Wobbuffet's Magost Berry!");
+        MESSAGE("Farfuret ennemi vole l'objet Baie Mangou à Qulbutoké !");
     } THEN {
         EXPECT(opponent->item == ITEM_MAGOST_BERRY);
         EXPECT(player->item == ITEM_NONE);
@@ -225,9 +225,9 @@ SINGLE_BATTLE_TEST("Pickpocket activates after Focus Sash is consumed")
         TURN { MOVE(player, MOVE_SEISMIC_TOSS); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SEISMIC_TOSS, player);
-        MESSAGE("The opposing Sneasel hung on using its Focus Sash!");
+        MESSAGE("Farfuret ennemi tient bon grâce à l'objet Ceinture Force !");
         ABILITY_POPUP(opponent, ABILITY_PICKPOCKET);
-        MESSAGE("The opposing Sneasel stole Wobbuffet's Magost Berry!");
+        MESSAGE("Farfuret ennemi vole l'objet Baie Mangou à Qulbutoké !");
     } THEN {
         EXPECT(opponent->item == ITEM_MAGOST_BERRY);
         EXPECT(player->item == ITEM_NONE);
@@ -248,7 +248,7 @@ SINGLE_BATTLE_TEST("Pickpocket activates after Knock Off, Bug Bite, or Pluck")
         TURN { MOVE(player, move); }
     } SCENE {
         ABILITY_POPUP(opponent, ABILITY_PICKPOCKET);
-        MESSAGE("The opposing Sneasel stole Wobbuffet's Magost Berry!");
+        MESSAGE("Farfuret ennemi vole l'objet Baie Mangou à Qulbutoké !");
     } THEN {
         EXPECT(opponent->item == ITEM_MAGOST_BERRY);
         EXPECT(player->item == ITEM_NONE);
@@ -264,9 +264,9 @@ SINGLE_BATTLE_TEST("Pickpocket steals Life Orb after it activates")
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); }
     } SCENE {
-        MESSAGE("Wobbuffet lost some of its HP!");
+        MESSAGE("Qulbutoké perd des PV !");
         ABILITY_POPUP(opponent, ABILITY_PICKPOCKET);
-        MESSAGE("The opposing Sneasel stole Wobbuffet's Life Orb!");
+        MESSAGE("Farfuret ennemi vole l'objet Orbe Vie à Qulbutoké !");
     } THEN {
         EXPECT(opponent->item == ITEM_LIFE_ORB);
         EXPECT(player->item == ITEM_NONE);
@@ -286,7 +286,7 @@ SINGLE_BATTLE_TEST("Pickpocket steals Shell Bell after it heals the user")
         HP_BAR(opponent);
         HP_BAR(player);
         ABILITY_POPUP(opponent, ABILITY_PICKPOCKET);
-        MESSAGE("The opposing Sneasel stole Wobbuffet's Shell Bell!");
+        MESSAGE("Farfuret ennemi vole l'objet Grelot Coque à Qulbutoké !");
     } THEN {
         EXPECT(opponent->item == ITEM_SHELL_BELL);
         EXPECT(player->item == ITEM_NONE);
@@ -303,8 +303,8 @@ SINGLE_BATTLE_TEST("Pickpocket does not prevent King's Rock or Razor Fang flinch
         TURN { MOVE(player, MOVE_SCRATCH, WITH_RNG(RNG_HOLD_EFFECT_FLINCH, 1)); MOVE(opponent, MOVE_SCRATCH); }
     } SCENE {
         ABILITY_POPUP(opponent, ABILITY_PICKPOCKET);
-        MESSAGE("The opposing Sneasel stole Wobbuffet's King's Rock!");
-        MESSAGE("The opposing Sneasel flinched and couldn't move!");
+        MESSAGE("Farfuret ennemi vole l'objet Roche Royale à Qulbutoké !");
+        MESSAGE("Farfuret ennemi a peur ! Il ne peut plus bouger !");
     } THEN {
         EXPECT(opponent->item == ITEM_KINGS_ROCK);
         EXPECT(player->item == ITEM_NONE);
@@ -366,10 +366,10 @@ SINGLE_BATTLE_TEST("Pickpocket can steal the attacker's Air Balloon")
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); }
     } SCENE {
-        MESSAGE("Wobbuffet floats in the air with its Air Balloon!");
+        MESSAGE("Qulbutoké flotte dans les airs grâce à son Ballon !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
         ABILITY_POPUP(opponent, ABILITY_PICKPOCKET);
-        MESSAGE("The opposing Sneasel stole Wobbuffet's Air Balloon!");
+        MESSAGE("Farfuret ennemi vole l'objet Ballon à Qulbutoké !");
     } THEN {
         EXPECT_EQ(player->item, ITEM_NONE);
         EXPECT_EQ(opponent->item, ITEM_AIR_BALLOON);
@@ -391,7 +391,7 @@ SINGLE_BATTLE_TEST("Pickpocket steals from the original U-turn user before it sw
         ANIMATION(ANIM_TYPE_MOVE, MOVE_U_TURN, player);
         HP_BAR(opponent);
         ABILITY_POPUP(opponent, ABILITY_PICKPOCKET);
-        MESSAGE("The opposing Sneasel stole Wobbuffet's Potion!");
+        MESSAGE("Farfuret ennemi vole l'objet Potion à Qulbutoké !");
     } THEN {
         EXPECT(opponent->item == ITEM_POTION);
         EXPECT(player->item == ITEM_NONE);
@@ -412,10 +412,10 @@ SINGLE_BATTLE_TEST("Pickpocket steals the attacker's item even after Red Card fo
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
-        MESSAGE("The opposing Sneasel held up its Red Card against Wobbuffet!");
-        MESSAGE("Wynaut was dragged out!");
+        MESSAGE("Farfuret ennemi brandit son Carton Rouge contre Qulbutoké !");
+        MESSAGE("Okéoké est traîné de force au combat !");
         ABILITY_POPUP(opponent, ABILITY_PICKPOCKET);
-        MESSAGE("The opposing Sneasel stole Wobbuffet's Poké Ball!");
+        MESSAGE("Farfuret ennemi vole l'objet Poké Ball à Qulbutoké !");
     } THEN {
         EXPECT(opponent->item == ITEM_POKE_BALL);
         EXPECT(player->item == ITEM_NONE);
@@ -434,10 +434,10 @@ SINGLE_BATTLE_TEST("Pickpocket does not activate if its user switches out with E
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
-        MESSAGE("The opposing Sneasel is switched out with the Eject Button!");
+        MESSAGE("Farfuret ennemi se retire grâce à l'objet Bouton Fuite !");
         NONE_OF {
             ABILITY_POPUP(opponent, ABILITY_PICKPOCKET);
-            MESSAGE("The opposing Sneasel stole Wobbuffet's Potion!");
+            MESSAGE("Farfuret ennemi vole l'objet Potion à Qulbutoké !");
         }
     } THEN {
         EXPECT(opponent->item == ITEM_NONE);
@@ -460,7 +460,7 @@ SINGLE_BATTLE_TEST("Pickpocket cannot steal an item if hit by a contact move tha
         HP_BAR(opponent);
         NONE_OF {
             ABILITY_POPUP(opponent, ABILITY_PICKPOCKET);
-            MESSAGE("The opposing Sneasel stole Landorus's Life Orb!");
+            MESSAGE("Farfuret ennemi vole l'objet Orbe Vie à Démétéros !");
         }
     } THEN {
         EXPECT(opponent->item == ITEM_NONE);
@@ -482,7 +482,7 @@ SINGLE_BATTLE_TEST("Pickpocket can steal an item even if hit by a contact move t
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CRUNCH, player);
         HP_BAR(opponent);
         ABILITY_POPUP(opponent, ABILITY_PICKPOCKET);
-        MESSAGE("The opposing Sneasel stole Landorus's Life Orb!");
+        MESSAGE("Farfuret ennemi vole l'objet Orbe Vie à Démétéros !");
     } THEN {
         EXPECT(opponent->item == ITEM_LIFE_ORB);
         EXPECT(player->item == ITEM_NONE);

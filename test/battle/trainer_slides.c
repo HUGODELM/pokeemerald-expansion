@@ -31,7 +31,7 @@ AI_SINGLE_BATTLE_TEST("Trainer Slide: Singles: Defender Takes First Critical Hit
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_LASER_FOCUS, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
-        MESSAGE("A critical hit!");
+        MESSAGE("Coup critique !");
         MESSAGE("Trainer A: This message plays after the defender takes their first critical hit.{PAUSE_UNTIL_PRESS}");
     }
 }
@@ -47,7 +47,7 @@ AI_SINGLE_BATTLE_TEST("Trainer Slide: Singles: Attacker Lands First Critical Hit
         TURN { EXPECT_MOVE(opponent, MOVE_SURGING_STRIKES); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SURGING_STRIKES, opponent);
-        MESSAGE("A critical hit!");
+        MESSAGE("Coup critique !");
         MESSAGE("Trainer A: This message plays after the attacker lands their first critical hit.{PAUSE_UNTIL_PRESS}");
     }
 }
@@ -65,7 +65,7 @@ AI_SINGLE_BATTLE_TEST("Trainer Slide: Singles: Defender Takes First Super Effect
     } WHEN {
         TURN { MOVE(player, MOVE_BITE); }
     } SCENE {
-        MESSAGE("It's super effective!");
+        MESSAGE("C'est super efficace !");
         MESSAGE("Trainer A: This message plays after the defender takes their first super effective hit.{PAUSE_UNTIL_PRESS}");
     }
 }
@@ -83,7 +83,7 @@ AI_SINGLE_BATTLE_TEST("Trainer Slide: Singles: Attacker Lands First Super Effect
     } WHEN {
         TURN { EXPECT_MOVE(opponent, MOVE_BITE); }
     } SCENE {
-        MESSAGE("It's super effective!");
+        MESSAGE("C'est super efficace !");
         MESSAGE("Trainer A: This message plays after the attacker lands their first super effective hit.{PAUSE_UNTIL_PRESS}");
     }
 }
@@ -99,7 +99,7 @@ AI_SINGLE_BATTLE_TEST("Trainer Slide: Singles: Defender Takes First STAB Hit")
     } WHEN {
         TURN { MOVE(player, MOVE_VINE_WHIP); }
     } SCENE {
-        MESSAGE("Bulbasaur used Vine Whip!");
+        MESSAGE("Bulbizarre utilise Fouet Lianes !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_VINE_WHIP, player);
         MESSAGE("Trainer A: Defender takes their first STAB move.{PAUSE_UNTIL_PRESS}");
     }
@@ -132,7 +132,7 @@ AI_SINGLE_BATTLE_TEST("Trainer Slide: Singles: Defender Takes First Down")
     } WHEN {
         TURN { EXPECT_MOVE(opponent, MOVE_HEALING_WISH); EXPECT_SEND_OUT(opponent,1); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet fainted!");
+        MESSAGE("Qulbutoké ennemi est K.O. !");
         MESSAGE("Trainer A: This message plays after the defender loses one mon.{PAUSE_UNTIL_PRESS}");
     }
 }
@@ -148,7 +148,7 @@ AI_SINGLE_BATTLE_TEST("Trainer Slide: Singles: Attacker Lands First Down")
     } WHEN {
         TURN { MOVE(player, MOVE_HEALING_WISH); SEND_OUT(player,1); }
     } SCENE {
-        MESSAGE("Wobbuffet fainted!");
+        MESSAGE("Qulbutoké est K.O. !");
         MESSAGE("Trainer A: This message plays after the attacker KOs one opponent mon.{PAUSE_UNTIL_PRESS}");
     }
 }
@@ -183,7 +183,7 @@ AI_SINGLE_BATTLE_TEST("Trainer Slide: Singles: Self Mon Unaffected")
         TURN { MOVE(player, MOVE_SHEER_COLD); }
     } SCENE {
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_SHEER_COLD, player);
-        MESSAGE("It doesn't affect the opposing Glalie…");
+        MESSAGE("Ça n'affecte pas Oniglali ennemi…");
         MESSAGE("Trainer A: Opponent attacked defender with ineffective move.{PAUSE_UNTIL_PRESS}");
     }
 }
@@ -199,7 +199,7 @@ AI_SINGLE_BATTLE_TEST("Trainer Slide: Singles: Opponent Last Switchin")
     } WHEN {
         TURN { MOVE(player, MOVE_HEALING_WISH); SEND_OUT(player,1); }
     } SCENE {
-        MESSAGE("Wobbuffet fainted!");
+        MESSAGE("Qulbutoké est K.O. !");
         MESSAGE("Trainer A: This message plays after the opponent switches in their last Pokemon.{PAUSE_UNTIL_PRESS}");
     }
 }
@@ -215,7 +215,7 @@ AI_SINGLE_BATTLE_TEST("Trainer Slide: Singles: Self Last Switchin")
     } WHEN {
         TURN { EXPECT_MOVE(opponent, MOVE_HEALING_WISH); EXPECT_SEND_OUT(opponent,1); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet fainted!");
+        MESSAGE("Qulbutoké ennemi est K.O. !");
         MESSAGE("Trainer A: This message plays after the battler switches in their last Pokemon.{PAUSE_UNTIL_PRESS}");
     }
 }
@@ -294,7 +294,7 @@ AI_SINGLE_BATTLE_TEST("Trainer Slide: Singles: Attacker Mega Evolution")
     } SCENE {
         MESSAGE("Trainer A: This message plays before the battler activates the Mega Evolution gimmick.{PAUSE_UNTIL_PRESS}");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_MEGA_EVOLUTION, opponent);
-        MESSAGE("The opposing Lopunny has Mega Evolved into Mega Lopunny!");
+        MESSAGE("Lockpin ennemi méga-évolue en Méga-Lockpin !");
     }
 }
 
@@ -309,8 +309,8 @@ AI_SINGLE_BATTLE_TEST("Trainer Slide: Singles: Attacker Z Move")
         TURN { EXPECT_MOVE(opponent, MOVE_QUICK_ATTACK, gimmick: GIMMICK_Z_MOVE); }
     } SCENE {
         MESSAGE("Trainer A: This message plays before the battler activates the Z-Move gimmick.{PAUSE_UNTIL_PRESS}");
-        MESSAGE("The opposing Wobbuffet surrounded itself with its Z-Power!");
-        MESSAGE("The opposing Wobbuffet unleashes its full-force Z-Move!");
+        MESSAGE("Qulbutoké ennemi s'entoure de la Force Z !");
+        MESSAGE("Qulbutoké ennemi libère toute la puissance de sa capacité Z !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BREAKNECK_BLITZ, opponent);
     }
 }
@@ -358,7 +358,7 @@ AI_SINGLE_BATTLE_TEST("Trainer Slide: Singles: Opponent Mega Evolution")
     } SCENE {
         MESSAGE("Trainer A: This message plays before the opponent activates the Mega Evolution gimmick.{PAUSE_UNTIL_PRESS}");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_MEGA_EVOLUTION, player);
-        MESSAGE("Lopunny has Mega Evolved into Mega Lopunny!");
+        MESSAGE("Lockpin méga-évolue en Méga-Lockpin !");
     }
 }
 
@@ -373,8 +373,8 @@ AI_SINGLE_BATTLE_TEST("Trainer Slide: Singles: Opponent Z Move")
         TURN { MOVE(player, MOVE_QUICK_ATTACK, gimmick: GIMMICK_Z_MOVE); }
     } SCENE {
         MESSAGE("Trainer A: This message plays before the opponent activates the Z-Move gimmick.{PAUSE_UNTIL_PRESS}");
-        MESSAGE("Wobbuffet surrounded itself with its Z-Power!");
-        MESSAGE("Wobbuffet unleashes its full-force Z-Move!");
+        MESSAGE("Qulbutoké s'entoure de la Force Z !");
+        MESSAGE("Qulbutoké libère toute la puissance de sa capacité Z !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BREAKNECK_BLITZ, player);
     }
 }
@@ -448,7 +448,7 @@ AI_DOUBLE_BATTLE_TEST("Trainer Slide: Doubles: Defender Takes First Critical Hit
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_LASER_FOCUS, playerLeft);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, playerLeft);
-        MESSAGE("A critical hit!");
+        MESSAGE("Coup critique !");
         MESSAGE("Trainer A: This message plays after the defender takes their first critical hit.{PAUSE_UNTIL_PRESS}");
         NONE_OF {
             MESSAGE("Trainer A: This message plays after the defender takes their first critical hit.{PAUSE_UNTIL_PRESS}");
@@ -469,7 +469,7 @@ AI_DOUBLE_BATTLE_TEST("Trainer Slide: Doubles: Attacker Lands First Critical Hit
         TURN { EXPECT_MOVE(opponentLeft, MOVE_SURGING_STRIKES); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SURGING_STRIKES, opponentLeft);
-        MESSAGE("A critical hit!");
+        MESSAGE("Coup critique !");
         MESSAGE("Trainer A: This message plays after the attacker lands their first critical hit.{PAUSE_UNTIL_PRESS}");
         NONE_OF {
             MESSAGE("Trainer A: This message plays after the attacker lands their first critical hit.{PAUSE_UNTIL_PRESS}");
@@ -490,7 +490,7 @@ AI_DOUBLE_BATTLE_TEST("Trainer Slide: Doubles: Defender Takes First STAB Hit")
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_VINE_WHIP, target: opponentLeft); }
     } SCENE {
-        MESSAGE("Bulbasaur used Vine Whip!");
+        MESSAGE("Bulbizarre utilise Fouet Lianes !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_VINE_WHIP, playerLeft);
         MESSAGE("Trainer A: Defender takes their first STAB move.{PAUSE_UNTIL_PRESS}");
         NONE_OF {
@@ -513,10 +513,10 @@ AI_DOUBLE_BATTLE_TEST("Trainer Slide: Doubles: Attacker Lands First STAB Hit")
         TURN { EXPECT_MOVE(opponentLeft, MOVE_VINE_WHIP); }
         TURN { EXPECT_MOVE(opponentRight, MOVE_VINE_WHIP); }
     } SCENE {
-        MESSAGE("The opposing Bulbasaur used Vine Whip!");
+        MESSAGE("Bulbizarre ennemi utilise Fouet Lianes !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_VINE_WHIP, opponentLeft);
         MESSAGE("Trainer A: Attacker lands their first STAB move.{PAUSE_UNTIL_PRESS}");
-        MESSAGE("The opposing Bulbasaur used Vine Whip!");
+        MESSAGE("Bulbizarre ennemi utilise Fouet Lianes !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_VINE_WHIP, opponentRight);
         NONE_OF {
             MESSAGE("Trainer A: Attacker lands their first STAB move.{PAUSE_UNTIL_PRESS}");
@@ -540,9 +540,9 @@ AI_DOUBLE_BATTLE_TEST("Trainer Slide: Doubles: Defender Takes First Super Effect
         TURN { MOVE(playerLeft, MOVE_BITE, target: opponentLeft); }
         TURN { MOVE(playerRight, MOVE_BITE, target: opponentRight); }
     } SCENE {
-        MESSAGE("It's super effective!");
+        MESSAGE("C'est super efficace !");
         MESSAGE("Trainer A: This message plays after the defender takes their first super effective hit.{PAUSE_UNTIL_PRESS}");
-        MESSAGE("It's super effective!");
+        MESSAGE("C'est super efficace !");
         NONE_OF {
             MESSAGE("Trainer A: This message plays after the defender takes their first super effective hit.{PAUSE_UNTIL_PRESS}");
         }
@@ -565,9 +565,9 @@ AI_DOUBLE_BATTLE_TEST("Trainer Slide: Doubles: Attacker Lands First Super Effect
         TURN { EXPECT_MOVE(opponentLeft, MOVE_BITE); }
         TURN { EXPECT_MOVE(opponentRight, MOVE_BITE); }
     } SCENE {
-        MESSAGE("It's super effective!");
+        MESSAGE("C'est super efficace !");
         MESSAGE("Trainer A: This message plays after the attacker lands their first super effective hit.{PAUSE_UNTIL_PRESS}");
-        MESSAGE("It's super effective!");
+        MESSAGE("C'est super efficace !");
         NONE_OF {
             MESSAGE("Trainer A: This message plays after the attacker lands their first super effective hit.{PAUSE_UNTIL_PRESS}");
         }
@@ -587,7 +587,7 @@ AI_DOUBLE_BATTLE_TEST("Trainer Slide: Doubles: Defender Takes First Down")
     } WHEN {
         TURN { EXPECT_MOVE(opponentLeft, MOVE_HEALING_WISH); EXPECT_SEND_OUT(opponentLeft,2); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet fainted!");
+        MESSAGE("Qulbutoké ennemi est K.O. !");
         MESSAGE("Trainer A: This message plays after the defender loses one mon.{PAUSE_UNTIL_PRESS}");
         NONE_OF {
             MESSAGE("Trainer A: This message plays after the defender loses one mon.{PAUSE_UNTIL_PRESS}");
@@ -608,7 +608,7 @@ AI_DOUBLE_BATTLE_TEST("Trainer Slide: Doubles: Attacker Lands First Down")
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_HEALING_WISH); SEND_OUT(playerLeft,2); }
     } SCENE {
-        MESSAGE("Wobbuffet fainted!");
+        MESSAGE("Qulbutoké est K.O. !");
         MESSAGE("Trainer A: This message plays after the attacker KOs one opponent mon.{PAUSE_UNTIL_PRESS}");
         NONE_OF {
             MESSAGE("Trainer A: This message plays after the attacker KOs one opponent mon.{PAUSE_UNTIL_PRESS}");
@@ -631,7 +631,7 @@ AI_DOUBLE_BATTLE_TEST("Trainer Slide: Doubles: Self Mon Unaffected")
         TURN { MOVE(playerLeft, MOVE_SHEER_COLD); }
     } SCENE {
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_SHEER_COLD, playerLeft);
-        MESSAGE("It doesn't affect the opposing Glalie…");
+        MESSAGE("Ça n'affecte pas Oniglali ennemi…");
         MESSAGE("Trainer A: Opponent attacked defender with ineffective move.{PAUSE_UNTIL_PRESS}");
         NONE_OF {
             MESSAGE("Trainer A: Opponent attacked defender with ineffective move.{PAUSE_UNTIL_PRESS}");
@@ -654,7 +654,7 @@ AI_DOUBLE_BATTLE_TEST("Trainer Slide: Doubles: Opponent Mon Unaffected")
         TURN { EXPECT_MOVE(opponentLeft, MOVE_SHEER_COLD); }
     } SCENE {
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_SHEER_COLD, opponentLeft);
-        MESSAGE("It doesn't affect Glalie…");
+        MESSAGE("Ça n'affecte pas Oniglali…");
         MESSAGE("Trainer A: Attacker attacked opponent with ineffective move.{PAUSE_UNTIL_PRESS}");
         NONE_OF {
             MESSAGE("Trainer A: Attacker attacked opponent with ineffective move.{PAUSE_UNTIL_PRESS}");
@@ -675,7 +675,7 @@ AI_DOUBLE_BATTLE_TEST("Trainer Slide: Doubles: Self Last Switchin")
     } WHEN {
         TURN { EXPECT_MOVE(opponentLeft, MOVE_HEALING_WISH); EXPECT_SEND_OUT(opponentLeft,2); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet fainted!");
+        MESSAGE("Qulbutoké ennemi est K.O. !");
         MESSAGE("Trainer A: This message plays after the battler switches in their last Pokemon.{PAUSE_UNTIL_PRESS}");
         NONE_OF {
             MESSAGE("Trainer A: This message plays after the battler switches in their last Pokemon.{PAUSE_UNTIL_PRESS}");
@@ -696,7 +696,7 @@ AI_DOUBLE_BATTLE_TEST("Trainer Slide: Doubles: Opponent Last Switchin")
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_HEALING_WISH); SEND_OUT(playerLeft,2); }
     } SCENE {
-        MESSAGE("Wobbuffet fainted!");
+        MESSAGE("Qulbutoké est K.O. !");
         MESSAGE("Trainer A: This message plays after the opponent switches in their last Pokemon.{PAUSE_UNTIL_PRESS}");
         NONE_OF {
             MESSAGE("Trainer A: This message plays after the opponent switches in their last Pokemon.{PAUSE_UNTIL_PRESS}");
@@ -808,7 +808,7 @@ AI_DOUBLE_BATTLE_TEST("Trainer Slide: Doubles: Attacker Mega Evolution")
             MESSAGE("Trainer A: This message plays before the battler activates the Mega Evolution gimmick.{PAUSE_UNTIL_PRESS}");
         }
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_MEGA_EVOLUTION, opponentLeft);
-        MESSAGE("The opposing Lopunny has Mega Evolved into Mega Lopunny!");
+        MESSAGE("Lockpin ennemi méga-évolue en Méga-Lockpin !");
     }
 }
 
@@ -828,8 +828,8 @@ AI_DOUBLE_BATTLE_TEST("Trainer Slide: Doubles: Attacker Z Move")
         NONE_OF {
             MESSAGE("Trainer A: This message plays before the battler activates the Z-Move gimmick.{PAUSE_UNTIL_PRESS}");
         }
-        MESSAGE("The opposing Wobbuffet surrounded itself with its Z-Power!");
-        MESSAGE("The opposing Wobbuffet unleashes its full-force Z-Move!");
+        MESSAGE("Qulbutoké ennemi s'entoure de la Force Z !");
+        MESSAGE("Qulbutoké ennemi libère toute la puissance de sa capacité Z !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BREAKNECK_BLITZ, opponentLeft);
     }
 }
@@ -892,7 +892,7 @@ AI_DOUBLE_BATTLE_TEST("Trainer Slide: Doubles: Opponent Mega Evolution")
             MESSAGE("Trainer A: This message plays before the opponent activates the Mega Evolution gimmick.{PAUSE_UNTIL_PRESS}");
         }
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_MEGA_EVOLUTION, playerLeft);
-        MESSAGE("Lopunny has Mega Evolved into Mega Lopunny!");
+        MESSAGE("Lockpin méga-évolue en Méga-Lockpin !");
     }
 }
 
@@ -912,8 +912,8 @@ AI_DOUBLE_BATTLE_TEST("Trainer Slide: Doubles: Opponent Z Move")
         NONE_OF {
             MESSAGE("Trainer A: This message plays before the opponent activates the Z-Move gimmick.{PAUSE_UNTIL_PRESS}");
         }
-        MESSAGE("Wobbuffet surrounded itself with its Z-Power!");
-        MESSAGE("Wobbuffet unleashes its full-force Z-Move!");
+        MESSAGE("Qulbutoké s'entoure de la Force Z !");
+        MESSAGE("Qulbutoké libère toute la puissance de sa capacité Z !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BREAKNECK_BLITZ, playerLeft);
     }
 }
@@ -997,8 +997,8 @@ AI_MULTI_BATTLE_TEST("Trainer Slide: Multi: Defender Takes First Critical Hit")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_LASER_FOCUS, playerLeft);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SURF, playerLeft);
-        MESSAGE("A critical hit on the opposing Wobbuffet!");
-        MESSAGE("A critical hit on the opposing Wobbuffet!");
+        MESSAGE("Coup critique sur Qulbutoké ennemi !");
+        MESSAGE("Coup critique sur Qulbutoké ennemi !");
         MESSAGE("Trainer A: This message plays after the defender takes their first critical hit.{PAUSE_UNTIL_PRESS}");
         MESSAGE("Trainer B: This message plays after the defender takes their first critical hit.{PAUSE_UNTIL_PRESS}");
         // Note: Planned PR for additional slides will change slides from using "Player/Opponent" side to "Attacker/Target" side
@@ -1026,17 +1026,17 @@ AI_MULTI_BATTLE_TEST("Trainer Slide: Multi: Attacker Lands First Critical Hit")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ENDURE, playerLeft);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SURGING_STRIKES, opponentLeft);
-        MESSAGE("A critical hit!");
-        MESSAGE("A critical hit!");
-        MESSAGE("A critical hit!");
+        MESSAGE("Coup critique !");
+        MESSAGE("Coup critique !");
+        MESSAGE("Coup critique !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SURGING_STRIKES, opponentRight);
-        MESSAGE("A critical hit!");
-        MESSAGE("A critical hit!");
-        MESSAGE("A critical hit!");
+        MESSAGE("Coup critique !");
+        MESSAGE("Coup critique !");
+        MESSAGE("Coup critique !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SURGING_STRIKES, playerRight);
-        MESSAGE("A critical hit!");
-        MESSAGE("A critical hit!");
-        MESSAGE("A critical hit!");
+        MESSAGE("Coup critique !");
+        MESSAGE("Coup critique !");
+        MESSAGE("Coup critique !");
         MESSAGE("Trainer A: This message plays after the attacker lands their first critical hit.{PAUSE_UNTIL_PRESS}");
         MESSAGE("Trainer B: This message plays after the attacker lands their first critical hit.{PAUSE_UNTIL_PRESS}");
         MESSAGE("Trainer Partner: This message plays after the attacker lands their first critical hit.{PAUSE_UNTIL_PRESS}");
@@ -1059,9 +1059,9 @@ AI_MULTI_BATTLE_TEST("Trainer Slide: Multi: Defender Takes First STAB Hit")
             EXPECT_MOVE(opponentLeft, MOVE_EARTHQUAKE);
         }
     } SCENE {
-        MESSAGE("Sandshrew used Earthquake!");
+        MESSAGE("Sabelette utilise Séisme !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_EARTHQUAKE, playerLeft);
-        MESSAGE("The opposing Golem used Earthquake!");
+        MESSAGE("Grolem ennemi utilise Séisme !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_EARTHQUAKE, opponentLeft);
         MESSAGE("Trainer A: Defender takes their first STAB move.{PAUSE_UNTIL_PRESS}");
         MESSAGE("Trainer B: Defender takes their first STAB move.{PAUSE_UNTIL_PRESS}");
@@ -1087,11 +1087,11 @@ AI_MULTI_BATTLE_TEST("Trainer Slide: Multi: Attacker Lands First STAB Hit")
             EXPECT_MOVE(opponentRight, MOVE_EARTHQUAKE);
         }
     } SCENE {
-        MESSAGE("The opposing Golem used Earthquake!");
+        MESSAGE("Grolem ennemi utilise Séisme !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_EARTHQUAKE, opponentLeft);
-        MESSAGE("Golem used Earthquake!");
+        MESSAGE("Grolem utilise Séisme !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_EARTHQUAKE, playerRight);
-        MESSAGE("The opposing Golem used Earthquake!");
+        MESSAGE("Grolem ennemi utilise Séisme !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_EARTHQUAKE, opponentRight);
 
         MESSAGE("Trainer A: Attacker lands their first STAB move.{PAUSE_UNTIL_PRESS}");
@@ -1118,9 +1118,9 @@ AI_MULTI_BATTLE_TEST("Trainer Slide: Multi: Defender Takes First Super Effective
             EXPECT_MOVE(opponentLeft, MOVE_EARTHQUAKE);
         }
     } SCENE {
-        MESSAGE("Sandshrew used Earthquake!");
+        MESSAGE("Sabelette utilise Séisme !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_EARTHQUAKE, playerLeft);
-        MESSAGE("The opposing Golem used Earthquake!");
+        MESSAGE("Grolem ennemi utilise Séisme !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_EARTHQUAKE, opponentLeft);
         MESSAGE("Trainer A: This message plays after the defender takes their first super effective hit.{PAUSE_UNTIL_PRESS}");
         MESSAGE("Trainer B: This message plays after the defender takes their first super effective hit.{PAUSE_UNTIL_PRESS}");
@@ -1146,11 +1146,11 @@ AI_MULTI_BATTLE_TEST("Trainer Slide: Multi: Attacker Lands First Super Effective
             EXPECT_MOVE(opponentRight, MOVE_EARTHQUAKE);
         }
     } SCENE {
-        MESSAGE("The opposing Golem used Earthquake!");
+        MESSAGE("Grolem ennemi utilise Séisme !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_EARTHQUAKE, opponentLeft);
-        MESSAGE("Golem used Earthquake!");
+        MESSAGE("Grolem utilise Séisme !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_EARTHQUAKE, playerRight);
-        MESSAGE("The opposing Golem used Earthquake!");
+        MESSAGE("Grolem ennemi utilise Séisme !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_EARTHQUAKE, opponentRight);
 
         MESSAGE("Trainer A: This message plays after the attacker lands their first super effective hit.{PAUSE_UNTIL_PRESS}");
@@ -1178,11 +1178,11 @@ AI_MULTI_BATTLE_TEST("Trainer Slide: Multi: Defender Takes First Down")
             EXPECT_MOVE(opponentRight, MOVE_HEALING_WISH); EXPECT_SEND_OUT(opponentRight,1);
         }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet fainted!");
+        MESSAGE("Qulbutoké ennemi est K.O. !");
         MESSAGE("Trainer A: This message plays after the defender loses one mon.{PAUSE_UNTIL_PRESS}");
-        MESSAGE("The opposing Wynaut fainted!");
+        MESSAGE("Okéoké ennemi est K.O. !");
         MESSAGE("Trainer B: This message plays after the defender loses one mon.{PAUSE_UNTIL_PRESS}");
-        MESSAGE("Raticate fainted!");
+        MESSAGE("Rattatac est K.O. !");
         MESSAGE("Trainer Partner: This message plays after the defender loses one mon.{PAUSE_UNTIL_PRESS}");
     }
 }
@@ -1208,11 +1208,11 @@ AI_MULTI_BATTLE_TEST("Trainer Slide: Multi: Attacker Lands First Down")
             EXPECT_MOVE(opponentRight, MOVE_HEALING_WISH); EXPECT_SEND_OUT(opponentRight,1);
         }
     } SCENE {
-        MESSAGE("Wobbuffet fainted!");
+        MESSAGE("Qulbutoké est K.O. !");
         MESSAGE("Trainer A: This message plays after the attacker KOs one opponent mon.{PAUSE_UNTIL_PRESS}");
-        MESSAGE("Raticate fainted!");
+        MESSAGE("Rattatac est K.O. !");
         MESSAGE("Trainer B: This message plays after the attacker KOs one opponent mon.{PAUSE_UNTIL_PRESS}");
-        MESSAGE("The opposing Wobbuffet fainted!");
+        MESSAGE("Qulbutoké ennemi est K.O. !");
         MESSAGE("Trainer Partner: This message plays after the attacker KOs one opponent mon.{PAUSE_UNTIL_PRESS}");
     }
 }
@@ -1232,13 +1232,13 @@ AI_MULTI_BATTLE_TEST("Trainer Slide: Multi: Self Mon Unaffected")
             EXPECT_MOVE(opponentLeft, MOVE_BOOMBURST);
         }
     } SCENE {
-        MESSAGE("It doesn't affect Gastly…");
-        MESSAGE("It doesn't affect the opposing Gengar…");
-        MESSAGE("It doesn't affect the opposing Haunter…");
+        MESSAGE("Ça n'affecte pas Fantominus…");
+        MESSAGE("Ça n'affecte pas Ectoplasma ennemi…");
+        MESSAGE("Ça n'affecte pas Spectrum ennemi…");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_BOOMBURST, playerLeft);
-        MESSAGE("It doesn't affect the opposing Haunter…");
-        MESSAGE("It doesn't affect Gastly…");
-        MESSAGE("It doesn't affect Gastly…");
+        MESSAGE("Ça n'affecte pas Spectrum ennemi…");
+        MESSAGE("Ça n'affecte pas Fantominus…");
+        MESSAGE("Ça n'affecte pas Fantominus…");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_BOOMBURST, opponentLeft);
         MESSAGE("Trainer A: Opponent attacked defender with ineffective move.{PAUSE_UNTIL_PRESS}");
         MESSAGE("Trainer B: Opponent attacked defender with ineffective move.{PAUSE_UNTIL_PRESS}");
@@ -1262,19 +1262,19 @@ AI_MULTI_BATTLE_TEST("Trainer Slide: Multi: Opponent Mon Unaffected")
             EXPECT_MOVE(opponentRight, MOVE_BOOMBURST);
         }
     } SCENE {
-        MESSAGE("It doesn't affect the opposing Haunter…");
-        MESSAGE("It doesn't affect Gastly…");
-        MESSAGE("It doesn't affect Gastly…");
+        MESSAGE("Ça n'affecte pas Spectrum ennemi…");
+        MESSAGE("Ça n'affecte pas Fantominus…");
+        MESSAGE("Ça n'affecte pas Fantominus…");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_BOOMBURST, opponentLeft);
 
-        MESSAGE("It doesn't affect Gastly…");
-        MESSAGE("It doesn't affect the opposing Gengar…");
-        MESSAGE("It doesn't affect the opposing Haunter…");
+        MESSAGE("Ça n'affecte pas Fantominus…");
+        MESSAGE("Ça n'affecte pas Ectoplasma ennemi…");
+        MESSAGE("Ça n'affecte pas Spectrum ennemi…");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_BOOMBURST, playerRight);
 
-        MESSAGE("It doesn't affect the opposing Gengar…");
-        MESSAGE("It doesn't affect Gastly…");
-        MESSAGE("It doesn't affect Gastly…");
+        MESSAGE("Ça n'affecte pas Ectoplasma ennemi…");
+        MESSAGE("Ça n'affecte pas Fantominus…");
+        MESSAGE("Ça n'affecte pas Fantominus…");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_BOOMBURST, opponentRight);
 
         MESSAGE("Trainer A: Attacker attacked opponent with ineffective move.{PAUSE_UNTIL_PRESS}");
@@ -1303,9 +1303,9 @@ AI_MULTI_BATTLE_TEST("Trainer Slide: Multi: Self Last Switchin")
             EXPECT_MOVE(opponentRight, MOVE_MEMENTO); EXPECT_SEND_OUT(opponentRight,1);
         }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet fainted!");
-        MESSAGE("Raticate fainted!");
-        MESSAGE("The opposing Wynaut fainted!");
+        MESSAGE("Qulbutoké ennemi est K.O. !");
+        MESSAGE("Rattatac est K.O. !");
+        MESSAGE("Okéoké ennemi est K.O. !");
         MESSAGE("Trainer A: This message plays after the battler switches in their last Pokemon.{PAUSE_UNTIL_PRESS}");
         MESSAGE("Trainer Partner: This message plays after the battler switches in their last Pokemon.{PAUSE_UNTIL_PRESS}");
         MESSAGE("Trainer B: This message plays after the battler switches in their last Pokemon.{PAUSE_UNTIL_PRESS}");
@@ -1334,9 +1334,9 @@ AI_MULTI_BATTLE_TEST("Trainer Slide: Multi: Opponent Last Switchin")
             EXPECT_MOVE(opponentRight, MOVE_CELEBRATE);
         }
     } SCENE {
-        MESSAGE("Wobbuffet fainted!");
-        MESSAGE("The opposing Wobbuffet fainted!");
-        MESSAGE("Raticate fainted!");
+        MESSAGE("Qulbutoké est K.O. !");
+        MESSAGE("Qulbutoké ennemi est K.O. !");
+        MESSAGE("Rattatac est K.O. !");
         MESSAGE("Trainer A: This message plays after the opponent switches in their last Pokemon.{PAUSE_UNTIL_PRESS}");
         MESSAGE("Trainer Partner: This message plays after the opponent switches in their last Pokemon.{PAUSE_UNTIL_PRESS}");
         MESSAGE("Trainer B: This message plays after the opponent switches in their last Pokemon.{PAUSE_UNTIL_PRESS}");
@@ -1467,15 +1467,15 @@ AI_MULTI_BATTLE_TEST("Trainer Slide: Multi: Attacker Mega Evolution")
     } SCENE {
         MESSAGE("Trainer A: This message plays before the battler activates the Mega Evolution gimmick.{PAUSE_UNTIL_PRESS}");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_MEGA_EVOLUTION, opponentLeft);
-        MESSAGE("The opposing Lopunny has Mega Evolved into Mega Lopunny!");
+        MESSAGE("Lockpin ennemi méga-évolue en Méga-Lockpin !");
 
         MESSAGE("Trainer Partner: This message plays before the battler activates the Mega Evolution gimmick.{PAUSE_UNTIL_PRESS}");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_MEGA_EVOLUTION, playerRight);
-        MESSAGE("Aerodactyl has Mega Evolved into Mega Aerodactyl!");
+        MESSAGE("Ptéra méga-évolue en Méga-Ptéra !");
 
         MESSAGE("Trainer B: This message plays before the battler activates the Mega Evolution gimmick.{PAUSE_UNTIL_PRESS}");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_MEGA_EVOLUTION, opponentRight);
-        MESSAGE("The opposing Medicham has Mega Evolved into Mega Medicham!");
+        MESSAGE("Charmina ennemi méga-évolue en Méga-Charmina !");
     }
 }
 
@@ -1497,18 +1497,18 @@ AI_MULTI_BATTLE_TEST("Trainer Slide: Multi: Attacker Z Move")
         }
     } SCENE {
         MESSAGE("Trainer A: This message plays before the battler activates the Z-Move gimmick.{PAUSE_UNTIL_PRESS}");
-        MESSAGE("The opposing Wobbuffet surrounded itself with its Z-Power!");
-        MESSAGE("The opposing Wobbuffet unleashes its full-force Z-Move!");
+        MESSAGE("Qulbutoké ennemi s'entoure de la Force Z !");
+        MESSAGE("Qulbutoké ennemi libère toute la puissance de sa capacité Z !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BREAKNECK_BLITZ, opponentLeft);
 
         MESSAGE("Trainer Partner: This message plays before the battler activates the Z-Move gimmick.{PAUSE_UNTIL_PRESS}");
-        MESSAGE("Wobbuffet surrounded itself with its Z-Power!");
-        MESSAGE("Wobbuffet unleashes its full-force Z-Move!");
+        MESSAGE("Qulbutoké s'entoure de la Force Z !");
+        MESSAGE("Qulbutoké libère toute la puissance de sa capacité Z !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BREAKNECK_BLITZ, playerRight);
 
         MESSAGE("Trainer B: This message plays before the battler activates the Z-Move gimmick.{PAUSE_UNTIL_PRESS}");
-        MESSAGE("The opposing Wobbuffet surrounded itself with its Z-Power!");
-        MESSAGE("The opposing Wobbuffet unleashes its full-force Z-Move!");
+        MESSAGE("Qulbutoké ennemi s'entoure de la Force Z !");
+        MESSAGE("Qulbutoké ennemi libère toute la puissance de sa capacité Z !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BREAKNECK_BLITZ, opponentRight);
     }
 }
@@ -1609,7 +1609,7 @@ AI_MULTI_BATTLE_TEST("Trainer Slide: Multi: Opponent Mega Evolution")
         MESSAGE("Trainer B: This message plays before the opponent activates the Mega Evolution gimmick.{PAUSE_UNTIL_PRESS}");
         NOT MESSAGE("Trainer Partner: This message plays before the battler activates the Mega Evolution gimmick.{PAUSE_UNTIL_PRESS}");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_MEGA_EVOLUTION, playerLeft);
-        MESSAGE("Manectric has Mega Evolved into Mega Manectric!");
+        MESSAGE("Élecsprint méga-évolue en Méga-Élecsprint !");
 
         NONE_OF {
             MESSAGE("Trainer A: This message plays before the opponent activates the Mega Evolution gimmick.{PAUSE_UNTIL_PRESS}");
@@ -1621,11 +1621,11 @@ AI_MULTI_BATTLE_TEST("Trainer Slide: Multi: Opponent Mega Evolution")
             MESSAGE("Trainer B: This message plays before the opponent activates the Mega Evolution gimmick.{PAUSE_UNTIL_PRESS}");
         }
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_MEGA_EVOLUTION, opponentLeft);
-        MESSAGE("The opposing Lopunny has Mega Evolved into Mega Lopunny!");
+        MESSAGE("Lockpin ennemi méga-évolue en Méga-Lockpin !");
 
         NOT MESSAGE("Trainer Partner: This message plays before the battler activates the Mega Evolution gimmick.{PAUSE_UNTIL_PRESS}");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_MEGA_EVOLUTION, playerRight);
-        MESSAGE("Aerodactyl has Mega Evolved into Mega Aerodactyl!");
+        MESSAGE("Ptéra méga-évolue en Méga-Ptéra !");
 
         NONE_OF {
             MESSAGE("Trainer A: This message plays before the opponent activates the Mega Evolution gimmick.{PAUSE_UNTIL_PRESS}");
@@ -1633,7 +1633,7 @@ AI_MULTI_BATTLE_TEST("Trainer Slide: Multi: Opponent Mega Evolution")
             MESSAGE("Trainer B: This message plays before the opponent activates the Mega Evolution gimmick.{PAUSE_UNTIL_PRESS}");
         }
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_MEGA_EVOLUTION, opponentRight);
-        MESSAGE("The opposing Medicham has Mega Evolved into Mega Medicham!");
+        MESSAGE("Charmina ennemi méga-évolue en Méga-Charmina !");
     }
 }
 
@@ -1665,13 +1665,13 @@ AI_MULTI_BATTLE_TEST("Trainer Slide: Multi: Opponent Z Move")
             MESSAGE("Trainer Partner: This message plays before the opponent activates the Z-Move gimmick.{PAUSE_UNTIL_PRESS}");
             MESSAGE("Trainer A: This message plays before the opponent activates the Z-Move gimmick.{PAUSE_UNTIL_PRESS}");
         }
-        MESSAGE("Wobbuffet surrounded itself with its Z-Power!");
-        MESSAGE("Wobbuffet unleashes its full-force Z-Move!");
+        MESSAGE("Qulbutoké s'entoure de la Force Z !");
+        MESSAGE("Qulbutoké libère toute la puissance de sa capacité Z !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BREAKNECK_BLITZ, playerLeft);
 
         MESSAGE("Trainer Partner: This message plays before the opponent activates the Z-Move gimmick.{PAUSE_UNTIL_PRESS}");
-        MESSAGE("The opposing Wobbuffet surrounded itself with its Z-Power!");
-        MESSAGE("The opposing Wobbuffet unleashes its full-force Z-Move!");
+        MESSAGE("Qulbutoké ennemi s'entoure de la Force Z !");
+        MESSAGE("Qulbutoké ennemi libère toute la puissance de sa capacité Z !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BREAKNECK_BLITZ, opponentLeft);
 
         NONE_OF {
@@ -1680,12 +1680,12 @@ AI_MULTI_BATTLE_TEST("Trainer Slide: Multi: Opponent Z Move")
             MESSAGE("Trainer B: This message plays before the opponent activates the Z-Move gimmick.{PAUSE_UNTIL_PRESS}");
         }
 
-        MESSAGE("Wobbuffet surrounded itself with its Z-Power!");
-        MESSAGE("Wobbuffet unleashes its full-force Z-Move!");
+        MESSAGE("Qulbutoké s'entoure de la Force Z !");
+        MESSAGE("Qulbutoké libère toute la puissance de sa capacité Z !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BREAKNECK_BLITZ, playerRight);
 
-        MESSAGE("The opposing Wobbuffet surrounded itself with its Z-Power!");
-        MESSAGE("The opposing Wobbuffet unleashes its full-force Z-Move!");
+        MESSAGE("Qulbutoké ennemi s'entoure de la Force Z !");
+        MESSAGE("Qulbutoké ennemi libère toute la puissance de sa capacité Z !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BREAKNECK_BLITZ, opponentRight);
     }
 }

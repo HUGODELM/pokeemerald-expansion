@@ -19,7 +19,7 @@ SINGLE_BATTLE_TEST("Tablets of Ruin reduces Attack if opposing mon's ability doe
         TURN { MOVE(opponent, MOVE_SCRATCH); }
     } SCENE {
         ABILITY_POPUP(player, ABILITY_TABLETS_OF_RUIN);
-        MESSAGE("Wo-Chien's Tablets of Ruin weakened the Attack of all surrounding Pokémon!");
+        MESSAGE("Le talent Bois du Fléau de Chongjian fait baisser la stat Attaque des Pokémon alentour !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         HP_BAR(player, captureDamage: &damage[0]);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ENTRAINMENT, player);
@@ -45,10 +45,10 @@ SINGLE_BATTLE_TEST("Tablets of Ruin's message displays correctly after all battl
         HP_BAR(opponent, hp: 0);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_EXPLOSION, opponent);
         // Everyone faints.
-        MESSAGE("Go! Wo-Chien!");
-        MESSAGE("2 sent out Wobbuffet!");
+        MESSAGE("En avant, Chongjian !");
+        MESSAGE("2 envoie Qulbutoké !");
         ABILITY_POPUP(player, ABILITY_TABLETS_OF_RUIN);
-        MESSAGE("Wo-Chien's Tablets of Ruin weakened the Attack of all surrounding Pokémon!");
+        MESSAGE("Le talent Bois du Fléau de Chongjian fait baisser la stat Attaque des Pokémon alentour !");
     }
 }
 
@@ -67,9 +67,9 @@ SINGLE_BATTLE_TEST("Tablets of Ruin's message displays correctly after all battl
         HP_BAR(player, hp: 0);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_EXPLOSION, player);
         // Everyone faints.
-        SEND_IN_MESSAGE("Wobbuffet");
-        MESSAGE("2 sent out Wo-Chien!");
+        SEND_IN_MESSAGE("Qulbutoké");
+        MESSAGE("2 envoie Chongjian !");
         ABILITY_POPUP(opponent, ABILITY_TABLETS_OF_RUIN);
-        MESSAGE("The opposing Wo-Chien's Tablets of Ruin weakened the Attack of all surrounding Pokémon!");
+        MESSAGE("Le talent Bois du Fléau de Chongjian ennemi fait baisser la stat Attaque des Pokémon alentour !");
     }
 }

@@ -10,7 +10,7 @@ SINGLE_BATTLE_TEST("Hadron Engine creates Electric Terrain when entering the bat
         TURN {}
     } SCENE {
         ABILITY_POPUP(player, ABILITY_HADRON_ENGINE);
-        MESSAGE("Miraidon turned the ground into Electric Terrain, energizing its futuristic engine!");
+        MESSAGE("Miraidon électrifie le terrain et son moteur futuriste s'active !");
     }
 }
 
@@ -25,7 +25,7 @@ SINGLE_BATTLE_TEST("Hadron Engine activates when entering battle on Electric Ter
     } SCENE {
         ABILITY_POPUP(opponent, ABILITY_ELECTRIC_SURGE);
         ABILITY_POPUP(player, ABILITY_HADRON_ENGINE);
-        MESSAGE("Miraidon used the Electric Terrain to energize its futuristic engine!");
+        MESSAGE("Miraidon profite du champ électrifié et son moteur futuriste s'active !");
     }
 }
 
@@ -38,10 +38,10 @@ SINGLE_BATTLE_TEST("Hadron Engine announces Electric Terrain before triggering Q
         TURN {}
     } SCENE {
         ABILITY_POPUP(player, ABILITY_HADRON_ENGINE);
-        MESSAGE("Miraidon turned the ground into Electric Terrain, energizing its futuristic engine!");
+        MESSAGE("Miraidon électrifie le terrain et son moteur futuriste s'active !");
         ABILITY_POPUP(opponent, ABILITY_QUARK_DRIVE);
-        MESSAGE("The Electric Terrain activated the opposing Iron Bundle's Quark Drive!");
-        MESSAGE("The opposing Iron Bundle's Sp. Atk was heightened!");
+        MESSAGE("Le champ électrifié active le talent Charge Quantique de Hotte-de-Fer ennemi !");
+        MESSAGE("Hotte-de-Fer ennemi est renforcé en Atq. Spé. !");
     }
 }
 

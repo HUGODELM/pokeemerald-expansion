@@ -15,9 +15,9 @@ SINGLE_BATTLE_TEST("Burn Up user loses its Fire-type")
         TURN { MOVE(opponent, MOVE_WATER_GUN); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BURN_UP, player);
-        MESSAGE("Cyndaquil burned itself out!");
+        MESSAGE("Héricendre a épuisé toutes ses flammes !");
         NONE_OF {
-            MESSAGE("It's super effective!");
+            MESSAGE("C'est super efficace !");
         }
     }
 }
@@ -34,9 +34,9 @@ SINGLE_BATTLE_TEST("Burn Up fails if the user isn't a Fire-type (Gen9)")
     } WHEN {
         TURN { MOVE(player, MOVE_BURN_UP); }
     } SCENE {
-        MESSAGE("Wobbuffet used Burn Up!");
+        MESSAGE("Qulbutoké utilise Flamme Ultime !");
         NONE_OF { ANIMATION(ANIM_TYPE_MOVE, MOVE_BURN_UP, player); }
-        MESSAGE("But it failed!");
+        MESSAGE("Mais cela échoue !");
     }
 }
 
@@ -54,7 +54,7 @@ SINGLE_BATTLE_TEST("Burn Up does not thaw the user if it fails because the user 
         TURN { MOVE(player, MOVE_BURN_UP); }
     } SCENE {
         NONE_OF {
-            MESSAGE("Wobbuffet's Burn Up melted the ice!");
+            MESSAGE("Qulbutoké fait fondre la glace avec Flamme Ultime !");
             STATUS_ICON(player, none: TRUE);
             ANIMATION(ANIM_TYPE_MOVE, MOVE_BURN_UP, player);
         }
@@ -74,12 +74,12 @@ SINGLE_BATTLE_TEST("Burn Up fails if the user has Protean/Libero and is not a Fi
     } WHEN {
         TURN { MOVE(opponent, MOVE_BURN_UP); }
     } SCENE {
-        MESSAGE("The opposing Kecleon used Burn Up!");
+        MESSAGE("Kecleon ennemi utilise Flamme Ultime !");
         NONE_OF {
             ABILITY_POPUP(opponent, ABILITY_PROTEAN);
             ANIMATION(ANIM_TYPE_MOVE, MOVE_BURN_UP, player);
         }
-        MESSAGE("But it failed!");
+        MESSAGE("Mais cela échoue !");
     }
 }
 
@@ -116,7 +116,7 @@ SINGLE_BATTLE_TEST("Burn Up user loses its Fire-type if enemy faints")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BURN_UP, player);
         HP_BAR(opponent, hp: 0);
-        MESSAGE("Cyndaquil burned itself out!");
+        MESSAGE("Héricendre a épuisé toutes ses flammes !");
     }
 }
 
@@ -134,9 +134,9 @@ SINGLE_BATTLE_TEST("Double Shock user loses its Electric-type")
         TURN { MOVE(opponent, MOVE_STOMPING_TANTRUM); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DOUBLE_SHOCK, player);
-        MESSAGE("Pikachu used up all its electricity!");
+        MESSAGE("Pikachu a épuisé toute son électricité !");
         NONE_OF {
-            MESSAGE("It's super effective!");
+            MESSAGE("C'est super efficace !");
         }
     }
 }
@@ -154,8 +154,8 @@ SINGLE_BATTLE_TEST("Double Shock fails if the user isn't an Electric-type (Gen9)
         TURN { MOVE(player, MOVE_DOUBLE_SHOCK); }
     } SCENE {
         NONE_OF { ANIMATION(ANIM_TYPE_MOVE, MOVE_DOUBLE_SHOCK, player); }
-        MESSAGE("Wobbuffet used Double Shock!");
-        MESSAGE("But it failed!");
+        MESSAGE("Qulbutoké utilise Double Décharge !");
+        MESSAGE("Mais cela échoue !");
     }
 }
 
@@ -173,7 +173,7 @@ SINGLE_BATTLE_TEST("Double Shock user loses its Electric-type if enemy faints")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DOUBLE_SHOCK, player);
         HP_BAR(opponent, hp: 0);
-        MESSAGE("Pikachu used up all its electricity!");
+        MESSAGE("Pikachu a épuisé toute son électricité !");
     }
 }
 
@@ -190,7 +190,7 @@ SINGLE_BATTLE_TEST("Burn Up cannot be selected if the user is not Fire-type (Cha
         TURN { MOVE(opponent, MOVE_BURN_UP, allowed: FALSE); }
     } SCENE {
         NONE_OF { ANIMATION(ANIM_TYPE_MOVE, MOVE_BURN_UP, player); }
-        MESSAGE("The opposing Wobbuffet used Struggle!");
+        MESSAGE("Qulbutoké ennemi utilise Lutte !");
     }
 }
 
@@ -207,6 +207,6 @@ SINGLE_BATTLE_TEST("Double Shock cannot be selected if the user is not Electric-
         TURN { MOVE(opponent, MOVE_DOUBLE_SHOCK, allowed: FALSE); }
     } SCENE {
         NONE_OF { ANIMATION(ANIM_TYPE_MOVE, MOVE_DOUBLE_SHOCK, player); }
-        MESSAGE("The opposing Wobbuffet used Struggle!");
+        MESSAGE("Qulbutoké ennemi utilise Lutte !");
     }
 }

@@ -59,13 +59,13 @@ DOUBLE_BATTLE_TEST("Mirror Herb does not trigger for Ally's Soul Heart's stat ra
     } WHEN {
         TURN { MOVE(playerRight, MOVE_SCRATCH, target:opponentLeft); }
     } SCENE {
-        MESSAGE("Wynaut used Scratch!");
-        MESSAGE("The opposing Wobbuffet fainted!");
+        MESSAGE("Okéoké utilise Griffe !");
+        MESSAGE("Qulbutoké ennemi est K.O. !");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerRight);
         NONE_OF {
             ITEM_POPUP(playerLeft, ITEM_MIRROR_HERB);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, playerLeft);
-            MESSAGE("Wobbuffet used its Mirror Herb to mirror its opponent's stat changes!");
+            MESSAGE("Qulbutoké copie les changements de stats adverses grâce à sa Feuille Copieuse !");
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerLeft);
         }
     }

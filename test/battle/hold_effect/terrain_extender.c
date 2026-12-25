@@ -43,16 +43,16 @@ SINGLE_BATTLE_TEST("Terrain created by moves lasts 5 turns without Terrain Exten
         switch (move)
         {
         case MOVE_ELECTRIC_TERRAIN:
-            MESSAGE("The electricity disappeared from the battlefield.");
+            MESSAGE("L'électricité disparaît du terrain.");
             break;
         case MOVE_GRASSY_TERRAIN:
-            MESSAGE("The grass disappeared from the battlefield.");
+            MESSAGE("L'herbe disparaît du terrain.");
             break;
         case MOVE_MISTY_TERRAIN:
-            MESSAGE("The mist disappeared from the battlefield.");
+            MESSAGE("La brume disparaît du terrain.");
             break;
         case MOVE_PSYCHIC_TERRAIN:
-            MESSAGE("The weirdness disappeared from the battlefield!");
+            MESSAGE("L'étrangeté disparaît du terrain !");
             break;
         default:
             break;
@@ -79,7 +79,7 @@ SINGLE_BATTLE_TEST("Terrain Extender does not extend terrain created by another 
             ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
             ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
         }
-        MESSAGE("The electricity disappeared from the battlefield.");
+        MESSAGE("L'électricité disparaît du terrain.");
     }
 }
 
@@ -102,7 +102,7 @@ SINGLE_BATTLE_TEST("Terrain Extender does not extend terrain if the holder has K
             ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
             ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
         }
-        MESSAGE("The electricity disappeared from the battlefield.");
+        MESSAGE("L'électricité disparaît du terrain.");
     }
 }
 
@@ -138,16 +138,16 @@ SINGLE_BATTLE_TEST("Terrain Extender makes terrain created by moves last 8 turns
         switch (move)
         {
         case MOVE_ELECTRIC_TERRAIN:
-            MESSAGE("The electricity disappeared from the battlefield.");
+            MESSAGE("L'électricité disparaît du terrain.");
             break;
         case MOVE_GRASSY_TERRAIN:
-            MESSAGE("The grass disappeared from the battlefield.");
+            MESSAGE("L'herbe disparaît du terrain.");
             break;
         case MOVE_MISTY_TERRAIN:
-            MESSAGE("The mist disappeared from the battlefield.");
+            MESSAGE("La brume disparaît du terrain.");
             break;
         case MOVE_PSYCHIC_TERRAIN:
-            MESSAGE("The weirdness disappeared from the battlefield!");
+            MESSAGE("L'étrangeté disparaît du terrain !");
             break;
         default:
             break;
@@ -187,16 +187,16 @@ SINGLE_BATTLE_TEST("Terrain Extender makes terrain created by abilities last 8 t
         switch (ability)
         {
         case ABILITY_ELECTRIC_SURGE:
-            MESSAGE("The electricity disappeared from the battlefield.");
+            MESSAGE("L'électricité disparaît du terrain.");
             break;
         case ABILITY_GRASSY_SURGE:
-            MESSAGE("The grass disappeared from the battlefield.");
+            MESSAGE("L'herbe disparaît du terrain.");
             break;
         case ABILITY_MISTY_SURGE:
-            MESSAGE("The mist disappeared from the battlefield.");
+            MESSAGE("La brume disparaît du terrain.");
             break;
         case ABILITY_PSYCHIC_SURGE:
-            MESSAGE("The weirdness disappeared from the battlefield!");
+            MESSAGE("L'étrangeté disparaît du terrain !");
             break;
         default:
             break;

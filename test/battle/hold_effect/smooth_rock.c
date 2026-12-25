@@ -24,14 +24,14 @@ SINGLE_BATTLE_TEST("Smooth Rock extends sandstorm created by Sandstorm to 8 turn
         TURN {}
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SANDSTORM, player);
-        MESSAGE("A sandstorm kicked up!");
-        MESSAGE("The sandstorm is raging.");
-        MESSAGE("The sandstorm is raging.");
-        MESSAGE("The sandstorm is raging.");
-        MESSAGE("The sandstorm is raging.");
-        MESSAGE("The sandstorm is raging.");
-        MESSAGE("The sandstorm is raging.");
-        MESSAGE("The sandstorm is raging.");
-        MESSAGE("The sandstorm subsided.");
+        MESSAGE("Une tempête de sable se prépare !");
+        MESSAGE("La tempête de sable fait rage.");
+        MESSAGE("La tempête de sable fait rage.");
+        MESSAGE("La tempête de sable fait rage.");
+        MESSAGE("La tempête de sable fait rage.");
+        MESSAGE("La tempête de sable fait rage.");
+        MESSAGE("La tempête de sable fait rage.");
+        MESSAGE("La tempête de sable fait rage.");
+        MESSAGE("La tempête de sable se calme.");
     }
 }

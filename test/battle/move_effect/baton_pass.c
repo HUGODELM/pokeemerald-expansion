@@ -18,10 +18,10 @@ SINGLE_BATTLE_TEST("Baton Pass used after Memento works correctly")
         TURN { MOVE(player, MOVE_MEMENTO); SEND_OUT(player, 1); MOVE(opponent, MOVE_BATON_PASS); SEND_OUT(opponent, 1); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_MEMENTO, player);
-        MESSAGE("Wobbuffet fainted!");
+        MESSAGE("Qulbutoké est K.O. !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BATON_PASS, opponent);
-        MESSAGE("2 sent out Caterpie!");
-        MESSAGE("Go! Wobbuffet!");
+        MESSAGE("2 envoie Chenipan !");
+        MESSAGE("En avant, Qulbutoké !");
     }
 }
 

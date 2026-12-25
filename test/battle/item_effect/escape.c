@@ -14,7 +14,7 @@ WILD_BATTLE_TEST("Poke Toy lets the player escape from a wild battle")
     } WHEN {
         TURN { USE_ITEM(player, ITEM_POKE_TOY); }
     } SCENE {
-        MESSAGE("{PLAY_SE SE_FLEE}You got away safely!\p");
+        MESSAGE("{PLAY_SE SE_FLEE}Vous prenez la fuite !\p");
     }
 }
 
@@ -29,11 +29,11 @@ WILD_BATTLE_TEST("Poke Toy lets the player escape from a wild battle even if a m
         TURN { USE_ITEM(player, ITEM_POKE_TOY); }
     } SCENE {
         // Turn 1
-        MESSAGE("The wild Wobbuffet used Mean Look!");
+        MESSAGE("Qulbutoké sauvage utilise Regard Noir !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_MEAN_LOOK, opponent);
-        MESSAGE("Wobbuffet can no longer escape!");
+        MESSAGE("Qulbutoké ne peut plus s'enfuir !");
         // Turn 2
-        MESSAGE("{PLAY_SE SE_FLEE}You got away safely!\p");
+        MESSAGE("{PLAY_SE SE_FLEE}Vous prenez la fuite !\p");
     }
 }
 
@@ -45,6 +45,6 @@ WILD_BATTLE_TEST("Poke Toy lets the player escape from a wild battle even if an 
     } WHEN {
         TURN { USE_ITEM(player, ITEM_POKE_TOY); }
     } SCENE {
-        MESSAGE("{PLAY_SE SE_FLEE}You got away safely!\p");
+        MESSAGE("{PLAY_SE SE_FLEE}Vous prenez la fuite !\p");
     }
 }

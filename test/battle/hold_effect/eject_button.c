@@ -21,7 +21,7 @@ SINGLE_BATTLE_TEST("Eject Button is not triggered when there is nothing to switc
         ANIMATION(ANIM_TYPE_MOVE, MOVE_QUICK_ATTACK, player);
         NONE_OF {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
-            MESSAGE("The opposing Wobbuffet is switched out with the Eject Button!");
+            MESSAGE("Qulbutoké ennemi se retire grâce à l'objet Bouton Fuite !");
         }
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
     }
@@ -43,7 +43,7 @@ SINGLE_BATTLE_TEST("Eject Button is not activated by a Sheer Force boosted move 
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FLAMETHROWER, player);
         NONE_OF {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
-            MESSAGE("The opposing Wobbuffet is switched out with the Eject Button!");
+            MESSAGE("Qulbutoké ennemi se retire grâce à l'objet Bouton Fuite !");
         }
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
     }
@@ -65,8 +65,8 @@ SINGLE_BATTLE_TEST("Eject Button activates by a Sheer Force boosted move (Champi
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FLAMETHROWER, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
-        MESSAGE("The opposing Wobbuffet is switched out with the Eject Button!");
-        MESSAGE("2 sent out Wobbuffet!");
+        MESSAGE("Qulbutoké ennemi se retire grâce à l'objet Bouton Fuite !");
+        MESSAGE("2 envoie Qulbutoké !");
     }
 }
 
@@ -83,12 +83,12 @@ SINGLE_BATTLE_TEST("Eject Button will not activate under Substitute")
         }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SUBSTITUTE, opponent);
-        MESSAGE("The opposing Raichu put in a substitute!");
+        MESSAGE("Raichu ennemi crée un clone !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
-        MESSAGE("The substitute took damage for the opposing Raichu!");
+        MESSAGE("Le clone prend le coup à la place de Raichu ennemi !");
         NONE_OF {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
-            MESSAGE("The opposing Raichu is switched out with the Eject Button!");
+            MESSAGE("Raichu ennemi se retire grâce à l'objet Bouton Fuite !");
         }
     }
 }
@@ -107,8 +107,8 @@ SINGLE_BATTLE_TEST("Eject Button is not blocked by trapping abilities or moves")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
-        MESSAGE("The opposing Wobbuffet is switched out with the Eject Button!");
-        MESSAGE("2 sent out Wobbuffet!");
+        MESSAGE("Qulbutoké ennemi se retire grâce à l'objet Bouton Fuite !");
+        MESSAGE("2 envoie Qulbutoké !");
     }
 }
 
@@ -127,7 +127,7 @@ SINGLE_BATTLE_TEST("Eject Button is not triggered after the mon loses Eject Butt
         ANIMATION(ANIM_TYPE_MOVE, MOVE_KNOCK_OFF, player);
         NONE_OF {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
-            MESSAGE("The opposing Wobbuffet is switched out with the Eject Button!");
+            MESSAGE("Qulbutoké ennemi se retire grâce à l'objet Bouton Fuite !");
         }
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
     }
@@ -148,7 +148,7 @@ SINGLE_BATTLE_TEST("Eject Button is not triggered after given to player by Pickp
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
         ABILITY_POPUP(opponent, ABILITY_PICKPOCKET);
-        MESSAGE("The opposing Sneasel stole Regieleki's Eject Button!");
+        MESSAGE("Farfuret ennemi vole l'objet Bouton Fuite à Regieleki !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
     }
 }
@@ -166,10 +166,10 @@ SINGLE_BATTLE_TEST("Eject Button has no chance to activate after Dragon Tail")
         }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DRAGON_TAIL, player);
-        MESSAGE("The opposing Chansey was dragged out!");
+        MESSAGE("Leveinard ennemi est traîné de force au combat !");
         NONE_OF {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
-            MESSAGE("The opposing Chansey is switched out with the Eject Button!");
+            MESSAGE("Leveinard ennemi se retire grâce à l'objet Bouton Fuite !");
         }
     }
 }
@@ -189,7 +189,7 @@ SINGLE_BATTLE_TEST("Eject Button prevents Volt Switch / U-Turn from activating (
         }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_VOLT_SWITCH, player);
-        MESSAGE("The opposing Wobbuffet is switched out with the Eject Button!");
+        MESSAGE("Qulbutoké ennemi se retire grâce à l'objet Bouton Fuite !");
     }
 }
 
@@ -209,8 +209,8 @@ SINGLE_BATTLE_TEST("Eject Button does not prevent Volt Switch / U-Turn from acti
         }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_VOLT_SWITCH, player);
-        MESSAGE("The opposing Wobbuffet is switched out with the Eject Button!");
-        MESSAGE("Manectric went back to 1!");
+        MESSAGE("Qulbutoké ennemi se retire grâce à l'objet Bouton Fuite !");
+        MESSAGE("Élecsprint revient vers 1 !");
     }
 }
 
@@ -228,7 +228,7 @@ SINGLE_BATTLE_TEST("Eject Button is activated before Emergency Exit")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_THUNDERBOLT, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
-        MESSAGE("The opposing Golisopod is switched out with the Eject Button!");
+        MESSAGE("Sarmuraï ennemi se retire grâce à l'objet Bouton Fuite !");
     }
 }
 
@@ -245,10 +245,10 @@ SINGLE_BATTLE_TEST("Eject Button is not triggered after High Jump Kick crash dam
         }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PROTECT, player);
-        MESSAGE("The opposing Wobbuffet kept going and crashed!");
+        MESSAGE("Qulbutoké ennemi s'écrase au sol !");
         NONE_OF {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
-            MESSAGE("The opposing Wobbuffet is switched out with the Eject Button!");
+            MESSAGE("Qulbutoké ennemi se retire grâce à l'objet Bouton Fuite !");
         }
     }
 }
@@ -324,11 +324,11 @@ DOUBLE_BATTLE_TEST("Eject Button only activates once per move")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BRUTAL_SWING, playerLeft);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponentLeft);
-        MESSAGE("The opposing Wobbuffet is switched out with the Eject Button!");
-        MESSAGE("2 sent out Wobbuffet!");
+        MESSAGE("Qulbutoké ennemi se retire grâce à l'objet Bouton Fuite !");
+        MESSAGE("2 envoie Qulbutoké !");
         NONE_OF {
-            MESSAGE("The opposing Wynaut is switched out with the Eject Button!");
-            MESSAGE("Wynaut is switched out with the Eject Button!");
+            MESSAGE("Okéoké ennemi se retire grâce à l'objet Bouton Fuite !");
+            MESSAGE("Okéoké se retire grâce à l'objet Bouton Fuite !");
         }
     }
 }

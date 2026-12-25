@@ -119,8 +119,8 @@ SINGLE_BATTLE_TEST("Fury Cutter's power is reset if the user is switched out")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FURY_CUTTER, player);
         HP_BAR(opponent, captureDamage: &damage[0]);
-        SEND_IN_MESSAGE("Wynaut");
-        SEND_IN_MESSAGE("Wobbuffet");
+        SEND_IN_MESSAGE("Okéoké");
+        SEND_IN_MESSAGE("Qulbutoké");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FURY_CUTTER, player);
         HP_BAR(opponent, captureDamage: &damage[1]);
     } THEN {

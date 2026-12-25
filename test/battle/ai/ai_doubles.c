@@ -53,7 +53,7 @@ AI_DOUBLE_BATTLE_TEST("AI will not use Helping Hand if partner does not have any
             SCORE_LT_VAL(opponentLeft, MOVE_HELPING_HAND, AI_SCORE_DEFAULT, target:opponentRight);
          }
     } SCENE {
-        NOT MESSAGE("The opposing Wobbuffet used Helping Hand!");
+        NOT MESSAGE("Qulbutoké ennemi utilise Coup d'Main !");
     }
 }
 
@@ -291,7 +291,7 @@ AI_DOUBLE_BATTLE_TEST("AI will not use a status move if partner already chose He
             SCORE_LT_VAL(opponentRight, statusMove, AI_SCORE_DEFAULT, target:opponentLeft);
         }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Helping Hand!");
+        MESSAGE("Qulbutoké ennemi utilise Coup d'Main !");
     }
 }
 
@@ -1527,12 +1527,12 @@ AI_DOUBLE_BATTLE_TEST("Spite: AI will prioritise Spite over best damage move on 
         ANIMATION(ANIM_TYPE_MOVE, opponentMove, opponentRight);
 
         if (playerMove == MOVE_DRAGON_RAGE) {
-            MESSAGE("Wobbuffet lost 4 PP from Dragon Rage!");
-            MESSAGE("Wobbuffet used Dragon Rage!");
+            MESSAGE("Qulbutoké perd 4 PP pour l'attaque Draco-Rage !");
+            MESSAGE("Qulbutoké utilise Draco-Rage !");
             NOT ANIMATION(ANIM_TYPE_MOVE, playerMove, playerLeft);
-            MESSAGE("But there was no PP left for the move!");
+            MESSAGE("Mais cette attaque n'a plus de PP !");
         } else {
-            MESSAGE("Wobbuffet used Sonic Boom!");
+            MESSAGE("Qulbutoké utilise Sonic Boom !");
             ANIMATION(ANIM_TYPE_MOVE, playerMove, playerLeft);
         }
     }

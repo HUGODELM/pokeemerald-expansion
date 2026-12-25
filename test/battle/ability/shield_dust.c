@@ -28,12 +28,12 @@ SINGLE_BATTLE_TEST("Shield Dust blocks secondary effects")
         ANIMATION(ANIM_TYPE_MOVE, move, player);
         HP_BAR(opponent);
         NONE_OF {
-            MESSAGE("The opposing Vivillon is paralyzed, so it may be unable to move!");
-            MESSAGE("The opposing Vivillon was burned!");
-            MESSAGE("The opposing Vivillon was poisoned!");
-            MESSAGE("The opposing Vivillon flinched and couldn't move!");
+            MESSAGE("Prismillon ennemi est paralysé ! Il aura du mal à attaquer !");
+            MESSAGE("Prismillon ennemi est brûlé !");
+            MESSAGE("Prismillon ennemi est empoisonné !");
+            MESSAGE("Prismillon ennemi a peur ! Il ne peut plus bouger !");
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-            MESSAGE("The opposing Vivillon was prevented from healing!");
+            MESSAGE("Prismillon ennemi ne peut plus guérir !");
         }
     } THEN { // Can't find good way to test trapping
         EXPECT(!opponent->volatiles.escapePrevention);
@@ -64,16 +64,16 @@ SINGLE_BATTLE_TEST("Shield Dust does not block primary effects")
         switch (move)
         {
             case MOVE_INFESTATION:
-                MESSAGE("The opposing Vivillon has been afflicted with an infestation by Wobbuffet!");
+                MESSAGE("Prismillon ennemi est harcelé par Qulbutoké !");
                 break;
             case MOVE_THOUSAND_ARROWS:
-                MESSAGE("The opposing Vivillon fell straight down!");
+                MESSAGE("Prismillon ennemi tombe à pic !");
                 break;
             case MOVE_JAW_LOCK:
-                MESSAGE("Neither Pokémon can run away!");
+                MESSAGE("Aucun des deux Pokémon ne peut s'enfuir !");
                 break;
             case MOVE_PAY_DAY:
-                MESSAGE("Coins were scattered everywhere!");
+                MESSAGE("Il pleut des pièces !");
                 break;
             default:
                 break;
@@ -112,7 +112,7 @@ SINGLE_BATTLE_TEST("Shield Dust does not block self-targeting effects, primary o
                 ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
                 break;
             case MOVE_METEOR_ASSAULT: // second turn
-                MESSAGE("Wobbuffet must recharge!");
+                MESSAGE("Qulbutoké doit se reposer !");
                 break;
             default:
                 break;
@@ -135,11 +135,11 @@ DOUBLE_BATTLE_TEST("Shield Dust does or does not block Sparkling Aria depending 
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPARKLING_ARIA, playerLeft);
         if (moveToUse == MOVE_SCRATCH) {
-            MESSAGE("The opposing Vivillon's burn was cured!");
+            MESSAGE("Prismillon ennemi n'est plus brûlé !");
             STATUS_ICON(opponentLeft, none: TRUE);
         } else {
             NONE_OF {
-                MESSAGE("The opposing Vivillon's burn was cured!");
+                MESSAGE("Prismillon ennemi n'est plus brûlé !");
                 STATUS_ICON(opponentLeft, none: TRUE);
             }
         }
@@ -156,7 +156,7 @@ DOUBLE_BATTLE_TEST("Shield Dust blocks Sparkling Aria if all other targets avoid
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_FLY, target:playerLeft); MOVE(opponentRight, MOVE_PROTECT); MOVE(playerRight, MOVE_CELEBRATE); MOVE(playerLeft, MOVE_SPARKLING_ARIA); }
     } SCENE {
-        NOT MESSAGE("Vivillon's burn was cured!");
+        NOT MESSAGE("Prismillon n'est plus brûlé !");
     }
 }
 
@@ -170,7 +170,7 @@ SINGLE_BATTLE_TEST("Shield Dust blocks Sparkling Aria in singles")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPARKLING_ARIA, player);
         NONE_OF {
-            MESSAGE("The opposing Vivillon's burn was cured!");
+            MESSAGE("Prismillon ennemi n'est plus brûlé !");
             STATUS_ICON(opponent, none: TRUE);
         }
     }
@@ -184,7 +184,7 @@ SINGLE_BATTLE_TEST("Shield Dust does not prevent ability stat changes")
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); }
     } SCENE {
-        MESSAGE("Vivillon's Speed fell!");
+        MESSAGE("Prismillon perd en Vitesse !");
     }
 }
 

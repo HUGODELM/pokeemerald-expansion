@@ -36,11 +36,11 @@ AI_MULTI_BATTLE_TEST("12v12: AI can use all 6 party slots in a 12v12 (battler 1)
         TURN {}
         TURN {}
     } SCENE {
-        MESSAGE(AI_TRAINER_NAME " sent out Hypno!");
-        MESSAGE(AI_TRAINER_NAME " sent out Wynaut!");
-        MESSAGE(AI_TRAINER_NAME " sent out Alakazam!");
-        MESSAGE(AI_TRAINER_NAME " sent out Kadabra!");
-        MESSAGE(AI_TRAINER_NAME " sent out Abra!");
+        MESSAGE(AI_TRAINER_NAME " envoie Hypnomade !");
+        MESSAGE(AI_TRAINER_NAME " envoie Okéoké !");
+        MESSAGE(AI_TRAINER_NAME " envoie Alakazam !");
+        MESSAGE(AI_TRAINER_NAME " envoie Kadabra !");
+        MESSAGE(AI_TRAINER_NAME " envoie Abra !");
     }
 }
 
@@ -78,11 +78,11 @@ AI_MULTI_BATTLE_TEST("12v12: AI can use all 6 party slots in a 12v12 (battler 2)
         TURN {}
         TURN {}
     } SCENE {
-        MESSAGE(AI_PARTNER_NAME " sent out Hypno!");
-        MESSAGE(AI_PARTNER_NAME " sent out Wynaut!");
-        MESSAGE(AI_PARTNER_NAME " sent out Alakazam!");
-        MESSAGE(AI_PARTNER_NAME " sent out Kadabra!");
-        MESSAGE(AI_PARTNER_NAME " sent out Abra!");
+        MESSAGE(AI_PARTNER_NAME " envoie Hypnomade !");
+        MESSAGE(AI_PARTNER_NAME " envoie Okéoké !");
+        MESSAGE(AI_PARTNER_NAME " envoie Alakazam !");
+        MESSAGE(AI_PARTNER_NAME " envoie Kadabra !");
+        MESSAGE(AI_PARTNER_NAME " envoie Abra !");
     }
 }
 
@@ -120,10 +120,10 @@ AI_MULTI_BATTLE_TEST("12v12: AI can use all 6 party slots in a 12v12 (battler 3)
         TURN {}
         TURN {}
     } SCENE {
-        MESSAGE(AI_TRAINER_2_NAME " sent out Hypno!");
-        MESSAGE(AI_TRAINER_2_NAME " sent out Wynaut!");
-        MESSAGE(AI_TRAINER_2_NAME " sent out Alakazam!");
-        MESSAGE(AI_TRAINER_2_NAME " sent out Kadabra!");
-        MESSAGE(AI_TRAINER_2_NAME " sent out Abra!");
+        MESSAGE(AI_TRAINER_2_NAME " envoie Hypnomade !");
+        MESSAGE(AI_TRAINER_2_NAME " envoie Okéoké !");
+        MESSAGE(AI_TRAINER_2_NAME " envoie Alakazam !");
+        MESSAGE(AI_TRAINER_2_NAME " envoie Kadabra !");
+        MESSAGE(AI_TRAINER_2_NAME " envoie Abra !");
     }
 }

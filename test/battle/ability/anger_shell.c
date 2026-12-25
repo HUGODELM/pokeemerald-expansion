@@ -50,12 +50,12 @@ SINGLE_BATTLE_TEST("Anger Shell lowers Def/Sp.Def by 1 and raises Atk/Sp.Atk/Spd
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         ABILITY_POPUP(player, ABILITY_ANGER_SHELL);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Klawf's Defense fell!");
-        MESSAGE("Klawf's Sp. Def fell!");
+        MESSAGE("Craparoi perd en Défense !");
+        MESSAGE("Craparoi perd en Déf. Spé. !");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Klawf's Attack rose!");
-        MESSAGE("Klawf's Sp. Atk rose!");
-        MESSAGE("Klawf's Speed rose!");
+        MESSAGE("Craparoi gagne en Attaque !");
+        MESSAGE("Craparoi gagne en Atq. Spé. !");
+        MESSAGE("Craparoi gagne en Vitesse !");
     } THEN {
         EXPECT_EQ(player->statStages[STAT_DEF], DEFAULT_STAT_STAGE - 1);
         EXPECT_EQ(player->statStages[STAT_SPDEF], DEFAULT_STAT_STAGE - 1);

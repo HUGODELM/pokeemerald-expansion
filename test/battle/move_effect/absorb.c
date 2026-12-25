@@ -30,7 +30,7 @@ SINGLE_BATTLE_TEST("Absorb fails if Heal Block applies")
     } WHEN {
         TURN { MOVE(opponent, MOVE_HEAL_BLOCK); MOVE(player, MOVE_ABSORB); }
     } SCENE {
-        MESSAGE("Wobbuffet was prevented from healing!");
+        MESSAGE("Qulbutoké ne peut plus guérir !");
         NONE_OF {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_ABSORB, player);
             HP_BAR(opponent);
@@ -115,7 +115,7 @@ SINGLE_BATTLE_TEST("Absorb does not drain any HP if user flinched")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FAKE_OUT, opponent);
         NONE_OF {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_ABSORB, player);
-            MESSAGE("The opposing Wobbuffet had its energy drained!");
+            MESSAGE("Qulbutoké ennemi se fait drainer son énergie !");
         }
     }
 }
@@ -151,7 +151,7 @@ SINGLE_BATTLE_TEST("Absorb does not drain any HP if user does 0 damage")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ENDURE, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ABSORB, player);
-        NOT MESSAGE("The opposing Wobbuffet had its energy drained!");
+        NOT MESSAGE("Qulbutoké ennemi se fait drainer son énergie !");
     }
 }
 
@@ -218,9 +218,9 @@ SINGLE_BATTLE_TEST("Absorb does not play the draining message at full HP in Gen5
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ABSORB, player);
         if (genConfig < GEN_5)
-            MESSAGE("The opposing Wobbuffet had its energy drained!");
+            MESSAGE("Qulbutoké ennemi se fait drainer son énergie !");
         else
-            NOT MESSAGE("The opposing Wobbuffet had its energy drained!");
+            NOT MESSAGE("Qulbutoké ennemi se fait drainer son énergie !");
     }
 }
 

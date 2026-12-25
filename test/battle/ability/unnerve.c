@@ -52,7 +52,7 @@ SINGLE_BATTLE_TEST("Unnerve prints the correct string (player)")
         TURN {}
     } SCENE {
         ABILITY_POPUP(player, ability);
-        MESSAGE("The opposing side is too nervous to eat Berries!");
+        MESSAGE("L'équipe adverse est trop nerveuse pour manger des Baies !");
     }
 }
 
@@ -69,7 +69,7 @@ SINGLE_BATTLE_TEST("Unnerve prints the correct string (opponent)")
         TURN {}
     } SCENE {
         ABILITY_POPUP(opponent, ability);
-        MESSAGE("Your side is too nervous to eat Berries!");
+        MESSAGE("Votre équipe est trop nerveuse pour manger des Baies !");
     }
 }
 

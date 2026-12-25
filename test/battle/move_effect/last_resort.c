@@ -16,10 +16,10 @@ SINGLE_BATTLE_TEST("Last Resort always fails if it's the only known move (Gen9)"
         TURN { MOVE(player, MOVE_LAST_RESORT); }
         TURN { MOVE(player, MOVE_LAST_RESORT); }
     } SCENE {
-        MESSAGE("Wobbuffet used Last Resort!");
-        MESSAGE("But it failed!");
-        MESSAGE("Wobbuffet used Last Resort!");
-        MESSAGE("But it failed!");
+        MESSAGE("Qulbutoké utilise Dernier Recours !");
+        MESSAGE("Mais cela échoue !");
+        MESSAGE("Qulbutoké utilise Dernier Recours !");
+        MESSAGE("Mais cela échoue !");
         NOT HP_BAR(opponent);
     }
 }
@@ -35,7 +35,7 @@ SINGLE_BATTLE_TEST("Last Resort as the only known move results in Struggle (Cham
             MOVE(opponent, MOVE_LAST_RESORT, allowed: FALSE);
         }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Struggle!");
+        MESSAGE("Qulbutoké ennemi utilise Lutte !");
     }
 }
 
@@ -49,10 +49,10 @@ SINGLE_BATTLE_TEST("Last Resort works only when all of the known moves have been
         TURN { MOVE(player, MOVE_SCRATCH); }
         TURN { MOVE(player, MOVE_LAST_RESORT); }
     } SCENE {
-        MESSAGE("Wobbuffet used Last Resort!");
-        MESSAGE("But it failed!");
-        MESSAGE("Wobbuffet used Scratch!");
-        MESSAGE("Wobbuffet used Last Resort!");
+        MESSAGE("Qulbutoké utilise Dernier Recours !");
+        MESSAGE("Mais cela échoue !");
+        MESSAGE("Qulbutoké utilise Griffe !");
+        MESSAGE("Qulbutoké utilise Dernier Recours !");
         HP_BAR(opponent);
     }
 }
@@ -69,13 +69,13 @@ SINGLE_BATTLE_TEST("Last Resort works only when all of the known moves have been
         TURN { MOVE(player, MOVE_SCRATCH); }
         TURN { MOVE(player, MOVE_LAST_RESORT); }
     } SCENE {
-        MESSAGE("Wobbuffet used Last Resort!");
-        MESSAGE("But it failed!");
-        MESSAGE("Wobbuffet used Quick Attack!");
-        MESSAGE("Wobbuffet used Last Resort!");
-        MESSAGE("But it failed!");
-        MESSAGE("Wobbuffet used Scratch!");
-        MESSAGE("Wobbuffet used Last Resort!");
+        MESSAGE("Qulbutoké utilise Dernier Recours !");
+        MESSAGE("Mais cela échoue !");
+        MESSAGE("Qulbutoké utilise Vive-Attaque !");
+        MESSAGE("Qulbutoké utilise Dernier Recours !");
+        MESSAGE("Mais cela échoue !");
+        MESSAGE("Qulbutoké utilise Griffe !");
+        MESSAGE("Qulbutoké utilise Dernier Recours !");
         HP_BAR(opponent);
     }
 }
@@ -94,16 +94,16 @@ SINGLE_BATTLE_TEST("Last Resort works only when all of the known moves have been
         TURN { MOVE(player, MOVE_GUST); }
         TURN { MOVE(player, MOVE_LAST_RESORT); }
     } SCENE {
-        MESSAGE("Wobbuffet used Last Resort!");
-        MESSAGE("But it failed!");
-        MESSAGE("Wobbuffet used Quick Attack!");
-        MESSAGE("Wobbuffet used Last Resort!");
-        MESSAGE("But it failed!");
-        MESSAGE("Wobbuffet used Scratch!");
-        MESSAGE("Wobbuffet used Last Resort!");
-        MESSAGE("But it failed!");
-        MESSAGE("Wobbuffet used Gust!");
-        MESSAGE("Wobbuffet used Last Resort!");
+        MESSAGE("Qulbutoké utilise Dernier Recours !");
+        MESSAGE("Mais cela échoue !");
+        MESSAGE("Qulbutoké utilise Vive-Attaque !");
+        MESSAGE("Qulbutoké utilise Dernier Recours !");
+        MESSAGE("Mais cela échoue !");
+        MESSAGE("Qulbutoké utilise Griffe !");
+        MESSAGE("Qulbutoké utilise Dernier Recours !");
+        MESSAGE("Mais cela échoue !");
+        MESSAGE("Qulbutoké utilise Tornade !");
+        MESSAGE("Qulbutoké utilise Dernier Recours !");
         HP_BAR(opponent);
     }
 }
@@ -153,14 +153,14 @@ SINGLE_BATTLE_TEST("Last Resort works with Sleep Talk")
         TURN { MOVE(player, MOVE_SLEEP_TALK); }
     } SCENE {
         // Turn 1
-        MESSAGE("Wobbuffet used Sleep Talk!");
-        MESSAGE("Wobbuffet used Last Resort!");
-        NOT MESSAGE("But it failed!");
+        MESSAGE("Qulbutoké utilise Blabla Dodo !");
+        MESSAGE("Qulbutoké utilise Dernier Recours !");
+        NOT MESSAGE("Mais cela échoue !");
         HP_BAR(opponent);
         // Turn 2
-        MESSAGE("Wobbuffet used Sleep Talk!");
-        MESSAGE("Wobbuffet used Last Resort!");
-        NOT MESSAGE("But it failed!");
+        MESSAGE("Qulbutoké utilise Blabla Dodo !");
+        MESSAGE("Qulbutoké utilise Dernier Recours !");
+        NOT MESSAGE("Mais cela échoue !");
         HP_BAR(opponent);
     }
 }

@@ -14,7 +14,7 @@ SINGLE_BATTLE_TEST("Toxic Chain inflicts bad poison when attacking")
     } SCENE {
         ABILITY_POPUP(player, ABILITY_TOXIC_CHAIN);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_PSN, opponent);
-        MESSAGE("The opposing Wobbuffet was badly poisoned!");
+        MESSAGE("Qulbutoké ennemi est gravement empoisonné !");
         STATUS_ICON(opponent, badPoison: TRUE);
     } THEN {
         EXPECT(opponent->status1 & STATUS1_TOXIC_POISON);
@@ -75,7 +75,7 @@ SINGLE_BATTLE_TEST("Toxic Chain doesn't prevent move's additional effect except 
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_BRN, opponent);
             STATUS_ICON(opponent, burn: TRUE);
         }
-        MESSAGE("The opposing Wobbuffet flinched and couldn't move!");
+        MESSAGE("Qulbutoké ennemi a peur ! Il ne peut plus bouger !");
     }
 }
 
@@ -115,13 +115,13 @@ SINGLE_BATTLE_TEST("Toxic Chain inflicts bad poison on any hit of a multi-hit mo
     } SCENE {
         ABILITY_POPUP(player, ABILITY_TOXIC_CHAIN);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_PSN, opponent);
-        MESSAGE("The opposing Wobbuffet was badly poisoned!");
+        MESSAGE("Qulbutoké ennemi est gravement empoisonné !");
         STATUS_ICON(opponent, badPoison: TRUE);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, opponent);
         STATUS_ICON(opponent, badPoison: FALSE);
         ABILITY_POPUP(player, ABILITY_TOXIC_CHAIN);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_PSN, opponent);
-        MESSAGE("The opposing Wobbuffet was badly poisoned!");
+        MESSAGE("Qulbutoké ennemi est gravement empoisonné !");
         STATUS_ICON(opponent, badPoison: TRUE);
     } THEN {
         EXPECT(opponent->status1 & STATUS1_TOXIC_POISON);
@@ -145,11 +145,11 @@ DOUBLE_BATTLE_TEST("Toxic Chain can inflict bad poison on both foes")
         HP_BAR(opponentRight);
         ABILITY_POPUP(playerLeft, ABILITY_TOXIC_CHAIN);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_PSN, opponentLeft);
-        MESSAGE("The opposing Wobbuffet was badly poisoned!");
+        MESSAGE("Qulbutoké ennemi est gravement empoisonné !");
         STATUS_ICON(opponentLeft, badPoison: TRUE);
         ABILITY_POPUP(playerLeft, ABILITY_TOXIC_CHAIN);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_PSN, opponentRight);
-        MESSAGE("The opposing Wynaut was badly poisoned!");
+        MESSAGE("Okéoké ennemi est gravement empoisonné !");
         STATUS_ICON(opponentRight, badPoison: TRUE);
     } THEN {
         EXPECT(opponentLeft->status1 & STATUS1_TOXIC_POISON);
@@ -177,14 +177,14 @@ SINGLE_BATTLE_TEST("Toxic Chain makes Lum/Pecha Berry trigger before being knock
     } SCENE {
         ABILITY_POPUP(player, ABILITY_TOXIC_CHAIN);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_PSN, opponent);
-        MESSAGE("The opposing Wobbuffet was badly poisoned!");
+        MESSAGE("Qulbutoké ennemi est gravement empoisonné !");
         STATUS_ICON(opponent, badPoison: TRUE);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, opponent);
         STATUS_ICON(opponent, badPoison: FALSE);
         NONE_OF {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_ITEM_KNOCKOFF);
-            MESSAGE("Okidogi knocked off the opposing Wobbuffet's Pecha Berry!");
-            MESSAGE("Okidogi knocked off the opposing Wobbuffet's Lum Berry!");
+            MESSAGE("Félicanis fait tomber l'objet Baie Pêcha tenu par Qulbutoké ennemi !");
+            MESSAGE("Félicanis fait tomber l'objet Baie Prine tenu par Qulbutoké ennemi !");
         }
     } THEN {
         EXPECT(opponent->status1 == 0);

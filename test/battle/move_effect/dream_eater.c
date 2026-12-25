@@ -32,8 +32,8 @@ SINGLE_BATTLE_TEST("Dream Eater fails on awake targets")
     } WHEN {
         TURN { MOVE(player, MOVE_DREAM_EATER); }
     } SCENE {
-        MESSAGE("Wobbuffet used Dream Eater!");
-        MESSAGE("It doesn't affect the opposing Wobbuffet…");
+        MESSAGE("Qulbutoké utilise Dévorêve !");
+        MESSAGE("Ça n'affecte pas Qulbutoké ennemi…");
     }
 }
 
@@ -46,7 +46,7 @@ SINGLE_BATTLE_TEST("Dream Eater fails if Heal Block applies")
     } WHEN {
         TURN { MOVE(opponent, MOVE_HEAL_BLOCK); MOVE(player, MOVE_DREAM_EATER); }
     } SCENE {
-        MESSAGE("Wobbuffet was prevented from healing!");
+        MESSAGE("Qulbutoké ne peut plus guérir !");
         NONE_OF {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_DREAM_EATER, player);
             HP_BAR(opponent);
@@ -87,8 +87,8 @@ SINGLE_BATTLE_TEST("Dream Eater fails if the target is behind a Substitute (Gen 
         TURN {}
         TURN { MOVE(opponent, MOVE_DREAM_EATER); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Dream Eater!");
-        MESSAGE("It doesn't affect Wobbuffet…");
+        MESSAGE("Qulbutoké ennemi utilise Dévorêve !");
+        MESSAGE("Ça n'affecte pas Qulbutoké…");
     }
 }
 
@@ -111,7 +111,7 @@ SINGLE_BATTLE_TEST("Dream Eater works if the target is behind a Substitute (Gen 
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DREAM_EATER, opponent);
         SUB_HIT(player, captureDamage: &damage);
         HP_BAR(opponent, captureDamage: &healed);
-        NOT MESSAGE("The opposing Wobbuffet fainted!");
+        NOT MESSAGE("Qulbutoké ennemi est K.O. !");
     } THEN {
         EXPECT_MUL_EQ(damage, Q_4_12(-1.0/2.0), healed);
     }

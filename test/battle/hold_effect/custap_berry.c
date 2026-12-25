@@ -16,7 +16,7 @@ SINGLE_BATTLE_TEST("Custap Berry allows the holder to move first in its priority
     } SCENE {
         ITEM_POPUP(player, ITEM_CUSTAP_BERRY);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, player);
-        MESSAGE("Wobbuffet can act faster than normal, thanks to its Custap Berry!");
+        MESSAGE("Qulbutoké agit plus vite que d'habitude grâce à l'objet Baie Chérim !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
     }
@@ -32,7 +32,7 @@ SINGLE_BATTLE_TEST("Custap Berry allows the holder to move first in its priority
     } SCENE {
         ITEM_POPUP(player, ITEM_CUSTAP_BERRY);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, player);
-        MESSAGE("Bellsprout can act faster than normal, thanks to its Custap Berry!");
+        MESSAGE("Chétiflor agit plus vite que d'habitude grâce à l'objet Baie Chérim !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
     }
@@ -49,6 +49,6 @@ SINGLE_BATTLE_TEST("Custap Berry activates even if the opposing mon switches out
     } SCENE {
         ITEM_POPUP(player, ITEM_CUSTAP_BERRY);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, player);
-        MESSAGE("Regirock can act faster than normal, thanks to its Custap Berry!");
+        MESSAGE("Regirock agit plus vite que d'habitude grâce à l'objet Baie Chérim !");
     }
 }

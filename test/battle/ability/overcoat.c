@@ -17,12 +17,12 @@ SINGLE_BATTLE_TEST("Overcoat blocks powder and spore moves (Gen6+)")
         if (gen == GEN_6) {
             ABILITY_POPUP(opponent, ABILITY_OVERCOAT);
             NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_STUN_SPORE, player);
-            MESSAGE("It doesn't affect the opposing Pineco…");
+            MESSAGE("Ça n'affecte pas Pomdepik ennemi…");
         } else {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_STUN_SPORE, player);
             NONE_OF {
                 ABILITY_POPUP(opponent, ABILITY_OVERCOAT);
-                MESSAGE("It doesn't affect the opposing Pineco…");
+                MESSAGE("Ça n'affecte pas Pomdepik ennemi…");
             }
         }
     }
@@ -38,8 +38,8 @@ DOUBLE_BATTLE_TEST("Overcoat blocks damage from sandstorm")
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_SANDSTORM); }
     } SCENE {
-        MESSAGE("Wynaut used Sandstorm!");
-        MESSAGE("The sandstorm is raging.");
+        MESSAGE("Okéoké utilise Tempête de Sable !");
+        MESSAGE("La tempête de sable fait rage.");
         HP_BAR(playerLeft);
         NONE_OF {
             HP_BAR(playerRight);
@@ -61,8 +61,8 @@ DOUBLE_BATTLE_TEST("Overcoat blocks damage from hail")
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_HAIL); MOVE(playerRight, MOVE_SKILL_SWAP, target: playerLeft); }
     } SCENE {
-        MESSAGE("Wynaut used Hail!");
-        MESSAGE("Solosis used Skill Swap!");
+        MESSAGE("Okéoké utilise Grêle !");
+        MESSAGE("Nucléos utilise Échange !");
         HP_BAR(playerLeft);
         NONE_OF {
             HP_BAR(playerRight);
@@ -84,7 +84,7 @@ SINGLE_BATTLE_TEST("Overcoat blocks Effect Spore's effect (Gen6+)")
     } WHEN {
         TURN { MOVE(player, MOVE_TACKLE, WITH_RNG(RNG_EFFECT_SPORE, 1)); }
     } SCENE {
-        MESSAGE("Pineco used Tackle!");
+        MESSAGE("Pomdepik utilise Charge !");
         if (config == GEN_6) {
             NOT ABILITY_POPUP(opponent, ABILITY_EFFECT_SPORE);
         }

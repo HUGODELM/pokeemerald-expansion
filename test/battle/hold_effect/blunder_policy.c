@@ -269,11 +269,11 @@ DOUBLE_BATTLE_TEST("Blunder Policy doesn't activate on Fling miss after Symbiosi
         TURN { MOVE(playerLeft, MOVE_FLING, target: opponentLeft, hit: FALSE); }
     } SCENE {
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_FLING, playerLeft);
-        MESSAGE("The opposing Staravia avoided the attack!");
+        MESSAGE("Étourvol ennemi évite l'attaque !");
         NOT ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerLeft);
         // symbiosis triggers
         ABILITY_POPUP(playerRight, ABILITY_SYMBIOSIS);
-        MESSAGE("Oranguru shared its Blunder Policy with Wobbuffet!");
+        MESSAGE("Gouroutan partage l'objet Assurance Échec avec Qulbutoké !");
         NOT ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerLeft);
     } THEN {
         EXPECT_EQ(playerLeft->item, ITEM_BLUNDER_POLICY);

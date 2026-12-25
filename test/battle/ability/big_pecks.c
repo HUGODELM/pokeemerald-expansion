@@ -12,7 +12,7 @@ SINGLE_BATTLE_TEST("Big Pecks prevents Defense stage reduction from moves")
         TURN { MOVE(player, MOVE_LEER); }
     } SCENE {
         ABILITY_POPUP(opponent, ABILITY_BIG_PECKS);
-        MESSAGE("The opposing Pidgey's Defense was not lowered!");
+        MESSAGE("Roucool ennemi ne peut pas perdre en Défense !");
     }
 }
 
@@ -26,12 +26,12 @@ SINGLE_BATTLE_TEST("Big Pecks is ignored by Mold Breaker")
         TURN { MOVE(player, MOVE_LEER); }
     } SCENE {
         ABILITY_POPUP(player, ABILITY_MOLD_BREAKER);
-        MESSAGE("Pinsir breaks the mold!");
+        MESSAGE("Scarabrute brise le moule !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_LEER, player);
-        MESSAGE("The opposing Pidgey's Defense fell!");
+        MESSAGE("Roucool ennemi perd en Défense !");
         NONE_OF {
             ABILITY_POPUP(opponent, ABILITY_BIG_PECKS);
-            MESSAGE("The opposing Pidgey's Defense was not lowered!");
+            MESSAGE("Roucool ennemi ne peut pas perdre en Défense !");
         }
     }
 }
@@ -47,8 +47,8 @@ SINGLE_BATTLE_TEST("Big Pecks doesn't prevent Defense stage reduction from moves
         TURN {}
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SUPERPOWER, opponent);
-        MESSAGE("The opposing Pidgey's Attack fell!");
-        MESSAGE("The opposing Pidgey's Defense fell!");
+        MESSAGE("Roucool ennemi perd en Attaque !");
+        MESSAGE("Roucool ennemi perd en Défense !");
     } THEN {
         EXPECT_EQ(opponent->statStages[STAT_DEF], DEFAULT_STAT_STAGE - 1);
     }
@@ -65,9 +65,9 @@ SINGLE_BATTLE_TEST("Big Pecks doesn't prevent Topsy-Turvy")
         TURN { MOVE(opponent, MOVE_HARDEN); MOVE(player, MOVE_TOPSY_TURVY); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_HARDEN, opponent);
-        MESSAGE("The opposing Pidgey's Defense rose!");
+        MESSAGE("Roucool ennemi gagne en Défense !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TOPSY_TURVY, player);
-        MESSAGE("All stat changes on the opposing Pidgey were inverted!");
+        MESSAGE("Les changements de stats de Roucool ennemi sont inversés !");
     } THEN {
         EXPECT_EQ(opponent->statStages[STAT_DEF], DEFAULT_STAT_STAGE - 1);
     }
@@ -86,8 +86,8 @@ SINGLE_BATTLE_TEST("Big Pecks doesn't prevent Spectral Thief from resetting posi
         TURN { MOVE(opponent, MOVE_HARDEN); MOVE(player, MOVE_SPECTRAL_THIEF); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_HARDEN, opponent);
-        MESSAGE("The opposing Pidgey's Defense rose!");
-        MESSAGE("Wobbuffet stole the target's boosted stats!");
+        MESSAGE("Roucool ennemi gagne en Défense !");
+        MESSAGE("Qulbutoké vole les augmentations de stats de sa cible !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPECTRAL_THIEF, player);
     } THEN {
         EXPECT_EQ(opponent->statStages[STAT_DEF], DEFAULT_STAT_STAGE);
@@ -110,7 +110,7 @@ SINGLE_BATTLE_TEST("Big Pecks doesn't prevent receiving negative Defense stage c
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_LEER, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BATON_PASS, opponent);
-        MESSAGE("2 sent out Pidgey!");
+        MESSAGE("2 envoie Roucool !");
     } THEN {
         EXPECT_EQ(opponent->statStages[STAT_DEF], DEFAULT_STAT_STAGE - 1);
     }

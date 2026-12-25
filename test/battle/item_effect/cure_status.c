@@ -10,7 +10,7 @@ SINGLE_BATTLE_TEST("Paralyze Heal heals a battler from being paralyzed")
     } WHEN {
         TURN { USE_ITEM(player, ITEM_PARALYZE_HEAL, partyIndex: 0); }
     } SCENE {
-        MESSAGE("Wobbuffet was cured of paralysis!");
+        MESSAGE("Qulbutoké n'est plus paralysé !");
     } THEN {
         EXPECT_EQ(player->status1, STATUS1_NONE);
     }
@@ -25,7 +25,7 @@ SINGLE_BATTLE_TEST("Antidote heals a battler from being poisoned")
     } WHEN {
         TURN { USE_ITEM(player, ITEM_ANTIDOTE, partyIndex: 0); }
     } SCENE {
-        MESSAGE("Wobbuffet was cured of its poisoning!");
+        MESSAGE("Qulbutoké n'est plus empoisonné !");
     } THEN {
         EXPECT_EQ(player->status1, STATUS1_NONE);
     }
@@ -63,7 +63,7 @@ SINGLE_BATTLE_TEST("Antidote heals a battler from being badly poisoned")
     } WHEN {
         TURN { USE_ITEM(player, ITEM_ANTIDOTE, partyIndex: 0); }
     } SCENE {
-        MESSAGE("Wobbuffet was cured of its poisoning!");
+        MESSAGE("Qulbutoké n'est plus empoisonné !");
     } THEN {
         EXPECT_EQ(player->status1, STATUS1_NONE);
     }
@@ -80,8 +80,8 @@ SINGLE_BATTLE_TEST("Antidote resets Toxic Counter")
         TURN {}
         TURN { USE_ITEM(player, ITEM_ANTIDOTE, partyIndex: 0); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Toxic!");
-        MESSAGE("Wobbuffet was cured of its poisoning!");
+        MESSAGE("Qulbutoké ennemi utilise Toxik !");
+        MESSAGE("Qulbutoké n'est plus empoisonné !");
     } THEN {
         EXPECT_EQ(player->status1, STATUS1_NONE);
     }
@@ -96,7 +96,7 @@ SINGLE_BATTLE_TEST("Awakening heals a battler from being asleep")
     } WHEN {
         TURN { USE_ITEM(player, ITEM_AWAKENING, partyIndex: 0); }
     } SCENE {
-        MESSAGE("Wobbuffet woke up!");
+        MESSAGE("Qulbutoké se réveille !");
     } THEN {
         EXPECT_EQ(player->status1, STATUS1_NONE);
     }
@@ -111,7 +111,7 @@ SINGLE_BATTLE_TEST("Burn Heal heals a battler from being burned")
     } WHEN {
         TURN { USE_ITEM(player, ITEM_BURN_HEAL, partyIndex: 0); }
     } SCENE {
-        MESSAGE("Wobbuffet's burn was cured!");
+        MESSAGE("Qulbutoké n'est plus brûlé !");
     } THEN {
         EXPECT_EQ(player->status1, STATUS1_NONE);
     }
@@ -126,7 +126,7 @@ SINGLE_BATTLE_TEST("Ice Heal heals a battler from being frozen")
     } WHEN {
         TURN { USE_ITEM(player, ITEM_ICE_HEAL, partyIndex: 0); }
     } SCENE {
-        MESSAGE("Wobbuffet thawed out!");
+        MESSAGE("Qulbutoké n'est plus gelé !");
     } THEN {
         EXPECT_EQ(player->status1, STATUS1_NONE);
     }
@@ -141,7 +141,7 @@ SINGLE_BATTLE_TEST("Ice Heal heals a battler from frostbite")
     } WHEN {
         TURN { USE_ITEM(player, ITEM_ICE_HEAL, partyIndex: 0); }
     } SCENE {
-        MESSAGE("Wobbuffet's frostbite was cured!");
+        MESSAGE("Qulbutoké n'a plus d'engelures !");
     } THEN {
         EXPECT_EQ(player->status1, STATUS1_NONE);
     }
@@ -167,25 +167,25 @@ SINGLE_BATTLE_TEST("Full Heal heals a battler from any primary status")
         switch (status)
         {
             case STATUS1_SLEEP:
-                MESSAGE("Wobbuffet woke up!");
+                MESSAGE("Qulbutoké se réveille !");
                 break;
             case STATUS1_POISON:
-                MESSAGE("Wobbuffet was cured of its poisoning!");
+                MESSAGE("Qulbutoké n'est plus empoisonné !");
                 break;
             case STATUS1_BURN:
-                MESSAGE("Wobbuffet's burn was cured!");
+                MESSAGE("Qulbutoké n'est plus brûlé !");
                 break;
             case STATUS1_FREEZE:
-                MESSAGE("Wobbuffet thawed out!");
+                MESSAGE("Qulbutoké n'est plus gelé !");
                 break;
             case STATUS1_PARALYSIS:
-                MESSAGE("Wobbuffet was cured of paralysis!");
+                MESSAGE("Qulbutoké n'est plus paralysé !");
                 break;
             case STATUS1_TOXIC_POISON:
-                MESSAGE("Wobbuffet was cured of its poisoning!");
+                MESSAGE("Qulbutoké n'est plus empoisonné !");
                 break;
             case STATUS1_FROSTBITE:
-                MESSAGE("Wobbuffet's frostbite was cured!");
+                MESSAGE("Qulbutoké n'a plus d'engelures !");
                 break;
         }
     } THEN {
@@ -250,25 +250,25 @@ SINGLE_BATTLE_TEST("Heal Powder heals a battler from any primary status")
         switch (status)
         {
             case STATUS1_SLEEP:
-                MESSAGE("Wobbuffet woke up!");
+                MESSAGE("Qulbutoké se réveille !");
                 break;
             case STATUS1_POISON:
-                MESSAGE("Wobbuffet was cured of its poisoning!");
+                MESSAGE("Qulbutoké n'est plus empoisonné !");
                 break;
             case STATUS1_BURN:
-                MESSAGE("Wobbuffet's burn was cured!");
+                MESSAGE("Qulbutoké n'est plus brûlé !");
                 break;
             case STATUS1_FREEZE:
-                MESSAGE("Wobbuffet thawed out!");
+                MESSAGE("Qulbutoké n'est plus gelé !");
                 break;
             case STATUS1_PARALYSIS:
-                MESSAGE("Wobbuffet was cured of paralysis!");
+                MESSAGE("Qulbutoké n'est plus paralysé !");
                 break;
             case STATUS1_TOXIC_POISON:
-                MESSAGE("Wobbuffet was cured of its poisoning!");
+                MESSAGE("Qulbutoké n'est plus empoisonné !");
                 break;
             case STATUS1_FROSTBITE:
-                MESSAGE("Wobbuffet's frostbite was cured!");
+                MESSAGE("Qulbutoké n'a plus d'engelures !");
                 break;
         }
     } THEN {
@@ -333,25 +333,25 @@ SINGLE_BATTLE_TEST("Pewter Crunchies heals a battler from any primary status")
         switch (status)
         {
             case STATUS1_SLEEP:
-                MESSAGE("Wobbuffet woke up!");
+                MESSAGE("Qulbutoké se réveille !");
                 break;
             case STATUS1_POISON:
-                MESSAGE("Wobbuffet was cured of its poisoning!");
+                MESSAGE("Qulbutoké n'est plus empoisonné !");
                 break;
             case STATUS1_BURN:
-                MESSAGE("Wobbuffet's burn was cured!");
+                MESSAGE("Qulbutoké n'est plus brûlé !");
                 break;
             case STATUS1_FREEZE:
-                MESSAGE("Wobbuffet thawed out!");
+                MESSAGE("Qulbutoké n'est plus gelé !");
                 break;
             case STATUS1_PARALYSIS:
-                MESSAGE("Wobbuffet was cured of paralysis!");
+                MESSAGE("Qulbutoké n'est plus paralysé !");
                 break;
             case STATUS1_TOXIC_POISON:
-                MESSAGE("Wobbuffet was cured of its poisoning!");
+                MESSAGE("Qulbutoké n'est plus empoisonné !");
                 break;
             case STATUS1_FROSTBITE:
-                MESSAGE("Wobbuffet's frostbite was cured!");
+                MESSAGE("Qulbutoké n'a plus d'engelures !");
                 break;
         }
     } THEN {
@@ -379,25 +379,25 @@ SINGLE_BATTLE_TEST("Lava Cookies heals a battler from any primary status")
         switch (status)
         {
             case STATUS1_SLEEP:
-                MESSAGE("Wobbuffet woke up!");
+                MESSAGE("Qulbutoké se réveille !");
                 break;
             case STATUS1_POISON:
-                MESSAGE("Wobbuffet was cured of its poisoning!");
+                MESSAGE("Qulbutoké n'est plus empoisonné !");
                 break;
             case STATUS1_BURN:
-                MESSAGE("Wobbuffet's burn was cured!");
+                MESSAGE("Qulbutoké n'est plus brûlé !");
                 break;
             case STATUS1_FREEZE:
-                MESSAGE("Wobbuffet thawed out!");
+                MESSAGE("Qulbutoké n'est plus gelé !");
                 break;
             case STATUS1_PARALYSIS:
-                MESSAGE("Wobbuffet was cured of paralysis!");
+                MESSAGE("Qulbutoké n'est plus paralysé !");
                 break;
             case STATUS1_TOXIC_POISON:
-                MESSAGE("Wobbuffet was cured of its poisoning!");
+                MESSAGE("Qulbutoké n'est plus empoisonné !");
                 break;
             case STATUS1_FROSTBITE:
-                MESSAGE("Wobbuffet's frostbite was cured!");
+                MESSAGE("Qulbutoké n'a plus d'engelures !");
                 break;
         }
     } THEN {
@@ -425,25 +425,25 @@ SINGLE_BATTLE_TEST("Rage Candy Bar heals a battler from any primary status")
         switch (status)
         {
             case STATUS1_SLEEP:
-                MESSAGE("Wobbuffet woke up!");
+                MESSAGE("Qulbutoké se réveille !");
                 break;
             case STATUS1_POISON:
-                MESSAGE("Wobbuffet was cured of its poisoning!");
+                MESSAGE("Qulbutoké n'est plus empoisonné !");
                 break;
             case STATUS1_BURN:
-                MESSAGE("Wobbuffet's burn was cured!");
+                MESSAGE("Qulbutoké n'est plus brûlé !");
                 break;
             case STATUS1_FREEZE:
-                MESSAGE("Wobbuffet thawed out!");
+                MESSAGE("Qulbutoké n'est plus gelé !");
                 break;
             case STATUS1_PARALYSIS:
-                MESSAGE("Wobbuffet was cured of paralysis!");
+                MESSAGE("Qulbutoké n'est plus paralysé !");
                 break;
             case STATUS1_TOXIC_POISON:
-                MESSAGE("Wobbuffet was cured of its poisoning!");
+                MESSAGE("Qulbutoké n'est plus empoisonné !");
                 break;
             case STATUS1_FROSTBITE:
-                MESSAGE("Wobbuffet's frostbite was cured!");
+                MESSAGE("Qulbutoké n'a plus d'engelures !");
                 break;
         }
     } THEN {
@@ -471,25 +471,25 @@ SINGLE_BATTLE_TEST("Old Gateau heals a battler from any primary status")
         switch (status)
         {
             case STATUS1_SLEEP:
-                MESSAGE("Wobbuffet woke up!");
+                MESSAGE("Qulbutoké se réveille !");
                 break;
             case STATUS1_POISON:
-                MESSAGE("Wobbuffet was cured of its poisoning!");
+                MESSAGE("Qulbutoké n'est plus empoisonné !");
                 break;
             case STATUS1_BURN:
-                MESSAGE("Wobbuffet's burn was cured!");
+                MESSAGE("Qulbutoké n'est plus brûlé !");
                 break;
             case STATUS1_FREEZE:
-                MESSAGE("Wobbuffet thawed out!");
+                MESSAGE("Qulbutoké n'est plus gelé !");
                 break;
             case STATUS1_PARALYSIS:
-                MESSAGE("Wobbuffet was cured of paralysis!");
+                MESSAGE("Qulbutoké n'est plus paralysé !");
                 break;
             case STATUS1_TOXIC_POISON:
-                MESSAGE("Wobbuffet was cured of its poisoning!");
+                MESSAGE("Qulbutoké n'est plus empoisonné !");
                 break;
             case STATUS1_FROSTBITE:
-                MESSAGE("Wobbuffet's frostbite was cured!");
+                MESSAGE("Qulbutoké n'a plus d'engelures !");
                 break;
         }
     } THEN {
@@ -517,25 +517,25 @@ SINGLE_BATTLE_TEST("Casteliacone heals a battler from any primary status")
         switch (status)
         {
             case STATUS1_SLEEP:
-                MESSAGE("Wobbuffet woke up!");
+                MESSAGE("Qulbutoké se réveille !");
                 break;
             case STATUS1_POISON:
-                MESSAGE("Wobbuffet was cured of its poisoning!");
+                MESSAGE("Qulbutoké n'est plus empoisonné !");
                 break;
             case STATUS1_BURN:
-                MESSAGE("Wobbuffet's burn was cured!");
+                MESSAGE("Qulbutoké n'est plus brûlé !");
                 break;
             case STATUS1_FREEZE:
-                MESSAGE("Wobbuffet thawed out!");
+                MESSAGE("Qulbutoké n'est plus gelé !");
                 break;
             case STATUS1_PARALYSIS:
-                MESSAGE("Wobbuffet was cured of paralysis!");
+                MESSAGE("Qulbutoké n'est plus paralysé !");
                 break;
             case STATUS1_TOXIC_POISON:
-                MESSAGE("Wobbuffet was cured of its poisoning!");
+                MESSAGE("Qulbutoké n'est plus empoisonné !");
                 break;
             case STATUS1_FROSTBITE:
-                MESSAGE("Wobbuffet's frostbite was cured!");
+                MESSAGE("Qulbutoké n'a plus d'engelures !");
                 break;
         }
     } THEN {
@@ -563,25 +563,25 @@ SINGLE_BATTLE_TEST("Lumiose Galette heals a battler from any primary status")
         switch (status)
         {
             case STATUS1_SLEEP:
-                MESSAGE("Wobbuffet woke up!");
+                MESSAGE("Qulbutoké se réveille !");
                 break;
             case STATUS1_POISON:
-                MESSAGE("Wobbuffet was cured of its poisoning!");
+                MESSAGE("Qulbutoké n'est plus empoisonné !");
                 break;
             case STATUS1_BURN:
-                MESSAGE("Wobbuffet's burn was cured!");
+                MESSAGE("Qulbutoké n'est plus brûlé !");
                 break;
             case STATUS1_FREEZE:
-                MESSAGE("Wobbuffet thawed out!");
+                MESSAGE("Qulbutoké n'est plus gelé !");
                 break;
             case STATUS1_PARALYSIS:
-                MESSAGE("Wobbuffet was cured of paralysis!");
+                MESSAGE("Qulbutoké n'est plus paralysé !");
                 break;
             case STATUS1_TOXIC_POISON:
-                MESSAGE("Wobbuffet was cured of its poisoning!");
+                MESSAGE("Qulbutoké n'est plus empoisonné !");
                 break;
             case STATUS1_FROSTBITE:
-                MESSAGE("Wobbuffet's frostbite was cured!");
+                MESSAGE("Qulbutoké n'a plus d'engelures !");
                 break;
         }
     } THEN {
@@ -609,25 +609,25 @@ SINGLE_BATTLE_TEST("Shalour Sable heals a battler from any primary status")
         switch (status)
         {
             case STATUS1_SLEEP:
-                MESSAGE("Wobbuffet woke up!");
+                MESSAGE("Qulbutoké se réveille !");
                 break;
             case STATUS1_POISON:
-                MESSAGE("Wobbuffet was cured of its poisoning!");
+                MESSAGE("Qulbutoké n'est plus empoisonné !");
                 break;
             case STATUS1_BURN:
-                MESSAGE("Wobbuffet's burn was cured!");
+                MESSAGE("Qulbutoké n'est plus brûlé !");
                 break;
             case STATUS1_FREEZE:
-                MESSAGE("Wobbuffet thawed out!");
+                MESSAGE("Qulbutoké n'est plus gelé !");
                 break;
             case STATUS1_PARALYSIS:
-                MESSAGE("Wobbuffet was cured of paralysis!");
+                MESSAGE("Qulbutoké n'est plus paralysé !");
                 break;
             case STATUS1_TOXIC_POISON:
-                MESSAGE("Wobbuffet was cured of its poisoning!");
+                MESSAGE("Qulbutoké n'est plus empoisonné !");
                 break;
             case STATUS1_FROSTBITE:
-                MESSAGE("Wobbuffet's frostbite was cured!");
+                MESSAGE("Qulbutoké n'a plus d'engelures !");
                 break;
         }
     } THEN {
@@ -655,25 +655,25 @@ SINGLE_BATTLE_TEST("Big Malasada heals a battler from any primary status")
         switch (status)
         {
             case STATUS1_SLEEP:
-                MESSAGE("Wobbuffet woke up!");
+                MESSAGE("Qulbutoké se réveille !");
                 break;
             case STATUS1_POISON:
-                MESSAGE("Wobbuffet was cured of its poisoning!");
+                MESSAGE("Qulbutoké n'est plus empoisonné !");
                 break;
             case STATUS1_BURN:
-                MESSAGE("Wobbuffet's burn was cured!");
+                MESSAGE("Qulbutoké n'est plus brûlé !");
                 break;
             case STATUS1_FREEZE:
-                MESSAGE("Wobbuffet thawed out!");
+                MESSAGE("Qulbutoké n'est plus gelé !");
                 break;
             case STATUS1_PARALYSIS:
-                MESSAGE("Wobbuffet was cured of paralysis!");
+                MESSAGE("Qulbutoké n'est plus paralysé !");
                 break;
             case STATUS1_TOXIC_POISON:
-                MESSAGE("Wobbuffet was cured of its poisoning!");
+                MESSAGE("Qulbutoké n'est plus empoisonné !");
                 break;
             case STATUS1_FROSTBITE:
-                MESSAGE("Wobbuffet's frostbite was cured!");
+                MESSAGE("Qulbutoké n'a plus d'engelures !");
                 break;
         }
     } THEN {
@@ -701,25 +701,25 @@ SINGLE_BATTLE_TEST("Jubilife Muffin heals a battler from any primary status")
         switch (status)
         {
             case STATUS1_SLEEP:
-                MESSAGE("Wobbuffet woke up!");
+                MESSAGE("Qulbutoké se réveille !");
                 break;
             case STATUS1_POISON:
-                MESSAGE("Wobbuffet was cured of its poisoning!");
+                MESSAGE("Qulbutoké n'est plus empoisonné !");
                 break;
             case STATUS1_BURN:
-                MESSAGE("Wobbuffet's burn was cured!");
+                MESSAGE("Qulbutoké n'est plus brûlé !");
                 break;
             case STATUS1_FREEZE:
-                MESSAGE("Wobbuffet thawed out!");
+                MESSAGE("Qulbutoké n'est plus gelé !");
                 break;
             case STATUS1_PARALYSIS:
-                MESSAGE("Wobbuffet was cured of paralysis!");
+                MESSAGE("Qulbutoké n'est plus paralysé !");
                 break;
             case STATUS1_TOXIC_POISON:
-                MESSAGE("Wobbuffet was cured of its poisoning!");
+                MESSAGE("Qulbutoké n'est plus empoisonné !");
                 break;
             case STATUS1_FROSTBITE:
-                MESSAGE("Wobbuffet's frostbite was cured!");
+                MESSAGE("Qulbutoké n'a plus d'engelures !");
                 break;
         }
     } THEN {
@@ -749,7 +749,7 @@ SINGLE_BATTLE_TEST("Full Heal, Heal Powder and Local Specialties heal a battler 
         TURN { MOVE(opponent, MOVE_CONFUSE_RAY); }
         TURN { USE_ITEM(player, item, partyIndex: 0); }
     } SCENE {
-        MESSAGE("Wobbuffet snapped out of its confusion!");
+        MESSAGE("Qulbutoké n'est plus confus !");
     } THEN {
         EXPECT(player->volatiles.confusionTimer == 0);
     }

@@ -11,7 +11,7 @@ SINGLE_BATTLE_TEST("Dauntless Shield raises Defense by one stage")
     } SCENE {
         ABILITY_POPUP(opponent, ABILITY_DAUNTLESS_SHIELD);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        MESSAGE("The opposing Zamazenta's Defense rose!");
+        MESSAGE("Zamazenta ennemi gagne en Défense !");
     } THEN {
         EXPECT_EQ(opponent->statStages[STAT_DEF], DEFAULT_STAT_STAGE + 1);
     }
@@ -30,10 +30,10 @@ SINGLE_BATTLE_TEST("Dauntless Shield raises Defense by one stage every time it s
     } SCENE {
         ABILITY_POPUP(opponent, ABILITY_DAUNTLESS_SHIELD);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        MESSAGE("The opposing Zamazenta's Defense rose!");
+        MESSAGE("Zamazenta ennemi gagne en Défense !");
         ABILITY_POPUP(opponent, ABILITY_DAUNTLESS_SHIELD);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        MESSAGE("The opposing Zamazenta's Defense rose!");
+        MESSAGE("Zamazenta ennemi gagne en Défense !");
     } THEN {
         EXPECT_EQ(opponent->statStages[STAT_DEF], DEFAULT_STAT_STAGE + 1);
     }
@@ -52,11 +52,11 @@ SINGLE_BATTLE_TEST("Dauntless Shield raises Defense by one stage only once per b
     } SCENE {
         ABILITY_POPUP(opponent, ABILITY_DAUNTLESS_SHIELD);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        MESSAGE("The opposing Zamazenta's Defense rose!");
+        MESSAGE("Zamazenta ennemi gagne en Défense !");
         NONE_OF {
             ABILITY_POPUP(opponent, ABILITY_DAUNTLESS_SHIELD);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-            MESSAGE("The opposing Zamazenta's Defense rose!");
+            MESSAGE("Zamazenta ennemi gagne en Défense !");
         }
     } THEN {
         EXPECT_EQ(opponent->statStages[STAT_DEF], DEFAULT_STAT_STAGE);
@@ -73,11 +73,11 @@ SINGLE_BATTLE_TEST("Dauntless Shield activates when it's no longer effected by N
         TURN { SWITCH(player, 1); }
     } SCENE {
         ABILITY_POPUP(player, ABILITY_NEUTRALIZING_GAS);
-        MESSAGE("Neutralizing gas filled the area!");
-        SWITCH_OUT_MESSAGE("Weezing");
-        MESSAGE("The effects of the neutralizing gas wore off!");
+        MESSAGE("Un gaz inhibiteur envahit le terrain !");
+        SWITCH_OUT_MESSAGE("Smogogo");
+        MESSAGE("L'effet du gaz inhibiteur se dissipe !");
         ABILITY_POPUP(opponent, ABILITY_DAUNTLESS_SHIELD);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        MESSAGE("The opposing Zamazenta's Defense rose!");
+        MESSAGE("Zamazenta ennemi gagne en Défense !");
     }
 }

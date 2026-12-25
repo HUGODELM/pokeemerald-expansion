@@ -24,11 +24,11 @@ DOUBLE_BATTLE_TEST("Spread Moves: Ability and Item effects activate correctly af
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_HYPER_VOICE, playerLeft);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponentRight);
-        MESSAGE("The opposing Wobbuffet is switched out with the Eject Button!");
-        MESSAGE("2 sent out Pikachu!");
+        MESSAGE("Qulbutoké ennemi se retire grâce à l'objet Bouton Fuite !");
+        MESSAGE("2 envoie Pikachu !");
         NONE_OF {
             ABILITY_POPUP(opponentLeft, ABILITY_EMERGENCY_EXIT);
-            MESSAGE("2 sent out Wynaut!");
+            MESSAGE("2 envoie Okéoké !");
         }
     }
 }
@@ -81,8 +81,8 @@ DOUBLE_BATTLE_TEST("Spread Moves: A spread move attack will activate both resist
         HP_BAR(opponentLeft, captureDamage: &opponentLeftDmg[0]);
         HP_BAR(opponentRight, captureDamage: &opponentRightDmg[0]);
 
-        MESSAGE("The opposing Raichu's Chilan Berry lessened the damage it took!");
-        MESSAGE("The opposing Sandslash's Chilan Berry lessened the damage it took!");
+        MESSAGE("Raichu ennemi subit moins de dégâts grâce à l'objet Baie Zalis !");
+        MESSAGE("Sablaireau ennemi subit moins de dégâts grâce à l'objet Baie Zalis !");
 
 
         ANIMATION(ANIM_TYPE_MOVE, MOVE_HYPER_VOICE, playerLeft);
@@ -117,7 +117,7 @@ DOUBLE_BATTLE_TEST("Spread Moves: If a spread move attack will activate a resist
         HP_BAR(opponentLeft, captureDamage: &opponentLeftDmg[0]);
         HP_BAR(opponentRight, captureDamage: &opponentRightDmg[0]);
 
-        MESSAGE("The opposing Sandslash's Chilan Berry lessened the damage it took!");
+        MESSAGE("Sablaireau ennemi subit moins de dégâts grâce à l'objet Baie Zalis !");
 
         ANIMATION(ANIM_TYPE_MOVE, MOVE_HYPER_VOICE, playerLeft);
         HP_BAR(opponentLeft, captureDamage: &opponentLeftDmg[1]);
@@ -271,7 +271,7 @@ DOUBLE_BATTLE_TEST("Spread Moves: Spread move, Gem Boosted, vs Resist Berries")
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_HYPER_VOICE); }
     } SCENE {
-        MESSAGE("The Normal Gem strengthened Wobbuffet's power!");
+        MESSAGE("L'objet Joyau Normal renforce la puissance de Qulbutoké !");
         ITEM_POPUP(opponentLeft, ITEM_CHILAN_BERRY);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, opponentLeft);
         ITEM_POPUP(opponentRight, ITEM_CHILAN_BERRY);
@@ -279,8 +279,8 @@ DOUBLE_BATTLE_TEST("Spread Moves: Spread move, Gem Boosted, vs Resist Berries")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_HYPER_VOICE, playerLeft);
         HP_BAR(opponentLeft);
         HP_BAR(opponentRight);
-        MESSAGE("The opposing Wobbuffet's Chilan Berry lessened the damage it took!");
-        MESSAGE("The opposing Wynaut's Chilan Berry lessened the damage it took!");
+        MESSAGE("Qulbutoké ennemi subit moins de dégâts grâce à l'objet Baie Zalis !");
+        MESSAGE("Okéoké ennemi subit moins de dégâts grâce à l'objet Baie Zalis !");
     }
 }
 
@@ -298,8 +298,8 @@ DOUBLE_BATTLE_TEST("Spread Moves: Explosion, Gem Boosted, vs Resist Berries")
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_EXPLOSION); }
     } SCENE {
-        MESSAGE("It doesn't affect Misdreavus…");
-        MESSAGE("The Normal Gem strengthened Wobbuffet's power!");
+        MESSAGE("Ça n'affecte pas Feuforêve…");
+        MESSAGE("L'objet Joyau Normal renforce la puissance de Qulbutoké !");
 
         ITEM_POPUP(opponentLeft, ITEM_CHILAN_BERRY);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, opponentLeft);
@@ -309,8 +309,8 @@ DOUBLE_BATTLE_TEST("Spread Moves: Explosion, Gem Boosted, vs Resist Berries")
         HP_BAR(opponentLeft);
         HP_BAR(opponentRight);
 
-        MESSAGE("The opposing Wobbuffet's Chilan Berry lessened the damage it took!");
-        MESSAGE("The opposing Wynaut's Chilan Berry lessened the damage it took!");
+        MESSAGE("Qulbutoké ennemi subit moins de dégâts grâce à l'objet Baie Zalis !");
+        MESSAGE("Okéoké ennemi subit moins de dégâts grâce à l'objet Baie Zalis !");
     }
 }
 
@@ -331,7 +331,7 @@ DOUBLE_BATTLE_TEST("Spread Moves: Spread move vs Eiscue and Mimikyu with 1 Eject
         ANIMATION(ANIM_TYPE_MOVE, MOVE_RAZOR_LEAF, playerLeft);
         ABILITY_POPUP(opponentLeft, ABILITY_DISGUISE);
         ABILITY_POPUP(opponentRight, ABILITY_ICE_FACE);
-        MESSAGE("The opposing Mimikyu is switched out with the Eject Button!");
+        MESSAGE("Mimiqui ennemi se retire grâce à l'objet Bouton Fuite !");
     }
 }
 
@@ -347,10 +347,10 @@ DOUBLE_BATTLE_TEST("Spread Moves: Spread move vs Wide Guard")
         TURN { MOVE(playerLeft, MOVE_WIDE_GUARD); MOVE(opponentLeft, MOVE_HYPER_VOICE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_WIDE_GUARD, playerLeft);
-        MESSAGE("Wide Guard now protects your side!");
-        MESSAGE("The opposing Wobbuffet used Hyper Voice!");
-        MESSAGE("Wobbuffet protected itself!");
-        MESSAGE("Wynaut protected itself!");
+        MESSAGE("Garde Large protège votre équipe !");
+        MESSAGE("Qulbutoké ennemi utilise Mégaphone !");
+        MESSAGE("Qulbutoké se protège !");
+        MESSAGE("Okéoké se protège !");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_HYPER_VOICE, playerLeft);
     }
 }
@@ -366,9 +366,9 @@ DOUBLE_BATTLE_TEST("Spread Moves: Spread move vs one protecting mon")
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_PROTECT); MOVE(playerLeft, MOVE_HYPER_VOICE); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Protect!");
-        MESSAGE("Wobbuffet used Hyper Voice!");
-        MESSAGE("The opposing Wobbuffet protected itself!");
+        MESSAGE("Qulbutoké ennemi utilise Abri !");
+        MESSAGE("Qulbutoké utilise Mégaphone !");
+        MESSAGE("Qulbutoké ennemi se protège !");
     }
 }
 
@@ -387,7 +387,7 @@ DOUBLE_BATTLE_TEST("Spread Moves: Super Effective Message on both opposing mons"
         EFFECTIVENESS_SE(opponentLeft, SE_SUPER_EFFECTIVE);
         HP_BAR(opponentLeft);
         HP_BAR(opponentRight);
-        MESSAGE("It's super effective on the opposing Golem and Onix!");
+        MESSAGE("C'est super efficace sur les deux cibles !");
     }
 }
 
@@ -405,7 +405,7 @@ DOUBLE_BATTLE_TEST("Spread Moves: Super Effective Message on both player mons")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PRECIPICE_BLADES, opponentLeft);
         HP_BAR(playerLeft);
         HP_BAR(playerRight);
-        MESSAGE("It's super effective on Golem and Onix!");
+        MESSAGE("C'est super efficace sur les deux cibles !");
     }
 }
 
@@ -423,7 +423,7 @@ DOUBLE_BATTLE_TEST("Spread Moves: Not very effective Message on both opposing mo
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PRECIPICE_BLADES, playerLeft);
         HP_BAR(opponentLeft);
         HP_BAR(opponentRight);
-        MESSAGE("It's not very effective on the opposing Chikorita and Treecko.");
+        MESSAGE("Ce n'est pas très efficace sur les deux cibles…");
     }
 }
 
@@ -441,7 +441,7 @@ DOUBLE_BATTLE_TEST("Spread Moves: Not very effective message on both player mons
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PRECIPICE_BLADES, opponentLeft);
         HP_BAR(playerLeft);
         HP_BAR(playerRight);
-        MESSAGE("It's not very effective on Chikorita and Treecko.");
+        MESSAGE("Ce n'est pas très efficace sur les deux cibles…");
     }
 }
 
@@ -456,9 +456,9 @@ DOUBLE_BATTLE_TEST("Spread Moves: Doesn't affect any target")
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_EARTHQUAKE); }
     } SCENE {
-        MESSAGE("It doesn't affect Pidgey…");
-        MESSAGE("It doesn't affect the opposing Pidgey…");
-        MESSAGE("It doesn't affect the opposing Hoothoot…");
+        MESSAGE("Ça n'affecte pas Roucool…");
+        MESSAGE("Ça n'affecte pas Roucool ennemi…");
+        MESSAGE("Ça n'affecte pas Hoothoot ennemi…");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_EARTHQUAKE, playerLeft);
     }
 }
@@ -483,7 +483,7 @@ DOUBLE_BATTLE_TEST("Spread Moves: Unless move hits every target user will not in
         EFFECTIVENESS_SE(opponentLeft, SE_SUPER_EFFECTIVE); // se against torkoal
         HP_BAR(opponentLeft);
         HP_BAR(opponentRight);
-        MESSAGE("It's super effective on the opposing Torkoal and Torkoal!");
+        MESSAGE("C'est super efficace sur les deux cibles !");
     }
 }
 
@@ -499,12 +499,12 @@ DOUBLE_BATTLE_TEST("Spread Moves: Focus Sash activates correctly")
         TURN { MOVE(playerRight, MOVE_HYPER_VOICE); MOVE(playerLeft, MOVE_EXPLOSION); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_HYPER_VOICE, playerRight);
-        MESSAGE("The opposing Wobbuffet hung on using its Focus Sash!");
-        MESSAGE("The opposing Wynaut hung on using its Focus Sash!");
+        MESSAGE("Qulbutoké ennemi tient bon grâce à l'objet Ceinture Force !");
+        MESSAGE("Okéoké ennemi tient bon grâce à l'objet Ceinture Force !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_EXPLOSION, playerLeft);
-        MESSAGE("Wynaut hung on using its Focus Sash!");
-        MESSAGE("The opposing Wobbuffet fainted!");
-        MESSAGE("The opposing Wynaut fainted!");
+        MESSAGE("Okéoké tient bon grâce à l'objet Ceinture Force !");
+        MESSAGE("Qulbutoké ennemi est K.O. !");
+        MESSAGE("Okéoké ennemi est K.O. !");
     }
 }
 
@@ -522,7 +522,7 @@ DOUBLE_BATTLE_TEST("Spread Moves: AOE ground type move vs Levitate and Air Ballo
         TURN { MOVE(playerLeft, MOVE_EARTHQUAKE); }
     } SCENE {
         ABILITY_POPUP(opponentLeft, ABILITY_LEVITATE);
-        MESSAGE("It doesn't affect the opposing Wynaut…");
+        MESSAGE("Ça n'affecte pas Okéoké ennemi…");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_EARTHQUAKE, playerLeft);
         HP_BAR(playerRight);
     }
@@ -560,9 +560,9 @@ DOUBLE_BATTLE_TEST("Spread Moves: Earthquake fails due to accuracy in order of a
         TURN { MOVE(playerLeft, MOVE_EARTHQUAKE, hit: FALSE); }
     } SCENE {
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_EARTHQUAKE, playerLeft);
-        MESSAGE("Wynaut avoided the attack!");
-        MESSAGE("The opposing Wobbuffet avoided the attack!");
-        MESSAGE("The opposing Wynaut avoided the attack!");
+        MESSAGE("Okéoké évite l'attaque !");
+        MESSAGE("Qulbutoké ennemi évite l'attaque !");
+        MESSAGE("Okéoké ennemi évite l'attaque !");
     }
 }
 
@@ -577,7 +577,7 @@ DOUBLE_BATTLE_TEST("Spread Moves: A missed multi-target stat move names the miss
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_STRING_SHOT, hit: FALSE); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet avoided the attack!");
+        MESSAGE("Qulbutoké ennemi évite l'attaque !");
     }
 }
 
@@ -608,19 +608,19 @@ DOUBLE_BATTLE_TEST("Spread Moves: Results aren't printed for battlers not presen
         NONE_OF {
             EFFECTIVENESS_SE(opponentLeft, SE_EFFECTIVE);
             HP_BAR(opponentLeft);
-            MESSAGE("It's extremely effective on the opposing Aggron!");
+            MESSAGE("C'est extrêmement efficace sur Galeking ennemi !");
         }
         ANIMATION(ANIM_TYPE_MOVE, MOVE_COTTON_SPORE, playerRight);
         NONE_OF {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponentLeft);
-            MESSAGE("The opposing Aggron's Speed harshly fell!");
+            MESSAGE("Galeking ennemi perd beaucoup en Vitesse !");
         }
-        MESSAGE("Whimsicott used Cotton Spore!");
+        MESSAGE("Farfaduvet utilise Spore Coton !");
         NONE_OF {
-            MESSAGE("The opposing Aggron is protected by the Psychic Terrain!");
+            MESSAGE("Galeking ennemi est protégé par le champ psychique !");
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponentLeft);
-            MESSAGE("The opposing Aggron's Speed harshly fell!");
-            MESSAGE("But it failed!");
+            MESSAGE("Galeking ennemi perd beaucoup en Vitesse !");
+            MESSAGE("Mais cela échoue !");
         }
     }
 }
@@ -642,7 +642,7 @@ DOUBLE_BATTLE_TEST("Spread Moves: Results aren't printed for battlers not presen
         }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BRUTAL_SWING, playerRight);
-        NOT MESSAGE("It's super effective on the opposing Wobbuffet and Wynaut!");
+        NOT MESSAGE("C'est super efficace sur les deux cibles !");
     }
 }
 
@@ -682,9 +682,9 @@ DOUBLE_BATTLE_TEST("Spread Moves: Results aren't printed for battlers not presen
             MOVE(playerRight, MOVE_EARTHQUAKE, hit: FALSE);
         }
     } SCENE {
-        MESSAGE("Wobbuffet avoided the attack!");
-        NOT MESSAGE("The opposing Wobbuffet avoided the attack!");
-        MESSAGE("The opposing Wynaut avoided the attack!");
+        MESSAGE("Qulbutoké évite l'attaque !");
+        NOT MESSAGE("Qulbutoké ennemi évite l'attaque !");
+        MESSAGE("Okéoké ennemi évite l'attaque !");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_EARTHQUAKE, playerRight);
     }
 }

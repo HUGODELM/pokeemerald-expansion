@@ -14,7 +14,7 @@ SINGLE_BATTLE_TEST("Dragon Cheer fails in a single battle")
     } WHEN {
         TURN { MOVE(player, MOVE_DRAGON_CHEER); }
     } SCENE {
-        MESSAGE("But it failed!");
+        MESSAGE("Mais cela échoue !");
     }
 }
 
@@ -43,10 +43,10 @@ DOUBLE_BATTLE_TEST("Dragon Cheer increases critical hit ratio by 1 on non-Dragon
     } SCENE {
         if (useDragonCheer) {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_DRAGON_CHEER, playerLeft);
-            MESSAGE("Wobbuffet is getting pumped!");
+            MESSAGE("Qulbutoké se gonfle !");
         }
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, playerRight);
-        MESSAGE("A critical hit!");
+        MESSAGE("Coup critique !");
     } THEN {
         EXPECT_EQ((u32)playerRight->volatiles.criticalHitBoost, useDragonCheer ? CRIT_BOOST_ONE_STAGE : CRIT_BOOST_NONE);
     }
@@ -80,10 +80,10 @@ DOUBLE_BATTLE_TEST("Dragon Cheer increases critical hit ratio by 2 on Dragon typ
     } SCENE {
         if (useDragonCheer) {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_DRAGON_CHEER, playerLeft);
-            MESSAGE("Dratini is getting pumped!");
+            MESSAGE("Minidraco se gonfle !");
         }
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, playerRight);
-        MESSAGE("A critical hit!");
+        MESSAGE("Coup critique !");
     } THEN {
         EXPECT_EQ((u32)playerRight->volatiles.criticalHitBoost, useDragonCheer ? CRIT_BOOST_TWO_STAGES : CRIT_BOOST_NONE);
     }
@@ -102,7 +102,7 @@ DOUBLE_BATTLE_TEST("Dragon Cheer fails if critical hit stage was already increas
         TURN { MOVE(playerLeft, MOVE_FOCUS_ENERGY); MOVE(playerRight, MOVE_DRAGON_CHEER, target: playerLeft); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FOCUS_ENERGY, playerLeft);
-        MESSAGE("But it failed!");
+        MESSAGE("Mais cela échoue !");
     }
 }
 
@@ -121,7 +121,7 @@ DOUBLE_BATTLE_TEST("Baton Pass passes Dragon Cheer's effect")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DRAGON_CHEER, playerRight);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BATON_PASS, playerLeft);
-        SEND_IN_MESSAGE("Caterpie");
+        SEND_IN_MESSAGE("Chenipan");
     } THEN {
         EXPECT_EQ(playerLeft->species, SPECIES_CATERPIE);
         EXPECT_EQ((u32)playerLeft->volatiles.criticalHitBoost, CRIT_BOOST_ONE_STAGE);

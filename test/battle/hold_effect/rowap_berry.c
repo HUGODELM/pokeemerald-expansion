@@ -32,7 +32,7 @@ SINGLE_BATTLE_TEST("Rowap Berry causes the attacker to lose 1/8 of its max HP if
             NONE_OF {
                 ITEM_POPUP(opponent, ITEM_ROWAP_BERRY);
                 ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, opponent);
-                MESSAGE("Wobbuffet was hurt by the opposing Wobbuffet's Rowap Berry!");
+                MESSAGE("Qulbutoké est blessé par Qulbutoké ennemi avec Baie Pommo !");
             }
         }
     } THEN {
@@ -54,7 +54,7 @@ SINGLE_BATTLE_TEST("Rowap Berry is not triggered by a physical move")
         HP_BAR(opponent);
         NONE_OF {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, opponent);
-            MESSAGE("Wobbuffet was hurt by the opposing Wobbuffet's Rowap Berry!");
+            MESSAGE("Qulbutoké est blessé par Qulbutoké ennemi avec Baie Pommo !");
         }
     }
 }

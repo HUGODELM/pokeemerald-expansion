@@ -20,10 +20,10 @@ DOUBLE_BATTLE_TEST("Clanging Scales lowers defense by one stage if it hits both 
         HP_BAR(opponentLeft);
         NONE_OF {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerLeft);
-            MESSAGE("Wobbuffet's Defense fell!");
+            MESSAGE("Qulbutoké perd en Défense !");
         }
         HP_BAR(opponentRight);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerLeft);
-        MESSAGE("Wobbuffet's Defense fell!");
+        MESSAGE("Qulbutoké perd en Défense !");
     }
 }

@@ -11,12 +11,12 @@ SINGLE_BATTLE_TEST("Zero to Hero transforms Palafin when it switches out")
         TURN { SWITCH(player, 1); }
         TURN { SWITCH(player, 0); }
     } SCENE {
-        SWITCH_OUT_MESSAGE("Palafin");
-        SEND_IN_MESSAGE("Wobbuffet");
-        SWITCH_OUT_MESSAGE("Wobbuffet");
-        SEND_IN_MESSAGE("Palafin");
+        SWITCH_OUT_MESSAGE("Superdofin");
+        SEND_IN_MESSAGE("Qulbutoké");
+        SWITCH_OUT_MESSAGE("Qulbutoké");
+        SEND_IN_MESSAGE("Superdofin");
         ABILITY_POPUP(player, ABILITY_ZERO_TO_HERO);
-        MESSAGE("Palafin underwent a heroic transformation!");
+        MESSAGE("Superdofin se transforme en héros !");
     } THEN { EXPECT_EQ(player->species, SPECIES_PALAFIN_HERO); }
 }
 
@@ -32,7 +32,7 @@ SINGLE_BATTLE_TEST("Zero to Hero can't be suppressed by Neutralizing Gas")
     } SCENE {
         ABILITY_POPUP(opponent, ABILITY_NEUTRALIZING_GAS);
         ABILITY_POPUP(player, ABILITY_ZERO_TO_HERO);
-        MESSAGE("Palafin underwent a heroic transformation!");
+        MESSAGE("Superdofin se transforme en héros !");
     } THEN { EXPECT_EQ(player->species, SPECIES_PALAFIN_HERO); }
 }
 
@@ -48,9 +48,9 @@ SINGLE_BATTLE_TEST("Zero to Hero transforms both player and opponent")
         TURN { SWITCH(player, 0); SWITCH(opponent, 0); }
     } SCENE {
         ABILITY_POPUP(player, ABILITY_ZERO_TO_HERO);
-        MESSAGE("Palafin underwent a heroic transformation!");
+        MESSAGE("Superdofin se transforme en héros !");
         ABILITY_POPUP(opponent, ABILITY_ZERO_TO_HERO);
-        MESSAGE("The opposing Palafin underwent a heroic transformation!");
+        MESSAGE("Superdofin ennemi se transforme en héros !");
     } THEN {
         EXPECT_EQ(player->species, SPECIES_PALAFIN_HERO);
         EXPECT_EQ(opponent->species, SPECIES_PALAFIN_HERO);
@@ -70,7 +70,7 @@ SINGLE_BATTLE_TEST("Zero to Hero will activate if a switch move is used")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FLIP_TURN, player);
         ABILITY_POPUP(player, ABILITY_ZERO_TO_HERO);
-        MESSAGE("Palafin underwent a heroic transformation!");
+        MESSAGE("Superdofin se transforme en héros !");
     } THEN { EXPECT_EQ(player->species, SPECIES_PALAFIN_HERO); }
 }
 
@@ -92,7 +92,7 @@ SINGLE_BATTLE_TEST("Gastro Acid, Worry Seed, and Simple Beam fail if the target 
         TURN { MOVE(opponent, move); }
     } SCENE {
         NOT ANIMATION(ANIM_TYPE_MOVE, move, player);
-        MESSAGE("But it failed!");
+        MESSAGE("Mais cela échoue !");
     }
 }
 
@@ -107,9 +107,9 @@ SINGLE_BATTLE_TEST("Transform doesn't apply the heroic transformation message wh
         TURN { SWITCH(player, 0); MOVE(opponent, MOVE_TRANSFORM); }
     } SCENE {
         ABILITY_POPUP(player, ABILITY_ZERO_TO_HERO);
-        MESSAGE("Palafin underwent a heroic transformation!");
+        MESSAGE("Superdofin se transforme en héros !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TRANSFORM, opponent);
-        MESSAGE("The opposing Wobbuffet transformed into Palafin!");
+        MESSAGE("Qulbutoké ennemi prend l'apparence de Superdofin !");
         NOT ABILITY_POPUP(opponent, ABILITY_ZERO_TO_HERO);
     } THEN { EXPECT_EQ(player->species, SPECIES_PALAFIN_HERO); }
 }
@@ -126,12 +126,12 @@ SINGLE_BATTLE_TEST("Imposter doesn't apply the heroic transformation message whe
         TURN { SWITCH(player, 0); SWITCH(opponent, 0); }
     } SCENE {
         ABILITY_POPUP(player, ABILITY_ZERO_TO_HERO);
-        MESSAGE("Palafin underwent a heroic transformation!");
+        MESSAGE("Superdofin se transforme en héros !");
         ABILITY_POPUP(opponent, ABILITY_IMPOSTER);
-        MESSAGE("The opposing Ditto transformed into Palafin!");
+        MESSAGE("Métamorph ennemi prend l'apparence de Superdofin !");
         NONE_OF {
             ABILITY_POPUP(opponent, ABILITY_ZERO_TO_HERO);
-            MESSAGE("The opposing Ditto underwent a heroic transformation!");
+            MESSAGE("Métamorph ennemi se transforme en héros !");
         }
     } THEN { EXPECT_EQ(player->species, SPECIES_PALAFIN_HERO); }
 }
@@ -152,10 +152,10 @@ SINGLE_BATTLE_TEST("Zero to Hero's message displays correctly after all battlers
         HP_BAR(opponent, hp: 0);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_EXPLOSION, opponent);
         // Everyone faints.
-        SEND_IN_MESSAGE("Palafin");
-        MESSAGE("2 sent out Wobbuffet!");
+        SEND_IN_MESSAGE("Superdofin");
+        MESSAGE("2 envoie Qulbutoké !");
         ABILITY_POPUP(player, ABILITY_ZERO_TO_HERO);
-        MESSAGE("Palafin underwent a heroic transformation!");
+        MESSAGE("Superdofin se transforme en héros !");
     }
 }
 
@@ -175,10 +175,10 @@ SINGLE_BATTLE_TEST("Zero to Hero's message displays correctly after all battlers
         HP_BAR(player, hp: 0);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_EXPLOSION, player);
         // Everyone faints.
-        SEND_IN_MESSAGE("Wobbuffet");
-        MESSAGE("2 sent out Palafin!");
+        SEND_IN_MESSAGE("Qulbutoké");
+        MESSAGE("2 envoie Superdofin !");
         ABILITY_POPUP(opponent, ABILITY_ZERO_TO_HERO);
-        MESSAGE("The opposing Palafin underwent a heroic transformation!");
+        MESSAGE("Superdofin ennemi se transforme en héros !");
     }
 }
 
@@ -193,7 +193,7 @@ SINGLE_BATTLE_TEST("Zero to Hero cannot be copied by Trace")
     } SCENE {
         NONE_OF {
             ABILITY_POPUP(opponent, ABILITY_TRACE);
-            MESSAGE("The opposing Ralts Traced Palafin's Zero to Hero!");
+            MESSAGE("Il copie Supermutation, le talent de Superdofin !");
         }
     }
 }

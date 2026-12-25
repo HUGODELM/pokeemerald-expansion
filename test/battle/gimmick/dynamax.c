@@ -15,9 +15,9 @@ SINGLE_BATTLE_TEST("Dynamax: Dynamax increases HP and max HP by 1.5x", u16 hp)
     } SCENE {
         if (dynamax) {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_DYNAMAX_GROWTH, player);
-            MESSAGE("Wobbuffet used Max Strike!");
+            MESSAGE("Qulbutoké utilise Normalomax !");
         }
-        MESSAGE("The opposing Wobbuffet used Celebrate!");
+        MESSAGE("Qulbutoké ennemi utilise Célébration !");
     } THEN {
         results[i].hp = player->hp;
     } FINALLY {
@@ -48,9 +48,9 @@ SINGLE_BATTLE_TEST("Dynamax: Dynamax Level increases HP and max HP multipliers b
     } SCENE {
         if (dynamax) {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_DYNAMAX_GROWTH, player);
-            MESSAGE("Wobbuffet used Max Strike!");
+            MESSAGE("Qulbutoké utilise Normalomax !");
         }
-        MESSAGE("The opposing Wobbuffet used Celebrate!");
+        MESSAGE("Qulbutoké ennemi utilise Célébration !");
     } THEN {
         results[i].hp = player->hp;
     } FINALLY {
@@ -80,14 +80,14 @@ SINGLE_BATTLE_TEST("Dynamax: Dynamax expires when fainted")
         TURN { MOVE(player, MOVE_SCRATCH, gimmick: dynamax); MOVE(opponent, MOVE_SCRATCH); }
     } SCENE {
         if (dynamax)
-            MESSAGE("Wobbuffet used Max Strike!");
+            MESSAGE("Qulbutoké utilise Normalomax !");
         else
-            MESSAGE("Wobbuffet used Scratch!");
+            MESSAGE("Qulbutoké utilise Griffe !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         HP_BAR(player);
         if (dynamax) // Expect to have visual reversion when fainting.
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_FORM_CHANGE, player);
-        MESSAGE("Wobbuffet fainted!");
+        MESSAGE("Qulbutoké est K.O. !");
     }
 }
 
@@ -107,10 +107,10 @@ SINGLE_BATTLE_TEST("Dynamax: Dynamax expires after three turns", u16 hp)
         int j;
         for (j = 0; j < DYNAMAX_TURNS_COUNT; ++j) {
             if (dynamax)
-                MESSAGE("Wobbuffet used Max Strike!");
+                MESSAGE("Qulbutoké utilise Normalomax !");
             else
-                MESSAGE("Wobbuffet used Scratch!");
-            MESSAGE("The opposing Wobbuffet used Celebrate!");
+                MESSAGE("Qulbutoké utilise Griffe !");
+            MESSAGE("Qulbutoké ennemi utilise Célébration !");
         }
         if (dynamax) // Expect to have visual reversion at the end.
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_FORM_CHANGE, player);
@@ -191,9 +191,9 @@ SINGLE_BATTLE_TEST("Dynamax: Dynamaxed Pokemon cannot be flinched")
     } WHEN {
         TURN { MOVE(opponent, MOVE_FAKE_OUT); MOVE(player, MOVE_SCRATCH, gimmick: GIMMICK_DYNAMAX); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Fake Out!");
-        NONE_OF { MESSAGE("Wobbuffet flinched and couldn't move!"); }
-        MESSAGE("Wobbuffet used Max Strike!");
+        MESSAGE("Qulbutoké ennemi utilise Bluff !");
+        NONE_OF { MESSAGE("Qulbutoké a peur ! Il ne peut plus bouger !"); }
+        MESSAGE("Qulbutoké utilise Normalomax !");
     }
 }
 
@@ -206,8 +206,8 @@ SINGLE_BATTLE_TEST("Dynamax: Dynamaxed Pokemon cannot be hit by weight-based mov
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH, gimmick: GIMMICK_DYNAMAX); MOVE(opponent, MOVE_HEAVY_SLAM); }
     } SCENE {
-        MESSAGE("Wobbuffet used Max Strike!");
-        MESSAGE("The opposing Wobbuffet used Heavy Slam!");
+        MESSAGE("Qulbutoké utilise Normalomax !");
+        MESSAGE("Qulbutoké ennemi utilise Tacle Lourd !");
         MESSAGE("The move was blocked by the power of Dynamax!");
         NONE_OF { HP_BAR(player); }
     }
@@ -222,9 +222,9 @@ SINGLE_BATTLE_TEST("Dynamax: Dynamaxed Pokemon cannot be hit by OHKO moves")
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH, gimmick: GIMMICK_DYNAMAX); MOVE(opponent, MOVE_FISSURE); }
     } SCENE {
-        MESSAGE("Wobbuffet used Max Strike!");
-        MESSAGE("The opposing Machamp used Fissure!");
-        MESSAGE("It doesn't affect Wobbuffet…");
+        MESSAGE("Qulbutoké utilise Normalomax !");
+        MESSAGE("Mackogneur ennemi utilise Abîme !");
+        MESSAGE("Ça n'affecte pas Qulbutoké…");
         NONE_OF { HP_BAR(player); }
     }
 }
@@ -237,10 +237,10 @@ SINGLE_BATTLE_TEST("Dynamax: Dynamaxed Pokemon are affected by Grudge")
     } WHEN {
         TURN { MOVE(opponent, MOVE_GRUDGE); MOVE(player, MOVE_SCRATCH, gimmick: GIMMICK_DYNAMAX); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Grudge!");
-        MESSAGE("Wobbuffet used Max Strike!");
-        MESSAGE("Wobbuffet lost all of Scratch's PP due to the grudge!");
-        MESSAGE("The opposing Wobbuffet fainted!");
+        MESSAGE("Qulbutoké ennemi utilise Rancune !");
+        MESSAGE("Qulbutoké utilise Normalomax !");
+        MESSAGE("Qulbutoké perd tous les PP de Griffe à cause de la rancune !");
+        MESSAGE("Qulbutoké ennemi est K.O. !");
     }
 }
 
@@ -256,12 +256,12 @@ SINGLE_BATTLE_TEST("Dynamax: Dynamaxed Pokemon are not affected by phazing moves
         TURN { MOVE(opponent, MOVE_DRAGON_TAIL); MOVE(player, MOVE_SCRATCH, gimmick: GIMMICK_DYNAMAX); }
         TURN { MOVE(opponent, MOVE_WHIRLWIND); MOVE(player, MOVE_SCRATCH); }
     } SCENE {
-        MESSAGE("Wobbuffet used Max Strike!");
-        MESSAGE("The opposing Wobbuffet used Dragon Tail!");
+        MESSAGE("Qulbutoké utilise Normalomax !");
+        MESSAGE("Qulbutoké ennemi utilise Draco-Queue !");
         HP_BAR(player);
         MESSAGE("The move was blocked by the power of Dynamax!");
-        MESSAGE("Wobbuffet used Max Strike!");
-        MESSAGE("The opposing Wobbuffet used Whirlwind!");
+        MESSAGE("Qulbutoké utilise Normalomax !");
+        MESSAGE("Qulbutoké ennemi utilise Cyclone !");
         MESSAGE("The move was blocked by the power of Dynamax!");
     }
 }
@@ -276,10 +276,10 @@ SINGLE_BATTLE_TEST("Dynamax: Dynamaxed Pokemon are not affected by phazing moves
     } WHEN {
         TURN { MOVE(opponent, MOVE_DRAGON_TAIL); MOVE(player, MOVE_SCRATCH, gimmick: GIMMICK_DYNAMAX); SEND_OUT(player, 1); }
     } SCENE {
-        MESSAGE("Wobbuffet used Max Strike!");
-        MESSAGE("The opposing Wobbuffet used Dragon Tail!");
+        MESSAGE("Qulbutoké utilise Normalomax !");
+        MESSAGE("Qulbutoké ennemi utilise Draco-Queue !");
         HP_BAR(player);
-        MESSAGE("Wobbuffet fainted!");
+        MESSAGE("Qulbutoké est K.O. !");
         NOT MESSAGE("The move was blocked by the power of Dynamax!");
     }
 }
@@ -294,10 +294,10 @@ SINGLE_BATTLE_TEST("Dynamax: Dynamaxed Pokemon can be switched out by Eject Butt
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH, gimmick: GIMMICK_DYNAMAX); MOVE(opponent, MOVE_SCRATCH); SEND_OUT(player, 1); }
     } SCENE {
-        MESSAGE("Wobbuffet used Max Strike!");
-        MESSAGE("The opposing Wobbuffet used Scratch!");
+        MESSAGE("Qulbutoké utilise Normalomax !");
+        MESSAGE("Qulbutoké ennemi utilise Griffe !");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-        MESSAGE("Wobbuffet is switched out with the Eject Button!");
+        MESSAGE("Qulbutoké se retire grâce à l'objet Bouton Fuite !");
     } THEN {
         EXPECT_EQ(opponent->item, ITEM_NONE);
     }
@@ -311,9 +311,9 @@ SINGLE_BATTLE_TEST("Dynamax: Dynamaxed Pokemon cannot have their ability swapped
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH, gimmick: GIMMICK_DYNAMAX); MOVE(opponent, MOVE_SKILL_SWAP); }
     } SCENE {
-        MESSAGE("Miltank used Max Strike!");
-        MESSAGE("The opposing Runerigus used Skill Swap!");
-        MESSAGE("But it failed!");
+        MESSAGE("Écrémeuh utilise Normalomax !");
+        MESSAGE("Tutétékri ennemi utilise Échange !");
+        MESSAGE("Mais cela échoue !");
     } THEN {
         EXPECT_EQ(player->ability, ABILITY_SCRAPPY);
     }
@@ -327,9 +327,9 @@ SINGLE_BATTLE_TEST("Dynamax: Dynamaxed Pokemon can have their ability changed or
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH, gimmick: GIMMICK_DYNAMAX); MOVE(opponent, MOVE_SIMPLE_BEAM); }
     } SCENE {
-        MESSAGE("Wobbuffet used Max Strike!");
-        MESSAGE("The opposing Wobbuffet used Simple Beam!");
-        MESSAGE("Wobbuffet acquired Simple!");
+        MESSAGE("Qulbutoké utilise Normalomax !");
+        MESSAGE("Qulbutoké ennemi utilise Rayon Simple !");
+        MESSAGE("Qulbutoké obtient le talent Simple !");
     } THEN {
         EXPECT_EQ(player->ability, ABILITY_SIMPLE);
     }
@@ -344,9 +344,9 @@ SINGLE_BATTLE_TEST("Dynamax: Dynamaxed Pokemon's Max Moves cannot be disabled")
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH, gimmick: GIMMICK_DYNAMAX); MOVE(opponent, MOVE_DISABLE); }
     } SCENE {
-        MESSAGE("Wobbuffet used Max Strike!");
-        MESSAGE("The opposing Wobbuffet used Disable!");
-        MESSAGE("But it failed!");
+        MESSAGE("Qulbutoké utilise Normalomax !");
+        MESSAGE("Qulbutoké ennemi utilise Entrave !");
+        MESSAGE("Mais cela échoue !");
     }
 }
 
@@ -363,11 +363,11 @@ SINGLE_BATTLE_TEST("Dynamax: Dynamaxed Pokemon can have base moves disabled on t
         TURN {}
         TURN { MOVE(player, MOVE_SCRATCH, allowed: FALSE); MOVE(player, MOVE_CELEBRATE); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Celebrate!");
-        MESSAGE("Wobbuffet used Scratch!");
-        MESSAGE("The opposing Wobbuffet used Disable!");
-        MESSAGE("Wobbuffet's Scratch was disabled!");
-        MESSAGE("Wobbuffet used Max Strike!");
+        MESSAGE("Qulbutoké ennemi utilise Célébration !");
+        MESSAGE("Qulbutoké utilise Griffe !");
+        MESSAGE("Qulbutoké ennemi utilise Entrave !");
+        MESSAGE("L'attaque Griffe est mise sous entrave pour Qulbutoké !");
+        MESSAGE("Qulbutoké utilise Normalomax !");
     }
 }
 
@@ -379,9 +379,9 @@ SINGLE_BATTLE_TEST("Dynamax: Dynamaxed Pokemon are immune to Torment")
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH, gimmick: GIMMICK_DYNAMAX); MOVE(opponent, MOVE_TORMENT); }
     } SCENE {
-        MESSAGE("Wobbuffet used Max Strike!");
-        MESSAGE("The opposing Wobbuffet used Torment!");
-        MESSAGE("But it failed!");
+        MESSAGE("Qulbutoké utilise Normalomax !");
+        MESSAGE("Qulbutoké ennemi utilise Tourmente !");
+        MESSAGE("Mais cela échoue !");
     }
 }
 
@@ -394,9 +394,9 @@ SINGLE_BATTLE_TEST("Dynamax: Dynamaxed Pokemon are not immune to Knock Off")
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH, gimmick: GIMMICK_DYNAMAX); MOVE(opponent, MOVE_KNOCK_OFF); }
     } SCENE {
-        MESSAGE("Wobbuffet used Max Strike!");
-        MESSAGE("The opposing Wobbuffet used Knock Off!");
-        MESSAGE("The opposing Wobbuffet knocked off Wobbuffet's Potion!");
+        MESSAGE("Qulbutoké utilise Normalomax !");
+        MESSAGE("Qulbutoké ennemi utilise Sabotage !");
+        MESSAGE("Qulbutoké ennemi fait tomber l'objet Potion tenu par Qulbutoké !");
     } THEN {
         EXPECT_EQ(player->item, ITEM_NONE);
     }
@@ -411,10 +411,10 @@ SINGLE_BATTLE_TEST("Dynamax: Dynamaxed Pokemon lose their substitutes")
         TURN { MOVE(player, MOVE_SUBSTITUTE); MOVE(opponent, MOVE_CELEBRATE); }
         TURN { MOVE(player, MOVE_SCRATCH, gimmick: GIMMICK_DYNAMAX); MOVE(opponent, MOVE_SCRATCH); }
     } SCENE {
-        MESSAGE("Wobbuffet used Substitute!");
-        MESSAGE("Wobbuffet put in a substitute!");
-        MESSAGE("Wobbuffet used Max Strike!");
-        MESSAGE("The opposing Wobbuffet used Scratch!");
+        MESSAGE("Qulbutoké utilise Clonage !");
+        MESSAGE("Qulbutoké crée un clone !");
+        MESSAGE("Qulbutoké utilise Normalomax !");
+        MESSAGE("Qulbutoké ennemi utilise Griffe !");
         HP_BAR(player);
     }
 }
@@ -523,10 +523,10 @@ DOUBLE_BATTLE_TEST("Dynamax: Feint bypasses Max Guard but doesn't break it")
                MOVE(opponentRight, MOVE_SCRATCH, target: playerLeft);
         }
     } SCENE {
-        MESSAGE("Wobbuffet used Max Guard!");
-        MESSAGE("The opposing Wobbuffet used Feint!");
+        MESSAGE("Qulbutoké utilise Gardomax !");
+        MESSAGE("Qulbutoké ennemi utilise Ruse !");
         HP_BAR(playerLeft);
-        MESSAGE("The opposing Wynaut used Scratch!");
+        MESSAGE("Okéoké ennemi utilise Griffe !");
         NONE_OF { HP_BAR(playerLeft); }
     }
 }
@@ -543,9 +543,9 @@ DOUBLE_BATTLE_TEST("Dynamax: Dynamaxed Pokemon are immune to Instruct")
                MOVE(playerRight, MOVE_INSTRUCT, target: playerLeft);
         }
     } SCENE {
-        MESSAGE("Wobbuffet used Max Strike!");
-        MESSAGE("Wynaut used Instruct!");
-        MESSAGE("But it failed!");
+        MESSAGE("Qulbutoké utilise Normalomax !");
+        MESSAGE("Okéoké utilise Sommation !");
+        MESSAGE("Mais cela échoue !");
     }
 }
 
@@ -592,9 +592,9 @@ SINGLE_BATTLE_TEST("Dynamax: Dynamaxed Pokemon are not affected by Choice items"
         TURN { MOVE(player, MOVE_SCRATCH, gimmick: GIMMICK_DYNAMAX); }
         TURN { MOVE(player, MOVE_ARM_THRUST); }
     } SCENE {
-        MESSAGE("Wobbuffet used Max Strike!");
+        MESSAGE("Qulbutoké utilise Normalomax !");
         HP_BAR(opponent, captureDamage: &results[i].damage);
-        MESSAGE("Wobbuffet used Max Knuckle!");
+        MESSAGE("Qulbutoké utilise Pugilomax !");
     } FINALLY {
         EXPECT_EQ(results[0].damage, results[1].damage);
     }
@@ -610,8 +610,8 @@ SINGLE_BATTLE_TEST("Dynamax: Dynamaxed Pokemon cannot use Max Guard while holdin
         TURN { MOVE(player, MOVE_SCRATCH, gimmick: GIMMICK_DYNAMAX); }
         TURN { MOVE(player, MOVE_PROTECT, allowed: FALSE); MOVE(player, MOVE_SCRATCH); }
     } SCENE {
-        MESSAGE("Wobbuffet used Max Strike!");
-        MESSAGE("Wobbuffet used Max Strike!");
+        MESSAGE("Qulbutoké utilise Normalomax !");
+        MESSAGE("Qulbutoké utilise Normalomax !");
     }
 }
 
@@ -633,7 +633,7 @@ SINGLE_BATTLE_TEST("Dynamax: Endeavor uses a Pokemon's non-Dynamax HP", s16 dama
     } WHEN {
         TURN { MOVE(opponent, MOVE_ENDEAVOR); MOVE(player, MOVE_SCRATCH, gimmick: dynamax); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Endeavor!");
+        MESSAGE("Qulbutoké ennemi utilise Effort !");
         HP_BAR(player, captureDamage: &results[i].damage);
     } FINALLY {
         EXPECT_EQ(results[0].damage, results[1].damage);
@@ -652,7 +652,7 @@ SINGLE_BATTLE_TEST("Dynamax: Super Fang uses a Pokemon's non-Dynamax HP", s16 da
     } WHEN {
         TURN { MOVE(opponent, MOVE_SUPER_FANG); MOVE(player, MOVE_SCRATCH, gimmick: dynamax); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Super Fang!");
+        MESSAGE("Qulbutoké ennemi utilise Croc Fatal !");
         HP_BAR(player, captureDamage: &results[i].damage);
     } FINALLY {
         EXPECT_EQ(results[0].damage, results[1].damage);
@@ -671,7 +671,7 @@ SINGLE_BATTLE_TEST("Dynamax: Pain Split uses a Pokemon's non-Dynamax HP", s16 da
     } WHEN {
         TURN { MOVE(opponent, MOVE_PAIN_SPLIT); MOVE(player, MOVE_SCRATCH, gimmick: dynamax); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Pain Split!");
+        MESSAGE("Qulbutoké ennemi utilise Balance !");
         HP_BAR(player, captureDamage: &results[i].damage);
     } FINALLY {
         EXPECT_EQ(results[0].damage, results[1].damage);
@@ -710,7 +710,7 @@ SINGLE_BATTLE_TEST("Dynamax: Heal Pulse heals based on a Pokemon's non-Dynamax H
     } WHEN {
         TURN { MOVE(opponent, MOVE_HEAL_PULSE); MOVE(player, MOVE_SCRATCH, gimmick: dynamax); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Heal Pulse!");
+        MESSAGE("Qulbutoké ennemi utilise Vibra Soin !");
         HP_BAR(player, captureDamage: &results[i].damage);
     } FINALLY {
         EXPECT_EQ(results[0].damage, results[1].damage);
@@ -730,14 +730,14 @@ SINGLE_BATTLE_TEST("Dynamax: Max Strike lowers single opponent's speed")
         TURN { MOVE(player, MOVE_SCRATCH); MOVE(opponent, MOVE_SCRATCH); }
     } SCENE {
         // turn 1
-        MESSAGE("The opposing Wobbuffet used Scratch!");
-        MESSAGE("Wobbuffet used Max Strike!");
+        MESSAGE("Qulbutoké ennemi utilise Griffe !");
+        MESSAGE("Qulbutoké utilise Normalomax !");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        MESSAGE("The opposing Wobbuffet's Speed fell!");
+        MESSAGE("Qulbutoké ennemi perd en Vitesse !");
         // turn 2
-        MESSAGE("Wobbuffet used Max Strike!");
+        MESSAGE("Qulbutoké utilise Normalomax !");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        MESSAGE("The opposing Wobbuffet's Speed fell!");
+        MESSAGE("Qulbutoké ennemi perd en Vitesse !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
     }
 }
@@ -760,21 +760,21 @@ DOUBLE_BATTLE_TEST("Dynamax: Max Strike lowers both opponents' speed")
                MOVE(opponentRight, MOVE_SCRATCH, target: playerLeft); }
     } SCENE {
         // turn 1
-        MESSAGE("The opposing Wobbuffet used Scratch!");
-        MESSAGE("The opposing Wobbuffet used Scratch!");
-        MESSAGE("Wobbuffet used Max Strike!");
+        MESSAGE("Qulbutoké ennemi utilise Griffe !");
+        MESSAGE("Qulbutoké ennemi utilise Griffe !");
+        MESSAGE("Qulbutoké utilise Normalomax !");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponentLeft);
-        MESSAGE("The opposing Wobbuffet's Speed fell!");
+        MESSAGE("Qulbutoké ennemi perd en Vitesse !");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponentRight);
-        MESSAGE("The opposing Wobbuffet's Speed fell!");
+        MESSAGE("Qulbutoké ennemi perd en Vitesse !");
         // turn 2
-        MESSAGE("Wobbuffet used Max Strike!");
+        MESSAGE("Qulbutoké utilise Normalomax !");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponentLeft);
-        MESSAGE("The opposing Wobbuffet's Speed fell!");
+        MESSAGE("Qulbutoké ennemi perd en Vitesse !");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponentRight);
-        MESSAGE("The opposing Wobbuffet's Speed fell!");
-        MESSAGE("The opposing Wobbuffet used Scratch!");
-        MESSAGE("The opposing Wobbuffet used Scratch!");
+        MESSAGE("Qulbutoké ennemi perd en Vitesse !");
+        MESSAGE("Qulbutoké ennemi utilise Griffe !");
+        MESSAGE("Qulbutoké ennemi utilise Griffe !");
     }
 }
 
@@ -797,24 +797,24 @@ DOUBLE_BATTLE_TEST("Dynamax: Max Knuckle raises both allies' attack")
                MOVE(playerRight, MOVE_SCRATCH, target: opponentRight); }
     } SCENE {
         // turn 1
-        MESSAGE("Wobbuffet used Max Knuckle!");
+        MESSAGE("Qulbutoké utilise Pugilomax !");
         HP_BAR(opponentLeft, captureDamage: &damage[0]);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerLeft);
-        MESSAGE("Wobbuffet's Attack rose!");
+        MESSAGE("Qulbutoké gagne en Attaque !");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerRight);
-        MESSAGE("Wynaut's Attack rose!");
-        MESSAGE("Wynaut used Scratch!");
+        MESSAGE("Okéoké gagne en Attaque !");
+        MESSAGE("Okéoké utilise Griffe !");
         HP_BAR(opponentRight, captureDamage: &damage[1]);
-        MESSAGE("The opposing Wobbuffet used Celebrate!");
-        MESSAGE("The opposing Wynaut used Celebrate!");
+        MESSAGE("Qulbutoké ennemi utilise Célébration !");
+        MESSAGE("Okéoké ennemi utilise Célébration !");
         // turn 2
-        MESSAGE("Wobbuffet used Max Knuckle!");
+        MESSAGE("Qulbutoké utilise Pugilomax !");
         HP_BAR(opponentLeft, captureDamage: &damage[2]);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerLeft);
-        MESSAGE("Wobbuffet's Attack rose!");
+        MESSAGE("Qulbutoké gagne en Attaque !");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerRight);
-        MESSAGE("Wynaut's Attack rose!");
-        MESSAGE("Wynaut used Scratch!");
+        MESSAGE("Okéoké gagne en Attaque !");
+        MESSAGE("Okéoké utilise Griffe !");
         HP_BAR(opponentRight, captureDamage: &damage[3]);
     } THEN {
         EXPECT_GT(damage[2], damage[0]);
@@ -831,9 +831,9 @@ SINGLE_BATTLE_TEST("Dynamax: Max Flare sets up sunlight")
     } WHEN {
         TURN { MOVE(player, MOVE_EMBER, gimmick: GIMMICK_DYNAMAX); MOVE(opponent, MOVE_CELEBRATE); }
     } SCENE {
-        MESSAGE("Wobbuffet used Max Flare!");
-        MESSAGE("The sunlight turned harsh!");
-        MESSAGE("The opposing Wobbuffet used Celebrate!");
+        MESSAGE("Qulbutoké utilise Pyromax !");
+        MESSAGE("Le soleil brille !");
+        MESSAGE("Qulbutoké ennemi utilise Célébration !");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_SUN_CONTINUES);
     }
 }
@@ -847,9 +847,9 @@ SINGLE_BATTLE_TEST("Dynamax: Max Geyser sets up heavy rain")
     } WHEN {
         TURN { MOVE(player, MOVE_WATER_GUN, gimmick: GIMMICK_DYNAMAX); MOVE(opponent, MOVE_CELEBRATE); }
     } SCENE {
-        MESSAGE("Wobbuffet used Max Geyser!");
-        MESSAGE("It started to rain!");
-        MESSAGE("The opposing Wobbuffet used Celebrate!");
+        MESSAGE("Qulbutoké utilise Hydromax !");
+        MESSAGE("Il commence à pleuvoir !");
+        MESSAGE("Qulbutoké ennemi utilise Célébration !");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_RAIN_CONTINUES);
     }
 }
@@ -867,14 +867,14 @@ SINGLE_BATTLE_TEST("Dynamax: Max Hailstorm sets up hail")
     } WHEN {
         TURN { MOVE(player, MOVE_POWDER_SNOW, gimmick: GIMMICK_DYNAMAX); MOVE(opponent, MOVE_CELEBRATE); }
     } SCENE {
-        MESSAGE("Wobbuffet used Max Hailstorm!");
+        MESSAGE("Qulbutoké utilise Cryomax !");
 #if B_PREFERRED_ICE_WEATHER == B_ICE_WEATHER_SNOW
-        MESSAGE("It started to snow!");
-        MESSAGE("The opposing Wobbuffet used Celebrate!");
+        MESSAGE("Il commence à neiger !");
+        MESSAGE("Qulbutoké ennemi utilise Célébration !");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_SNOW_CONTINUES);
 #else
-        MESSAGE("It started to hail!");
-        MESSAGE("The opposing Wobbuffet used Celebrate!");
+        MESSAGE("Il commence à grêler !");
+        MESSAGE("Qulbutoké ennemi utilise Célébration !");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HAIL_CONTINUES);
 #endif
     }
@@ -889,9 +889,9 @@ SINGLE_BATTLE_TEST("Dynamax: Max Rockfall sets up a sandstorm")
     } WHEN {
         TURN { MOVE(player, MOVE_ROCK_THROW, gimmick: GIMMICK_DYNAMAX); MOVE(opponent, MOVE_CELEBRATE); }
     } SCENE {
-        MESSAGE("Wobbuffet used Max Rockfall!");
-        MESSAGE("A sandstorm kicked up!");
-        MESSAGE("The opposing Wobbuffet used Celebrate!");
+        MESSAGE("Qulbutoké utilise Lithomax !");
+        MESSAGE("Une tempête de sable se prépare !");
+        MESSAGE("Qulbutoké ennemi utilise Célébration !");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_SANDSTORM_CONTINUES);
     }
 }
@@ -908,11 +908,11 @@ SINGLE_BATTLE_TEST("Dynamax: Max Overgrowth sets up Grassy Terrain")
         TURN { MOVE(player, MOVE_VINE_WHIP, gimmick: GIMMICK_DYNAMAX); MOVE(opponent, MOVE_CELEBRATE); }
         TURN { MOVE(player, MOVE_VINE_WHIP); MOVE(opponent, MOVE_CELEBRATE); }
     } SCENE {
-        MESSAGE("Wobbuffet used Max Overgrowth!");
-        MESSAGE("Grass grew to cover the battlefield!");
-        MESSAGE("Wobbuffet is healed by the grassy terrain!");
+        MESSAGE("Qulbutoké utilise Phytomax !");
+        MESSAGE("L'herbe recouvre le terrain !");
+        MESSAGE("Qulbutoké récupère des PV grâce au champ herbu !");
         HP_BAR(player, damage: -maxHP/16);
-        MESSAGE("The opposing Wobbuffet is healed by the grassy terrain!");
+        MESSAGE("Qulbutoké ennemi récupère des PV grâce au champ herbu !");
         HP_BAR(opponent, damage: -maxHP/16);
     }
 }
@@ -927,10 +927,10 @@ SINGLE_BATTLE_TEST("Dynamax: Max Mindstorm sets up Psychic Terrain")
         TURN { MOVE(opponent, MOVE_EXTREME_SPEED); MOVE(player, MOVE_PSYCHIC, gimmick: GIMMICK_DYNAMAX); }
         TURN { MOVE(opponent, MOVE_EXTREME_SPEED); MOVE(player, MOVE_PSYCHIC); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Extreme Speed!");
-        MESSAGE("Wobbuffet used Max Mindstorm!");
-        MESSAGE("Wobbuffet is protected by the Psychic Terrain!");
-        MESSAGE("Wobbuffet used Max Mindstorm!");
+        MESSAGE("Qulbutoké ennemi utilise Vitesse Extrême !");
+        MESSAGE("Qulbutoké utilise Psychomax !");
+        MESSAGE("Qulbutoké est protégé par le champ psychique !");
+        MESSAGE("Qulbutoké utilise Psychomax !");
     }
 }
 
@@ -943,9 +943,9 @@ SINGLE_BATTLE_TEST("Dynamax: Max Lightning sets up Electric Terrain")
     } WHEN {
         TURN { MOVE(player, MOVE_THUNDERBOLT, gimmick: GIMMICK_DYNAMAX); MOVE(opponent, MOVE_SPORE); }
     } SCENE {
-        MESSAGE("Wobbuffet used Max Lightning!");
-        MESSAGE("The opposing Wobbuffet used Spore!");
-        MESSAGE("Wobbuffet surrounds itself with electrified terrain!");
+        MESSAGE("Qulbutoké utilise Fulguromax !");
+        MESSAGE("Qulbutoké ennemi utilise Spore !");
+        MESSAGE("Qulbutoké est protégé par le champ électrifié !");
     }
 }
 
@@ -958,9 +958,9 @@ SINGLE_BATTLE_TEST("Dynamax: Max Starfall sets up Misty Terrain")
     } WHEN {
         TURN { MOVE(player, MOVE_MOONBLAST, gimmick: GIMMICK_DYNAMAX); MOVE(opponent, MOVE_TOXIC); }
     } SCENE {
-        MESSAGE("Wobbuffet used Max Starfall!");
-        MESSAGE("The opposing Wobbuffet used Toxic!");
-        MESSAGE("Wobbuffet surrounds itself with a protective mist!");
+        MESSAGE("Qulbutoké utilise Enchantomax !");
+        MESSAGE("Qulbutoké ennemi utilise Toxik !");
+        MESSAGE("Qulbutoké s'entoure de brume !");
     }
 }
 
@@ -976,10 +976,10 @@ SINGLE_BATTLE_TEST("Dynamax: G-Max Stonesurge sets up Stealth Rocks")
         TURN { SWITCH(opponent, 1); }
     } SCENE {
         // turn 1
-        MESSAGE("Drednaw used G-Max Stonesurge!");
-        MESSAGE("Pointed stones float in the air on the opposing side!");
+        MESSAGE("Torgamord utilise Récif G-Max !");
+        MESSAGE("Des pierres pointues lévitent autour de l'équipe adverse !");
         // turn 2
-        MESSAGE("Pointed stones dug into the opposing Wobbuffet!");
+        MESSAGE("Des pierres pointues transpercent Qulbutoké ennemi !");
     }
 }
 
@@ -999,14 +999,14 @@ SINGLE_BATTLE_TEST("Dynamax: G-Max Steelsurge sets up sharp steel")
         TURN { MOVE(opponent, MOVE_DEFOG); }
     } SCENE {
         // turn 1
-        MESSAGE("Copperajah used G-Max Steelsurge!");
-        MESSAGE("Sharp-pointed pieces of steel started floating around the opposing Pokémon!");
+        MESSAGE("Pachyradjah utilise Percée G-Max !");
+        MESSAGE("Des lames d'acier lévitent autour de l'équipe adverse !");
         // turn 2
-        MESSAGE("2 sent out Hatterene!");
-        MESSAGE("The sharp steel bit into the opposing Hatterene!");
+        MESSAGE("2 envoie Sorcilence !");
+        MESSAGE("Les lames d'acier transpercent Sorcilence ennemi !");
         // turn 4
-        MESSAGE("The opposing Hatterene used Defog!");
-        MESSAGE("The pieces of steel surrounding the opposing Pokémon disappeared!");
+        MESSAGE("Sorcilence ennemi utilise Anti-Brume !");
+        MESSAGE("Les lames d'acier autour de l'équipe adverse disparaissent !");
     } THEN {
         EXPECT_MUL_EQ(opponent->maxHP, Q_4_12(0.75), opponent->hp);
     }
@@ -1025,7 +1025,7 @@ SINGLE_BATTLE_TEST("Dynamax: G-Max Hydrosnipe has fixed power and ignores abilit
     } WHEN {
         TURN { MOVE(player, move, gimmick: GIMMICK_DYNAMAX); }
     } SCENE {
-        MESSAGE("Inteleon used G-Max Hydrosnipe!");
+        MESSAGE("Lézargus utilise Gâchette G-Max !");
         HP_BAR(opponent, captureDamage: &results[i].damage);
     } FINALLY {
         EXPECT_EQ(results[0].damage, results[1].damage);
@@ -1043,13 +1043,13 @@ DOUBLE_BATTLE_TEST("Dynamax: G-Max Volt Crash paralyzes both opponents")
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_THUNDERBOLT, target: opponentLeft, gimmick: GIMMICK_DYNAMAX); }
     } SCENE {
-        MESSAGE("Pikachu used G-Max Volt Crash!");
+        MESSAGE("Pikachu utilise Foudre G-Max !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_G_MAX_VOLT_CRASH, playerLeft);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_PRZ, opponentLeft);
-        MESSAGE("The opposing Wobbuffet is paralyzed, so it may be unable to move!");
+        MESSAGE("Qulbutoké ennemi est paralysé ! Il aura du mal à attaquer !");
         STATUS_ICON(opponentLeft, paralysis: TRUE);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_PRZ, opponentRight);
-        MESSAGE("The opposing Wynaut is paralyzed, so it may be unable to move!");
+        MESSAGE("Okéoké ennemi est paralysé ! Il aura du mal à attaquer !");
         STATUS_ICON(opponentRight, paralysis: TRUE);
     }
 }
@@ -1072,25 +1072,25 @@ DOUBLE_BATTLE_TEST("Dynamax: G-Max Stun Shock paralyzes or poisons both opponent
         TURN { MOVE(playerLeft, MOVE_THUNDERBOLT, target: opponentLeft, gimmick: GIMMICK_DYNAMAX, \
                WITH_RNG(RNG_RANDOM_FROM_LIST, rng)); }
     } SCENE {
-        MESSAGE("Toxtricity used G-Max Stun Shock!");
+        MESSAGE("Salarsen utilise Choc G-Max !");
         // opponent left
         ANIMATION(ANIM_TYPE_STATUS, statusAnim, opponentLeft);
         if (statusAnim == B_ANIM_STATUS_PSN) {
-            MESSAGE("The opposing Wobbuffet was poisoned!");
+            MESSAGE("Qulbutoké ennemi est empoisonné !");
             STATUS_ICON(opponentLeft, poison: TRUE);
         }
         else {
-            MESSAGE("The opposing Wobbuffet is paralyzed, so it may be unable to move!");
+            MESSAGE("Qulbutoké ennemi est paralysé ! Il aura du mal à attaquer !");
             STATUS_ICON(opponentLeft, paralysis: TRUE);
         }
         // opponent right
         ANIMATION(ANIM_TYPE_STATUS, statusAnim, opponentRight);
         if (statusAnim == B_ANIM_STATUS_PSN) {
-            MESSAGE("The opposing Wynaut was poisoned!");
+            MESSAGE("Okéoké ennemi est empoisonné !");
             STATUS_ICON(opponentRight, poison: TRUE);
         }
         else {
-            MESSAGE("The opposing Wynaut is paralyzed, so it may be unable to move!");
+            MESSAGE("Okéoké ennemi est paralysé ! Il aura du mal à attaquer !");
             STATUS_ICON(opponentRight, paralysis: TRUE);
         }
     }
@@ -1109,18 +1109,18 @@ DOUBLE_BATTLE_TEST("Dynamax: G-Max Stun Shock chooses statuses before considerin
         TURN { MOVE(playerLeft, MOVE_NUZZLE, target: opponentLeft, gimmick: GIMMICK_DYNAMAX, \
                WITH_RNG(RNG_RANDOM_FROM_LIST, 1)); }
     } SCENE {
-        MESSAGE("Toxtricity used G-Max Stun Shock!");
+        MESSAGE("Salarsen utilise Choc G-Max !");
         NONE_OF {
             // opponent left
             STATUS_ICON(opponentLeft, poison: TRUE);
-            MESSAGE("The opposing Garbodor was poisoned!");
+            MESSAGE("Miasmax ennemi est empoisonné !");
             STATUS_ICON(opponentLeft, paralysis: TRUE);
-            MESSAGE("The opposing Garbodor is paralyzed, so it may be unable to move!");
+            MESSAGE("Miasmax ennemi est paralysé ! Il aura du mal à attaquer !");
             // opponent right
             STATUS_ICON(opponentRight, poison: TRUE);
-            MESSAGE("The opposing Trubbish was poisoned!");
+            MESSAGE("Miamiasme ennemi est empoisonné !");
             STATUS_ICON(opponentRight, paralysis: TRUE);
-            MESSAGE("The opposing Trubbish is paralyzed, so it may be unable to move!");
+            MESSAGE("Miamiasme ennemi est paralysé ! Il aura du mal à attaquer !");
         }
     }
 }
@@ -1142,33 +1142,33 @@ DOUBLE_BATTLE_TEST("Dynamax: G-Max Befuddle paralyzes, poisons, or sleeps both o
         TURN { MOVE(playerLeft, MOVE_BUG_BITE, target: opponentLeft, gimmick: GIMMICK_DYNAMAX,
                WITH_RNG(RNG_RANDOM_FROM_LIST, rng)); }
     } SCENE {
-        MESSAGE("Butterfree used G-Max Befuddle!");
+        MESSAGE("Papilusion utilise Illusion G-Max !");
         // opponent left
         ANIMATION(ANIM_TYPE_STATUS, statusAnim, opponentLeft);
         if (statusAnim == B_ANIM_STATUS_PSN) {
-            MESSAGE("The opposing Wobbuffet was poisoned!");
+            MESSAGE("Qulbutoké ennemi est empoisonné !");
             STATUS_ICON(opponentLeft, poison: TRUE);
         }
         else if (statusAnim == B_ANIM_STATUS_PRZ) {
-            MESSAGE("The opposing Wobbuffet is paralyzed, so it may be unable to move!");
+            MESSAGE("Qulbutoké ennemi est paralysé ! Il aura du mal à attaquer !");
             STATUS_ICON(opponentLeft, paralysis: TRUE);
         }
         else {
-            MESSAGE("The opposing Wobbuffet fell asleep!");
+            MESSAGE("Qulbutoké ennemi s'endort !");
             STATUS_ICON(opponentLeft, sleep: TRUE);
         }
         // opponent right
         ANIMATION(ANIM_TYPE_STATUS, statusAnim, opponentRight);
         if (statusAnim == B_ANIM_STATUS_PSN) {
-            MESSAGE("The opposing Wobbuffet was poisoned!");
+            MESSAGE("Qulbutoké ennemi est empoisonné !");
             STATUS_ICON(opponentRight, poison: TRUE);
         }
         else if (statusAnim == B_ANIM_STATUS_PRZ) {
-            MESSAGE("The opposing Wobbuffet is paralyzed, so it may be unable to move!");
+            MESSAGE("Qulbutoké ennemi est paralysé ! Il aura du mal à attaquer !");
             STATUS_ICON(opponentRight, paralysis: TRUE);
         }
         else {
-            MESSAGE("The opposing Wobbuffet fell asleep!");
+            MESSAGE("Qulbutoké ennemi s'endort !");
             STATUS_ICON(opponentRight, sleep: TRUE);
         }
     }
@@ -1186,12 +1186,12 @@ DOUBLE_BATTLE_TEST("Dynamax: G-Max Gold Rush confuses both opponents and generat
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_SCRATCH, target: opponentLeft, gimmick: GIMMICK_DYNAMAX); }
     } SCENE {
-        MESSAGE("Meowth used G-Max Gold Rush!");
+        MESSAGE("Miaouss utilise Pactole G-Max !");
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_CONFUSION, opponentLeft);
-        MESSAGE("The opposing Wobbuffet became confused!");
+        MESSAGE("Qulbutoké ennemi devient confus !");
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_CONFUSION, opponentRight);
-        MESSAGE("The opposing Wobbuffet became confused!");
-        MESSAGE("Coins were scattered everywhere!");
+        MESSAGE("Qulbutoké ennemi devient confus !");
+        MESSAGE("Il pleut des pièces !");
     }
 }
 
@@ -1206,11 +1206,11 @@ DOUBLE_BATTLE_TEST("Dynamax: G-Max Smite confuses both opponents")
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_MOONBLAST, target: opponentLeft, gimmick: GIMMICK_DYNAMAX); }
     } SCENE {
-        MESSAGE("Hatterene used G-Max Smite!");
+        MESSAGE("Sorcilence utilise Sentence G-Max !");
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_CONFUSION, opponentLeft);
-        MESSAGE("The opposing Wobbuffet became confused!");
+        MESSAGE("Qulbutoké ennemi devient confus !");
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_CONFUSION, opponentRight);
-        MESSAGE("The opposing Wobbuffet became confused!");
+        MESSAGE("Qulbutoké ennemi devient confus !");
     }
 }
 
@@ -1225,12 +1225,12 @@ DOUBLE_BATTLE_TEST("Dynamax: G-Max Cuddle infatuates both opponents, if possible
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_SCRATCH, target: opponentLeft, gimmick: GIMMICK_DYNAMAX); }
     } SCENE {
-        MESSAGE("Eevee used G-Max Cuddle!");
+        MESSAGE("Évoli utilise Câlin G-Max !");
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_INFATUATION, opponentLeft);
-        MESSAGE("The opposing Wobbuffet fell in love!");
+        MESSAGE("Qulbutoké ennemi tombe amoureux !");
         NONE_OF {
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_INFATUATION, opponentRight);
-            MESSAGE("The opposing Wobbuffet fell in love!");
+            MESSAGE("Qulbutoké ennemi tombe amoureux !");
         }
     }
 }
@@ -1246,9 +1246,9 @@ DOUBLE_BATTLE_TEST("Dynamax: G-Max Terror traps both opponents")
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_LICK, target: opponentLeft, gimmick: GIMMICK_DYNAMAX); }
     } SCENE {
-        MESSAGE("Gengar used G-Max Terror!");
-        MESSAGE("The opposing Wobbuffet can no longer escape!");
-        MESSAGE("The opposing Wobbuffet can no longer escape!");
+        MESSAGE("Ectoplasma utilise Hantise G-Max !");
+        MESSAGE("Qulbutoké ennemi ne peut plus s'enfuir !");
+        MESSAGE("Qulbutoké ennemi ne peut plus s'enfuir !");
     } THEN { // Can't find good way to test trapping
         EXPECT(opponentLeft->volatiles.escapePrevention);
     }
@@ -1292,17 +1292,17 @@ DOUBLE_BATTLE_TEST("Dynamax: G-Max Meltdown torments both opponents for 3 turns"
                MOVE(opponentRight, MOVE_SPLASH); }
     } SCENE {
         // turn 1
-        MESSAGE("Melmetal used G-Max Meltdown!");
-        MESSAGE("The opposing Wobbuffet was subjected to torment!");
-        MESSAGE("The opposing Wynaut was subjected to torment!");
-        MESSAGE("The opposing Wobbuffet used Splash!");
-        MESSAGE("The opposing Wynaut used Splash!");
+        MESSAGE("Melmetal utilise Fonte G-Max !");
+        MESSAGE("Qulbutoké ennemi est soumis à la tourmente !");
+        MESSAGE("Okéoké ennemi est soumis à la tourmente !");
+        MESSAGE("Qulbutoké ennemi utilise Trempette !");
+        MESSAGE("Okéoké ennemi utilise Trempette !");
         // turn 2
-        MESSAGE("The opposing Wobbuffet used Celebrate!");
-        MESSAGE("The opposing Wynaut used Celebrate!");
+        MESSAGE("Qulbutoké ennemi utilise Célébration !");
+        MESSAGE("Okéoké ennemi utilise Célébration !");
         // end of turn 3
-        MESSAGE("The opposing Wobbuffet is no longer tormented!");
-        MESSAGE("The opposing Wynaut is no longer tormented!");
+        MESSAGE("Qulbutoké ennemi n'est plus tourmenté !");
+        MESSAGE("Okéoké ennemi n'est plus tourmenté !");
     }
 }
 
@@ -1325,28 +1325,28 @@ DOUBLE_BATTLE_TEST("Dynamax: G-Max Wildfire sets a field effect that damages non
         TURN {}
     } SCENE {
         // turn 1
-        MESSAGE("Charizard used G-Max Wildfire!");
-        MESSAGE("The opposing Pokémon were surrounded by fire!");
-        MESSAGE("The opposing Wobbuffet is burning up within G-Max Wildfire's flames!");
+        MESSAGE("Dracaufeu utilise Fournaise G-Max !");
+        MESSAGE("L'équipe adverse est entourée de flammes !");
+        MESSAGE("Qulbutoké ennemi is burning up within G-Max Wildfire's flames!");
         HP_BAR(opponentLeft, captureDamage: &damage);
-        MESSAGE("The opposing Wynaut is burning up within G-Max Wildfire's flames!");
+        MESSAGE("Okéoké ennemi is burning up within G-Max Wildfire's flames!");
         HP_BAR(opponentRight);
         // turn 2
-        MESSAGE("The opposing Wobbuffet is burning up within G-Max Wildfire's flames!");
+        MESSAGE("Qulbutoké ennemi is burning up within G-Max Wildfire's flames!");
         HP_BAR(opponentLeft);
-        MESSAGE("The opposing Wynaut is burning up within G-Max Wildfire's flames!");
+        MESSAGE("Okéoké ennemi is burning up within G-Max Wildfire's flames!");
         HP_BAR(opponentRight);
         // turn 3
-        NONE_OF { MESSAGE("The opposing Arcanine is burning up within G-Max Wildfire's flames!"); }
-        MESSAGE("The opposing Wynaut is burning up within G-Max Wildfire's flames!");
+        NONE_OF { MESSAGE("Arcanin ennemi is burning up within G-Max Wildfire's flames!"); }
+        MESSAGE("Okéoké ennemi is burning up within G-Max Wildfire's flames!");
         HP_BAR(opponentRight);
         // turn 4
-        MESSAGE("The opposing Wynaut is burning up within G-Max Wildfire's flames!");
+        MESSAGE("Okéoké ennemi is burning up within G-Max Wildfire's flames!");
         HP_BAR(opponentRight);
         // turn 5
         NONE_OF {
             HP_BAR(opponentRight);
-            MESSAGE("The opposing Wynaut is burning up within G-Max Wildfire's flames!");
+            MESSAGE("Okéoké ennemi is burning up within G-Max Wildfire's flames!");
         }
     } THEN {
         EXPECT_EQ(damage, 100);
@@ -1373,15 +1373,15 @@ DOUBLE_BATTLE_TEST("Dynamax: G-Max Replenish recycles allies' berries 50% of the
     } SCENE {
         // turn 1
 
-        MESSAGE("Snorlax's Sp. Def rose!");
-        MESSAGE("Munchlax's Sp. Def rose!");
-        MESSAGE("The opposing Wobbuffet's Sp. Def rose!");
-        MESSAGE("The opposing Wobbuffet's Sp. Def rose!");
+        MESSAGE("Ronflex gagne en Déf. Spé. !");
+        MESSAGE("Goinfrex gagne en Déf. Spé. !");
+        MESSAGE("Qulbutoké ennemi gagne en Déf. Spé. !");
+        MESSAGE("Qulbutoké ennemi gagne en Déf. Spé. !");
         // turn 2
-        MESSAGE("Snorlax used G-Max Replenish!");
+        MESSAGE("Ronflex utilise Récolte G-Max !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_G_MAX_REPLENISH, playerLeft);
-        MESSAGE("Snorlax found one Apicot Berry!");
-        MESSAGE("Munchlax found one Apicot Berry!");
+        MESSAGE("Ronflex trouve l'objet Baie Abriko !");
+        MESSAGE("Goinfrex trouve l'objet Baie Abriko !");
     }
 }
 
@@ -1400,11 +1400,11 @@ DOUBLE_BATTLE_TEST("Dynamax: G-Max Snooze makes only the target drowsy")
         TURN {}
     } SCENE {
         // turn 1
-        MESSAGE("Grimmsnarl used G-Max Snooze!");
-        MESSAGE("The opposing Blissey grew drowsy!");
+        MESSAGE("Angoliath utilise Torpeur G-Max !");
+        MESSAGE("Leuphorie ennemi commence à somnoler !");
         // turn 2
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_SLP, opponentLeft);
-        MESSAGE("The opposing Blissey fell asleep!");
+        MESSAGE("Leuphorie ennemi s'endort !");
         STATUS_ICON(opponentLeft, sleep: TRUE);
     }
 }
@@ -1422,7 +1422,7 @@ DOUBLE_BATTLE_TEST("Dynamax: G-Max Finale heals allies by 1/6 of their health")
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_MOONBLAST, target: opponentLeft, gimmick: GIMMICK_DYNAMAX); }
     } SCENE {
-        MESSAGE("Alcremie used G-Max Finale!");
+        MESSAGE("Charmilly utilise Cure G-Max !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_G_MAX_FINALE, playerLeft);
         HP_BAR(playerLeft, captureDamage: &damage1);
         HP_BAR(playerRight, captureDamage: &damage2);
@@ -1448,7 +1448,7 @@ DOUBLE_BATTLE_TEST("Dynamax: G-Max Sweetness cures allies' status conditions")
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_VINE_WHIP, target: opponentLeft, gimmick: GIMMICK_DYNAMAX); }
     } SCENE {
-        MESSAGE("Appletun used G-Max Sweetness!");
+        MESSAGE("Dratatin utilise Nectar G-Max !");
         STATUS_ICON(playerLeft, none: TRUE);
         STATUS_ICON(playerRight, none: TRUE);
     } THEN {
@@ -1472,15 +1472,15 @@ DOUBLE_BATTLE_TEST("Dynamax: G-Max Centiferno traps both opponents in Fire Spin"
         TURN { SWITCH(playerLeft, 2); }
     } SCENE {
         // turn 1
-        MESSAGE("Centiskorch used G-Max Centiferno!");
-        MESSAGE("The opposing Wobbuffet is hurt by Fire Spin!");
+        MESSAGE("Scolocendre utilise Combustion G-Max !");
+        MESSAGE("Qulbutoké ennemi est blessé par Danse Flammes !");
         HP_BAR(opponentLeft);
-        MESSAGE("The opposing Wynaut is hurt by Fire Spin!");
+        MESSAGE("Okéoké ennemi est blessé par Danse Flammes !");
         HP_BAR(opponentRight);
         // turn 2 - Fire Spin continues even after Centiskorch switches out
-        MESSAGE("The opposing Wobbuffet is hurt by Fire Spin!");
+        MESSAGE("Qulbutoké ennemi est blessé par Danse Flammes !");
         HP_BAR(opponentLeft);
-        MESSAGE("The opposing Wynaut is hurt by Fire Spin!");
+        MESSAGE("Okéoké ennemi est blessé par Danse Flammes !");
         HP_BAR(opponentRight);
     }
 }
@@ -1505,15 +1505,15 @@ DOUBLE_BATTLE_TEST("Dynamax: G-Max Chi Strike boosts allies' crit chance by 1 st
     } SCENE {
         // turn 1 - 3
         for (j = 0; j < 3; ++j) {
-            MESSAGE("Machamp used G-Max Chi Strike!");
+            MESSAGE("Mackogneur utilise Frappe G-Max !");
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerLeft);
-            MESSAGE("Machamp is getting pumped!");
+            MESSAGE("Mackogneur se gonfle !");
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerRight);
-            MESSAGE("Machop is getting pumped!");
+            MESSAGE("Machoc se gonfle !");
         }
         // turn 4
-        MESSAGE("Machop used Scratch!"); // Machop is at +5 crit stages
-        MESSAGE("A critical hit!");
+        MESSAGE("Machoc utilise Griffe !"); // Machop is at +5 crit stages
+        MESSAGE("Coup critique !");
     }
 }
 
@@ -1533,9 +1533,9 @@ DOUBLE_BATTLE_TEST("Dynamax: G-Max Depletion takes away 2 PP from the target's l
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_DRAGON_CLAW, target: opponentLeft, gimmick: GIMMICK_DYNAMAX); }
     } SCENE {
-        MESSAGE("The opposing Sableye used Celebrate!");
-        MESSAGE("Duraludon used G-Max Depletion!");
-        MESSAGE("The opposing Sableye lost 2 PP from Celebrate!");
+        MESSAGE("Ténéfix ennemi utilise Célébration !");
+        MESSAGE("Duralugon utilise Usure G-Max !");
+        MESSAGE("Ténéfix ennemi perd 2 PP pour l'attaque Célébration !");
     } THEN {
         EXPECT_EQ(opponentLeft->pp[0], GetMovePP(MOVE_CELEBRATE) - 3); // 1 from regular use + 2 from G-Max Depletion
     }
@@ -1562,8 +1562,8 @@ DOUBLE_BATTLE_TEST("Dynamax: G-Max One Blow bypasses Max Guard for full damage",
                    MOVE(opponentLeft, MOVE_PSYCHIC, target: playerLeft, gimmick: GIMMICK_DYNAMAX); }
     } SCENE {
         if (protect)
-            MESSAGE("The opposing Wobbuffet used Max Guard!");
-        MESSAGE("Urshifu used G-Max One Blow!");
+            MESSAGE("Qulbutoké ennemi utilise Gardomax !");
+        MESSAGE("Shifours utilise Coup Final G-Max !");
         HP_BAR(opponentLeft, captureDamage: &results[i].damage);
     } FINALLY {
         EXPECT_EQ(results[0].damage, results[1].damage);
@@ -1597,9 +1597,9 @@ SINGLE_BATTLE_TEST("Dynamax: Max Moves don't execute effects on fainted battlers
         TURN { MOVE(player, MOVE_SCRATCH, gimmick: GIMMICK_DYNAMAX); }
     } SCENE {
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_DYNAMAX_GROWTH, player);
-        MESSAGE("Wobbuffet used Max Strike!");
-        MESSAGE("The opposing Wobbuffet fainted!");
-        NOT MESSAGE("The opposing Wobbuffet's Speed fell!");
+        MESSAGE("Qulbutoké utilise Normalomax !");
+        MESSAGE("Qulbutoké ennemi est K.O. !");
+        NOT MESSAGE("Qulbutoké ennemi perd en Vitesse !");
     }
 }
 
@@ -1613,9 +1613,9 @@ SINGLE_BATTLE_TEST("Dynamax: Moxie clones can be triggered by Max Moves fainting
     } WHEN {
         TURN { MOVE(opponent, MOVE_CELEBRATE); MOVE(player, MOVE_WATERFALL, gimmick: GIMMICK_DYNAMAX); SEND_OUT(opponent, 1); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet fainted!");
+        MESSAGE("Qulbutoké ennemi est K.O. !");
         ABILITY_POPUP(player, ABILITY_MOXIE);
-        MESSAGE("Gyarados's Attack rose!");
+        MESSAGE("Léviator gagne en Attaque !");
     }
 }
 
@@ -1627,8 +1627,8 @@ SINGLE_BATTLE_TEST("Dynamax: Max Attacks prints a message when hitting into Max 
     } WHEN {
         TURN { MOVE(player, MOVE_GROWL, gimmick: GIMMICK_DYNAMAX); MOVE(opponent, MOVE_SCRATCH, gimmick: GIMMICK_DYNAMAX); }
     } SCENE {
-        MESSAGE("Wobbuffet used Max Guard!");
-        MESSAGE("The opposing Wobbuffet used Max Strike!");
+        MESSAGE("Qulbutoké utilise Gardomax !");
+        MESSAGE("Qulbutoké ennemi utilise Normalomax !");
     }
 }
 
@@ -1683,7 +1683,7 @@ SINGLE_BATTLE_TEST("Dynamax: Dynamax is reverted before switch out")
         TURN { SWITCH(player, 0); }
         TURN { MOVE(player, MOVE_SCRATCH); }
     } SCENE {
-        MESSAGE("Wobbuffet used Scratch!");
+        MESSAGE("Qulbutoké utilise Griffe !");
     }
 }
 
@@ -1696,8 +1696,8 @@ SINGLE_BATTLE_TEST("Dynamax: max move against semi-invulnerable target prints th
         TURN { MOVE(player, MOVE_SCRATCH, gimmick: GIMMICK_DYNAMAX); MOVE(opponent, MOVE_FLY); }
     } SCENE {
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_DYNAMAX_GROWTH, player);
-        MESSAGE("Wobbuffet used Max Strike!");
-        MESSAGE("The opposing Wobbuffet avoided the attack!");
+        MESSAGE("Qulbutoké utilise Normalomax !");
+        MESSAGE("Qulbutoké ennemi évite l'attaque !");
     }
 }
 
@@ -1784,7 +1784,7 @@ DOUBLE_BATTLE_TEST("Dynamax: G-Max Finale heals allies by 1/6 of their health, e
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_MOONBLAST, target: opponentLeft, gimmick: GIMMICK_DYNAMAX); SEND_OUT(opponentLeft, 2); }
     } SCENE {
-        MESSAGE("Alcremie used G-Max Finale!");
+        MESSAGE("Charmilly utilise Cure G-Max !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_G_MAX_FINALE, playerLeft);
         HP_BAR(playerLeft, captureDamage: &damage1);
         HP_BAR(playerRight, captureDamage: &damage2);
@@ -1815,13 +1815,13 @@ DOUBLE_BATTLE_TEST("Dynamax: G-Max Replenish recycles allies' berries 50\% of th
         TURN { MOVE(playerLeft, MOVE_SCRATCH, target: opponentLeft, gimmick: GIMMICK_DYNAMAX); SEND_OUT(opponentLeft, 2);}
     } SCENE {
         // turn 1
-        MESSAGE("Snorlax's Sp. Def rose!");
-        MESSAGE("Munchlax's Sp. Def rose!");
+        MESSAGE("Ronflex gagne en Déf. Spé. !");
+        MESSAGE("Goinfrex gagne en Déf. Spé. !");
         // turn 2
-        MESSAGE("Snorlax used G-Max Replenish!");
+        MESSAGE("Ronflex utilise Récolte G-Max !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_G_MAX_REPLENISH, playerLeft);
-        MESSAGE("Snorlax found one Apicot Berry!");
-        MESSAGE("Munchlax found one Apicot Berry!");
+        MESSAGE("Ronflex trouve l'objet Baie Abriko !");
+        MESSAGE("Goinfrex trouve l'objet Baie Abriko !");
     }
 }
 
@@ -1837,14 +1837,14 @@ DOUBLE_BATTLE_TEST("Dynamax: G-Max Volt Crash paralyzes other opponent even if i
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_THUNDERBOLT, target: opponentLeft, gimmick: GIMMICK_DYNAMAX); SEND_OUT(opponentLeft, 2); }
     } SCENE {
-        MESSAGE("Pikachu used G-Max Volt Crash!");
+        MESSAGE("Pikachu utilise Foudre G-Max !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_G_MAX_VOLT_CRASH, playerLeft);
         NONE_OF {
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_PRZ, opponentLeft);
             STATUS_ICON(opponentLeft, paralysis: TRUE);
         }
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_PRZ, opponentRight);
-        MESSAGE("The opposing Wynaut is paralyzed, so it may be unable to move!");
+        MESSAGE("Okéoké ennemi est paralysé ! Il aura du mal à attaquer !");
         STATUS_ICON(opponentRight, paralysis: TRUE);
     }
 }
@@ -1889,7 +1889,7 @@ SINGLE_BATTLE_TEST("Dynamax: Gravity does not prevent Max Guard derived from a G
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_GRAVITY, opponent);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_DYNAMAX_GROWTH, player);
-        MESSAGE("Wobbuffet used Max Guard!");
+        MESSAGE("Qulbutoké utilise Gardomax !");
     }
 }
 

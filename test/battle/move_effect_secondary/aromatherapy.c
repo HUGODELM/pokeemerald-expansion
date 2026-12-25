@@ -33,7 +33,7 @@ DOUBLE_BATTLE_TEST("Sparkly Swirl cures the entire party of the user from primar
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_SPARKLY_SWIRL, target: opponentLeft, WITH_RNG(RNG_PARALYSIS, FALSE)); }
     } SCENE {
-        MESSAGE("Wobbuffet used Sparkly Swirl!");
+        MESSAGE("Qulbutoké utilise Évo-Fabulo !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPARKLY_SWIRL, playerLeft);
         STATUS_ICON(playerLeft, none: TRUE);
         STATUS_ICON(playerRight, none: TRUE);

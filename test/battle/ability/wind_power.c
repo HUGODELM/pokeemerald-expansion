@@ -37,7 +37,7 @@ SINGLE_BATTLE_TEST("Wind Power sets up Charge for player when hit by a wind move
         HP_BAR(player);
         if (move == MOVE_AIR_CUTTER) {
             ABILITY_POPUP(player, ABILITY_WIND_POWER);
-            MESSAGE("Being hit by Air Cutter charged Wattrel with power!");
+            MESSAGE("Tranch'Air charge Zapétrel en énergie !");
         }
 
         ANIMATION(ANIM_TYPE_MOVE, MOVE_NUZZLE, player);
@@ -47,7 +47,7 @@ SINGLE_BATTLE_TEST("Wind Power sets up Charge for player when hit by a wind move
         HP_BAR(player);
         if (move == MOVE_AIR_CUTTER) {
             ABILITY_POPUP(player, ABILITY_WIND_POWER);
-            MESSAGE("Being hit by Air Cutter charged Wattrel with power!");
+            MESSAGE("Tranch'Air charge Zapétrel en énergie !");
         }
     }
     THEN {
@@ -82,7 +82,7 @@ SINGLE_BATTLE_TEST("Wind Power sets up Charge for opponent when hit by a wind mo
         HP_BAR(opponent);
         if (move == MOVE_AIR_CUTTER) {
             ABILITY_POPUP(opponent, ABILITY_WIND_POWER);
-            MESSAGE("Being hit by Air Cutter charged the opposing Wattrel with power!");
+            MESSAGE("Tranch'Air charge Zapétrel ennemi en énergie !");
         }
 
         ANIMATION(ANIM_TYPE_MOVE, MOVE_NUZZLE, opponent);
@@ -92,7 +92,7 @@ SINGLE_BATTLE_TEST("Wind Power sets up Charge for opponent when hit by a wind mo
         HP_BAR(opponent);
         if (move == MOVE_AIR_CUTTER) {
             ABILITY_POPUP(opponent, ABILITY_WIND_POWER);
-            MESSAGE("Being hit by Air Cutter charged the opposing Wattrel with power!");
+            MESSAGE("Tranch'Air charge Zapétrel ennemi en énergie !");
         }
     }
     THEN {
@@ -124,7 +124,7 @@ SINGLE_BATTLE_TEST("Wind Power sets up Charge for only one attack when hit by a 
         HP_BAR(player);
         if (move == MOVE_AIR_CUTTER) {
             ABILITY_POPUP(player, ABILITY_WIND_POWER);
-            MESSAGE("Being hit by Air Cutter charged Wattrel with power!");
+            MESSAGE("Tranch'Air charge Zapétrel en énergie !");
         }
 
         ANIMATION(ANIM_TYPE_MOVE, MOVE_NUZZLE, player);
@@ -164,12 +164,12 @@ DOUBLE_BATTLE_TEST("Wind Power activates correctly for every battler with the ab
         HP_BAR(playerLeft);
         if (abilityLeft == ABILITY_WIND_POWER) {
             ABILITY_POPUP(playerLeft, ABILITY_WIND_POWER);
-            MESSAGE("Being hit by Air Cutter charged Wattrel with power!");
+            MESSAGE("Tranch'Air charge Zapétrel en énergie !");
         }
         HP_BAR(playerRight);
         if (abilityRight == ABILITY_WIND_POWER) {
             ABILITY_POPUP(playerRight, ABILITY_WIND_POWER);
-            MESSAGE("Being hit by Air Cutter charged Wattrel with power!");
+            MESSAGE("Tranch'Air charge Zapétrel en énergie !");
         }
         NONE_OF {
             HP_BAR(opponentLeft);
@@ -208,11 +208,11 @@ DOUBLE_BATTLE_TEST("Wind Power activates correctly for every battler with the ab
         NOT HP_BAR(opponentLeft);
         if (abilityLeft == ABILITY_WIND_POWER) {
             ABILITY_POPUP(playerLeft, ABILITY_WIND_POWER);
-            MESSAGE("Being hit by Petal Blizzard charged Wattrel with power!");
+            MESSAGE("Tempête Florale charge Zapétrel en énergie !");
         }
         if (abilityRight == ABILITY_WIND_POWER) {
             ABILITY_POPUP(playerRight, ABILITY_WIND_POWER);
-            MESSAGE("Being hit by Petal Blizzard charged Wattrel with power!");
+            MESSAGE("Tempête Florale charge Zapétrel en énergie !");
         }
     }
     THEN {
@@ -243,19 +243,19 @@ DOUBLE_BATTLE_TEST("Wind Power activates correctly when Tailwind is used")
             ANIMATION(ANIM_TYPE_MOVE, MOVE_TAILWIND, opponentLeft);
 
             ABILITY_POPUP(opponentLeft, ABILITY_WIND_POWER);
-            MESSAGE("Being hit by Tailwind charged the opposing Wattrel with power!");
+            MESSAGE("Vent Arrière charge Zapétrel ennemi en énergie !");
 
             ABILITY_POPUP(opponentRight, ABILITY_WIND_POWER);
-            MESSAGE("Being hit by Tailwind charged the opposing Wattrel with power!");
+            MESSAGE("Vent Arrière charge Zapétrel ennemi en énergie !");
         }
         else {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_TAILWIND, playerLeft);
 
             ABILITY_POPUP(playerLeft, ABILITY_WIND_POWER);
-            MESSAGE("Being hit by Tailwind charged Wattrel with power!");
+            MESSAGE("Vent Arrière charge Zapétrel en énergie !");
 
             ABILITY_POPUP(playerRight, ABILITY_WIND_POWER);
-            MESSAGE("Being hit by Tailwind charged Wattrel with power!");
+            MESSAGE("Vent Arrière charge Zapétrel en énergie !");
         }
     }
 }
@@ -271,8 +271,8 @@ SINGLE_BATTLE_TEST("Wind Power displays its message before fainting when trigger
         ANIMATION(ANIM_TYPE_MOVE, MOVE_AIR_CUTTER, opponent);
         HP_BAR(player);
         ABILITY_POPUP(player, ABILITY_WIND_POWER);
-        MESSAGE("Being hit by Air Cutter charged Wattrel with power!");
-        MESSAGE("Wattrel fainted!");
+        MESSAGE("Tranch'Air charge Zapétrel en énergie !");
+        MESSAGE("Zapétrel est K.O. !");
     }
 }
 
@@ -290,11 +290,11 @@ DOUBLE_BATTLE_TEST("Tailwind does not trigger Wind Power on an absent ally battl
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponentLeft);
         HP_BAR(playerRight);
-        MESSAGE("Wattrel fainted!");
+        MESSAGE("Zapétrel est K.O. !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TAILWIND, playerLeft);
         NONE_OF {
             ABILITY_POPUP(playerRight, ABILITY_WIND_POWER);
-            MESSAGE("Being hit by Tailwind charged Wattrel with power!");
+            MESSAGE("Vent Arrière charge Zapétrel en énergie !");
         }
     }
 }

@@ -17,7 +17,7 @@ SINGLE_BATTLE_TEST("Revival Blessing revives a chosen fainted party member for t
         TURN { MOVE(player, MOVE_REVIVAL_BLESSING, partyIndex:2); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_REVIVAL_BLESSING, player);
-        MESSAGE("Wynaut was revived and is ready to fight again!");
+        MESSAGE("Okéoké est ranimé et prêt à se battre !");
     }
 }
 
@@ -32,7 +32,7 @@ SINGLE_BATTLE_TEST("Revival Blessing revives a fainted party member for an oppon
         TURN { MOVE(opponent, MOVE_REVIVAL_BLESSING, partyIndex:1); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_REVIVAL_BLESSING, opponent);
-        MESSAGE("Pichu was revived and is ready to fight again!");
+        MESSAGE("Pichu est ranimé et prêt à se battre !");
     }
 }
 
@@ -46,7 +46,7 @@ SINGLE_BATTLE_TEST("Revival Blessing revives Shedinja with 1 HP")
         TURN { MOVE(player, MOVE_REVIVAL_BLESSING, partyIndex: 1); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_REVIVAL_BLESSING, player);
-        MESSAGE("Shedinja was revived and is ready to fight again!");
+        MESSAGE("Munja est ranimé et prêt à se battre !");
     } THEN {
         EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_HP), 1);
     }
@@ -60,8 +60,8 @@ SINGLE_BATTLE_TEST("Revival Blessing fails if no party members are fainted")
     } WHEN {
         TURN { MOVE(player, MOVE_REVIVAL_BLESSING); }
     } SCENE {
-        MESSAGE("Wobbuffet used Revival Blessing!");
-        MESSAGE("But it failed!");
+        MESSAGE("Qulbutoké utilise Second Souffle !");
+        MESSAGE("Mais cela échoue !");
     }
 }
 
@@ -77,9 +77,9 @@ DOUBLE_BATTLE_TEST("Revival Blessing doesn't prevent revived battlers from losin
                MOVE(opponentLeft, MOVE_REVIVAL_BLESSING, partyIndex: 1); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, playerLeft);
-        MESSAGE("The opposing Wynaut fainted!");
+        MESSAGE("Okéoké ennemi est K.O. !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_REVIVAL_BLESSING, opponentLeft);
-        MESSAGE("Wynaut was revived and is ready to fight again!");
+        MESSAGE("Okéoké est ranimé et prêt à se battre !");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponentRight);
     }
 }
@@ -97,19 +97,19 @@ DOUBLE_BATTLE_TEST("Revival Blessing correctly updates battler absent flags")
         TURN { MOVE(playerLeft, MOVE_EARTHQUAKE); }
     } SCENE {
         // Turn 1
-        MESSAGE("Salamence used Earthquake!");
-        MESSAGE("It doesn't affect Pidgeot…");
-        MESSAGE("It doesn't affect the opposing Starly…");
+        MESSAGE("Drattak utilise Séisme !");
+        MESSAGE("Ça n'affecte pas Roucarnage…");
+        MESSAGE("Ça n'affecte pas Étourmi ennemi…");
         HP_BAR(opponentLeft);
-        MESSAGE("The opposing Geodude fainted!");
-        MESSAGE("The opposing Starly used Revival Blessing!");
-        MESSAGE("Geodude was revived and is ready to fight again!"); // Should have prefix but it doesn't currently.
+        MESSAGE("Racaillou ennemi est K.O. !");
+        MESSAGE("Étourmi ennemi utilise Second Souffle !");
+        MESSAGE("Racaillou est ranimé et prêt à se battre !"); // Should have prefix but it doesn't currently.
         // Turn 2
-        MESSAGE("Salamence used Earthquake!");
-        MESSAGE("It doesn't affect Pidgeot…");
-        MESSAGE("It doesn't affect the opposing Starly…");
+        MESSAGE("Drattak utilise Séisme !");
+        MESSAGE("Ça n'affecte pas Roucarnage…");
+        MESSAGE("Ça n'affecte pas Étourmi ennemi…");
         HP_BAR(opponentLeft);
-        MESSAGE("The opposing Geodude fainted!");
+        MESSAGE("Racaillou ennemi est K.O. !");
     }
 }
 
@@ -155,7 +155,7 @@ SINGLE_BATTLE_TEST("Revival Blessing maintains Mega Evolution (Champions)")
         TURN { MOVE(opponent, MOVE_REVIVAL_BLESSING, partyIndex:0); MOVE(player, MOVE_TACKLE); SEND_OUT(opponent, 0); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_REVIVAL_BLESSING, opponent);
-        MESSAGE("Raichu was revived and is ready to fight again!");
+        MESSAGE("Raichu est ranimé et prêt à se battre !");
     } THEN {
         EXPECT(opponent->species == SPECIES_RAICHU_MEGA_Y);
     }
@@ -177,7 +177,7 @@ SINGLE_BATTLE_TEST("Revival Blessing maintains Palafin Hero Form (Champions)")
         TURN { MOVE(opponent, MOVE_REVIVAL_BLESSING, partyIndex:0); MOVE(player, MOVE_TACKLE); SEND_OUT(opponent, 0); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_REVIVAL_BLESSING, opponent);
-        MESSAGE("Palafin was revived and is ready to fight again!");
+        MESSAGE("Superdofin est ranimé et prêt à se battre !");
     } THEN {
         EXPECT(opponent->species == SPECIES_PALAFIN_HERO);
     }

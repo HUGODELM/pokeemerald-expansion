@@ -17,16 +17,16 @@ SINGLE_BATTLE_TEST("Cloud Nine/Air Lock prevent basic weather effects, but witho
         TURN {}
     } SCENE {
         ABILITY_POPUP(player, ability);
-        MESSAGE("The effects of the weather disappeared.");
-        MESSAGE("The opposing Wobbuffet used Sandstorm!");
-        MESSAGE("The sandstorm is raging.");
+        MESSAGE("Les effets du climat disparaissent.");
+        MESSAGE("Qulbutoké ennemi utilise Tempête de Sable !");
+        MESSAGE("La tempête de sable fait rage.");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_SANDSTORM_CONTINUES);
         NONE_OF {
             HP_BAR(player);
             HP_BAR(opponent);
-            MESSAGE("The opposing Wobbuffet is buffeted by the sandstorm!");
+            MESSAGE("Qulbutoké ennemi est fouetté par la tempête de sable !");
         }
-        MESSAGE("The sandstorm is raging.");
+        MESSAGE("La tempête de sable fait rage.");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_SANDSTORM_CONTINUES);
     }
 }
