@@ -2581,7 +2581,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_ANCESTRAL_ASSAULT] =
     {
         .name = _("Assaut Ancestral"),
-        .description = COMPOUND_STRING("Évite Sol/Roche. Atq +10%."),
+        .description = COMPOUND_STRING("Évite Sol/Roche. Atq +10%, recul 15%."),
         .aiRating = 8,
         .breakable = TRUE,
     },

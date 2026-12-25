@@ -61,7 +61,7 @@ SINGLE_BATTLE_TEST("Sparkling Charge is absorbed by Volt Absorb but not by Flash
     } THEN {
         EXPECT_EQ(opponent->hp == 999, absorbed);
         EXPECT_EQ(opponent->status1, absorbed ? STATUS1_NONE : STATUS1_PARALYSIS);
-        EXPECT_EQ(player->hp, absorbed ? 185 : 185 - 37);
+        EXPECT_EQ(player->hp, absorbed ? 185 : 185 - (999 - opponent->hp) * 15 / 100);
     }
 }
 
@@ -148,7 +148,8 @@ SINGLE_BATTLE_TEST("Sparkling Charge pays the ability cost and does not heal if 
     } SCENE {
         ABILITY_POPUP(player, ABILITY_ANCESTRAL_ASSAULT);
     } THEN {
-        EXPECT_EQ(player->hp, 185 - 37);
+        // Beaten foe: only 1 HP of damage was dealt, so the cost is the minimum
+        EXPECT_EQ(player->hp, foeHp == 1 ? 185 - 1 : 185 - (999 - opponent->hp) * 15 / 100);
     }
 }
 
@@ -168,7 +169,7 @@ DOUBLE_BATTLE_TEST("Sparkling Charge only heals in a double battle if both foes 
         else
             TURN { MOVE(playerLeft, MOVE_SPARKLING_CHARGE, target: opponentLeft); }
     } THEN {
-        EXPECT_EQ(playerLeft->hp, bothBeaten ? 60 + 92 : 60 - 37);
+        EXPECT_EQ(playerLeft->hp, bothBeaten ? 60 + 92 : 60 - 1);
     }
 }
 
@@ -181,7 +182,7 @@ SINGLE_BATTLE_TEST("Sparkling Charge makes contact")
     } WHEN {
         TURN { MOVE(player, MOVE_SPARKLING_CHARGE); }
     } THEN {
-        EXPECT_EQ(player->hp, 185 - 185 / 6 - 37);
+        EXPECT_EQ(player->hp, 185 - 185 / 6 - (999 - opponent->hp) * 15 / 100);
     }
 }
 

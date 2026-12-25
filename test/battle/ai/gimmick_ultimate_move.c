@@ -51,8 +51,8 @@ AI_SINGLE_BATTLE_TEST("AI weighs the cost of its ultimate move if the target sur
     PARAMETRIZE { species = SPECIES_INFERNAPE_ANCESTRAL; hp = 101; targetHp = 999; gimmick = GIMMICK_ULTIMATE_MOVE; }
     PARAMETRIZE { species = SPECIES_INFERNAPE_ANCESTRAL; hp = 100; targetHp = 999; gimmick = GIMMICK_NONE; }
     PARAMETRIZE { species = SPECIES_NINETALES_ANCESTRAL; hp = 300; targetHp = 999; gimmick = GIMMICK_NONE; }
-    PARAMETRIZE { species = SPECIES_ARCANINE_ANCESTRAL;  hp = 61;  targetHp = 999; gimmick = GIMMICK_ULTIMATE_MOVE; }
-    PARAMETRIZE { species = SPECIES_ARCANINE_ANCESTRAL;  hp = 60;  targetHp = 999; gimmick = GIMMICK_NONE; }
+    PARAMETRIZE { species = SPECIES_ARCANINE_ANCESTRAL;  hp = 150; targetHp = 999; gimmick = GIMMICK_ULTIMATE_MOVE; }
+    PARAMETRIZE { species = SPECIES_ARCANINE_ANCESTRAL;  hp = 75;  targetHp = 999; gimmick = GIMMICK_NONE; } // recoil: 15 % of at least 500
     PARAMETRIZE { species = SPECIES_ARCANINE_ANCESTRAL;  hp = 300; targetHp = 1500; gimmick = GIMMICK_NONE; } // less than half
     GIVEN {
         AI_FLAGS(ULTIMATE_AI_FLAGS);

@@ -5455,10 +5455,10 @@ bool32 IsAncestralBlazeCostWorthIt(enum BattlerId battlerAtk, enum BattlerId bat
     return gBattleMons[battlerAtk].hp > GetNonDynamaxMaxHP(battlerAtk) / 3;
 }
 
-// Fakemon: loses 1/5 of its max HP (ability), but paralyzes or burns the target.
+// Fakemon: loses 15 % of the damage dealt (ability), but paralyzes or burns the target.
 bool32 IsSparklingChargeCostWorthIt(enum BattlerId battlerAtk, enum BattlerId battlerDef, u32 damage)
 {
-    return gBattleMons[battlerAtk].hp > (GetNonDynamaxMaxHP(battlerAtk) + 4) / 5
+    return gBattleMons[battlerAtk].hp > damage * 15 / 100
         && damage * 2 >= gBattleMons[battlerDef].hp;
 }
 

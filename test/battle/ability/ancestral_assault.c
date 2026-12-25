@@ -83,33 +83,45 @@ SINGLE_BATTLE_TEST("Ancestral Assault boosts physical and special moves by 10%",
     }
 }
 
-SINGLE_BATTLE_TEST("Ancestral Assault makes the user faint on its 5th successful attack")
+SINGLE_BATTLE_TEST("Ancestral Assault costs 15% of the damage dealt, whatever the user's max HP")
 {
     u32 maxHp;
-    u32 cost;
-    PARAMETRIZE { maxHp = 185; cost = 37; } // exact division
-    PARAMETRIZE { maxHp = 184; cost = 37; } // rounded up
-    PARAMETRIZE { maxHp = 251; cost = 51; } // rounded up
+    s16 damage, cost;
+    PARAMETRIZE { maxHp = 185; }
+    PARAMETRIZE { maxHp = 500; }
     GIVEN {
-        PLAYER(SPECIES_ARCANINE_ANCESTRAL) { Ability(ABILITY_ANCESTRAL_ASSAULT); HP(maxHp); MaxHP(maxHp); Attack(10); }
-        PLAYER(SPECIES_WYNAUT);
+        PLAYER(SPECIES_ARCANINE_ANCESTRAL) { Ability(ABILITY_ANCESTRAL_ASSAULT); HP(maxHp); MaxHP(maxHp); }
         OPPONENT(SPECIES_WOBBUFFET) { HP(900); MaxHP(900); }
     } WHEN {
         TURN { MOVE(player, MOVE_SCRATCH); }
-        TURN { MOVE(player, MOVE_SCRATCH); }
-        TURN { MOVE(player, MOVE_SCRATCH); }
-        TURN { MOVE(player, MOVE_SCRATCH); }
-        TURN { MOVE(player, MOVE_SCRATCH); SEND_OUT(player, 1); }
     } SCENE {
-        for (u32 j = 0; j < 4; j++)
-        {
-            ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
-            ABILITY_POPUP(player, ABILITY_ANCESTRAL_ASSAULT);
-            HP_BAR(player, damage: cost);
-        }
-        ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
+        HP_BAR(opponent, captureDamage: &damage);
         ABILITY_POPUP(player, ABILITY_ANCESTRAL_ASSAULT);
-        HP_BAR(player, hp: 0);
+        HP_BAR(player, captureDamage: &cost);
+    } THEN {
+        EXPECT_GT(damage, 6);
+        EXPECT_EQ(cost, damage * 15 / 100);
+    }
+}
+
+SINGLE_BATTLE_TEST("Ancestral Assault costs at least 1 HP and can make the user faint")
+{
+    u32 hp;
+    PARAMETRIZE { hp = 100; }
+    PARAMETRIZE { hp = 1; }
+    GIVEN {
+        PLAYER(SPECIES_ARCANINE_ANCESTRAL) { Ability(ABILITY_ANCESTRAL_ASSAULT); HP(hp); MaxHP(185); }
+        PLAYER(SPECIES_WYNAUT);
+        OPPONENT(SPECIES_WOBBUFFET) { HP(1); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        if (hp == 1)
+            TURN { MOVE(player, MOVE_SCRATCH); SEND_OUT(player, 1); SEND_OUT(opponent, 1); }
+        else
+            TURN { MOVE(player, MOVE_SCRATCH); SEND_OUT(opponent, 1); }
+    } SCENE {
+        ABILITY_POPUP(player, ABILITY_ANCESTRAL_ASSAULT);
+        HP_BAR(player, hp: hp - 1);
     }
 }
 
@@ -138,14 +150,19 @@ SINGLE_BATTLE_TEST("Ancestral Assault costs no HP if the move deals no damage")
 
 SINGLE_BATTLE_TEST("Ancestral Assault cost is paid once for a multi-hit move")
 {
+    s16 damage[2];
     GIVEN {
         ASSUME(GetMoveStrikeCount(MOVE_DOUBLE_KICK) == 2);
         PLAYER(SPECIES_ARCANINE_ANCESTRAL) { Ability(ABILITY_ANCESTRAL_ASSAULT); HP(185); MaxHP(185); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
         TURN { MOVE(player, MOVE_DOUBLE_KICK); }
+    } SCENE {
+        HP_BAR(opponent, captureDamage: &damage[0]);
+        HP_BAR(opponent, captureDamage: &damage[1]);
+        ABILITY_POPUP(player, ABILITY_ANCESTRAL_ASSAULT);
     } THEN {
-        EXPECT_EQ(player->hp, 185 - 37);
+        EXPECT_EQ(player->hp, 185 - (damage[0] + damage[1]) * 15 / 100);
     }
 }
 
@@ -163,7 +180,7 @@ SINGLE_BATTLE_TEST("Ancestral Assault cost is added to the recoil of the move")
         HP_BAR(player, captureDamage: &recoil);
         NOT ABILITY_POPUP(player, ABILITY_ANCESTRAL_ASSAULT);
     } THEN {
-        EXPECT_EQ(recoil, damage * 33 / 100 + 100);
+        EXPECT_EQ(recoil, damage * 33 / 100 + damage * 15 / 100);
         EXPECT_EQ(player->hp, 500 - recoil);
     }
 }
