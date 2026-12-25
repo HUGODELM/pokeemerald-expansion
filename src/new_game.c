@@ -216,7 +216,7 @@ static void GiveDemoTeam(void)
 }
 
 // Mode démo : boîtes du PC, tous les Pokémon au même niveau
-#define DEMO_BOX_LEVEL 68
+#define DEMO_BOX_LEVEL 100
 
 #include "data/demo_boxes.h"
 
