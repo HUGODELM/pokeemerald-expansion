@@ -1653,6 +1653,22 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 #endif //P_ALOLAN_FORMS
+
+    const u32 gMonFrontPic_NinetalesAncestral[] = INCGFX_U32("graphics/pokemon/ninetales/ancestral/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_NinetalesAncestral[] = INCGFX_U16("graphics/pokemon/ninetales/ancestral/normal.pal", ".gbapal");
+    const u32 gMonBackPic_NinetalesAncestral[] = INCGFX_U32("graphics/pokemon/ninetales/ancestral/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_NinetalesAncestral[] = INCGFX_U16("graphics/pokemon/ninetales/ancestral/shiny.pal", ".gbapal");
+    const u8 gMonIcon_NinetalesAncestral[] = INCGFX_U8("graphics/pokemon/ninetales/ancestral/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_NinetalesAncestral[] = INCGFX_U8("graphics/pokemon/ninetales/ancestral/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_NinetalesAncestral[] = INCGFX_COMP("graphics/pokemon/ninetales/ancestral/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_NinetalesAncestral[] = INCGFX_U16("graphics/pokemon/ninetales/ancestral/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_NinetalesAncestral[] = INCGFX_U16("graphics/pokemon/ninetales/ancestral/overworld_shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+#endif //OW_POKEMON_OBJECT_EVENTS
 #endif //P_FAMILY_VULPIX
 
 #if P_FAMILY_JIGGLYPUFF
@@ -2507,6 +2523,22 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 #endif //P_HISUIAN_FORMS
+
+    const u32 gMonFrontPic_ArcanineAncestral[] = INCGFX_U32("graphics/pokemon/arcanine/ancestral/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_ArcanineAncestral[] = INCGFX_U16("graphics/pokemon/arcanine/ancestral/normal.pal", ".gbapal");
+    const u32 gMonBackPic_ArcanineAncestral[] = INCGFX_U32("graphics/pokemon/arcanine/ancestral/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_ArcanineAncestral[] = INCGFX_U16("graphics/pokemon/arcanine/ancestral/shiny.pal", ".gbapal");
+    const u8 gMonIcon_ArcanineAncestral[] = INCGFX_U8("graphics/pokemon/arcanine/ancestral/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_ArcanineAncestral[] = INCGFX_U8("graphics/pokemon/arcanine/ancestral/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+    const u32 gObjectEventPic_ArcanineAncestral[] = INCGFX_COMP("graphics/pokemon/arcanine/ancestral/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+    const u16 gOverworldPalette_ArcanineAncestral[] = INCGFX_U16("graphics/pokemon/arcanine/ancestral/overworld_normal.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_ArcanineAncestral[] = INCGFX_U16("graphics/pokemon/arcanine/ancestral/overworld_shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+#endif //OW_POKEMON_OBJECT_EVENTS
 #endif //P_FAMILY_GROWLITHE
 
 #if P_FAMILY_POLIWAG

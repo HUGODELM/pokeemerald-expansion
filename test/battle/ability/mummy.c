@@ -22,16 +22,16 @@ SINGLE_BATTLE_TEST("Mummy/Lingering Aroma replace the attacker's ability on cont
         if (MoveMakesContact(move)) {
             ABILITY_POPUP(opponent, ability);
             if (ability == ABILITY_MUMMY)
-                MESSAGE("Wobbuffet acquired Mummy!");
+                MESSAGE("Qulbutoké obtient le talent Momie !");
             else
-                MESSAGE("Wobbuffet acquired Lingering Aroma!");
+                MESSAGE("Qulbutoké obtient le talent Odeur Tenace !");
         } else {
             NONE_OF {
                 ABILITY_POPUP(opponent, ability);
                 if (ability == ABILITY_MUMMY)
-                    MESSAGE("Wobbuffet acquired Mummy!");
+                    MESSAGE("Qulbutoké obtient le talent Momie !");
                 else
-                    MESSAGE("Wobbuffet acquired Lingering Aroma!");
+                    MESSAGE("Qulbutoké obtient le talent Odeur Tenace !");
             }
         }
     }
@@ -58,10 +58,10 @@ SINGLE_BATTLE_TEST("Mummy and Lingering Aroma don't replace themselves")
             ABILITY_POPUP(player, ability2);
             ABILITY_POPUP(opponent, ability1);
             ABILITY_POPUP(opponent, ability2);
-            MESSAGE("Yamask acquired Mummy!");
-            MESSAGE("Yamask acquired Lingering Aroma!");
-            MESSAGE("Oinkologne acquired Mummy!");
-            MESSAGE("Oinkologne acquired Lingering Aroma!");
+            MESSAGE("Tutafeh obtient le talent Momie !");
+            MESSAGE("Tutafeh obtient le talent Odeur Tenace !");
+            MESSAGE("Fragroin obtient le talent Momie !");
+            MESSAGE("Fragroin obtient le talent Odeur Tenace !");
         }
     }
 }

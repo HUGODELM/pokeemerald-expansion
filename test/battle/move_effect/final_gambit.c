@@ -106,7 +106,7 @@ SINGLE_BATTLE_TEST("Final Gambit does not faint user if target is immune")
 //         TURN { MOVE(player, MOVE_FINAL_GAMBIT); }
 //     } SCENE {
 //         NOT ABILITY_POPUP(opponent, ABILITY_INNARDS_OUT);
-//         MESSAGE("Wobbuffet fainted!");
+//         MESSAGE("Qulbutoké est K.O. !");
 //         NOT ABILITY_POPUP(opponent, ABILITY_INNARDS_OUT);
 //     }
 // }
@@ -121,7 +121,7 @@ SINGLE_BATTLE_TEST("Final Gambit does not faint user if target is immune")
 //         TURN { MOVE(player, MOVE_FINAL_GAMBIT); }
 //     } SCENE {
 //         ABILITY_POPUP(opponent, ABILITY_INNARDS_OUT);
-//         MESSAGE("Wobbuffet fainted!");
+//         MESSAGE("Qulbutoké est K.O. !");
 //     }
 // }
 
@@ -211,7 +211,7 @@ SINGLE_BATTLE_TEST("Final Gambit triggers the target's Focus Band")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FINAL_GAMBIT, player);
         HP_BAR(opponent, hp: 1);
         HP_BAR(player, hp: 0);
-        MESSAGE("The opposing Wobbuffet hung on using its Focus Band!");
+        MESSAGE("Qulbutoké ennemi tient bon grâce à l'objet Bandeau !");
     } THEN {
         EXPECT_EQ(opponent->hp, 1);
     }
@@ -230,7 +230,7 @@ SINGLE_BATTLE_TEST("Final Gambit triggers the target's Focus Sash")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FINAL_GAMBIT, player);
         HP_BAR(opponent, hp: 1);
         HP_BAR(player, hp: 0);
-        MESSAGE("The opposing Wobbuffet hung on using its Focus Sash!");
+        MESSAGE("Qulbutoké ennemi tient bon grâce à l'objet Ceinture Force !");
     } THEN {
         EXPECT_EQ(opponent->hp, 1);
         EXPECT_EQ(opponent->item, ITEM_NONE);
@@ -269,7 +269,7 @@ SINGLE_BATTLE_TEST("Final Gambit triggers the target's Endure")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FINAL_GAMBIT, player);
         HP_BAR(opponent, hp: 1);
         HP_BAR(player, hp: 0);
-        MESSAGE("The opposing Wobbuffet endured the hit!");
+        MESSAGE("Qulbutoké ennemi encaisse les coups !");
     } THEN {
         EXPECT_EQ(opponent->hp, 1);
     }

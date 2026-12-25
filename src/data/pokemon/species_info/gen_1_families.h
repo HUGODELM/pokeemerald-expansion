@@ -5540,6 +5540,80 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .levelUpLearnset = sNinetalesLevelUpLearnset,
         .teachableLearnset = sNinetalesTeachableLearnset,
         .formSpeciesIdTable = sNinetalesFormSpeciesIdTable,
+        .formChangeTable = sNinetalesFormChangeTable,
+    },
+
+    [SPECIES_NINETALES_ANCESTRAL] =
+    {
+        .baseHP        = 73,
+        .baseAttack    = 46,
+        .baseDefense   = 92,
+        .baseSpeed     = 134,
+        .baseSpAttack  = 180,
+        .baseSpDefense = 80,
+        .types = MON_TYPES(TYPE_FIRE, TYPE_ICE),
+        .catchRate = 75,
+        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 177 : 178,
+        .evYield_Speed = 1,
+        .evYield_SpDefense = 1,
+        .genderRatio = PERCENT_FEMALE(75),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_ANCESTRAL_AWAKENING, ABILITY_ANCESTRAL_AWAKENING, ABILITY_ANCESTRAL_AWAKENING },
+        .bodyColor = BODY_COLOR_PURPLE,
+        .speciesName = _("Feunard"),
+        .cryId = CRY_NINETALES,
+        .natDexNum = NATIONAL_DEX_NINETALES,
+        .categoryName = _("Renard"),
+        .height = 13,
+        .weight = 240,
+        .description = COMPOUND_STRING(
+            "Né avant que les deux Feunard ne se\n"
+            "séparent, il unit le feu et la glace.\n"
+            "Quatre de ses queues brûlent, quatre\n"
+            "gèlent, et la dernière est de cendre."),
+        .pokemonScale = 339,
+        .pokemonOffset = 10,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_NinetalesAncestral,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 4,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 12),
+            ANIMCMD_FRAME(1, 24),
+            ANIMCMD_FRAME(0, 12),
+            ANIMCMD_FRAME(1, 24),
+            ANIMCMD_FRAME(0, 12),
+        ),
+        .frontAnimId = ANIM_GLOW_ORANGE,
+        .backPic = gMonBackPic_NinetalesAncestral,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_SHAKE_GLOW_BLUE,
+        .palette = gMonPalette_NinetalesAncestral,
+        .shinyPalette = gMonShinyPalette_NinetalesAncestral,
+        .iconSprite = gMonIcon_NinetalesAncestral,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(-3, 6, SHADOW_SIZE_L)
+        FOOTPRINT(NinetalesAncestral)
+        OVERWORLD(
+            sPicTable_NinetalesAncestral,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_NinetalesAncestral,
+            gShinyOverworldPalette_NinetalesAncestral
+        )
+        .isAncestralForm = TRUE,
+        .levelUpLearnset = sNinetalesAncestralLevelUpLearnset,
+        .teachableLearnset = sNinetalesTeachableLearnset,
+        .formSpeciesIdTable = sNinetalesFormSpeciesIdTable,
+        .formChangeTable = sNinetalesAncestralFormChangeTable,
     },
 
 #if P_ALOLAN_FORMS
@@ -5684,6 +5758,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .levelUpLearnset = sNinetalesAlolaLevelUpLearnset,
         .teachableLearnset = sNinetalesAlolaTeachableLearnset,
         .formSpeciesIdTable = sNinetalesFormSpeciesIdTable,
+        .formChangeTable = sNinetalesFormChangeTable,
     },
 #endif //P_ALOLAN_FORMS
 #endif //P_FAMILY_VULPIX
@@ -8180,7 +8255,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .speciesName = _("Arcanin"),
         .cryId = CRY_ARCANINE,
         .natDexNum = NATIONAL_DEX_ARCANINE,
-        .categoryName = _("Legendary"),
+        .categoryName = _("Légendaire"),
         .height = 19,
         .weight = 1550,
         .description = COMPOUND_STRING(
@@ -8224,6 +8299,80 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .levelUpLearnset = sArcanineLevelUpLearnset,
         .teachableLearnset = sArcanineTeachableLearnset,
         .formSpeciesIdTable = sArcanineFormSpeciesIdTable,
+        .formChangeTable = sArcanineFormChangeTable,
+    },
+
+    [SPECIES_ARCANINE_ANCESTRAL] =
+    {
+        .baseHP        = 110,
+        .baseAttack    = 172,
+        .baseDefense   = 72,
+        .baseSpeed     = 181,
+        .baseSpAttack  = 48,
+        .baseSpDefense = 72,
+        .types = MON_TYPES(TYPE_FIRE, TYPE_ELECTRIC),
+        .catchRate = 75,
+        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 194 : 213,
+        .evYield_Attack = 2,
+        .genderRatio = PERCENT_FEMALE(25),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_FIELD),
+        .abilities = { ABILITY_ANCESTRAL_ASSAULT, ABILITY_ANCESTRAL_ASSAULT, ABILITY_ANCESTRAL_ASSAULT },
+        .bodyColor = BODY_COLOR_RED,
+        .speciesName = _("Arcanin"),
+        .cryId = CRY_ARCANINE,
+        .natDexNum = NATIONAL_DEX_ARCANINE,
+        .categoryName = _("Légendaire"),
+        .height = 21,
+        .weight = 2093,
+        .description = COMPOUND_STRING(
+            "La foudre porte sa course : ses pattes\n"
+            "ne touchent plus le sol. Personne ne\n"
+            "le voit arriver, mais chaque assaut\n"
+            "consume un peu de ses forces."),
+        .pokemonScale = 256,
+        .pokemonOffset = 1,
+        .trainerScale = 312,
+        .trainerOffset = 4,
+        .frontPic = gMonFrontPic_ArcanineAncestral,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 2,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 12),
+            ANIMCMD_FRAME(1, 24),
+            ANIMCMD_FRAME(0, 12),
+            ANIMCMD_FRAME(1, 24),
+            ANIMCMD_FRAME(0, 12),
+        ),
+        .frontAnimId = ANIM_V_SHAKE,
+        .frontAnimDelay = 8,
+        .backPic = gMonBackPic_ArcanineAncestral,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_JOLT_RIGHT,
+        .palette = gMonPalette_ArcanineAncestral,
+        .shinyPalette = gMonShinyPalette_ArcanineAncestral,
+        .iconSprite = gMonIcon_ArcanineAncestral,
+        .iconPalIndex = 3,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(-4, 11, SHADOW_SIZE_XL_BATTLE_ONLY)
+        FOOTPRINT(ArcanineAncestral)
+        OVERWORLD(
+            sPicTable_ArcanineAncestral,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following,
+            gOverworldPalette_ArcanineAncestral,
+            gShinyOverworldPalette_ArcanineAncestral
+        )
+        .isAncestralForm = TRUE,
+        .levelUpLearnset = sArcanineAncestralLevelUpLearnset,
+        .teachableLearnset = sArcanineTeachableLearnset,
+        .formSpeciesIdTable = sArcanineFormSpeciesIdTable,
+        .formChangeTable = sArcanineAncestralFormChangeTable,
     },
 
 #if P_HISUIAN_FORMS
@@ -8316,7 +8465,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .speciesName = _("Arcanin"),
         .cryId = CRY_ARCANINE,
         .natDexNum = NATIONAL_DEX_ARCANINE,
-        .categoryName = _("Legendary"),
+        .categoryName = _("Légendaire"),
         .height = 20,
         .weight = 1680,
         .description = COMPOUND_STRING(
@@ -8357,6 +8506,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .levelUpLearnset = sArcanineHisuiLevelUpLearnset,
         .teachableLearnset = sArcanineHisuiTeachableLearnset,
         .formSpeciesIdTable = sArcanineFormSpeciesIdTable,
+        .formChangeTable = sArcanineFormChangeTable,
     },
 #endif //P_HISUIAN_FORMS
 #endif //P_FAMILY_GROWLITHE

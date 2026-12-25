@@ -16,7 +16,7 @@ SINGLE_BATTLE_TEST("Destiny Knot infatuates back when holder is targeted")
     } SCENE {
         ITEM_POPUP(opponent, ITEM_DESTINY_KNOT);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
-        MESSAGE("Wobbuffet fell in love because of the Destiny Knot!");
+        MESSAGE("Qulbutoké tombe amoureux à cause de l'objet Nœud Destin !");
     } THEN {
         EXPECT(player->volatiles.infatuation);
     }
@@ -32,7 +32,7 @@ SINGLE_BATTLE_TEST("Destiny Knot infatuates back when holder is attacking")
     } SCENE {
         ITEM_POPUP(player, ITEM_DESTINY_KNOT);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-        MESSAGE("The opposing Clefairy fell in love because of the Destiny Knot!");
+        MESSAGE("Mélofée ennemi tombe amoureux à cause de l'objet Nœud Destin !");
     } THEN {
         EXPECT(opponent->volatiles.infatuation);
     }
@@ -49,7 +49,7 @@ SINGLE_BATTLE_TEST("Destiny Knot procs but fails if the target is already infatu
     } SCENE {
         ITEM_POPUP(opponent, ITEM_DESTINY_KNOT);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
-        MESSAGE("But it failed!");
+        MESSAGE("Mais cela échoue !");
     }
 }
 
@@ -80,6 +80,6 @@ SINGLE_BATTLE_TEST("Destiny Knot procs but fails if the target is already infatu
     } SCENE {
         ITEM_POPUP(opponent, ITEM_DESTINY_KNOT);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
-        MESSAGE("But it failed!");
+        MESSAGE("Mais cela échoue !");
     }
 }

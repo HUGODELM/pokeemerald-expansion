@@ -36,6 +36,7 @@
 #include "constants/flags.h"
 #include "constants/follower_npc.h"
 #include "constants/frontier_util.h"
+#include "constants/gameMode.h"
 #include "constants/game_stat.h"
 #include "constants/item.h"
 #include "constants/items.h"

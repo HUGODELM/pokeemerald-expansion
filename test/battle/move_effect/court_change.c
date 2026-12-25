@@ -37,24 +37,24 @@ DOUBLE_BATTLE_TEST("Court Change swaps entry hazards used by the opponent")
         TURN { MOVE(playerLeft, MOVE_COURT_CHANGE); }
         TURN { SWITCH(playerLeft, 2); SWITCH(opponentLeft, 2); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Sticky Web!");
-        MESSAGE("The opposing Wobbuffet used Stealth Rock!");
-        MESSAGE("The opposing Wobbuffet used Spikes!");
-        MESSAGE("The opposing Wobbuffet used Toxic Spikes!");
-        MESSAGE("Wynaut used Court Change!");
-        MESSAGE("Wynaut swapped the battle effects affecting each side of the field!");
-        SEND_IN_MESSAGE("Wynaut");
+        MESSAGE("Qulbutoké ennemi utilise Toile Gluante !");
+        MESSAGE("Qulbutoké ennemi utilise Piège de Roc !");
+        MESSAGE("Qulbutoké ennemi utilise Picots !");
+        MESSAGE("Qulbutoké ennemi utilise Pics Toxik !");
+        MESSAGE("Okéoké utilise Change-Côté !");
+        MESSAGE("Okéoké échange les effets actifs des deux côtés du terrain !");
+        SEND_IN_MESSAGE("Okéoké");
         NONE_OF {
-            MESSAGE("Wynaut was caught in a sticky web!");
-            MESSAGE("Pointed stones dug into Wynaut!");
-            MESSAGE("Wynaut was hurt by the spikes!");
-            MESSAGE("Wynaut was poisoned!");
+            MESSAGE("Okéoké est pris dans une toile gluante !");
+            MESSAGE("Des pierres pointues transpercent Okéoké !");
+            MESSAGE("Okéoké est blessé par les picots !");
+            MESSAGE("Okéoké est empoisonné !");
         }
-        MESSAGE("2 sent out Wobbuffet!");
-        MESSAGE("The opposing Wobbuffet was caught in a sticky web!");
-        MESSAGE("Pointed stones dug into the opposing Wobbuffet!");
-        MESSAGE("The opposing Wobbuffet was hurt by the spikes!");
-        MESSAGE("The opposing Wobbuffet was poisoned!");
+        MESSAGE("2 envoie Qulbutoké !");
+        MESSAGE("Qulbutoké ennemi est pris dans une toile gluante !");
+        MESSAGE("Des pierres pointues transpercent Qulbutoké ennemi !");
+        MESSAGE("Qulbutoké ennemi est blessé par les picots !");
+        MESSAGE("Qulbutoké ennemi est empoisonné !");
     }
 }
 
@@ -73,23 +73,23 @@ DOUBLE_BATTLE_TEST("Court Change swaps entry hazards used by the player")
         TURN { MOVE(opponentLeft, MOVE_COURT_CHANGE); }
         TURN { SWITCH(opponentLeft, 2); SWITCH(playerLeft, 2); }
     } SCENE {
-        MESSAGE("Wobbuffet used Sticky Web!");
-        MESSAGE("Wobbuffet used Stealth Rock!");
-        MESSAGE("Wobbuffet used Spikes!");
-        MESSAGE("Wobbuffet used Toxic Spikes!");
-        MESSAGE("The opposing Wynaut used Court Change!");
-        MESSAGE("The opposing Wynaut swapped the battle effects affecting each side of the field!");
-        SEND_IN_MESSAGE("Wobbuffet");
-        MESSAGE("Wobbuffet was caught in a sticky web!");
-        MESSAGE("Pointed stones dug into Wobbuffet!");
-        MESSAGE("Wobbuffet was hurt by the spikes!");
-        MESSAGE("Wobbuffet was poisoned!");
-        MESSAGE("2 sent out Wynaut!");
+        MESSAGE("Qulbutoké utilise Toile Gluante !");
+        MESSAGE("Qulbutoké utilise Piège de Roc !");
+        MESSAGE("Qulbutoké utilise Picots !");
+        MESSAGE("Qulbutoké utilise Pics Toxik !");
+        MESSAGE("Okéoké ennemi utilise Change-Côté !");
+        MESSAGE("Okéoké ennemi échange les effets actifs des deux côtés du terrain !");
+        SEND_IN_MESSAGE("Qulbutoké");
+        MESSAGE("Qulbutoké est pris dans une toile gluante !");
+        MESSAGE("Des pierres pointues transpercent Qulbutoké !");
+        MESSAGE("Qulbutoké est blessé par les picots !");
+        MESSAGE("Qulbutoké est empoisonné !");
+        MESSAGE("2 envoie Okéoké !");
         NONE_OF {
-            MESSAGE("The opposing Wynaut was caught in a sticky web!");
-            MESSAGE("Pointed stones dug into the opposing Wynaut!");
-            MESSAGE("The opposing Wynaut was hurt by the spikes!");
-            MESSAGE("The opposing Wynaut was poisoned!");
+            MESSAGE("Okéoké ennemi est pris dans une toile gluante !");
+            MESSAGE("Des pierres pointues transpercent Okéoké ennemi !");
+            MESSAGE("Okéoké ennemi est blessé par les picots !");
+            MESSAGE("Okéoké ennemi est empoisonné !");
         }
     }
 }
@@ -114,22 +114,22 @@ DOUBLE_BATTLE_TEST("Court Change used by the player swaps Mist, Safeguard, Auror
         TURN {}
         TURN {}
     } SCENE {
-        MESSAGE("Wynaut used Snowscape!");
-        MESSAGE("The opposing Wobbuffet used Mist!");
-        MESSAGE("The opposing Wobbuffet used Safeguard!");
-        MESSAGE("The opposing Wobbuffet used Aurora Veil!");
-        MESSAGE("The opposing Wobbuffet used Reflect!");
-        MESSAGE("The opposing Wobbuffet used Light Screen!");
-        MESSAGE("The opposing Wobbuffet used Tailwind!");
-        MESSAGE("Wynaut used Court Change!");
-        MESSAGE("Wynaut swapped the battle effects affecting each side of the field!");
+        MESSAGE("Okéoké utilise Chute de Neige !");
+        MESSAGE("Qulbutoké ennemi utilise Brume !");
+        MESSAGE("Qulbutoké ennemi utilise Rune Protect !");
+        MESSAGE("Qulbutoké ennemi utilise Voile Aurore !");
+        MESSAGE("Qulbutoké ennemi utilise Protection !");
+        MESSAGE("Qulbutoké ennemi utilise Mur Lumière !");
+        MESSAGE("Qulbutoké ennemi utilise Vent Arrière !");
+        MESSAGE("Okéoké utilise Change-Côté !");
+        MESSAGE("Okéoké échange les effets actifs des deux côtés du terrain !");
         // The effects now end for the player side.
-        MESSAGE("Your side is no longer protected by the mystical veil!");
-        MESSAGE("Your side's Mist wore off!");
-        MESSAGE("Your side's Reflect wore off!");
-        MESSAGE("Your side's tailwind petered out!");
-        MESSAGE("Your side's Aurora Veil wore off!");
-        MESSAGE("Your side's Light Screen wore off!");
+        MESSAGE("Votre équipe n'est plus protégée par le voile mystérieux !");
+        MESSAGE("L'effet de l'attaque Brume se dissipe pour votre équipe !");
+        MESSAGE("L'effet de l'attaque Protection se dissipe pour votre équipe !");
+        MESSAGE("Le vent arrière cesse de souffler derrière votre équipe !");
+        MESSAGE("L'effet de l'attaque Voile Aurore se dissipe pour votre équipe !");
+        MESSAGE("L'effet de l'attaque Mur Lumière se dissipe pour votre équipe !");
     }
 }
 
@@ -153,22 +153,22 @@ DOUBLE_BATTLE_TEST("Court Change used by the opponent swaps Mist, Safeguard, Aur
         TURN {}
         TURN {}
     } SCENE {
-        MESSAGE("Wobbuffet used Mist!");
-        MESSAGE("Wobbuffet used Safeguard!");
-        MESSAGE("Wobbuffet used Aurora Veil!");
-        MESSAGE("Wobbuffet used Reflect!");
-        MESSAGE("Wobbuffet used Light Screen!");
-        MESSAGE("Wobbuffet used Tailwind!");
-        MESSAGE("The opposing Wynaut used Court Change!");
-        MESSAGE("The opposing Wynaut swapped the battle effects affecting each side of the field!");
+        MESSAGE("Qulbutoké utilise Brume !");
+        MESSAGE("Qulbutoké utilise Rune Protect !");
+        MESSAGE("Qulbutoké utilise Voile Aurore !");
+        MESSAGE("Qulbutoké utilise Protection !");
+        MESSAGE("Qulbutoké utilise Mur Lumière !");
+        MESSAGE("Qulbutoké utilise Vent Arrière !");
+        MESSAGE("Okéoké ennemi utilise Change-Côté !");
+        MESSAGE("Okéoké ennemi échange les effets actifs des deux côtés du terrain !");
         // The effects now end for the player side.
-        MESSAGE("The snow stopped.");
-        MESSAGE("The opposing side is no longer protected by the mystical veil!");
-        MESSAGE("The opposing side's Mist wore off!");
-        MESSAGE("The opposing side's Reflect wore off!");
-        MESSAGE("The opposing side's tailwind petered out!");
-        MESSAGE("The opposing side's Aurora Veil wore off!");
-        MESSAGE("The opposing side's Light Screen wore off!");
+        MESSAGE("La neige s'arrête.");
+        MESSAGE("L'équipe adverse n'est plus protégée par le voile mystérieux !");
+        MESSAGE("L'effet de l'attaque Brume se dissipe pour l'équipe adverse !");
+        MESSAGE("L'effet de l'attaque Protection se dissipe pour l'équipe adverse !");
+        MESSAGE("Le vent arrière cesse de souffler derrière l'équipe adverse !");
+        MESSAGE("L'effet de l'attaque Voile Aurore se dissipe pour l'équipe adverse !");
+        MESSAGE("L'effet de l'attaque Mur Lumière se dissipe pour l'équipe adverse !");
     }
 }
 
@@ -186,10 +186,10 @@ DOUBLE_BATTLE_TEST("Court Change used by the player swaps G-Max Steelsurge")
         TURN { MOVE(opponentLeft, MOVE_COURT_CHANGE); }
         TURN { SWITCH(opponentLeft, 2); SWITCH(playerLeft, 2); }
     } SCENE {
-        MESSAGE("Copperajah used G-Max Steelsurge!");
-        SEND_IN_MESSAGE("Wobbuffet");
-        MESSAGE("The sharp steel bit into Wobbuffet!");
-        NOT MESSAGE("The sharp steel bit into the opposing Wynaut!");
+        MESSAGE("Pachyradjah utilise Percée G-Max !");
+        SEND_IN_MESSAGE("Qulbutoké");
+        MESSAGE("Les lames d'acier transpercent Qulbutoké !");
+        NOT MESSAGE("Les lames d'acier transpercent Okéoké ennemi !");
     }
 }
 
@@ -215,24 +215,24 @@ DOUBLE_BATTLE_TEST("Court Change used by the player swaps G-Max Vine Lash, G-Max
     } SCENE {
         switch (species) {
             case SPECIES_VENUSAUR:
-                MESSAGE("Venusaur used G-Max Vine Lash!");
-                MESSAGE("Wobbuffet is hurt by G-Max Vine Lash's ferocious beating!");
+                MESSAGE("Florizarre utilise Fouet G-Max !");
+                MESSAGE("Qulbutoké is hurt by G-Max Vine Lash's ferocious beating!");
                 break;
             case SPECIES_CHARIZARD:
-                MESSAGE("Charizard used G-Max Wildfire!");
-                MESSAGE("Wobbuffet is burning up within G-Max Wildfire's flames!");
+                MESSAGE("Dracaufeu utilise Fournaise G-Max !");
+                MESSAGE("Qulbutoké is burning up within G-Max Wildfire's flames!");
                 break;
             case SPECIES_BLASTOISE:
-                MESSAGE("Blastoise used G-Max Cannonade!");
-                MESSAGE("Wobbuffet is hurt by G-Max Cannonade's vortex!");
+                MESSAGE("Tortank utilise Canonnade G-Max !");
+                MESSAGE("Qulbutoké is hurt by G-Max Cannonade's vortex!");
                 break;
             default:
                 break;
         }
         NONE_OF {
-            MESSAGE("The opposing Wynaut is hurt by G-Max Vine Lash's ferocious beating!");
-            MESSAGE("The opposing Wynaut is burning up within G-Max Wildfire's flames!");
-            MESSAGE("The opposing Wynaut is hurt by G-Max Cannonade's vortex!");
+            MESSAGE("Okéoké ennemi is hurt by G-Max Vine Lash's ferocious beating!");
+            MESSAGE("Okéoké ennemi is burning up within G-Max Wildfire's flames!");
+            MESSAGE("Okéoké ennemi is hurt by G-Max Cannonade's vortex!");
         }
     }
 }

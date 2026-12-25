@@ -28,6 +28,16 @@ struct GimmickInfo
     enum TrainerSlideType opponentSlideType;
 };
 
+// Fakemon: the ultimate move of an ancestral form, and the logo of its button.
+struct UltimateMoveInfo
+{
+    enum Species species;
+    enum Move move;
+    const struct SpriteSheet *triggerSheet;
+    const struct SpritePalette *triggerPal;
+    bool32 (*isCostWorthIt)(enum BattlerId battlerAtk, enum BattlerId battlerDef, u32 damage); // AI, if the target should survive. NULL: never
+};
+
 void AssignUsableGimmicks(void);
 bool32 CanActivateGimmick(enum BattlerId battler, enum Gimmick gimmick);
 bool32 IsGimmickSelected(enum BattlerId battler, enum Gimmick gimmick);
@@ -36,6 +46,8 @@ enum Gimmick GetActiveGimmick(enum BattlerId battler);
 bool32 ShouldTrainerBattlerUseGimmick(enum BattlerId battler, enum Gimmick gimmick);
 bool32 HasTrainerUsedGimmick(enum BattlerId battler, enum Gimmick gimmick);
 void SetGimmickAsActivated(enum BattlerId battler, enum Gimmick gimmick);
+const struct UltimateMoveInfo *GetUltimateMoveInfo(enum BattlerId battler);
+enum Move GetUltimateMove(enum BattlerId battler);
 
 void ChangeGimmickTriggerSprite(u32 spriteId, u32 animId);
 void CreateGimmickTriggerSprite(enum BattlerId battler);

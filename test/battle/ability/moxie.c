@@ -19,17 +19,17 @@ DOUBLE_BATTLE_TEST("Moxie/Chilling Neigh raises Attack by one stage after direct
         TURN { MOVE(playerLeft, MOVE_EARTHQUAKE); SEND_OUT(opponentLeft, 2); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_EARTHQUAKE, playerLeft);
-        MESSAGE("Snorunt fainted!");
-        MESSAGE("The opposing Glalie fainted!");
-        MESSAGE("The opposing Abra fainted!");
+        MESSAGE("Stalgamin est K.O. !");
+        MESSAGE("Oniglali ennemi est K.O. !");
+        MESSAGE("Abra ennemi est K.O. !");
         ABILITY_POPUP(playerLeft, abilityPopUp);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerLeft);
         if (species == SPECIES_SALAMENCE)
-            MESSAGE("Salamence's Attack rose drastically!");
+            MESSAGE("Drattak gagne énormément en Attaque !");
         else if (species == SPECIES_GLASTRIER)
-            MESSAGE("Glastrier's Attack rose drastically!");
+            MESSAGE("Blizzeval gagne énormément en Attaque !");
         else
-            MESSAGE("Calyrex's Attack rose drastically!");
+            MESSAGE("Sylveroy gagne énormément en Attaque !");
     } THEN {
         EXPECT_EQ(playerLeft->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 3);
     }
@@ -56,16 +56,16 @@ DOUBLE_BATTLE_TEST("Moxie/Chilling Neigh does not trigger if Pokemon faint to in
         ANIMATION(ANIM_TYPE_MOVE, MOVE_QUICK_ATTACK, playerRight);
         for (i = 0; i < 3; i++) {
             ONE_OF {
-                MESSAGE("Snorunt fainted!");
-                MESSAGE("The opposing Glalie fainted!");
-                MESSAGE("The opposing Abra fainted!");
+                MESSAGE("Stalgamin est K.O. !");
+                MESSAGE("Oniglali ennemi est K.O. !");
+                MESSAGE("Abra ennemi est K.O. !");
             }
             NONE_OF {
                 ABILITY_POPUP(playerLeft, abilityPopUp);
                 ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerLeft);
-                MESSAGE("Salamence's Attack rose!");
-                MESSAGE("Glastrier's Attack rose!");
-                MESSAGE("Calyrex's Attack rose!");
+                MESSAGE("Drattak gagne en Attaque !");
+                MESSAGE("Blizzeval gagne en Attaque !");
+                MESSAGE("Sylveroy gagne en Attaque !");
             }
         }
     } THEN {
@@ -118,19 +118,19 @@ SINGLE_BATTLE_TEST("Moxie/Chilling Neigh does not trigger when already at maximu
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BELLY_DRUM, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
         if (species == SPECIES_SALAMENCE)
-            MESSAGE("Salamence cut its own HP and maximized its Attack!");
+            MESSAGE("Drattak sacrifie des PV et monte son Attaque au maximum !");
         else if (species == SPECIES_GLASTRIER)
-            MESSAGE("Glastrier cut its own HP and maximized its Attack!");
+            MESSAGE("Blizzeval sacrifie des PV et monte son Attaque au maximum !");
         else
-            MESSAGE("Calyrex cut its own HP and maximized its Attack!");
+            MESSAGE("Sylveroy sacrifie des PV et monte son Attaque au maximum !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_QUICK_ATTACK, player);
-        MESSAGE("The opposing Snorunt fainted!");
+        MESSAGE("Stalgamin ennemi est K.O. !");
         NONE_OF {
             ABILITY_POPUP(player, abilityPopUp);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-            MESSAGE("Salamence's Attack rose!");
-            MESSAGE("Glastrier's Attack rose!");
-            MESSAGE("Calyrex's Attack rose!");
+            MESSAGE("Drattak gagne en Attaque !");
+            MESSAGE("Blizzeval gagne en Attaque !");
+            MESSAGE("Sylveroy gagne en Attaque !");
         }
     } THEN {
         EXPECT_EQ(player->statStages[STAT_ATK], MAX_STAT_STAGE);
@@ -160,15 +160,15 @@ DOUBLE_BATTLE_TEST("Moxie/Chilling Neigh does not increase damage done by the sa
         HP_BAR(opponentLeft, captureDamage: &damage[0]);
         HP_BAR(playerRight);
         HP_BAR(opponentRight, captureDamage: &damage[1]);
-        MESSAGE("Abra fainted!");
+        MESSAGE("Abra est K.O. !");
         ABILITY_POPUP(playerLeft, abilityPopUp);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerLeft);
         if (species == SPECIES_SALAMENCE)
-            MESSAGE("Salamence's Attack rose!");
+            MESSAGE("Drattak gagne en Attaque !");
         else if (species == SPECIES_GLASTRIER)
-            MESSAGE("Glastrier's Attack rose!");
+            MESSAGE("Blizzeval gagne en Attaque !");
         else
-            MESSAGE("Calyrex's Attack rose!");
+            MESSAGE("Sylveroy gagne en Attaque !");
     } THEN {
         EXPECT_EQ(playerLeft->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 1);
         EXPECT_EQ(damage[0], damage[1]);

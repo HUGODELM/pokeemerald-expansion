@@ -19,8 +19,8 @@ SINGLE_BATTLE_TEST("Dire Hit increases a battler's critical hit chance by 2 stag
         TURN { MOVE(player, MOVE_SCRATCH); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FOCUS_ENERGY, player);
-        MESSAGE("Wobbuffet used the Dire Hit to get pumped!");
-        MESSAGE("Wobbuffet used Scratch!");
-        MESSAGE("A critical hit!");
+        MESSAGE("Qulbutoké se gonfle grâce à l'objet Muscle + !");
+        MESSAGE("Qulbutoké utilise Griffe !");
+        MESSAGE("Coup critique !");
     }
 }

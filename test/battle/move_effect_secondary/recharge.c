@@ -17,7 +17,7 @@ SINGLE_BATTLE_TEST("Recharge: Recharge moves make the user unable to attack for 
         TURN { MOVE(player, MOVE_TACKLE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_METEOR_ASSAULT, player);
-        MESSAGE("Wobbuffet must recharge!");
+        MESSAGE("Qulbutoké doit se reposer !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TACKLE, player);
     }
 }
@@ -62,7 +62,7 @@ SINGLE_BATTLE_TEST("Recharge: Knocking out the target with Recharge moves causes
         TURN { SKIP_TURN(opponent); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_METEOR_ASSAULT, opponent);
-        MESSAGE("The opposing Wobbuffet must recharge!");
+        MESSAGE("Qulbutoké ennemi doit se reposer !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
     }
 }
@@ -79,7 +79,7 @@ SINGLE_BATTLE_TEST("Recharge: Knocking out the target with Recharge moves does n
         TURN {}
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_METEOR_ASSAULT, opponent);
-        NOT MESSAGE("The opposing Wobbuffet must recharge!");
+        NOT MESSAGE("Qulbutoké ennemi doit se reposer !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
     }

@@ -343,6 +343,8 @@ enum __attribute__((packed)) Ability
     ABILITY_AURA_GUARD = 319,
     ABILITY_SPECIAL_ORDER = 320,
     ABILITY_DRACONIC_DAWN = 321, // Fakemon: Ancestral Infernape
+    ABILITY_ANCESTRAL_AWAKENING = 322, // Fakemon: Ancestral Ninetales
+    ABILITY_ANCESTRAL_ASSAULT = 323, // Fakemon: Ancestral Arcanine
     ABILITIES_COUNT_GEN9,
     ABILITIES_COUNT = ABILITIES_COUNT_GEN9,
 };

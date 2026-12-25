@@ -17,10 +17,10 @@ SINGLE_BATTLE_TEST("Air Balloon prevents the holder from taking damage from grou
         TURN { MOVE(opponent, MOVE_EARTHQUAKE); }
     } SCENE {
         ITEM_POPUP(player, ITEM_AIR_BALLOON);
-        MESSAGE("Wobbuffet floats in the air with its Air Balloon!");
-        MESSAGE("The opposing Wobbuffet used Earthquake!");
+        MESSAGE("Qulbutoké flotte dans les airs grâce à son Ballon !");
+        MESSAGE("Qulbutoké ennemi utilise Séisme !");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_EARTHQUAKE, opponent);
-        MESSAGE("It doesn't affect Wobbuffet…");
+        MESSAGE("Ça n'affecte pas Qulbutoké…");
     }
 }
 
@@ -34,8 +34,8 @@ SINGLE_BATTLE_TEST("Air Balloon only displays entry message when user switches i
         TURN { SWITCH(opponent, 1); }
     } SCENE {
         ITEM_POPUP(player, ITEM_AIR_BALLOON);
-        MESSAGE("Wobbuffet floats in the air with its Air Balloon!");
-        NOT MESSAGE("Wobbuffet floats in the air with its Air Balloon!");
+        MESSAGE("Qulbutoké flotte dans les airs grâce à son Ballon !");
+        NOT MESSAGE("Qulbutoké flotte dans les airs grâce à son Ballon !");
     }
 }
 
@@ -48,9 +48,9 @@ SINGLE_BATTLE_TEST("Air Balloon pops when the holder is hit by a move that is no
         TURN { MOVE(opponent, MOVE_SCRATCH); }
     } SCENE {
         ITEM_POPUP(player, ITEM_AIR_BALLOON);
-        MESSAGE("Wobbuffet floats in the air with its Air Balloon!");
+        MESSAGE("Qulbutoké flotte dans les airs grâce à son Ballon !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
-        MESSAGE("Wobbuffet's Air Balloon popped!");
+        MESSAGE("Le Ballon de Qulbutoké éclate !");
     }
 }
 
@@ -64,11 +64,11 @@ SINGLE_BATTLE_TEST("Air Balloon no longer prevents the holder from taking damage
         TURN { MOVE(opponent, MOVE_EARTHQUAKE); }
     } SCENE {
         ITEM_POPUP(player, ITEM_AIR_BALLOON);
-        MESSAGE("Wobbuffet floats in the air with its Air Balloon!");
+        MESSAGE("Qulbutoké flotte dans les airs grâce à son Ballon !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
-        MESSAGE("Wobbuffet's Air Balloon popped!");
+        MESSAGE("Le Ballon de Qulbutoké éclate !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_EARTHQUAKE, opponent);
-        NOT MESSAGE("It doesn't affect Wobbuffet…");
+        NOT MESSAGE("Ça n'affecte pas Qulbutoké…");
     }
 }
 
@@ -85,11 +85,11 @@ SINGLE_BATTLE_TEST("Air Balloon can not be restored with Recycle after it has be
         }
     } SCENE {
         ITEM_POPUP(player, ITEM_AIR_BALLOON);
-        MESSAGE("Wobbuffet floats in the air with its Air Balloon!");
+        MESSAGE("Qulbutoké flotte dans les airs grâce à son Ballon !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
-        MESSAGE("Wobbuffet's Air Balloon popped!");
-        MESSAGE("Wobbuffet used Recycle!");
-        MESSAGE("But it failed!");
+        MESSAGE("Le Ballon de Qulbutoké éclate !");
+        MESSAGE("Qulbutoké utilise Recyclage !");
+        MESSAGE("Mais cela échoue !");
     }
 }
 
@@ -104,9 +104,9 @@ SINGLE_BATTLE_TEST("Air Balloon prevents the user from being healed by Grassy Te
         TURN { MOVE(player, MOVE_GRASSY_TERRAIN); }
     } SCENE {
         ITEM_POPUP(player, ITEM_AIR_BALLOON);
-        MESSAGE("Wobbuffet floats in the air with its Air Balloon!");
+        MESSAGE("Qulbutoké flotte dans les airs grâce à son Ballon !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_GRASSY_TERRAIN, player);
-        NOT MESSAGE("Wobbuffet is healed by the Grassy Terrain!");
+        NOT MESSAGE("Qulbutoké récupère des PV grâce au champ herbu !");
     }
 }
 
@@ -119,9 +119,9 @@ SINGLE_BATTLE_TEST("Air Balloon pops before it can be stolen with Magician")
         TURN { MOVE(opponent, MOVE_SCRATCH); }
     } SCENE {
         ITEM_POPUP(player, ITEM_AIR_BALLOON);
-        MESSAGE("Wobbuffet floats in the air with its Air Balloon!");
+        MESSAGE("Qulbutoké flotte dans les airs grâce à son Ballon !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
-        MESSAGE("Wobbuffet's Air Balloon popped!");
+        MESSAGE("Le Ballon de Qulbutoké éclate !");
         NOT ABILITY_POPUP(opponent, ABILITY_MAGICIAN);
     }
 }
@@ -136,10 +136,10 @@ SINGLE_BATTLE_TEST("Air Balloon pops before it can be stolen by Thief")
         TURN { MOVE(opponent, MOVE_THIEF); }
     } SCENE {
         ITEM_POPUP(player, ITEM_AIR_BALLOON);
-        MESSAGE("Wobbuffet floats in the air with its Air Balloon!");
+        MESSAGE("Qulbutoké flotte dans les airs grâce à son Ballon !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_THIEF, opponent);
-        MESSAGE("Wobbuffet's Air Balloon popped!");
-        NOT MESSAGE("The opposing Wobbuffet stole Wobbuffet's Air Balloon!");
+        MESSAGE("Le Ballon de Qulbutoké éclate !");
+        NOT MESSAGE("Qulbutoké ennemi vole l'objet Ballon à Qulbutoké !");
     }
 }
 
@@ -153,10 +153,10 @@ SINGLE_BATTLE_TEST("Air Balloon pops if a damaging move hits the holder's Substi
         TURN {MOVE(player, MOVE_SUBSTITUTE); MOVE(opponent, MOVE_EMBER);}
     } SCENE {
         ITEM_POPUP(player, ITEM_AIR_BALLOON);
-        MESSAGE("Wobbuffet floats in the air with its Air Balloon!");
+        MESSAGE("Qulbutoké flotte dans les airs grâce à son Ballon !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SUBSTITUTE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_EMBER, opponent);
-        MESSAGE("Wobbuffet's Air Balloon popped!");
+        MESSAGE("Le Ballon de Qulbutoké éclate !");
     } THEN {
         EXPECT_EQ(player->item, ITEM_NONE);
     }
@@ -175,9 +175,9 @@ SINGLE_BATTLE_TEST("Air Balloon pops when Disguise is broken")
         TURN { MOVE(opponent, MOVE_AERIAL_ACE); }
     } SCENE {
         ITEM_POPUP(player, ITEM_AIR_BALLOON);
-        MESSAGE("Mimikyu floats in the air with its Air Balloon!");
+        MESSAGE("Mimiqui flotte dans les airs grâce à son Ballon !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_AERIAL_ACE, opponent);
-        MESSAGE("Mimikyu's Air Balloon popped!");
+        MESSAGE("Le Ballon de Mimiqui éclate !");
         ABILITY_POPUP(player, ABILITY_DISGUISE);
         HP_BAR(player);
     } THEN {
@@ -194,10 +194,10 @@ SINGLE_BATTLE_TEST("Air Balloon pops when the holder faints from a damaging move
         TURN { MOVE(opponent, MOVE_SCRATCH); }
     } SCENE {
         ITEM_POPUP(player, ITEM_AIR_BALLOON);
-        MESSAGE("Wobbuffet floats in the air with its Air Balloon!");
+        MESSAGE("Qulbutoké flotte dans les airs grâce à son Ballon !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
-        MESSAGE("Wobbuffet's Air Balloon popped!");
-        MESSAGE("Wobbuffet fainted!");
+        MESSAGE("Le Ballon de Qulbutoké éclate !");
+        MESSAGE("Qulbutoké est K.O. !");
     } THEN {
         EXPECT_EQ(player->item, ITEM_NONE);
     }

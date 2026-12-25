@@ -90,7 +90,7 @@ SINGLE_BATTLE_TEST("Autotomize's weight reduction cannot be Baton Passed")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_AUTOTOMIZE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BATON_PASS, player);
-        SEND_IN_MESSAGE("Duraludon");
+        SEND_IN_MESSAGE("Duralugon");
     } THEN {
         EXPECT_EQ(player->statStages[STAT_SPEED], DEFAULT_STAT_STAGE + 2);
         EXPECT_EQ(GetPlayerLeftWeight(), 400);
@@ -180,7 +180,7 @@ SINGLE_BATTLE_TEST("Autotomize's weight reduction is reset upon fainting")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_AUTOTOMIZE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
-        MESSAGE("Duraludon fainted!");
+        MESSAGE("Duralugon est K.O. !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_REVIVAL_BLESSING, player);
     } THEN {
         EXPECT_EQ(GetPlayerLeftWeight(), 400);

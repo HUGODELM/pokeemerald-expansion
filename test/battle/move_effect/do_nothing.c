@@ -12,7 +12,7 @@ SINGLE_BATTLE_TEST("Splash does nothing")
         TURN { MOVE(player, MOVE_SPLASH); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPLASH, player);
-        MESSAGE("But nothing happened!");
+        MESSAGE("Mais rien ne se passe !");
     } THEN {
         EXPECT_EQ(player->hp, player->maxHP);
         EXPECT_EQ(player->item, ITEM_NORMAL_GEM);

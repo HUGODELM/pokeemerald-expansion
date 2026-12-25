@@ -24,25 +24,25 @@ DOUBLE_BATTLE_TEST("Healer cures adjacent ally's status condition 30% of the tim
         switch (status)
         {
             case STATUS1_BURN:
-                MESSAGE("The opposing Wobbuffet's burn was cured!");
+                MESSAGE("Qulbutoké ennemi n'est plus brûlé !");
                 break;
             case STATUS1_PARALYSIS:
-                MESSAGE("The opposing Wobbuffet was cured of paralysis!");
+                MESSAGE("Qulbutoké ennemi n'est plus paralysé !");
                 break;
             case STATUS1_FROSTBITE:
-                MESSAGE("The opposing Wobbuffet's frostbite was cured!");
+                MESSAGE("Qulbutoké ennemi n'a plus d'engelures !");
                 break;
             case STATUS1_FREEZE:
-                MESSAGE("The opposing Wobbuffet thawed out!");
+                MESSAGE("Qulbutoké ennemi n'est plus gelé !");
                 break;
             case STATUS1_POISON:
-                MESSAGE("The opposing Wobbuffet was cured of its poisoning!");
+                MESSAGE("Qulbutoké ennemi n'est plus empoisonné !");
                 break;
             case STATUS1_TOXIC_POISON:
-                MESSAGE("The opposing Wobbuffet was cured of its poisoning!");
+                MESSAGE("Qulbutoké ennemi n'est plus empoisonné !");
                 break;
             case STATUS1_SLEEP:
-                MESSAGE("The opposing Wobbuffet woke up!");
+                MESSAGE("Qulbutoké ennemi se réveille !");
                 break;
         }
     }
@@ -71,25 +71,25 @@ DOUBLE_BATTLE_TEST("Healer cures adjacent ally's status condition 50% of the tim
         switch (status)
         {
             case STATUS1_BURN:
-                MESSAGE("The opposing Wobbuffet's burn was cured!");
+                MESSAGE("Qulbutoké ennemi n'est plus brûlé !");
                 break;
             case STATUS1_PARALYSIS:
-                MESSAGE("The opposing Wobbuffet was cured of paralysis!");
+                MESSAGE("Qulbutoké ennemi n'est plus paralysé !");
                 break;
             case STATUS1_FROSTBITE:
-                MESSAGE("The opposing Wobbuffet's frostbite was cured!");
+                MESSAGE("Qulbutoké ennemi n'a plus d'engelures !");
                 break;
             case STATUS1_FREEZE:
-                MESSAGE("The opposing Wobbuffet thawed out!");
+                MESSAGE("Qulbutoké ennemi n'est plus gelé !");
                 break;
             case STATUS1_POISON:
-                MESSAGE("The opposing Wobbuffet was cured of its poisoning!");
+                MESSAGE("Qulbutoké ennemi n'est plus empoisonné !");
                 break;
             case STATUS1_TOXIC_POISON:
-                MESSAGE("The opposing Wobbuffet was cured of its poisoning!");
+                MESSAGE("Qulbutoké ennemi n'est plus empoisonné !");
                 break;
             case STATUS1_SLEEP:
-                MESSAGE("The opposing Wobbuffet woke up!");
+                MESSAGE("Qulbutoké ennemi se réveille !");
                 break;
         }
     }
@@ -112,20 +112,20 @@ DOUBLE_BATTLE_TEST("Healer cures status condition before burn or poison damage i
     } WHEN {
         TURN {}
     } SCENE {
-        NOT MESSAGE("The opposing Wobbuffet fainted!");
+        NOT MESSAGE("Qulbutoké ennemi est K.O. !");
         switch (status)
         {
             case STATUS1_POISON:
-                MESSAGE("The opposing Wobbuffet was cured of its poisoning!");
+                MESSAGE("Qulbutoké ennemi n'est plus empoisonné !");
                 break;
             case STATUS1_BURN:
-                MESSAGE("The opposing Wobbuffet's burn was cured!");
+                MESSAGE("Qulbutoké ennemi n'est plus brûlé !");
                 break;
             case STATUS1_TOXIC_POISON:
-                MESSAGE("The opposing Wobbuffet was cured of its poisoning!");
+                MESSAGE("Qulbutoké ennemi n'est plus empoisonné !");
                 break;
             case STATUS1_FROSTBITE:
-                MESSAGE("The opposing Wobbuffet's frostbite was cured!");
+                MESSAGE("Qulbutoké ennemi n'a plus d'engelures !");
                 break;
         }
     }
@@ -148,20 +148,20 @@ DOUBLE_BATTLE_TEST("Healer cures status condition before burn or poison damage i
     } WHEN {
         TURN {}
     } SCENE {
-        NOT MESSAGE("The opposing Wobbuffet fainted!");
+        NOT MESSAGE("Qulbutoké ennemi est K.O. !");
         switch (status)
         {
             case STATUS1_POISON:
-                MESSAGE("The opposing Wobbuffet was cured of its poisoning!");
+                MESSAGE("Qulbutoké ennemi n'est plus empoisonné !");
                 break;
             case STATUS1_BURN:
-                MESSAGE("The opposing Wobbuffet's burn was cured!");
+                MESSAGE("Qulbutoké ennemi n'est plus brûlé !");
                 break;
             case STATUS1_TOXIC_POISON:
-                MESSAGE("The opposing Wobbuffet was cured of its poisoning!");
+                MESSAGE("Qulbutoké ennemi n'est plus empoisonné !");
                 break;
             case STATUS1_FROSTBITE:
-                MESSAGE("The opposing Wobbuffet's frostbite was cured!");
+                MESSAGE("Qulbutoké ennemi n'a plus d'engelures !");
                 break;
         }
     }

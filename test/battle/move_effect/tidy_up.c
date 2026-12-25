@@ -15,10 +15,10 @@ SINGLE_BATTLE_TEST("Tidy Up raises Attack and Speed by one")
         TURN { MOVE(player, MOVE_TIDY_UP); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TIDY_UP, player);
-        NOT MESSAGE("Tidying up complete!");
+        NOT MESSAGE("Le rangement est terminé !");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Wobbuffet's Attack rose!");
-        MESSAGE("Wobbuffet's Speed rose!");
+        MESSAGE("Qulbutoké gagne en Attaque !");
+        MESSAGE("Qulbutoké gagne en Vitesse !");
     } THEN {
         EXPECT_EQ(player->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 1);
         EXPECT_EQ(player->statStages[STAT_SPEED], DEFAULT_STAT_STAGE + 1);
@@ -40,16 +40,16 @@ SINGLE_BATTLE_TEST("Tidy Up removes hazards and raises Stats")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STEALTH_ROCK, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TOXIC_SPIKES, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STICKY_WEB, opponent);
-        MESSAGE("Wobbuffet used Tidy Up!");
+        MESSAGE("Qulbutoké utilise Grand Nettoyage !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TIDY_UP, player);
-        MESSAGE("The spikes disappeared from the ground around your side!");
-        MESSAGE("The sticky web has disappeared from the ground on your side!");
-        MESSAGE("The toxic spikes disappeared from the ground around your side!");
-        MESSAGE("The pointed stones disappeared from your side!");
-        MESSAGE("Tidying up complete!");
+        MESSAGE("Les picots autour de votre équipe disparaissent !");
+        MESSAGE("La toile gluante autour de votre équipe disparaît !");
+        MESSAGE("Les pics toxiques autour de votre équipe disparaissent !");
+        MESSAGE("Les pierres pointues autour de votre équipe disparaissent !");
+        MESSAGE("Le rangement est terminé !");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Wobbuffet's Attack rose!");
-        MESSAGE("Wobbuffet's Speed rose!");
+        MESSAGE("Qulbutoké gagne en Attaque !");
+        MESSAGE("Qulbutoké gagne en Vitesse !");
     }
 }
 
@@ -61,16 +61,16 @@ SINGLE_BATTLE_TEST("Tidy Up removes Substitute")
     } WHEN {
         TURN { MOVE(opponent, MOVE_SUBSTITUTE); MOVE(player, MOVE_TIDY_UP); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Substitute!");
+        MESSAGE("Qulbutoké ennemi utilise Clonage !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SUBSTITUTE, opponent);
-        MESSAGE("The opposing Wobbuffet put in a substitute!");
-        MESSAGE("Wobbuffet used Tidy Up!");
+        MESSAGE("Qulbutoké ennemi crée un clone !");
+        MESSAGE("Qulbutoké utilise Grand Nettoyage !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TIDY_UP, player);
-        MESSAGE("The opposing Wobbuffet's substitute faded!");
-        MESSAGE("Tidying up complete!");
+        MESSAGE("Le clone de Qulbutoké ennemi disparaît !");
+        MESSAGE("Le rangement est terminé !");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Wobbuffet's Attack rose!");
-        MESSAGE("Wobbuffet's Speed rose!");
+        MESSAGE("Qulbutoké gagne en Attaque !");
+        MESSAGE("Qulbutoké gagne en Vitesse !");
     }
 }
 
@@ -111,10 +111,10 @@ SINGLE_BATTLE_TEST("Tidy Up raises Attack and Speed by one after clearing hazard
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STEALTH_ROCK, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TIDY_UP, player);
-        MESSAGE("Tidying up complete!");
+        MESSAGE("Le rangement est terminé !");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Wobbuffet's Attack rose!");
-        MESSAGE("Wobbuffet's Speed rose!");
+        MESSAGE("Qulbutoké gagne en Attaque !");
+        MESSAGE("Qulbutoké gagne en Vitesse !");
     } THEN {
         EXPECT_EQ(player->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 1);
         EXPECT_EQ(player->statStages[STAT_SPEED], DEFAULT_STAT_STAGE + 1);

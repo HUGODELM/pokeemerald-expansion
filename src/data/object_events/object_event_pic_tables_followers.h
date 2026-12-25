@@ -333,6 +333,9 @@ static const struct SpriteFrameImage sPicTable_Vulpix[] = {
 static const struct SpriteFrameImage sPicTable_Ninetales[] = {
     overworld_ascending_frames(gObjectEventPic_Ninetales, 4, 4),
 };
+static const struct SpriteFrameImage sPicTable_NinetalesAncestral[] = {
+    overworld_ascending_frames(gObjectEventPic_NinetalesAncestral, 4, 4),
+};
 #if P_ALOLAN_FORMS
 static const struct SpriteFrameImage sPicTable_VulpixAlola[] = {
     overworld_ascending_frames(gObjectEventPic_VulpixAlola, 4, 4),
@@ -504,6 +507,9 @@ static const struct SpriteFrameImage sPicTable_Growlithe[] = {
 };
 static const struct SpriteFrameImage sPicTable_Arcanine[] = {
     overworld_ascending_frames(gObjectEventPic_Arcanine, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_ArcanineAncestral[] = {
+    overworld_ascending_frames(gObjectEventPic_ArcanineAncestral, 4, 4),
 };
 #if P_HISUIAN_FORMS
 static const struct SpriteFrameImage sPicTable_GrowlitheHisui[] = {

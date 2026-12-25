@@ -20,7 +20,7 @@ SINGLE_BATTLE_TEST("Dragon Tail switches the target with a random non-fainted re
         TURN { MOVE(player, MOVE_DRAGON_TAIL); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DRAGON_TAIL, player);
-        MESSAGE("The opposing Bulbasaur was dragged out!");
+        MESSAGE("Bulbizarre ennemi est traîné de force au combat !");
     }
 }
 
@@ -39,7 +39,7 @@ DOUBLE_BATTLE_TEST("Dragon Tail switches the target with a random non-battler, n
         TURN { MOVE(playerLeft, MOVE_DRAGON_TAIL, target: opponentRight); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DRAGON_TAIL, playerLeft);
-        MESSAGE("The opposing Bulbasaur was dragged out!");
+        MESSAGE("Bulbizarre ennemi est traîné de force au combat !");
     }
 }
 
@@ -52,7 +52,7 @@ SINGLE_BATTLE_TEST("Dragon Tail fails if no replacements")
         TURN { MOVE(player, MOVE_DRAGON_TAIL); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DRAGON_TAIL, player);
-        NOT MESSAGE("But it failed!");
+        NOT MESSAGE("Mais cela échoue !");
     }
 }
 
@@ -66,7 +66,7 @@ SINGLE_BATTLE_TEST("Dragon Tail fails if replacements fainted")
         TURN { MOVE(player, MOVE_DRAGON_TAIL); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DRAGON_TAIL, player);
-        NOT MESSAGE("But it failed!");
+        NOT MESSAGE("Mais cela échoue !");
     }
 }
 
@@ -86,7 +86,7 @@ SINGLE_BATTLE_TEST("Dragon Tail switches the target after Rocky Helmet and Iron 
         HP_BAR(player);
         ITEM_POPUP(opponent, ITEM_ROCKY_HELMET);
         HP_BAR(player);
-        MESSAGE("The opposing Charmander was dragged out!");
+        MESSAGE("Salamèche ennemi est traîné de force au combat !");
     }
 }
 
@@ -100,7 +100,7 @@ SINGLE_BATTLE_TEST("Dragon Tail effect fails against target with Guard Dog")
         TURN { MOVE(player, MOVE_DRAGON_TAIL); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DRAGON_TAIL, player);
-        NOT MESSAGE("The opposing Charmander was dragged out!");
+        NOT MESSAGE("Salamèche ennemi est traîné de force au combat !");
     }
 }
 
@@ -115,8 +115,8 @@ SINGLE_BATTLE_TEST("Dragon Tail effect fails against target with Suction Cups")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DRAGON_TAIL, player);
         ABILITY_POPUP(opponent, ABILITY_SUCTION_CUPS);
-        MESSAGE("The opposing Octillery is anchored in place with its suction cups!");
-        NOT MESSAGE("The opposing Charmander was dragged out!");
+        MESSAGE("Octillery ennemi est ancré par ses ventouses !");
+        NOT MESSAGE("Salamèche ennemi est traîné de force au combat !");
     }
 }
 
@@ -134,7 +134,7 @@ SINGLE_BATTLE_TEST("Dragon Tail switches target out and incoming mon has Immunit
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TOXIC_SPIKES, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DRAGON_TAIL, player);
         HP_BAR(opponent);
-        MESSAGE("The opposing Snorlax was dragged out!");
+        MESSAGE("Ronflex ennemi est traîné de force au combat !");
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_PSN, opponent);
         STATUS_ICON(opponent, poison: TRUE);
     }
@@ -158,8 +158,8 @@ SINGLE_BATTLE_TEST("Dragon Tail switches target out and incoming mon has Levitat
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPIKES, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DRAGON_TAIL, player);
         HP_BAR(opponent);
-        MESSAGE("The opposing Weezing was dragged out!");
-        MESSAGE("The toxic spikes disappeared from the ground around the opposing side!");
+        MESSAGE("Smogogo ennemi est traîné de force au combat !");
+        MESSAGE("Les pics toxiques autour de l'équipe adverse disparaissent !");
         NOT STATUS_ICON(opponent, poison: TRUE);
         HP_BAR(opponent);
     }

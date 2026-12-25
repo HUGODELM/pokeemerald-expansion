@@ -941,6 +941,34 @@ const struct SpriteTemplate gBlueFlareBurnTemplate =
     .callback = AnimFireSpread,
 };
 
+// Fakemon: Polar Blaze, Blue Flare's flames in fire and ice colors
+const struct SpriteTemplate gPolarBlazeFlameJabTemplate =
+{
+    .tileTag = ANIM_TAG_SMALL_EMBER,
+    .paletteTag = ANIM_TAG_BLUE_FLAMES,
+    .oam = &gOamData_AffineOff_ObjNormal_32x32,
+    .anims = gAnims_FlamethrowerFlame,
+    .callback = AnimNeedleArmSpike,
+};
+
+const struct SpriteTemplate gPolarBlazeFlameSwirlTemplate =
+{
+    .tileTag = ANIM_TAG_SMALL_EMBER,
+    .paletteTag = ANIM_TAG_BLUE_FLAMES,
+    .oam = &gOamData_AffineOff_ObjNormal_32x32,
+    .anims = gAnims_FlamethrowerFlame,
+    .callback = AnimParticleInVortex,
+};
+
+const struct SpriteTemplate gPolarBlazeBurnTemplate =
+{
+    .tileTag = ANIM_TAG_SMALL_EMBER,
+    .paletteTag = ANIM_TAG_BLUE_FLAMES,
+    .oam = &gOamData_AffineOff_ObjNormal_32x32,
+    .anims = gAnims_FlamethrowerFlame,
+    .callback = AnimFireSpread,
+};
+
 // Freeze Shock
 const struct SpriteTemplate gFreezeShockCircleTemplate =
 {

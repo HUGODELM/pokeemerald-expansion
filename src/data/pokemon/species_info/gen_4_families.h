@@ -512,7 +512,7 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
             gShinyOverworldPalette_InfernapeAncestral
         )
         .isAncestralForm = TRUE,
-        .levelUpLearnset = sInfernapeLevelUpLearnset,
+        .levelUpLearnset = sInfernapeAncestralLevelUpLearnset,
         .teachableLearnset = sInfernapeTeachableLearnset,
         .formSpeciesIdTable = sInfernapeFormSpeciesIdTable,
         .formChangeTable = sInfernapeFormChangeTable,

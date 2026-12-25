@@ -172,9 +172,9 @@ const u8 *const gPokeblockWasTooXStringTable[FLAVOR_COUNT] =
     [FLAVOR_SOUR]   = COMPOUND_STRING("était trop acide{NBSP}!"),
 };
 
-static const u8 sText_Someones[] = _("someone's");
-static const u8 sText_Lanettes[] = _("LANETTE's"); //no decapitalize until it is everywhere
-static const u8 sText_Bills[] = _("BILL's");
+static const u8 sText_Someones[] = _("DE QUELQU'UN");
+static const u8 sText_Lanettes[] = _("D'ANNETTE");
+static const u8 sText_Bills[] = _("DE LÉO");
 static const u8 sText_EnigmaBerry[] = _("ENIGMA BERRY"); //no decapitalize until it is everywhere
 static const u8 sText_BerrySuffix[] = _(" BERRY"); //no decapitalize until it is everywhere
 const u8 gText_EmptyString3[] = _("");
@@ -829,7 +829,7 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_BIZARREARENACREATED]                  = COMPOUND_STRING("Une zone bizarre annule les effets des objets tenus{NBSP}!"),
     [STRINGID_BIZARREAREACREATED]                   = COMPOUND_STRING("Une zone bizarre échange la Défense et la Défense Spéciale des Pokémon{NBSP}!"),
     [STRINGID_TIDYINGUPCOMPLETE]                    = COMPOUND_STRING("Le rangement est terminé{NBSP}!"),
-    [STRINGID_PKMNTERASTALLIZEDINTO]                = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} terastallized into the {B_BUFF1} type!"), // Does not exist, meant to mimic form change strings
+    [STRINGID_PKMNTERASTALLIZEDINTO]                = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} téracristallise et devient de type {B_BUFF1}{NBSP}!"), // Does not exist, meant to mimic form change strings
     [STRINGID_BOOSTERENERGYACTIVATES]               = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} active son talent {B_SCR_ABILITY} grâce à l'objet {B_LAST_ITEM}{NBSP}!"),
     [STRINGID_FOGCREPTUP]                           = COMPOUND_STRING("Un brouillard épais se lève{NBSP}!"),
     [STRINGID_FOGISDEEP]                            = COMPOUND_STRING("Le brouillard est épais…"),
@@ -2425,7 +2425,7 @@ static const struct BattleWindowText *const sBattleTextOnWindowsInfo[] =
     [B_WIN_TYPE_KANTO_TUTORIAL] = sTextOnWindowsInfo_KantoTutorial,
 };
 
-static const u8 sRecordedBattleTextSpeeds[] = {8, 4, 1, 0};
+static const u8 sRecordedBattleTextSpeeds[] = {4, 1, 1, 0};
 
 void BufferStringBattle(enum StringID stringID, enum BattlerId battler)
 {

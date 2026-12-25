@@ -22,7 +22,7 @@ SINGLE_BATTLE_TEST("Download raises Attack if player has lower Def than Sp. Def"
         {
             ABILITY_POPUP(opponent, ABILITY_DOWNLOAD);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-            MESSAGE("The opposing Porygon's Attack rose!");
+            MESSAGE("Porygon ennemi gagne en Attaque !");
         }
         HP_BAR(player, captureDamage: &results[i].damage);
     } FINALLY {
@@ -45,7 +45,7 @@ SINGLE_BATTLE_TEST("Download raises Sp.Attack if enemy has lower Sp. Def than De
         {
             ABILITY_POPUP(player, ABILITY_DOWNLOAD);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-            MESSAGE("Porygon's Sp. Atk rose!");
+            MESSAGE("Porygon gagne en Atq. Spé. !");
         }
         HP_BAR(opponent, captureDamage: &results[i].damage);
     } FINALLY {
@@ -77,15 +77,15 @@ SINGLE_BATTLE_TEST("Download doesn't activate if target hasn't been sent out yet
         NONE_OF {
             ABILITY_POPUP(player, ABILITY_DOWNLOAD);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-            MESSAGE("Porygon's Attack rose!");
+            MESSAGE("Porygon gagne en Attaque !");
         }
-        MESSAGE("2 sent out Porygon2!");
+        MESSAGE("2 envoie Porygon2 !");
 
         if (ability == ABILITY_DOWNLOAD)
         {
             ABILITY_POPUP(opponent, ABILITY_DOWNLOAD);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-            MESSAGE("The opposing Porygon2's Sp. Atk rose!");
+            MESSAGE("Porygon2 ennemi gagne en Atq. Spé. !");
         }
 
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TRI_ATTACK, opponent);
@@ -112,7 +112,7 @@ DOUBLE_BATTLE_TEST("Download raises Sp.Attack if enemies have lower total Sp. De
         {
             ABILITY_POPUP(playerLeft, ABILITY_DOWNLOAD);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerLeft);
-            MESSAGE("Porygon's Sp. Atk rose!");
+            MESSAGE("Porygon gagne en Atq. Spé. !");
         }
         HP_BAR(opponentLeft, captureDamage: &results[i].damage);
     } FINALLY {
@@ -133,13 +133,13 @@ SINGLE_BATTLE_TEST("Download activates when Skill Swapped to another target")
     } SCENE {
         ABILITY_POPUP(opponent, ABILITY_DOWNLOAD);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        MESSAGE("The opposing Porygon-Z's Attack rose!");
+        MESSAGE("Porygon-Z ennemi gagne en Attaque !");
         ABILITY_POPUP(player, ABILITY_DOWNLOAD);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Wobbuffet's Attack rose!");
+        MESSAGE("Qulbutoké gagne en Attaque !");
         ABILITY_POPUP(opponent, ABILITY_DOWNLOAD);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        MESSAGE("The opposing Porygon-Z's Attack rose!");
+        MESSAGE("Porygon-Z ennemi gagne en Attaque !");
     } THEN {
         EXPECT_EQ(player->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 1);
         EXPECT_EQ(opponent->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 2);

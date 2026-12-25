@@ -112,7 +112,7 @@ SINGLE_BATTLE_TEST("Assurance doubles in power if the target took damage from co
 
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CONFUSE_RAY, opponent);
 
-        MESSAGE("It hurt itself in its confusion!");
+        MESSAGE("Sa folie lui inflige des dégâts !");
         HP_BAR(player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ASSURANCE, opponent);
         HP_BAR(player, captureDamage: &hits[1]);
@@ -615,7 +615,7 @@ SINGLE_BATTLE_TEST("Assurance doubles in power if the target has been damaged in
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CONFUSE_RAY, opponent);
         if (confusionDamage) {
-            MESSAGE("It hurt itself in its confusion!");
+            MESSAGE("Sa folie lui inflige des dégâts !");
             HP_BAR(player);
         } else {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);

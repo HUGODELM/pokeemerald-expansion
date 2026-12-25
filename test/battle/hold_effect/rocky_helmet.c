@@ -38,7 +38,7 @@ SINGLE_BATTLE_TEST("Rocky Helmet does not trigger contact damage again after a l
         ABILITY_POPUP(opponent, ABILITY_LINGERING_AROMA);
         ITEM_POPUP(opponent, ITEM_ROCKY_HELMET);
         HP_BAR(player, damage: maxHP / 6);
-        MESSAGE("The Pokémon was hit 1 time!");
+        MESSAGE("Touché 1 fois !");
         NONE_OF {
             ITEM_POPUP(opponent, ITEM_ROCKY_HELMET);
             HP_BAR(player);

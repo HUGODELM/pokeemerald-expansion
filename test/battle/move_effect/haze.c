@@ -22,7 +22,7 @@ SINGLE_BATTLE_TEST("Haze resets stat changes", s16 damage)
     } SCENE {
         if (haze) {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_HAZE, opponent);
-            MESSAGE("All stat changes were eliminated!");
+            MESSAGE("Tous les changements de stats sont annulés !");
         }
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
         HP_BAR(opponent, captureDamage: &results[i].damage);
@@ -76,6 +76,6 @@ SINGLE_BATTLE_TEST("Haze does not reset Focus Energy (Gen 2-3 and 5+)")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FOCUS_ENERGY, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_HAZE, opponent);
-        MESSAGE("But it failed!");
+        MESSAGE("Mais cela échoue !");
     }
 }

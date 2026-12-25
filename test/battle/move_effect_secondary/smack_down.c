@@ -20,7 +20,7 @@ SINGLE_BATTLE_TEST("Smack Down doesn't affect pokemon behind Substitute")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SUBSTITUTE, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SMACK_DOWN, player);
         NONE_OF {
-            MESSAGE("The opposing Pidgey fell straight down!");
+            MESSAGE("Roucool ennemi tombe à pic !");
             ANIMATION(ANIM_TYPE_MOVE, MOVE_EARTHQUAKE, player);
             HP_BAR(opponent);
         }
@@ -36,7 +36,7 @@ SINGLE_BATTLE_TEST("Thousand Arrows does not ground mons behind substitutes")
     } WHEN {
         TURN { MOVE(opponent, MOVE_SUBSTITUTE); MOVE(player, MOVE_THOUSAND_ARROWS); }
     } SCENE {
-        NOT MESSAGE("The opposing Skarmory fell straight down!");
+        NOT MESSAGE("Airmure ennemi tombe à pic !");
     }
 }
 
@@ -48,7 +48,7 @@ SINGLE_BATTLE_TEST("Smack Down does not ground mons through Protect")
     } WHEN {
         TURN { MOVE(opponent, MOVE_PROTECT); MOVE(player, MOVE_SMACK_DOWN); }
     } SCENE {
-        NOT MESSAGE("The opposing Skarmory fell straight down!");
+        NOT MESSAGE("Airmure ennemi tombe à pic !");
     }
 }
 
@@ -63,7 +63,7 @@ SINGLE_BATTLE_TEST("Smack Down does not ground target if target is immune")
     } WHEN {
         TURN { MOVE(opponent, MOVE_ELECTRIFY); MOVE(player, MOVE_SMACK_DOWN); }
     } SCENE {
-        NOT MESSAGE("The opposing Gliscor fell straight down!");
+        NOT MESSAGE("Scorvol ennemi tombe à pic !");
     }
 }
 
@@ -79,7 +79,7 @@ SINGLE_BATTLE_TEST("Smack Down grounds flying type pokemon")
         TURN { MOVE(player, MOVE_EARTHQUAKE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SMACK_DOWN, player);
-        MESSAGE("The opposing Pidgey fell straight down!");
+        MESSAGE("Roucool ennemi tombe à pic !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_EARTHQUAKE, player);
         HP_BAR(opponent);
     }
@@ -95,7 +95,7 @@ SINGLE_BATTLE_TEST("Smack Down grounds pokemon with Levitate")
         TURN { MOVE(player, MOVE_EARTHQUAKE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SMACK_DOWN, player);
-        MESSAGE("The opposing Flygon fell straight down!");
+        MESSAGE("Libégon ennemi tombe à pic !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_EARTHQUAKE, player);
         HP_BAR(opponent);
     }
@@ -116,7 +116,7 @@ SINGLE_BATTLE_TEST("Smack Down hits airborne pokemon and grounds them")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FLY, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SMACK_DOWN, player);
         HP_BAR(opponent);
-        MESSAGE("The opposing Pidgey fell straight down!");
+        MESSAGE("Roucool ennemi tombe à pic !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_EARTHQUAKE, player);
         HP_BAR(opponent);
     }
@@ -137,7 +137,7 @@ DOUBLE_BATTLE_TEST("Smack Down does not bring down pokemon that are involved in 
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SKY_DROP, playerLeft);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SMACK_DOWN, playerRight);
-        NOT MESSAGE("The opposing Wobbuffet fell straight down!");
+        NOT MESSAGE("Qulbutoké ennemi tombe à pic !");
     }
 }
 
@@ -153,7 +153,7 @@ SINGLE_BATTLE_TEST("Smack Down hitting into an underground pokemon with No Guard
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DIG, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SMACK_DOWN, player);
         HP_BAR(opponent);
-        MESSAGE("The opposing Flygon fell straight down!");
+        MESSAGE("Libégon ennemi tombe à pic !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DIG, opponent);
         HP_BAR(player);
     }
@@ -176,8 +176,8 @@ DOUBLE_BATTLE_TEST("Thousand Arrows will ground both targets")
         }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_THOUSAND_ARROWS, playerLeft);
-        MESSAGE("The opposing Pidgey fell straight down!");
-        MESSAGE("The opposing Flygon fell straight down!");
+        MESSAGE("Roucool ennemi tombe à pic !");
+        MESSAGE("Libégon ennemi tombe à pic !");
     }
 }
 

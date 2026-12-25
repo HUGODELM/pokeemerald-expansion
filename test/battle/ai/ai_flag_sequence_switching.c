@@ -27,14 +27,14 @@ AI_SINGLE_BATTLE_TEST("AI_FLAG_SEQUENCE_SWITCHING: AI will always switch after a
         }
     } SCENE {
         if (aiSequenceSwitchingFlag) {
-            MESSAGE(AI_TRAINER_NAME " sent out Machoke!");
-            MESSAGE(AI_TRAINER_NAME " sent out Machamp!");
-            MESSAGE(AI_TRAINER_NAME " sent out Mankey!");
-            MESSAGE(AI_TRAINER_NAME " sent out Primeape!");
-            MESSAGE(AI_TRAINER_NAME " sent out Magnezone!");
+            MESSAGE(AI_TRAINER_NAME " envoie Machopeur !");
+            MESSAGE(AI_TRAINER_NAME " envoie Mackogneur !");
+            MESSAGE(AI_TRAINER_NAME " envoie Férosinge !");
+            MESSAGE(AI_TRAINER_NAME " envoie Colossinge !");
+            MESSAGE(AI_TRAINER_NAME " envoie Magnézone !");
         }
         else {
-            MESSAGE(AI_TRAINER_NAME " sent out Magnezone!");
+            MESSAGE(AI_TRAINER_NAME " envoie Magnézone !");
         }
     }
 }
@@ -60,7 +60,7 @@ AI_SINGLE_BATTLE_TEST("AI_FLAG_SEQUENCE_SWITCHING: Roar and Dragon Tail still fo
         TURN { MOVE(player, move); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, move, player);
-        MESSAGE("The opposing Bulbasaur was dragged out!");
+        MESSAGE("Bulbizarre ennemi est traîné de force au combat !");
     }
 }
 

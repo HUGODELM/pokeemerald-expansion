@@ -19,10 +19,10 @@ SINGLE_BATTLE_TEST("Ceaseless Edge sets up hazards after hitting the target")
         s32 maxHP = GetMonData(&OPPONENT_PARTY[1], MON_DATA_MAX_HP);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CEASELESS_EDGE, player);
         HP_BAR(opponent);
-        MESSAGE("Spikes were scattered on the ground all around the opposing side!");
-        MESSAGE("2 sent out Wobbuffet!");
+        MESSAGE("Des picots s'éparpillent autour de l'équipe adverse !");
+        MESSAGE("2 envoie Qulbutoké !");
         HP_BAR(opponent, damage: maxHP / 8);
-        MESSAGE("The opposing Wobbuffet was hurt by the spikes!");
+        MESSAGE("Qulbutoké ennemi est blessé par les picots !");
     }
 }
 
@@ -43,23 +43,23 @@ SINGLE_BATTLE_TEST("Ceaseless Edge can set up to 3 layers of Spikes")
 
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CEASELESS_EDGE, player);
         HP_BAR(opponent);
-        MESSAGE("Spikes were scattered on the ground all around the opposing side!");
+        MESSAGE("Des picots s'éparpillent autour de l'équipe adverse !");
 
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CEASELESS_EDGE, player);
         HP_BAR(opponent);
-        MESSAGE("Spikes were scattered on the ground all around the opposing side!");
+        MESSAGE("Des picots s'éparpillent autour de l'équipe adverse !");
 
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CEASELESS_EDGE, player);
         HP_BAR(opponent);
-        MESSAGE("Spikes were scattered on the ground all around the opposing side!");
+        MESSAGE("Des picots s'éparpillent autour de l'équipe adverse !");
 
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CEASELESS_EDGE, player);
         HP_BAR(opponent);
-        NOT MESSAGE("Spikes were scattered on the ground all around the opposing side!");
+        NOT MESSAGE("Des picots s'éparpillent autour de l'équipe adverse !");
 
-        MESSAGE("2 sent out Wynaut!");
+        MESSAGE("2 envoie Okéoké !");
         HP_BAR(opponent, damage: maxHP / 4);
-        MESSAGE("The opposing Wynaut was hurt by the spikes!");
+        MESSAGE("Okéoké ennemi est blessé par les picots !");
     }
 }
 
@@ -75,7 +75,7 @@ SINGLE_BATTLE_TEST("Ceaseless Edge fails to set up hazards if user faints")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CEASELESS_EDGE, player);
         ITEM_POPUP(opponent, ITEM_ROCKY_HELMET);
         HP_BAR(player);
-        NOT MESSAGE("Spikes were scattered on the ground all around the opposing side!");
+        NOT MESSAGE("Des picots s'éparpillent autour de l'équipe adverse !");
     }
 }
 
@@ -90,7 +90,7 @@ SINGLE_BATTLE_TEST("Ceaseless Edge does not set up hazards if target was not hit
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PROTECT, opponent);
         NONE_OF {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_CEASELESS_EDGE, player);
-            MESSAGE("Spikes were scattered on the ground all around the opposing side!");
+            MESSAGE("Des picots s'éparpillent autour de l'équipe adverse !");
         }
     }
 }

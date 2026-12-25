@@ -38,15 +38,15 @@ SINGLE_BATTLE_TEST("Icy Rock extends hail created by compatible moves to 8 turns
         TURN {}
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, move, player);
-        MESSAGE("It started to hail!");
-        MESSAGE("The hail is crashing down.");
-        MESSAGE("The hail is crashing down.");
-        MESSAGE("The hail is crashing down.");
-        MESSAGE("The hail is crashing down.");
-        MESSAGE("The hail is crashing down.");
-        MESSAGE("The hail is crashing down.");
-        MESSAGE("The hail is crashing down.");
-        MESSAGE("The hail stopped.");
+        MESSAGE("Il commence à grêler !");
+        MESSAGE("La grêle continue de tomber.");
+        MESSAGE("La grêle continue de tomber.");
+        MESSAGE("La grêle continue de tomber.");
+        MESSAGE("La grêle continue de tomber.");
+        MESSAGE("La grêle continue de tomber.");
+        MESSAGE("La grêle continue de tomber.");
+        MESSAGE("La grêle continue de tomber.");
+        MESSAGE("La grêle s'arrête.");
     }
 }
 #endif
@@ -80,15 +80,15 @@ SINGLE_BATTLE_TEST("Icy Rock extends snow created by compatible moves to 8 turns
         TURN {}
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, move, player);
-        MESSAGE("It started to snow!");
-        MESSAGE("Snow continues to fall.");
-        MESSAGE("Snow continues to fall.");
-        MESSAGE("Snow continues to fall.");
-        MESSAGE("Snow continues to fall.");
-        MESSAGE("Snow continues to fall.");
-        MESSAGE("Snow continues to fall.");
-        MESSAGE("Snow continues to fall.");
-        MESSAGE("The snow stopped.");
+        MESSAGE("Il commence à neiger !");
+        MESSAGE("La neige continue de tomber.");
+        MESSAGE("La neige continue de tomber.");
+        MESSAGE("La neige continue de tomber.");
+        MESSAGE("La neige continue de tomber.");
+        MESSAGE("La neige continue de tomber.");
+        MESSAGE("La neige continue de tomber.");
+        MESSAGE("La neige continue de tomber.");
+        MESSAGE("La neige s'arrête.");
     }
 }
 #endif

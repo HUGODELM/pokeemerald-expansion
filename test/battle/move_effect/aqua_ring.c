@@ -16,9 +16,9 @@ SINGLE_BATTLE_TEST("Aqua Ring fails if already active")
         TURN { MOVE(player, MOVE_AQUA_RING); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_AQUA_RING, player);
-        MESSAGE("Wobbuffet surrounded itself with a veil of water!");
+        MESSAGE("Qulbutoké s'entoure d'un voile d'eau !");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_AQUA_RING, player);
-        MESSAGE("But it failed!");
+        MESSAGE("Mais cela échoue !");
     }
 }
 
@@ -84,7 +84,7 @@ SINGLE_BATTLE_TEST("Aqua Ring's effect is passed by Baton Pass")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_AQUA_RING, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BATON_PASS, player);
-        SEND_IN_MESSAGE("Wynaut");
+        SEND_IN_MESSAGE("Okéoké");
     } THEN {
         EXPECT(player->hp == 58);
     }

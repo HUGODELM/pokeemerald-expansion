@@ -14,13 +14,13 @@ SINGLE_BATTLE_TEST("Orichalcum Pulse sets up sun for 5 turns")
         TURN {}
     } SCENE {
         ABILITY_POPUP(player, ABILITY_ORICHALCUM_PULSE);
-        MESSAGE("The sunlight turned harsh!");
-        MESSAGE("Koraidon turned the sunlight harsh, sending its ancient pulse into a frenzy!");
-        MESSAGE("The sunlight is strong.");
-        MESSAGE("The sunlight is strong.");
-        MESSAGE("The sunlight is strong.");
-        MESSAGE("The sunlight is strong.");
-        MESSAGE("The sunlight faded.");
+        MESSAGE("Le soleil brille !");
+        MESSAGE("Koraidon fait briller le soleil et son pouls ancestral s'emballe !");
+        MESSAGE("Le soleil brille fort.");
+        MESSAGE("Le soleil brille fort.");
+        MESSAGE("Le soleil brille fort.");
+        MESSAGE("Le soleil brille fort.");
+        MESSAGE("Le soleil est redevenu normal.");
     }
 }
 
@@ -41,16 +41,16 @@ SINGLE_BATTLE_TEST("Orichalcum Pulse sets up sun for 8 turns with Heat Rock")
         TURN {}
     } SCENE {
         ABILITY_POPUP(player, ABILITY_ORICHALCUM_PULSE);
-        MESSAGE("The sunlight turned harsh!");
-        MESSAGE("Koraidon turned the sunlight harsh, sending its ancient pulse into a frenzy!");
-        MESSAGE("The sunlight is strong.");
-        MESSAGE("The sunlight is strong.");
-        MESSAGE("The sunlight is strong.");
-        MESSAGE("The sunlight is strong.");
-        MESSAGE("The sunlight is strong.");
-        MESSAGE("The sunlight is strong.");
-        MESSAGE("The sunlight is strong.");
-        MESSAGE("The sunlight faded.");
+        MESSAGE("Le soleil brille !");
+        MESSAGE("Koraidon fait briller le soleil et son pouls ancestral s'emballe !");
+        MESSAGE("Le soleil brille fort.");
+        MESSAGE("Le soleil brille fort.");
+        MESSAGE("Le soleil brille fort.");
+        MESSAGE("Le soleil brille fort.");
+        MESSAGE("Le soleil brille fort.");
+        MESSAGE("Le soleil brille fort.");
+        MESSAGE("Le soleil brille fort.");
+        MESSAGE("Le soleil est redevenu normal.");
     }
 }
 
@@ -65,7 +65,7 @@ SINGLE_BATTLE_TEST("Orichalcum Pulse activates when entering battle in sun")
     } SCENE {
         ABILITY_POPUP(opponent, ABILITY_DROUGHT);
         ABILITY_POPUP(player, ABILITY_ORICHALCUM_PULSE);
-        MESSAGE("Koraidon basked in the sunlight, sending its ancient pulse into a frenzy!");
+        MESSAGE("Koraidon profite du soleil et son pouls ancestral s'emballe !");
     }
 }
 
@@ -78,11 +78,11 @@ SINGLE_BATTLE_TEST("Orichalcum Pulse triggers Protosynthesis before announcing i
         TURN {}
     } SCENE {
         ABILITY_POPUP(player, ABILITY_ORICHALCUM_PULSE);
-        MESSAGE("The sunlight turned harsh!");
+        MESSAGE("Le soleil brille !");
         ABILITY_POPUP(opponent, ABILITY_PROTOSYNTHESIS);
-        MESSAGE("The harsh sunlight activated the opposing Walking Wake's Protosynthesis!");
-        MESSAGE("The opposing Walking Wake's Sp. Atk was heightened!");
-        MESSAGE("Koraidon turned the sunlight harsh, sending its ancient pulse into a frenzy!");
+        MESSAGE("Le soleil active le talent Paléosynthèse de Serpente-Eau ennemi !");
+        MESSAGE("Serpente-Eau ennemi est renforcé en Atq. Spé. !");
+        MESSAGE("Koraidon fait briller le soleil et son pouls ancestral s'emballe !");
     }
 }
 
@@ -163,8 +163,8 @@ SINGLE_BATTLE_TEST("Orichalcum Pulse activates when entering battle in sun (Over
         TURN {}
     } SCENE {
         ABILITY_POPUP(player, ABILITY_ORICHALCUM_PULSE);
-        NOT MESSAGE("But it failed!");
-        MESSAGE("Koraidon basked in the sunlight, sending its ancient pulse into a frenzy!");
+        NOT MESSAGE("Mais cela échoue !");
+        MESSAGE("Koraidon profite du soleil et son pouls ancestral s'emballe !");
     } THEN {
         ResetStartingStatuses();
     }

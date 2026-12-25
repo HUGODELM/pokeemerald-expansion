@@ -17,8 +17,8 @@ SINGLE_BATTLE_TEST("Quark Drive boosts the highest stat")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ELECTRIC_TERRAIN, player);
         ABILITY_POPUP(player, ABILITY_QUARK_DRIVE);
-        MESSAGE("The Electric Terrain activated Iron Moth's Quark Drive!");
-        MESSAGE("Iron Moth's Sp. Atk was heightened!");
+        MESSAGE("Le champ électrifié active le talent Charge Quantique de Mite-de-Fer !");
+        MESSAGE("Mite-de-Fer est renforcé en Atq. Spé. !");
     }
 }
 
@@ -98,8 +98,8 @@ SINGLE_BATTLE_TEST("Quark Drive retains its boosted stat after Neutralizing Gas 
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ROUND, player);
         HP_BAR(opponent, captureDamage: &damage[0]);
         ABILITY_POPUP(opponent, ABILITY_NEUTRALIZING_GAS);
-        MESSAGE("Neutralizing gas filled the area!");
-        MESSAGE("The effects of the neutralizing gas wore off!");
+        MESSAGE("Un gaz inhibiteur envahit le terrain !");
+        MESSAGE("L'effet du gaz inhibiteur se dissipe !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ROUND, player);
         HP_BAR(opponent, captureDamage: &damage[1]);
     } THEN {
@@ -122,19 +122,19 @@ SINGLE_BATTLE_TEST("Quark Drive ability pop up activates only once during the du
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ELECTRIC_TERRAIN, player);
         ABILITY_POPUP(player, ABILITY_QUARK_DRIVE);
-        MESSAGE("The Electric Terrain activated Iron Moth's Quark Drive!");
-        MESSAGE("Iron Moth's Sp. Atk was heightened!");
+        MESSAGE("Le champ électrifié active le talent Charge Quantique de Mite-de-Fer !");
+        MESSAGE("Mite-de-Fer est renforcé en Atq. Spé. !");
         NONE_OF {
             for (turns = 0; turns < 4; turns++) {
                 ABILITY_POPUP(player, ABILITY_QUARK_DRIVE);
-                MESSAGE("The Electric Terrain activated Iron Moth's Quark Drive!");
-                MESSAGE("Iron Moth's Sp. Atk was heightened!");
+                MESSAGE("Le champ électrifié active le talent Charge Quantique de Mite-de-Fer !");
+                MESSAGE("Mite-de-Fer est renforcé en Atq. Spé. !");
             }
         }
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ELECTRIC_TERRAIN, player);
         ABILITY_POPUP(player, ABILITY_QUARK_DRIVE);
-        MESSAGE("The Electric Terrain activated Iron Moth's Quark Drive!");
-        MESSAGE("Iron Moth's Sp. Atk was heightened!");
+        MESSAGE("Le champ électrifié active le talent Charge Quantique de Mite-de-Fer !");
+        MESSAGE("Mite-de-Fer est renforcé en Atq. Spé. !");
     }
 }
 
@@ -149,8 +149,8 @@ SINGLE_BATTLE_TEST("Quark Drive activates on switch-in")
     } SCENE {
         ABILITY_POPUP(opponent, ABILITY_ELECTRIC_SURGE);
         ABILITY_POPUP(player, ABILITY_QUARK_DRIVE);
-        MESSAGE("The Electric Terrain activated Iron Moth's Quark Drive!");
-        MESSAGE("Iron Moth's Sp. Atk was heightened!");
+        MESSAGE("Le champ électrifié active le talent Charge Quantique de Mite-de-Fer !");
+        MESSAGE("Mite-de-Fer est renforcé en Atq. Spé. !");
     }
 }
 
@@ -186,16 +186,16 @@ SINGLE_BATTLE_TEST("Quark Drive prioritizes stats in the case of a tie in the fo
         ABILITY_POPUP(player, ABILITY_QUARK_DRIVE);
         switch(i) {
             case 0:
-                MESSAGE("Iron Treads's Attack was heightened!");
+                MESSAGE("Roue-de-Fer est renforcé en Attaque !");
                 break;
             case 1:
-                MESSAGE("Iron Treads's Defense was heightened!");
+                MESSAGE("Roue-de-Fer est renforcé en Défense !");
                 break;
             case 2:
-                MESSAGE("Iron Treads's Sp. Atk was heightened!");
+                MESSAGE("Roue-de-Fer est renforcé en Atq. Spé. !");
                 break;
             case 3:
-                MESSAGE("Iron Treads's Sp. Def was heightened!");
+                MESSAGE("Roue-de-Fer est renforcé en Déf. Spé. !");
                 break;
         }
     }
@@ -213,8 +213,8 @@ SINGLE_BATTLE_TEST("Quark Drive uses Wonder Room swapped defenses when choosing 
         ANIMATION(ANIM_TYPE_MOVE, MOVE_WONDER_ROOM, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ELECTRIC_TERRAIN, opponent);
         ABILITY_POPUP(player, ABILITY_QUARK_DRIVE);
-        MESSAGE("The Electric Terrain activated Iron Leaves's Quark Drive!");
-        MESSAGE("Iron Leaves's Sp. Def was heightened!");
+        MESSAGE("Le champ électrifié active le talent Charge Quantique de Vert-de-Fer !");
+        MESSAGE("Vert-de-Fer est renforcé en Déf. Spé. !");
     }
 }
 

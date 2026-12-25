@@ -43,9 +43,9 @@ SINGLE_BATTLE_TEST("Screen-breaking moves do not announce expiration again on la
         ANIMATION(ANIM_TYPE_MOVE, move, player);
         HP_BAR(opponent);
         NONE_OF {
-            MESSAGE("The opposing side's Reflect wore off!");
-            MESSAGE("The opposing side's Light Screen wore off!");
-            MESSAGE("The opposing side's Aurora Veil wore off!");
+            MESSAGE("Protection se dissipe pour l'équipe adverse !");
+            MESSAGE("Mur Lumière se dissipe pour l'équipe adverse !");
+            MESSAGE("Voile Aurore se dissipe pour l'équipe adverse !");
         }
     }
 }
@@ -67,12 +67,12 @@ SINGLE_BATTLE_TEST("Screen-breaking moves do not announce Reflect when breaking 
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_REFLECT, opponent);
         ANIMATION(ANIM_TYPE_MOVE, move, player);
-        MESSAGE("The opposing side's Reflect wore off!");
+        MESSAGE("Protection se dissipe pour l'équipe adverse !");
         HP_BAR(opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_LIGHT_SCREEN, opponent);
         ANIMATION(ANIM_TYPE_MOVE, move, player);
-        NOT MESSAGE("The opposing side's Reflect wore off!");
-        MESSAGE("The opposing side's Light Screen wore off!");
+        NOT MESSAGE("Protection se dissipe pour l'équipe adverse !");
+        MESSAGE("Mur Lumière se dissipe pour l'équipe adverse !");
         HP_BAR(opponent);
     }
 }
@@ -105,13 +105,13 @@ SINGLE_BATTLE_TEST("Brick Break, Psychic Fangs, and Raging Bull remove Light Scr
         switch (move)
         {
             case MOVE_REFLECT:
-                MESSAGE("The opposing side's Reflect wore off!");
+                MESSAGE("Protection se dissipe pour l'équipe adverse !");
                 break;
             case MOVE_LIGHT_SCREEN:
-                MESSAGE("The opposing side's Light Screen wore off!");
+                MESSAGE("Mur Lumière se dissipe pour l'équipe adverse !");
                 break;
             default:
-                MESSAGE("The opposing side's Aurora Veil wore off!");
+                MESSAGE("Voile Aurore se dissipe pour l'équipe adverse !");
                 break;
         }
         HP_BAR(opponent);
@@ -147,13 +147,13 @@ SINGLE_BATTLE_TEST("Brick Break, Psychic Fangs, and Raging Bull don't remove Lig
             switch (move)
             {
                 case MOVE_REFLECT:
-                    MESSAGE("The opposing side's Reflect wore off!");
+                    MESSAGE("Protection se dissipe pour l'équipe adverse !");
                     break;
                 case MOVE_LIGHT_SCREEN:
-                    MESSAGE("The opposing side's Light Screen wore off!");
+                    MESSAGE("Mur Lumière se dissipe pour l'équipe adverse !");
                     break;
                 default:
-                    MESSAGE("The opposing side's Aurora Veil wore off!");
+                    MESSAGE("Voile Aurore se dissipe pour l'équipe adverse !");
                     break;
             }
             HP_BAR(opponent);
@@ -191,13 +191,13 @@ SINGLE_BATTLE_TEST("Brick Break, Psychic Fangs, and Raging Bull don't remove Lig
             switch (move)
             {
                 case MOVE_REFLECT:
-                    MESSAGE("The opposing side's Reflect wore off!");
+                    MESSAGE("Protection se dissipe pour l'équipe adverse !");
                     break;
                 case MOVE_LIGHT_SCREEN:
-                    MESSAGE("The opposing side's Light Screen wore off!");
+                    MESSAGE("Mur Lumière se dissipe pour l'équipe adverse !");
                     break;
                 default:
-                    MESSAGE("The opposing side's Aurora Veil wore off!");
+                    MESSAGE("Voile Aurore se dissipe pour l'équipe adverse !");
                     break;
             }
             HP_BAR(opponent);
@@ -234,13 +234,13 @@ SINGLE_BATTLE_TEST("Brick Break, Psychic Fangs, and Raging Bull don't remove Lig
             switch (move)
             {
                 case MOVE_REFLECT:
-                    MESSAGE("The opposing side's Reflect wore off!");
+                    MESSAGE("Protection se dissipe pour l'équipe adverse !");
                     break;
                 case MOVE_LIGHT_SCREEN:
-                    MESSAGE("The opposing side's Light Screen wore off!");
+                    MESSAGE("Mur Lumière se dissipe pour l'équipe adverse !");
                     break;
                 default:
-                    MESSAGE("The opposing side's Aurora Veil wore off!");
+                    MESSAGE("Voile Aurore se dissipe pour l'équipe adverse !");
                     break;
             }
             HP_BAR(opponent);
@@ -281,13 +281,13 @@ DOUBLE_BATTLE_TEST("Brick Break, Psychic Fangs, and Raging Bull can remove Light
         switch (move)
         {
             case MOVE_REFLECT:
-                MESSAGE("Your side's Reflect wore off!");
+                MESSAGE("Protection se dissipe pour votre équipe !");
                 break;
             case MOVE_LIGHT_SCREEN:
-                MESSAGE("Your side's Light Screen wore off!");
+                MESSAGE("Mur Lumière se dissipe pour votre équipe !");
                 break;
             default:
-                MESSAGE("Your side's Aurora Veil wore off!");
+                MESSAGE("Voile Aurore se dissipe pour votre équipe !");
                 break;
         }
         HP_BAR(playerLeft);
@@ -312,7 +312,7 @@ SINGLE_BATTLE_TEST("Brick Break, Psychic Fangs, and Raging Bull can remove scree
         ANIMATION(ANIM_TYPE_MOVE, MOVE_REFLECT, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SUBSTITUTE, player);
         ANIMATION(ANIM_TYPE_MOVE, move, opponent);
-        MESSAGE("Your side's Reflect wore off!");
+        MESSAGE("Protection se dissipe pour votre équipe !");
         SUB_HIT(player);
     }
 }
@@ -337,8 +337,8 @@ SINGLE_BATTLE_TEST("Brick Break, Psychic Fangs, and Raging Bull remove screens i
         ANIMATION(ANIM_TYPE_MOVE, MOVE_LIGHT_SCREEN, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_AURORA_VEIL, opponent);
         ANIMATION(ANIM_TYPE_MOVE, move, player);
-        MESSAGE("The opposing side's Reflect wore off!");
-        MESSAGE("The opposing side's Light Screen wore off!");
-        MESSAGE("The opposing side's Aurora Veil wore off!");
+        MESSAGE("Protection se dissipe pour l'équipe adverse !");
+        MESSAGE("Mur Lumière se dissipe pour l'équipe adverse !");
+        MESSAGE("Voile Aurore se dissipe pour l'équipe adverse !");
     }
 }

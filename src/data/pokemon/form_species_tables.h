@@ -178,6 +178,7 @@ static const u16 sNinetalesFormSpeciesIdTable[] = {
 #if P_ALOLAN_FORMS
     SPECIES_NINETALES_ALOLA,
 #endif
+    SPECIES_NINETALES_ANCESTRAL,
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_VULPIX
@@ -238,6 +239,7 @@ static const u16 sArcanineFormSpeciesIdTable[] = {
 #if P_HISUIAN_FORMS
     SPECIES_ARCANINE_HISUI,
 #endif
+    SPECIES_ARCANINE_ANCESTRAL,
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_GROWLITHE

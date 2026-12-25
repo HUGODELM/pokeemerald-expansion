@@ -26,12 +26,12 @@ SINGLE_BATTLE_TEST("Micle Berry raises the holder's accuracy by 1.2 when HP drop
             NONE_OF {
                 ITEM_POPUP(player, ITEM_MICLE_BERRY);
                 ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, player);
-                MESSAGE("Wobbuffet boosted the accuracy of its next move using Micle Berry!");
+                MESSAGE("La prochaine attaque de Qulbutoké sera plus précise grâce à l'objet Baie Micle !");
             }
         } else {
             ITEM_POPUP(player, ITEM_MICLE_BERRY);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, player);
-            MESSAGE("Wobbuffet boosted the accuracy of its next move using Micle Berry!");
+            MESSAGE("La prochaine attaque de Qulbutoké sera plus précise grâce à l'objet Baie Micle !");
         }
     }
 }
@@ -47,7 +47,7 @@ SINGLE_BATTLE_TEST("Micle Berry raises the holder's accuracy by 1.2 when HP drop
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DRAGON_RAGE, opponent);
         ITEM_POPUP(player, ITEM_MICLE_BERRY);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, player);
-        MESSAGE("Bellsprout boosted the accuracy of its next move using Micle Berry!");
+        MESSAGE("La prochaine attaque de Chétiflor sera plus précise grâce à l'objet Baie Micle !");
     }
 }
 
@@ -64,7 +64,7 @@ SINGLE_BATTLE_TEST("Micle Berry raises the holder's accuracy by 1.2")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DRAGON_RAGE, opponent);
         ITEM_POPUP(player, ITEM_MICLE_BERRY);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, player);
-        MESSAGE("Wobbuffet boosted the accuracy of its next move using Micle Berry!");
+        MESSAGE("La prochaine attaque de Qulbutoké sera plus précise grâce à l'objet Baie Micle !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SUBMISSION, player);
     }
 }

@@ -17,7 +17,7 @@ DOUBLE_BATTLE_TEST("Jungle Healing fails if user and partner are both at full hp
         TURN { MOVE(playerLeft, MOVE_JUNGLE_HEALING); }
     } SCENE {
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_JUNGLE_HEALING, playerLeft);
-        MESSAGE("But it failed!");
+        MESSAGE("Mais cela échoue !");
     }
 }
 

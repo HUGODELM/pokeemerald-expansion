@@ -18,7 +18,7 @@ SINGLE_BATTLE_TEST("White Herb restores stats when they're lowered")
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
         ITEM_POPUP(player, ITEM_WHITE_HERB);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-        MESSAGE("Wobbuffet returned its stats to normal using its White Herb!");
+        MESSAGE("Les stats de Qulbutoké redeviennent normales grâce à l'objet Herbe Blanche !");
     } THEN {
         EXPECT(player->item == ITEM_NONE);
         EXPECT(player->statStages[STAT_DEF] = DEFAULT_STAT_STAGE);
@@ -37,7 +37,7 @@ SINGLE_BATTLE_TEST("White Herb restores stats after Attack was lowered by Intimi
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
         ITEM_POPUP(player, ITEM_WHITE_HERB);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-        MESSAGE("Wobbuffet returned its stats to normal using its White Herb!");
+        MESSAGE("Les stats de Qulbutoké redeviennent normales grâce à l'objet Herbe Blanche !");
     } THEN {
         EXPECT(player->item == ITEM_NONE);
         EXPECT(player->statStages[STAT_DEF] = DEFAULT_STAT_STAGE);
@@ -61,10 +61,10 @@ DOUBLE_BATTLE_TEST("White Herb restores stats after Attack was lowered by Intimi
 
         ITEM_POPUP(opponentLeft, ITEM_WHITE_HERB);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponentLeft);
-        MESSAGE("The opposing Wobbuffet returned its stats to normal using its White Herb!");
+        MESSAGE("Les stats de Qulbutoké ennemi redeviennent normales grâce à l'objet Herbe Blanche !");
         ITEM_POPUP(opponentRight, ITEM_WHITE_HERB);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponentRight);
-        MESSAGE("The opposing Wynaut returned its stats to normal using its White Herb!");
+        MESSAGE("Les stats de Okéoké ennemi redeviennent normales grâce à l'objet Herbe Blanche !");
     } THEN {
         EXPECT(opponentLeft->item == ITEM_NONE);
         EXPECT(opponentLeft->statStages[STAT_DEF] = DEFAULT_STAT_STAGE);
@@ -86,12 +86,12 @@ SINGLE_BATTLE_TEST("White Herb restores stats after Attack was lowered by Intimi
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
         ITEM_POPUP(player, ITEM_WHITE_HERB);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-        MESSAGE("Wobbuffet returned its stats to normal using its White Herb!");
+        MESSAGE("Les stats de Qulbutoké redeviennent normales grâce à l'objet Herbe Blanche !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CLOSE_COMBAT, player);
         NONE_OF {
             ITEM_POPUP(player, ITEM_WHITE_HERB);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-            MESSAGE("Wobbuffet returned its stats to normal using its White Herb!");
+            MESSAGE("Les stats de Qulbutoké redeviennent normales grâce à l'objet Herbe Blanche !");
         }
     } THEN {
         EXPECT(player->item == ITEM_NONE);
@@ -118,13 +118,13 @@ SINGLE_BATTLE_TEST("White Herb restores stats after all hits of a multi hit move
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DUAL_WINGBEAT, player);
         ABILITY_POPUP(opponent, ability);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Wobbuffet's Speed fell!");
+        MESSAGE("Qulbutoké perd en Vitesse !");
         ABILITY_POPUP(opponent, ability);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Wobbuffet's Speed fell!");
+        MESSAGE("Qulbutoké perd en Vitesse !");
         ITEM_POPUP(player, ITEM_WHITE_HERB);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-        MESSAGE("Wobbuffet returned its stats to normal using its White Herb!");
+        MESSAGE("Les stats de Qulbutoké redeviennent normales grâce à l'objet Herbe Blanche !");
     } THEN {
         EXPECT(player->item == ITEM_NONE);
         EXPECT(player->statStages[STAT_SPEED] = DEFAULT_STAT_STAGE);
@@ -149,17 +149,17 @@ SINGLE_BATTLE_TEST("White Herb wont have time to activate if it is knocked off o
         ANIMATION(ANIM_TYPE_MOVE, move, opponent);
         ABILITY_POPUP(player, ABILITY_WEAK_ARMOR);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Slugma's Defense fell!");
-        MESSAGE("Slugma's Speed rose sharply!");
+        MESSAGE("Limagma perd en Défense !");
+        MESSAGE("Limagma gagne beaucoup en Vitesse !");
         if (move == MOVE_KNOCK_OFF) {
-            MESSAGE("The opposing Wobbuffet knocked off Slugma's White Herb!");
+            MESSAGE("Qulbutoké ennemi fait tomber l'objet Herbe Blanche tenu par Limagma !");
         } else if (move == MOVE_THIEF) {
-            MESSAGE("The opposing Wobbuffet stole Slugma's White Herb!");
+            MESSAGE("Qulbutoké ennemi vole l'objet Herbe Blanche à Limagma !");
         }
         NONE_OF {
             ITEM_POPUP(player, ITEM_WHITE_HERB);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-            MESSAGE("Slugma returned its stats to normal using its White Herb!");
+            MESSAGE("Les stats de Limagma redeviennent normales grâce à l'objet Herbe Blanche !");
         }
     } THEN {
         EXPECT(player->statStages[STAT_DEF] = DEFAULT_STAT_STAGE - 1);
@@ -178,14 +178,14 @@ SINGLE_BATTLE_TEST("White Herb wont have time to activate if Magician steals it"
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         ABILITY_POPUP(player, ABILITY_WEAK_ARMOR);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Slugma's Defense fell!");
-        MESSAGE("Slugma's Speed rose sharply!");
+        MESSAGE("Limagma perd en Défense !");
+        MESSAGE("Limagma gagne beaucoup en Vitesse !");
         ABILITY_POPUP(opponent, ABILITY_MAGICIAN);
-        MESSAGE("The opposing Fennekin stole Slugma's White Herb!");
+        MESSAGE("Feunnec ennemi vole l'objet Herbe Blanche à Limagma !");
         NONE_OF {
             ITEM_POPUP(player, ITEM_WHITE_HERB);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-            MESSAGE("Slugma returned its stats to normal using its White Herb!");
+            MESSAGE("Les stats de Limagma redeviennent normales grâce à l'objet Herbe Blanche !");
         }
     } THEN {
         EXPECT(player->statStages[STAT_DEF] = DEFAULT_STAT_STAGE - 1);
@@ -214,7 +214,7 @@ SINGLE_BATTLE_TEST("White Herb has correct interactions with Intimidate triggere
         if (ability == ABILITY_COMPETITIVE) {
             ITEM_POPUP(player, ITEM_WHITE_HERB);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-            MESSAGE("Igglybuff returned its stats to normal using its White Herb!");
+            MESSAGE("Les stats de Toudoudou redeviennent normales grâce à l'objet Herbe Blanche !");
         }
     } THEN {
         if (ability == ABILITY_COMPETITIVE) {
@@ -239,7 +239,7 @@ DOUBLE_BATTLE_TEST("White Herb is correctly displayed")
     } SCENE {
         ITEM_POPUP(playerRight, ITEM_WHITE_HERB);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, playerRight);
-        MESSAGE("Wynaut returned its stats to normal using its White Herb!");
+        MESSAGE("Les stats de Okéoké redeviennent normales grâce à l'objet Herbe Blanche !");
     } THEN {
         EXPECT(playerLeft->item == ITEM_NONE);
         EXPECT(playerLeft->statStages[STAT_DEF] = DEFAULT_STAT_STAGE);

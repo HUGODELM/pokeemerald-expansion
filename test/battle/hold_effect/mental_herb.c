@@ -17,7 +17,7 @@ SINGLE_BATTLE_TEST("Mental Herb cures infatuation")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ATTRACT, opponent);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-        MESSAGE("Wobbuffet cured its infatuation status using its Mental Herb!");
+        MESSAGE("Qulbutoké n'est plus amoureux grâce à l'objet Herbe Mental !");
     } THEN {
         EXPECT(player->volatiles.infatuation == 0);
     }
@@ -35,7 +35,7 @@ SINGLE_BATTLE_TEST("Mental Herb cures Torment volatile status (Gen 5+)")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TORMENT, opponent);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-        MESSAGE("Wobbuffet is no longer tormented!");
+        MESSAGE("Qulbutoké n'est plus tourmenté !");
     } THEN {
         EXPECT(player->volatiles.torment == FALSE);
     }
@@ -53,7 +53,7 @@ SINGLE_BATTLE_TEST("Mental Herb clears the Torment timer set by G-Max Meltdown (
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_G_MAX_MELTDOWN, opponent);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-        MESSAGE("Wobbuffet is no longer tormented!");
+        MESSAGE("Qulbutoké n'est plus tourmenté !");
     } THEN {
         EXPECT(player->volatiles.torment == FALSE);
         EXPECT(player->volatiles.tormentTimer == 0);
@@ -73,7 +73,7 @@ SINGLE_BATTLE_TEST("Mental Herb cures Disable volatile status (Gen 5+)")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DISABLE, opponent);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-        MESSAGE("Wobbuffet's move is no longer disabled!");
+        MESSAGE("L'attaque de Qulbutoké n'est plus sous entrave !");
     } THEN {
         EXPECT(player->volatiles.disabledMove == MOVE_NONE);
         EXPECT(player->volatiles.disableTimer == 0);
@@ -98,9 +98,9 @@ SINGLE_BATTLE_TEST("Mental Herb cures Heal Block volatile status (Gen 5+)")
         TURN { MOVE(opponent, move); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, move, opponent);
-        MESSAGE("Wobbuffet was prevented from healing!");
+        MESSAGE("Qulbutoké ne peut plus guérir !");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-        MESSAGE("Wobbuffet is no longer prevented from healing!");
+        MESSAGE("Qulbutoké peut de nouveau guérir !");
     } THEN {
         EXPECT(player->volatiles.healBlockTimer == 0);
     }
@@ -117,9 +117,9 @@ SINGLE_BATTLE_TEST("Mental Herb cures Encore volatile status (Gen 5+)")
         TURN { MOVE(opponent, MOVE_ENCORE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ENCORE, opponent);
-        MESSAGE("Wobbuffet must do an encore!");
+        MESSAGE("Qulbutoké doit faire un Encore !");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-        MESSAGE("Wobbuffet ended its encore!");
+        MESSAGE("Qulbutoké n'est plus obligé de faire un Encore !");
     } THEN {
         EXPECT(player->volatiles.encoredMove == MOVE_NONE);
         EXPECT(player->volatiles.encoreTimer == 0);
@@ -137,9 +137,9 @@ SINGLE_BATTLE_TEST("Mental Herb cures Taunt volatile status (Gen 5+)")
         TURN { MOVE(opponent, MOVE_TAUNT); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TAUNT, opponent);
-        MESSAGE("Wobbuffet fell for the taunt!");
+        MESSAGE("Qulbutoké répond à la provocation !");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-        MESSAGE("Wobbuffet shook off the taunt!");
+        MESSAGE("Qulbutoké n'est plus provoqué !");
     } THEN {
         EXPECT(player->volatiles.tauntTimer == 0);
     }
@@ -168,12 +168,12 @@ DOUBLE_BATTLE_TEST("Mental Herb cures volatile statuses in the following order -
                MOVE(opponentRight, MOVE_TRICK, target: playerLeft); }
     } SCENE {
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, playerLeft);
-        MESSAGE("Wobbuffet cured its infatuation status using its Mental Herb!");
-        MESSAGE("Wobbuffet is no longer tormented!");
-        MESSAGE("Wobbuffet's move is no longer disabled!");
-        MESSAGE("Wobbuffet is no longer prevented from healing!");
-        MESSAGE("Wobbuffet ended its encore!");
-        MESSAGE("Wobbuffet shook off the taunt!");
+        MESSAGE("Qulbutoké n'est plus amoureux grâce à l'objet Herbe Mental !");
+        MESSAGE("Qulbutoké n'est plus tourmenté !");
+        MESSAGE("L'attaque de Qulbutoké n'est plus sous entrave !");
+        MESSAGE("Qulbutoké peut de nouveau guérir !");
+        MESSAGE("Qulbutoké n'est plus obligé de faire un Encore !");
+        MESSAGE("Qulbutoké n'est plus provoqué !");
     } THEN {
         EXPECT(playerLeft->volatiles.infatuation == 0);
         EXPECT(playerLeft->volatiles.torment == FALSE);

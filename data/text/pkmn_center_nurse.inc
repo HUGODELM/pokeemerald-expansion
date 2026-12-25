@@ -1,51 +1,50 @@
 gText_WouldYouLikeToRestYourPkmn::
-	.string "Hello, and welcome to\n"
-	.string "the POKéMON CENTER.\p"
-	.string "We restore your tired POKéMON\n"
-	.string "to full health.\p"
-	.string "Would you like to rest your POKéMON?$"
+	.string "Bonjour, et bienvenue au CENTRE\n"
+	.string "POKéMON.\p"
+	.string "Nous soignons les POKéMON fatigués\n"
+	.string "pour les remettre en pleine forme.\p"
+	.string "Voulez-vous faire soigner vos\n"
+	.string "POKéMON{NBSP}?$"
 
 gText_IllTakeYourPkmn::
-	.string "Okay, I'll take your POKéMON\n"
-	.string "for a few seconds.$"
+	.string "Très bien, je prends vos POKéMON\n"
+	.string "quelques secondes.$"
 
 gText_RestoredPkmnToFullHealth::
-	.string "Thank you for waiting.\p"
-	.string "We've restored your POKéMON\n"
-	.string "to full health.$"
+	.string "Merci d'avoir attendu.\p"
+	.string "Vos POKéMON sont en pleine forme.$"
 
 gText_WeHopeToSeeYouAgain::
-	.string "We hope to see you again!$"
+	.string "Au plaisir de vous revoir{NBSP}!$"
 
 gText_WelcomeCutShort::
-	.string "Hello, and welcome to\n"
-	.string "the POKéMON CENTER.\p"
-	.string "We restore your tired POKéMON\n"
-	.string "to full health.\p"
-	.string "Would you like to…$"
+	.string "Bonjour, et bienvenue au CENTRE\n"
+	.string "POKéMON.\p"
+	.string "Nous soignons les POKéMON fatigués\n"
+	.string "pour les remettre en pleine forme.\p"
+	.string "Voulez-vous faire…$"
 
 gText_NoticesGoldCard::
-	.string "Th-that card…\n"
-	.string "Could it be… The GOLD CARD?!\p"
-	.string "Oh, the gold color is brilliant!\n"
-	.string "The four stars seem to sparkle!\p"
-	.string "I've seen several TRAINERS with\n"
-	.string "a SILVER CARD before, but, {PLAYER},\l"
-	.string "you're the first TRAINER I've ever\l"
-	.string "seen with a GOLD CARD!\p"
-	.string "Okay, {PLAYER}, please allow me\n"
-	.string "the honor of resting your POKéMON!$"
+	.string "Cette… cette carte… Serait-ce… la\n"
+	.string "CARTE OR{NBSP}?!\p"
+	.string "Oh, quelle couleur éclatante{NBSP}! Les\n"
+	.string "quatre étoiles semblent scintiller{NBSP}!\p"
+	.string "J'ai déjà vu des DRESSEURS avec une\n"
+	.string "CARTE ARGENT, mais vous êtes le premier\l"
+	.string "avec une CARTE OR, {PLAYER}{NBSP}!\p"
+	.string "{PLAYER}, faites-moi l'honneur de me\n"
+	.string "confier vos POKéMON{NBSP}!$"
 
 gText_YouWantTheUsual::
-	.string "I'm delighted to see you, {PLAYER}!\n"
-	.string "You want the usual, am I right?$"
+	.string "Quel plaisir de vous voir, {PLAYER}{NBSP}!\n"
+	.string "Comme d'habitude, n'est-ce pas{NBSP}?$"
 
 gText_IllTakeYourPkmn2::
-	.string "Okay, I'll take your POKéMON\n"
-	.string "for a few seconds.$"
+	.string "Très bien, je prends vos POKéMON\n"
+	.string "quelques secondes.$"
 
 gText_ThankYouForWaiting::
-	.string "Thank you for waiting.$"
+	.string "Merci d'avoir attendu.$"
 
 gText_WeHopeToSeeYouAgain2::
-	.string "We hope to see you again!$"
+	.string "Au plaisir de vous revoir{NBSP}!$"

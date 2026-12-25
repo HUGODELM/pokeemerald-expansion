@@ -24,14 +24,14 @@ SINGLE_BATTLE_TEST("Heat Rock extends sun created by Sunny Day to 8 turns")
         TURN {}
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SUNNY_DAY, player);
-        MESSAGE("The sunlight turned harsh!");
-        MESSAGE("The sunlight is strong.");
-        MESSAGE("The sunlight is strong.");
-        MESSAGE("The sunlight is strong.");
-        MESSAGE("The sunlight is strong.");
-        MESSAGE("The sunlight is strong.");
-        MESSAGE("The sunlight is strong.");
-        MESSAGE("The sunlight is strong.");
-        MESSAGE("The sunlight faded.");
+        MESSAGE("Le soleil brille !");
+        MESSAGE("Le soleil brille fort.");
+        MESSAGE("Le soleil brille fort.");
+        MESSAGE("Le soleil brille fort.");
+        MESSAGE("Le soleil brille fort.");
+        MESSAGE("Le soleil brille fort.");
+        MESSAGE("Le soleil brille fort.");
+        MESSAGE("Le soleil brille fort.");
+        MESSAGE("Le soleil est redevenu normal.");
     }
 }

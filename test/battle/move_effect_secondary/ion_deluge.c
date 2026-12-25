@@ -16,14 +16,14 @@ SINGLE_BATTLE_TEST("Ion Duldge turns normal moves into electric for the remainde
         TURN { MOVE(player, MOVE_ION_DELUGE); MOVE(opponent, MOVE_SCRATCH); }
         TURN { MOVE(opponent, MOVE_SCRATCH); }
     } SCENE {
-        MESSAGE("Krabby used Ion Deluge!");
+        MESSAGE("Krabby utilise Déluge Plasmique !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ION_DELUGE, player);
-        MESSAGE("A deluge of ions showers the battlefield!");
-        MESSAGE("The opposing Wobbuffet used Scratch!");
+        MESSAGE("Un déluge d'ions s'abat sur le terrain !");
+        MESSAGE("Qulbutoké ennemi utilise Griffe !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
-        MESSAGE("It's super effective!");
+        MESSAGE("C'est super efficace !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
-        NOT MESSAGE("It's super effective!");
+        NOT MESSAGE("C'est super efficace !");
     }
 }
 
@@ -36,14 +36,14 @@ SINGLE_BATTLE_TEST("Plasma Fists turns normal moves into electric for the remain
         TURN { MOVE(player, MOVE_PLASMA_FISTS); MOVE(opponent, MOVE_SCRATCH); }
         TURN { MOVE(opponent, MOVE_SCRATCH); }
     } SCENE {
-        MESSAGE("Krabby used Plasma Fists!");
+        MESSAGE("Krabby utilise Plasma Punch !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PLASMA_FISTS, player);
-        MESSAGE("A deluge of ions showers the battlefield!");
-        MESSAGE("The opposing Wobbuffet used Scratch!");
+        MESSAGE("Un déluge d'ions s'abat sur le terrain !");
+        MESSAGE("Qulbutoké ennemi utilise Griffe !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
-        MESSAGE("It's super effective!");
+        MESSAGE("C'est super efficace !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
-        NOT MESSAGE("It's super effective!");
+        NOT MESSAGE("C'est super efficace !");
     }
 }
 
@@ -56,14 +56,14 @@ SINGLE_BATTLE_TEST("Plasma Fists does not set up Ion Deluge if it does not conne
     } WHEN {
         TURN { MOVE(player, MOVE_PLASMA_FISTS); MOVE(opponent, MOVE_SCRATCH); }
     } SCENE {
-        MESSAGE("Krabby used Plasma Fists!");
+        MESSAGE("Krabby utilise Plasma Punch !");
         NONE_OF {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_PLASMA_FISTS, player);
-            MESSAGE("A deluge of ions showers the battlefield!");
+            MESSAGE("Un déluge d'ions s'abat sur le terrain !");
         }
-        MESSAGE("The opposing Phanpy used Scratch!");
+        MESSAGE("Phanpy ennemi utilise Griffe !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
-        NOT MESSAGE("It's super effective!");
+        NOT MESSAGE("C'est super efficace !");
     }
 }
 
@@ -75,12 +75,12 @@ SINGLE_BATTLE_TEST("Plasma Fists type-changing effect does not override Pixilate
     } WHEN {
         TURN { MOVE(player, MOVE_PLASMA_FISTS); MOVE(opponent, MOVE_SCRATCH); }
     } SCENE {
-        MESSAGE("Krabby used Plasma Fists!");
+        MESSAGE("Krabby utilise Plasma Punch !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PLASMA_FISTS, player);
-        MESSAGE("A deluge of ions showers the battlefield!");
-        MESSAGE("The opposing Sylveon used Scratch!");
+        MESSAGE("Un déluge d'ions s'abat sur le terrain !");
+        MESSAGE("Nymphali ennemi utilise Griffe !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
-        NOT MESSAGE("It's super effective!");
+        NOT MESSAGE("C'est super efficace !");
     }
 }
 
@@ -92,12 +92,12 @@ SINGLE_BATTLE_TEST("Plasma Fists type-changing effect is applied after Normalize
     } WHEN {
         TURN { MOVE(player, MOVE_PLASMA_FISTS); MOVE(opponent, MOVE_EMBER); }
     } SCENE {
-        MESSAGE("Krabby used Plasma Fists!");
+        MESSAGE("Krabby utilise Plasma Punch !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PLASMA_FISTS, player);
-        MESSAGE("A deluge of ions showers the battlefield!");
-        MESSAGE("The opposing Skitty used Ember!");
+        MESSAGE("Un déluge d'ions s'abat sur le terrain !");
+        MESSAGE("Skitty ennemi utilise Flammèche !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_EMBER, opponent);
-        MESSAGE("It's super effective!");
+        MESSAGE("C'est super efficace !");
     }
 }
 
@@ -109,11 +109,11 @@ SINGLE_BATTLE_TEST("Plasma Fists turns normal type dynamax-moves into electric t
     } WHEN {
         TURN { MOVE(player, MOVE_PLASMA_FISTS); MOVE(opponent, MOVE_SCRATCH, gimmick: GIMMICK_DYNAMAX); }
     } SCENE {
-        MESSAGE("Krabby used Plasma Fists!");
+        MESSAGE("Krabby utilise Plasma Punch !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PLASMA_FISTS, player);
-        MESSAGE("A deluge of ions showers the battlefield!");
-        MESSAGE("The opposing Wobbuffet used Max Lightning!");
-        MESSAGE("It's super effective!");
+        MESSAGE("Un déluge d'ions s'abat sur le terrain !");
+        MESSAGE("Qulbutoké ennemi utilise Fulguromax !");
+        MESSAGE("C'est super efficace !");
     }
 }
 

@@ -15,7 +15,7 @@ SINGLE_BATTLE_TEST("Poison Touch has a 30% chance to poison when attacking with 
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
         ABILITY_POPUP(player, ABILITY_POISON_TOUCH);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_PSN, opponent);
-        MESSAGE("The opposing Wobbuffet was poisoned!");
+        MESSAGE("Qulbutoké ennemi est empoisonné !");
         STATUS_ICON(opponent, poison: TRUE);
     }
 }
@@ -85,7 +85,7 @@ SINGLE_BATTLE_TEST("Poison Touch only applies when using contact moves")
         if (MoveMakesContact(move)) {
             ABILITY_POPUP(player, ABILITY_POISON_TOUCH);
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_PSN, opponent);
-            MESSAGE("The opposing Wobbuffet was poisoned!");
+            MESSAGE("Qulbutoké ennemi est empoisonné !");
             STATUS_ICON(opponent, poison: TRUE);
         } else {
             NONE_OF {
@@ -111,13 +111,13 @@ SINGLE_BATTLE_TEST("Poison Touch applies between multi-hit move hits")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ARM_THRUST, player);
         ABILITY_POPUP(player, ABILITY_POISON_TOUCH);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_PSN, opponent);
-        MESSAGE("The opposing Wobbuffet was poisoned!");
+        MESSAGE("Qulbutoké ennemi est empoisonné !");
         STATUS_ICON(opponent, poison: TRUE);
-        MESSAGE("The opposing Wobbuffet's Pecha Berry cured its poison!");
+        MESSAGE("Qulbutoké ennemi n'est plus empoisonné grâce à l'objet Baie Pêcha !");
         STATUS_ICON(opponent, poison: FALSE);
         ABILITY_POPUP(player, ABILITY_POISON_TOUCH);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_PSN, opponent);
-        MESSAGE("The opposing Wobbuffet was poisoned!");
+        MESSAGE("Qulbutoké ennemi est empoisonné !");
         STATUS_ICON(opponent, poison: TRUE);
     }
 }
@@ -144,7 +144,7 @@ SINGLE_BATTLE_TEST("Poison Touch activates when user has Protective Pads, but no
         if (item != ITEM_PUNCHING_GLOVE) {
             ABILITY_POPUP(player, ABILITY_POISON_TOUCH);
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_PSN, opponent);
-            MESSAGE("The opposing Wobbuffet was poisoned!");
+            MESSAGE("Qulbutoké ennemi est empoisonné !");
             STATUS_ICON(opponent, poison: TRUE);
         } else {
             NONE_OF {

@@ -16,7 +16,7 @@ SINGLE_BATTLE_TEST("Kings Rock holder will flinch the target 10% of the time")
         TURN { MOVE(player, MOVE_SCRATCH); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
-        MESSAGE("The opposing Wobbuffet flinched and couldn't move!");
+        MESSAGE("Qulbutoké ennemi a peur ! Il ne peut plus bouger !");
     }
 }
 
@@ -31,7 +31,7 @@ SINGLE_BATTLE_TEST("Kings Rock does not increase flinch chance of a move that ha
         TURN { MOVE(player, MOVE_HEADBUTT); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_HEADBUTT, player);
-        MESSAGE("The opposing Wobbuffet flinched and couldn't move!");
+        MESSAGE("Qulbutoké ennemi a peur ! Il ne peut plus bouger !");
     }
 }
 
@@ -47,7 +47,7 @@ SINGLE_BATTLE_TEST("Kings Rock can flinch with a non-flinching move boosted by S
         TURN { MOVE(player, MOVE_FLARE_BLITZ); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FLARE_BLITZ, player);
-        MESSAGE("The opposing Wobbuffet flinched and couldn't move!");
+        MESSAGE("Qulbutoké ennemi a peur ! Il ne peut plus bouger !");
     }
 }
 
@@ -90,6 +90,6 @@ DOUBLE_BATTLE_TEST("Kings Rock flinch chance boosted by Serene Grace does not st
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_WATER_PLEDGE, playerRight);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, playerLeft);
-        MESSAGE("The opposing Wobbuffet flinched and couldn't move!");
+        MESSAGE("Qulbutoké ennemi a peur ! Il ne peut plus bouger !");
     }
 }

@@ -27,7 +27,7 @@ DOUBLE_BATTLE_TEST("Primordial Sea ending reverts Castform before the replacemen
             ANIMATION(ANIM_TYPE_MOVE, move, playerLeft);
         }
 
-        MESSAGE("The heavy rain has lifted!");
+        MESSAGE("La pluie battante s'arrête !");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_FORM_CHANGE, opponentRight);
         ABILITY_POPUP(playerLeft, ABILITY_DRIZZLE);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_RAIN_CONTINUES);
@@ -70,17 +70,17 @@ DOUBLE_BATTLE_TEST("Primordial Sea persists when another holder sustains it duri
             ANIMATION(ANIM_TYPE_MOVE, move, playerLeft);
         }
 
-        NOT MESSAGE("The heavy rain has lifted!");
+        NOT MESSAGE("La pluie battante s'arrête !");
         ABILITY_POPUP(playerLeft, ABILITY_DRIZZLE);
         if (move == MOVE_DOODLE) {
-            NOT MESSAGE("The heavy rain has lifted!");
+            NOT MESSAGE("La pluie battante s'arrête !");
             ABILITY_POPUP(playerRight, ABILITY_DRIZZLE);
         }
 
-        NOT MESSAGE("The heavy rain has lifted!");
+        NOT MESSAGE("La pluie battante s'arrête !");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_RAIN_CONTINUES);
         NONE_OF {
-            MESSAGE("The heavy rain has lifted!");
+            MESSAGE("La pluie battante s'arrête !");
             ANIMATION(ANIM_TYPE_MOVE, MOVE_EMBER, opponentLeft);
             HP_BAR(playerLeft);
         }
@@ -102,13 +102,13 @@ SINGLE_BATTLE_TEST("Primordial Sea blocks damaging Fire-type moves")
         TURN { MOVE(opponent, MOVE_EMBER); }
         TURN { MOVE(opponent, MOVE_EMBER); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Ember!");
+        MESSAGE("Qulbutoké ennemi utilise Flammèche !");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_EMBER, opponent);
-        MESSAGE("The Fire-type attack fizzled out in the heavy rain!");
+        MESSAGE("L'attaque Feu s'éteint sous la pluie battante !");
         NOT HP_BAR(player);
-        MESSAGE("The opposing Wobbuffet used Ember!");
+        MESSAGE("Qulbutoké ennemi utilise Flammèche !");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_EMBER, opponent);
-        MESSAGE("The Fire-type attack fizzled out in the heavy rain!");
+        MESSAGE("L'attaque Feu s'éteint sous la pluie battante !");
         NOT HP_BAR(player);
     } THEN {
         EXPECT_EQ(player->hp, player->maxHP);
@@ -128,10 +128,10 @@ DOUBLE_BATTLE_TEST("Primordial Sea blocks damaging Fire-type moves and prints th
     } WHEN {
         TURN { MOVE(opponentLeft, MOVE_ERUPTION); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Eruption!");
+        MESSAGE("Qulbutoké ennemi utilise Éruption !");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_ERUPTION, opponentLeft);
-        MESSAGE("The Fire-type attack fizzled out in the heavy rain!");
-        NOT MESSAGE("The Fire-type attack fizzled out in the heavy rain!");
+        MESSAGE("L'attaque Feu s'éteint sous la pluie battante !");
+        NOT MESSAGE("L'attaque Feu s'éteint sous la pluie battante !");
     } THEN {
         EXPECT_EQ(playerLeft->hp, playerLeft->maxHP);
         EXPECT_EQ(playerRight->hp, playerRight->maxHP);
@@ -146,8 +146,8 @@ SINGLE_BATTLE_TEST("Primordial Sea does not block a move if Pokémon is asleep a
     } WHEN {
         TURN { MOVE(opponent, MOVE_EMBER); }
     } SCENE {
-        NOT MESSAGE("The Fire-type attack fizzled out in the heavy rain!");
-        MESSAGE("The opposing Wobbuffet is fast asleep.");
+        NOT MESSAGE("L'attaque Feu s'éteint sous la pluie battante !");
+        MESSAGE("Qulbutoké ennemi dort profondément.");
     }
 }
 
@@ -209,7 +209,7 @@ SINGLE_BATTLE_TEST("Primordial Sea can be replaced by Delta Stream")
         TURN { MOVE(opponent, MOVE_CELEBRATE, gimmick: GIMMICK_MEGA); }
     } SCENE {
         ABILITY_POPUP(opponent, ABILITY_DELTA_STREAM);
-        MESSAGE("Mysterious strong winds are protecting Flying-type Pokémon!");
+        MESSAGE("Un vent mystérieux protège les Pokémon de type Vol !");
     } THEN {
         EXPECT(gBattleWeather & B_WEATHER_STRONG_WINDS);
     }
@@ -225,7 +225,7 @@ SINGLE_BATTLE_TEST("Primordial Sea can be replaced by Desolate Land")
         TURN { SWITCH(opponent, 1); }
     } SCENE {
         ABILITY_POPUP(opponent, ABILITY_DESOLATE_LAND);
-        MESSAGE("The sunlight turned extremely harsh!");
+        MESSAGE("Le soleil brille intensément !");
     } THEN {
         EXPECT(gBattleWeather & B_WEATHER_SUN_PRIMAL);
     }
@@ -242,7 +242,7 @@ SINGLE_BATTLE_TEST("Primordial Sea fails if overworld weather is present (Gen9)"
         TURN {}
     } SCENE {
         ABILITY_POPUP(player, ABILITY_PRIMORDIAL_SEA);
-        MESSAGE("But it failed!");
+        MESSAGE("Mais cela échoue !");
     } THEN {
         EXPECT(gBattleWeather & B_WEATHER_SUN);
         ResetStartingStatuses();

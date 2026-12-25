@@ -31,7 +31,7 @@ SINGLE_BATTLE_TEST("Wonder Room swaps Defense and Sp. Def for physical and speci
         if (useWonderRoom)
         {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_WONDER_ROOM, player);
-            MESSAGE("It created a bizarre area in which Defense and Sp. Def stats are swapped!");
+            MESSAGE("Une zone bizarre échange la Défense et la Défense Spéciale des Pokémon !");
         }
         ANIMATION(ANIM_TYPE_MOVE, move, player);
         HP_BAR(opponent, captureDamage: &results[i].damage);

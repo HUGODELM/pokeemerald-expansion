@@ -24662,6 +24662,187 @@ FlamethrowerCreateFlames:
 	delay 2
 	return
 
+@ Fakemon: based on Blue Flare, with fire and ice colored flames and another background
+gBattleAnimMove_PolarBlaze::
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 0, 0, 16, RGB_BLACK
+	loopsewithpan SE_M_FLAME_WHEEL, SOUND_PAN_ATTACKER, 7, 9
+	createsprite gPolarBlazeFlameJabTemplate, ANIM_TARGET, 2, 1, 0, 0, -32, 16
+	delay 2
+	createsprite gPolarBlazeFlameJabTemplate, ANIM_TARGET, 2, 1, 0, 22, -22, 16
+	delay 2
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_TARGET, 1, 0, 9, RGB_RED
+	createsprite gPolarBlazeFlameJabTemplate, ANIM_TARGET, 2, 1, 0, 30, 0, 16
+	delay 2
+	createsprite gPolarBlazeFlameJabTemplate, ANIM_TARGET, 2, 1, 0, 20, 20, 16
+	delay 2
+	createsprite gPolarBlazeFlameJabTemplate, ANIM_TARGET, 2, 1, 0, 0, 28, 16
+	delay 2
+	createsprite gPolarBlazeFlameJabTemplate, ANIM_TARGET, 2, 1, 0, -19, 19, 16
+	delay 2
+	createsprite gPolarBlazeFlameJabTemplate, ANIM_TARGET, 2, 1, 0, -27, 0, 16
+	delay 2
+	createsprite gPolarBlazeFlameJabTemplate, ANIM_TARGET, 2, 1, 0, -18, -18, 16
+	delay 2
+	createsprite gPolarBlazeFlameJabTemplate, ANIM_TARGET, 2, 1, 0, 0, -25, 16
+	delay 2
+	createsprite gPolarBlazeFlameJabTemplate, ANIM_TARGET, 2, 1, 0, 17, -17, 16
+	delay 2
+	createsprite gPolarBlazeFlameJabTemplate, ANIM_TARGET, 2, 1, 0, 23, 0, 16
+	delay 2
+	createsprite gPolarBlazeFlameJabTemplate, ANIM_TARGET, 2, 1, 0, 16, 16, 16
+	waitforvisualfinish
+	playsewithpan SE_M_SACRED_FIRE2, SOUND_PAN_TARGET
+	call PolarBlazeFireSpin
+	call PolarBlazeFireSpin
+	call PolarBlazeFireSpin
+	fadetobg BG_ZMOVE_ACTIVATE
+	waitbgfadeout
+	createvisualtask AnimTask_StartSlidingBg, 5, 0, 0, 0, -1 @ does not slide: this background does not loop
+	waitbgfadein
+	playsewithpan SE_M_FLAME_WHEEL, SOUND_PAN_ATTACKER
+	call PolarBlazeFlameSpreadEffect
+	waitforvisualfinish
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 0, 0, 0, RGB_BLACK
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_TARGET, 1, 9, 0, RGB_RED
+	call UnsetBackground
+	waitforvisualfinish
+	end
+PolarBlazeFireSpin:
+	createsprite gPolarBlazeFlameSwirlTemplate, ANIM_TARGET, 2, 0, 28, 528, 30, 13, 50, 1
+	delay 2
+	createsprite gPolarBlazeFlameSwirlTemplate, ANIM_TARGET, 2, 0, 32, 480, 20, 16, -46, 1
+	delay 2
+	createsprite gPolarBlazeFlameSwirlTemplate, ANIM_TARGET, 2, 0, 33, 576, 20, 8, 42, 1
+	delay 2
+	createsprite gPolarBlazeFlameSwirlTemplate, ANIM_TARGET, 2, 0, 31, 400, 25, 11, -42, 1
+	delay 2
+	createsprite gPolarBlazeFlameSwirlTemplate, ANIM_TARGET, 2, 0, 28, 512, 25, 16, 46, 1
+	delay 2
+	createsprite gPolarBlazeFlameSwirlTemplate, ANIM_TARGET, 2, 0, 33, 464, 30, 15, -50, 1
+	delay 2
+	return
+PolarBlazeFlameSpreadEffect:
+	createsprite gPolarBlazeBurnTemplate, ANIM_TARGET, 1, 0, 10, 0, 176, 40
+	createsprite gPolarBlazeBurnTemplate, ANIM_TARGET, 1, 0, 10, -192, 240, 40
+	createsprite gPolarBlazeBurnTemplate, ANIM_TARGET, 1, 0, 10, 0, -160, 40
+	createsprite gPolarBlazeBurnTemplate, ANIM_TARGET, 1, 0, 10, -192, -112, 40
+	createsprite gPolarBlazeBurnTemplate, ANIM_TARGET, 1, 0, 10, 160, 48, 40
+	createsprite gPolarBlazeBurnTemplate, ANIM_TARGET, 1, 0, 10, -224, -32, 40
+	createsprite gPolarBlazeBurnTemplate, ANIM_TARGET, 1, 0, 10, 112, -128, 40
+	return
+
+@ Fakemon: ring of V-create, swirl of Flame Charge and orb of Zing Zap, with cyan sparks
+gBattleAnimMove_SparklingCharge::
+	monbg ANIM_TARGET
+	setalpha 12, 8
+	@ 1. The red ring closes on the user
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 0, 12, RGB_BLACK
+	createsprite gVCreateRedOrbTemplate, ANIM_ATTACKER, 2, 0, 17, 0, 1
+	playsewithpan SE_M_MEGA_KICK, SOUND_PAN_ATTACKER
+	delay 2
+	createsprite gVCreateRedRingTemplate, ANIM_ATTACKER, 40, 0, 0, 0, 0
+	waitforvisualfinish
+	unloadspritegfx ANIM_TAG_ECLIPSING_ORB
+	unloadspritegfx ANIM_TAG_THIN_RING
+	unloadspritepal ANIM_TAG_JAGGED_MUSIC_NOTE
+	@ 2. Flames swirl around the user, with more and more sparks
+	loopsewithpan SE_M_FLAME_WHEEL, SOUND_PAN_ATTACKER, 32, 3
+	createvisualtask AnimTask_TranslateMonEllipticalRespectSide, 2, ANIM_ATTACKER, 12, 6, 6, 3
+	call FlameChargeSwirl
+	call SparklingChargeSparks1
+	delay 9
+	call FlameChargeSwirl
+	delay 5
+	call SparklingChargeSparks2
+	delay 4
+	call FlameChargeSwirl
+	call SparklingChargeSparks1
+	delay 5
+	call SparklingChargeSparks2
+	delay 4
+	call FlameChargeSwirl
+	call SparklingChargeSparks1
+	delay 3
+	call SparklingChargeSparks2
+	delay 3
+	call SparklingChargeSparks1
+	delay 3
+	call FlameChargeSwirl
+	call SparklingChargeSparks2
+	waitforvisualfinish
+	@ 3. The user becomes an orb that rushes to the target
+	invisible ANIM_ATTACKER
+	playsewithpan SE_M_JUMP_KICK, SOUND_PAN_ATTACKER
+	createsprite gSparklingChargeOrbTemplate, ANIM_TARGET, 2, 16
+	delay 2
+	createsprite gSparklingChargeTrailFlameTemplate, ANIM_TARGET, 0, 1, 4, 16
+	delay 2
+	createsprite gSparklingChargeTrailSparkTemplate, ANIM_TARGET, 0, 3, -8, 14
+	delay 2
+	createsprite gSparklingChargeTrailFlameTemplate, ANIM_TARGET, 0, 5, -2, 16
+	delay 2
+	createsprite gSparklingChargeTrailSparkTemplate, ANIM_TARGET, 0, 7, 10, 14
+	delay 2
+	createsprite gSparklingChargeTrailFlameTemplate, ANIM_TARGET, 0, 9, 4, 16
+	delay 2
+	createsprite gSparklingChargeTrailSparkTemplate, ANIM_TARGET, 0, 11, -8, 14
+	delay 2
+	createsprite gSparklingChargeTrailFlameTemplate, ANIM_TARGET, 0, 13, -2, 16
+	delay 2
+	@ 4. Impact: cyan ring, flames and sparks
+	playsewithpan SE_M_MEGA_KICK2, SOUND_PAN_TARGET
+	create_basic_hitsplat_sprite ANIM_ATTACKER, 3, x=0, y=0, relative_to=ANIM_TARGET, animation=0
+	createsprite gCircleThrowRingTemplate, ANIM_TARGET, 3, 0, 0, 1, 0
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 6, 0, 24, 1
+	call FireSpreadEffect
+	playsewithpan SE_M_FIRE_PUNCH, SOUND_PAN_TARGET
+	delay 4
+	call SparklingChargeElectricity
+	waitforvisualfinish
+	@ 5. The user comes back with a few last sparks
+	visible ANIM_ATTACKER
+	call SparklingChargeSparks1
+	delay 6
+	call SparklingChargeSparks2
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 12, 0, RGB_BLACK
+	waitforvisualfinish
+	clearmonbg ANIM_TARGET
+	blendoff
+	end
+
+SparklingChargeSparks1:
+	playsewithpan SE_M_THUNDERBOLT2, SOUND_PAN_ATTACKER
+	createsprite gSparklingChargeSparkTemplate, ANIM_ATTACKER, 0, 32, 24, 190, 12, ANIM_ATTACKER, 1, 0
+	createsprite gSparklingChargeSparkTemplate, ANIM_ATTACKER, 0, 80, 24, 22, 12, ANIM_ATTACKER, 1, 0
+	createsprite gSparklingChargeSparkTemplate, ANIM_ATTACKER, 0, 156, 24, 121, 13, ANIM_ATTACKER, 1, 0
+	return
+
+SparklingChargeSparks2:
+	playsewithpan SE_M_THUNDERBOLT2, SOUND_PAN_ATTACKER
+	createsprite gSparklingChargeSparkTemplate, ANIM_ATTACKER, 0, 100, 24, 60, 10, ANIM_ATTACKER, 1, 0
+	createsprite gSparklingChargeSparkTemplate, ANIM_ATTACKER, 0, 170, 24, 42, 11, ANIM_ATTACKER, 1, 0
+	createsprite gSparklingChargeSparkTemplate, ANIM_ATTACKER, 0, 238, 24, 165, 10, ANIM_ATTACKER, 1, 0
+	return
+
+SparklingChargeElectricity:
+	playsewithpan SE_M_THUNDERBOLT2, SOUND_PAN_TARGET
+	createsprite gSparklingChargeElectricityTemplate, ANIM_TARGET, 2, 5, 0, 5, 0, ANIM_TARGET
+	delay 2
+	createsprite gSparklingChargeElectricityTemplate, ANIM_TARGET, 2, -5, 10, 5, 1, ANIM_TARGET
+	delay 2
+	createsprite gSparklingChargeElectricityTemplate, ANIM_TARGET, 2, 15, 20, 5, 2, ANIM_TARGET
+	delay 2
+	createsprite gSparklingChargeElectricityTemplate, ANIM_TARGET, 2, -15, -10, 5, 0, ANIM_TARGET
+	delay 2
+	createsprite gSparklingChargeElectricityTemplate, ANIM_TARGET, 2, 25, 0, 5, 1, ANIM_TARGET
+	delay 2
+	createsprite gSparklingChargeElectricityTemplate, ANIM_TARGET, 2, -8, 8, 5, 2, ANIM_TARGET
+	delay 2
+	createsprite gSparklingChargeElectricityTemplate, ANIM_TARGET, 2, 2, -8, 5, 0, ANIM_TARGET
+	delay 2
+	createsprite gSparklingChargeElectricityTemplate, ANIM_TARGET, 2, -20, 15, 5, 1, ANIM_TARGET
+	return
+
 gBattleAnimMove_AncestralBlaze::
 	@ Wind-up: the background turns dark red and the user trembles
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 0, 8, RGB(6, 1, 2)

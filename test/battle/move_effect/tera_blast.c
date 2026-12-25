@@ -15,9 +15,9 @@ SINGLE_BATTLE_TEST("Tera Blast changes from Normal-type to the user's Tera Type"
     } WHEN {
         TURN { MOVE(player, MOVE_TERA_BLAST, gimmick: GIMMICK_TERA); }
     } SCENE {
-        MESSAGE("Wobbuffet used Tera Blast!");
+        MESSAGE("Qulbutoké utilise Téra Explosion !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TERA_BLAST, player);
-        MESSAGE("It's super effective!");
+        MESSAGE("C'est super efficace !");
     }
 }
 
@@ -66,11 +66,11 @@ SINGLE_BATTLE_TEST("Tera Blast has correct effectiveness for every Tera Type")
         TURN { MOVE(player, MOVE_TERA_BLAST, gimmick: GIMMICK_TERA); }
     } SCENE {
         if (species == SPECIES_GASTLY && type == TYPE_NORMAL)
-            MESSAGE("It doesn't affect the opposing Gastly…");
+            MESSAGE("Ça n'affecte pas Fantominus ennemi…");
         else if (species == SPECIES_SNEASEL && type == TYPE_FIGHTING)
-            MESSAGE("It's extremely effective!");
+            MESSAGE("C'est extrêmement efficace !");
         else
-            MESSAGE("It's super effective!");
+            MESSAGE("C'est super efficace !");
     }
 }
 
@@ -85,7 +85,7 @@ SINGLE_BATTLE_TEST("Tera Blast becomes a physical move if the user is Terastalli
     } WHEN {
         TURN { MOVE(player, MOVE_TERA_BLAST, gimmick: tera); }
     } SCENE {
-        MESSAGE("Wobbuffet used Tera Blast!");
+        MESSAGE("Qulbutoké utilise Téra Explosion !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TERA_BLAST, player);
         HP_BAR(opponent, captureDamage: &results[i].damage);
     } FINALLY {
@@ -104,11 +104,11 @@ SINGLE_BATTLE_TEST("Stellar-type Tera Blast lowers both offensive stats")
     } WHEN {
         TURN { MOVE(player, MOVE_TERA_BLAST, gimmick: GIMMICK_TERA); }
     } SCENE {
-        MESSAGE("Wobbuffet used Tera Blast!");
+        MESSAGE("Qulbutoké utilise Téra Explosion !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TERA_BLAST, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Wobbuffet's Attack fell!");
-        MESSAGE("Wobbuffet's Sp. Atk fell!");
+        MESSAGE("Qulbutoké perd en Attaque !");
+        MESSAGE("Qulbutoké perd en Atq. Spé. !");
     }
 }
 
@@ -126,15 +126,15 @@ SINGLE_BATTLE_TEST("Stellar-type Tera Blast has 100 BP and a one-time 1.2x boost
         TURN { MOVE(player, MOVE_TERA_BLAST); }
     } SCENE {
         // turn 1
-        MESSAGE("Wobbuffet used Tera Blast!");
+        MESSAGE("Qulbutoké utilise Téra Explosion !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TERA_BLAST, player);
         HP_BAR(opponent, captureDamage: &damage[0]);
         // turn 2
-        MESSAGE("Wobbuffet used Tera Blast!");
+        MESSAGE("Qulbutoké utilise Téra Explosion !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TERA_BLAST, player);
         HP_BAR(opponent, captureDamage: &damage[1]);
         // turn 4
-        MESSAGE("Wobbuffet used Tera Blast!");
+        MESSAGE("Qulbutoké utilise Téra Explosion !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TERA_BLAST, player);
         HP_BAR(opponent, captureDamage: &damage[2]);
     } THEN {
@@ -153,9 +153,9 @@ SINGLE_BATTLE_TEST("Stellar-type Tera Blast is super-effective on Stellar-type P
     } WHEN {
         TURN { MOVE(player, MOVE_TERA_BLAST, gimmick: GIMMICK_TERA); MOVE(opponent, MOVE_CELEBRATE, gimmick: GIMMICK_TERA); }
     } SCENE {
-        MESSAGE("Wobbuffet used Tera Blast!");
+        MESSAGE("Qulbutoké utilise Téra Explosion !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TERA_BLAST, player);
-        MESSAGE("It's super effective!");
+        MESSAGE("C'est super efficace !");
     }
 }
 
@@ -167,9 +167,9 @@ SINGLE_BATTLE_TEST("Stellar-type Tera Blast activates a Stellar-type Pokemon's W
     } WHEN {
         TURN { MOVE(player, MOVE_TERA_BLAST, gimmick: GIMMICK_TERA); MOVE(opponent, MOVE_CELEBRATE, gimmick: GIMMICK_TERA); }
     } SCENE {
-        MESSAGE("Wobbuffet used Tera Blast!");
+        MESSAGE("Qulbutoké utilise Téra Explosion !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TERA_BLAST, player);
-        MESSAGE("It's super effective!");
+        MESSAGE("C'est super efficace !");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
     }
 }
@@ -182,9 +182,9 @@ SINGLE_BATTLE_TEST("Flying-type Tera Blast does not have its priority boosted by
     } WHEN {
         TURN { MOVE(player, MOVE_TERA_BLAST, gimmick: GIMMICK_TERA); MOVE(opponent, MOVE_QUICK_ATTACK); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Quick Attack!");
+        MESSAGE("Qulbutoké ennemi utilise Vive-Attaque !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_QUICK_ATTACK, opponent);
-        MESSAGE("Talonflame used Tera Blast!");
+        MESSAGE("Flambusard utilise Téra Explosion !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TERA_BLAST, player);
     }
 }

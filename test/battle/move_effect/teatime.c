@@ -15,9 +15,9 @@ SINGLE_BATTLE_TEST("Teatime causes the user to consume its Berry, ignoring HP re
     } WHEN {
         TURN { MOVE(player, MOVE_TEATIME); }
     } SCENE {
-        MESSAGE("Wobbuffet used Teatime!");
+        MESSAGE("Qulbutoké utilise Thérémonie !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TEATIME, player);
-        MESSAGE("Wobbuffet's Attack rose!");
+        MESSAGE("Qulbutoké gagne en Attaque !");
     }
 }
 
@@ -29,9 +29,9 @@ SINGLE_BATTLE_TEST("Teatime causes the user to consume its Berry, even in the pr
     } WHEN {
         TURN { MOVE(player, MOVE_TEATIME); }
     } SCENE {
-        MESSAGE("Wobbuffet used Teatime!");
+        MESSAGE("Qulbutoké utilise Thérémonie !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TEATIME, player);
-        MESSAGE("Wobbuffet's Attack rose!");
+        MESSAGE("Qulbutoké gagne en Attaque !");
     }
 }
 
@@ -46,9 +46,9 @@ SINGLE_BATTLE_TEST("Teatime causes the user to consume its Berry, even under the
             MOVE(player, MOVE_TEATIME);
         }
     } SCENE {
-        MESSAGE("Wobbuffet used Teatime!");
+        MESSAGE("Qulbutoké utilise Thérémonie !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TEATIME, player);
-        MESSAGE("Wobbuffet's Attack rose!");
+        MESSAGE("Qulbutoké gagne en Attaque !");
     }
 }
 
@@ -60,9 +60,9 @@ SINGLE_BATTLE_TEST("Teatime causes the user to consume its Berry, ignoring HP re
     } WHEN {
         TURN { MOVE(opponent, MOVE_TEATIME); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Teatime!");
+        MESSAGE("Qulbutoké ennemi utilise Thérémonie !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TEATIME, opponent);
-        MESSAGE("The opposing Wobbuffet's Attack rose!");
+        MESSAGE("Qulbutoké ennemi gagne en Attaque !");
     }
 }
 
@@ -74,9 +74,9 @@ SINGLE_BATTLE_TEST("Teatime causes other Pokemon to consume their Berry even if 
     } WHEN {
         TURN { MOVE(player, MOVE_TEATIME); }
     } SCENE {
-        MESSAGE("Wobbuffet used Teatime!");
+        MESSAGE("Qulbutoké utilise Thérémonie !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TEATIME, player);
-        MESSAGE("The opposing Wobbuffet's Attack rose!");
+        MESSAGE("Qulbutoké ennemi gagne en Attaque !");
     }
 }
 
@@ -88,9 +88,9 @@ SINGLE_BATTLE_TEST("Teatime causes other Pokemon to consume their Berry even if 
     } WHEN {
         TURN { MOVE(opponent, MOVE_TEATIME); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Teatime!");
+        MESSAGE("Qulbutoké ennemi utilise Thérémonie !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TEATIME, opponent);
-        MESSAGE("Wobbuffet's Attack rose!");
+        MESSAGE("Qulbutoké gagne en Attaque !");
     }
 }
 
@@ -110,35 +110,35 @@ DOUBLE_BATTLE_TEST("Teatime causes all Pokémon to consume their berry")
         TURN { MOVE(user, MOVE_TEATIME); }
     } SCENE {
         if (user == playerLeft) {
-            MESSAGE("Wobbuffet used Teatime!");
+            MESSAGE("Qulbutoké utilise Thérémonie !");
         } else if (user == playerRight) {
-            MESSAGE("Wynaut used Teatime!");
+            MESSAGE("Okéoké utilise Thérémonie !");
         } else if (user == opponentLeft) {
-            MESSAGE("The opposing Wobbuffet used Teatime!");
+            MESSAGE("Qulbutoké ennemi utilise Thérémonie !");
         } else {
-            MESSAGE("The opposing Wynaut used Teatime!");
+            MESSAGE("Okéoké ennemi utilise Thérémonie !");
         }
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TEATIME, user);
         if (user == playerLeft) {
-            MESSAGE("Wobbuffet's Attack rose!");
-            MESSAGE("Wynaut's Attack rose!");
-            MESSAGE("The opposing Wobbuffet's Attack rose!");
-            MESSAGE("The opposing Wynaut's Attack rose!");
+            MESSAGE("Qulbutoké gagne en Attaque !");
+            MESSAGE("Okéoké gagne en Attaque !");
+            MESSAGE("Qulbutoké ennemi gagne en Attaque !");
+            MESSAGE("Okéoké ennemi gagne en Attaque !");
         } else if (user == playerRight) {
-            MESSAGE("Wynaut's Attack rose!");
-            MESSAGE("Wobbuffet's Attack rose!");
-            MESSAGE("The opposing Wobbuffet's Attack rose!");
-            MESSAGE("The opposing Wynaut's Attack rose!");
+            MESSAGE("Okéoké gagne en Attaque !");
+            MESSAGE("Qulbutoké gagne en Attaque !");
+            MESSAGE("Qulbutoké ennemi gagne en Attaque !");
+            MESSAGE("Okéoké ennemi gagne en Attaque !");
         } else if (user == opponentLeft) {
-            MESSAGE("The opposing Wobbuffet's Attack rose!");
-            MESSAGE("The opposing Wynaut's Attack rose!");
-            MESSAGE("Wobbuffet's Attack rose!");
-            MESSAGE("Wynaut's Attack rose!");
+            MESSAGE("Qulbutoké ennemi gagne en Attaque !");
+            MESSAGE("Okéoké ennemi gagne en Attaque !");
+            MESSAGE("Qulbutoké gagne en Attaque !");
+            MESSAGE("Okéoké gagne en Attaque !");
         } else if (user == opponentRight) {
-            MESSAGE("The opposing Wynaut's Attack rose!");
-            MESSAGE("The opposing Wobbuffet's Attack rose!");
-            MESSAGE("Wobbuffet's Attack rose!");
-            MESSAGE("Wynaut's Attack rose!");
+            MESSAGE("Okéoké ennemi gagne en Attaque !");
+            MESSAGE("Qulbutoké ennemi gagne en Attaque !");
+            MESSAGE("Qulbutoké gagne en Attaque !");
+            MESSAGE("Okéoké gagne en Attaque !");
         }
     }
 }
@@ -151,9 +151,9 @@ SINGLE_BATTLE_TEST("Teatime fails if no Pokémon is holding a Berry")
     } WHEN {
         TURN { MOVE(player, MOVE_TEATIME); }
     } SCENE {
-        MESSAGE("Wobbuffet used Teatime!");
+        MESSAGE("Qulbutoké utilise Thérémonie !");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_TEATIME, player);
-        MESSAGE("But it failed!");
+        MESSAGE("Mais cela échoue !");
     }
 }
 
@@ -168,10 +168,10 @@ SINGLE_BATTLE_TEST("Teatime does not affect Pokémon in the semi-invulnerable tu
             MOVE(player, MOVE_TEATIME);
         }
     } SCENE {
-        MESSAGE("Wobbuffet used Teatime!");
+        MESSAGE("Qulbutoké utilise Thérémonie !");
         NONE_OF {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_TEATIME, player);
-            MESSAGE("The opposing Wobbuffet's Attack rose!");
+            MESSAGE("Qulbutoké ennemi gagne en Attaque !");
         }
     }
 }
@@ -197,7 +197,7 @@ SINGLE_BATTLE_TEST("Teatime triggers Volt Absorb if it has been affected by Elec
             MOVE(opponent, MOVE_TEATIME);
         }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Teatime!");
+        MESSAGE("Qulbutoké ennemi utilise Thérémonie !");
         if (shouldTriggerAbility) {
             ABILITY_POPUP(player, ABILITY_VOLT_ABSORB);
             HP_BAR(player, damage: -25);
@@ -205,11 +205,11 @@ SINGLE_BATTLE_TEST("Teatime triggers Volt Absorb if it has been affected by Elec
             NOT ABILITY_POPUP(player, ABILITY_VOLT_ABSORB);
         }
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TEATIME, opponent);
-        MESSAGE("The opposing Wobbuffet's Attack rose!");
+        MESSAGE("Qulbutoké ennemi gagne en Attaque !");
         if (shouldTriggerAbility) {
-            NOT MESSAGE("Jolteon's Attack rose!");
+            NOT MESSAGE("Voltali gagne en Attaque !");
         } else {
-            MESSAGE("Jolteon's Attack rose!");
+            MESSAGE("Voltali gagne en Attaque !");
         }
     }
 }
@@ -236,22 +236,22 @@ SINGLE_BATTLE_TEST("Teatime triggers Lightning Rod if it has been affected by El
             MOVE(opponent, MOVE_TEATIME);
         }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Teatime!");
+        MESSAGE("Qulbutoké ennemi utilise Thérémonie !");
         if (shouldTriggerAbility) {
             ABILITY_POPUP(player, ABILITY_LIGHTNING_ROD);
-            MESSAGE("Pikachu's Sp. Atk rose!");
+            MESSAGE("Pikachu gagne en Atq. Spé. !");
         } else {
             NONE_OF {
                 ABILITY_POPUP(player, ABILITY_LIGHTNING_ROD);
-                MESSAGE("Pikachu's Sp. Atk rose!");
+                MESSAGE("Pikachu gagne en Atq. Spé. !");
             }
         }
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TEATIME, opponent);
-        MESSAGE("The opposing Wobbuffet's Attack rose!");
+        MESSAGE("Qulbutoké ennemi gagne en Attaque !");
         if (shouldTriggerAbility) {
-            NOT MESSAGE("Pikachu's Attack rose!");
+            NOT MESSAGE("Pikachu gagne en Attaque !");
         } else {
-            MESSAGE("Pikachu's Attack rose!");
+            MESSAGE("Pikachu gagne en Attaque !");
         }
     }
 }
@@ -277,22 +277,22 @@ SINGLE_BATTLE_TEST("Teatime triggers Motor Drive if it has been affected by Elec
             MOVE(opponent, MOVE_TEATIME);
         }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Teatime!");
+        MESSAGE("Qulbutoké ennemi utilise Thérémonie !");
         if (shouldTriggerAbility) {
             ABILITY_POPUP(player, ABILITY_MOTOR_DRIVE);
-            MESSAGE("Electivire's Speed rose!");
+            MESSAGE("Élekable gagne en Vitesse !");
         } else {
             NONE_OF {
                 ABILITY_POPUP(player, ABILITY_MOTOR_DRIVE);
-                MESSAGE("Electivire's Speed rose!");
+                MESSAGE("Élekable gagne en Vitesse !");
             }
         }
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TEATIME, opponent);
-        MESSAGE("The opposing Wobbuffet's Attack rose!");
+        MESSAGE("Qulbutoké ennemi gagne en Attaque !");
         if (shouldTriggerAbility) {
-            NOT MESSAGE("Electivire's Attack rose!");
+            NOT MESSAGE("Élekable gagne en Attaque !");
         } else {
-            MESSAGE("Electivire's Attack rose!");
+            MESSAGE("Élekable gagne en Attaque !");
         }
     }
 }

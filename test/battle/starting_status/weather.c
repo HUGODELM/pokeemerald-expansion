@@ -30,30 +30,30 @@ SINGLE_BATTLE_TEST("SetStartingStatus starts a chosen weather at the beginning o
         switch (weather)
         {
         case STARTING_STATUS_WEATHER_SUN:
-            MESSAGE("The sunlight turned harsh!");
+            MESSAGE("Le soleil brille !");
             break;
         case STARTING_STATUS_WEATHER_RAIN:
-            MESSAGE("It started to rain!");
+            MESSAGE("Il commence à pleuvoir !");
             break;
         case STARTING_STATUS_WEATHER_SANDSTORM:
-            MESSAGE("A sandstorm kicked up!");
+            MESSAGE("Une tempête de sable se prépare !");
             break;
         case STARTING_STATUS_WEATHER_HAIL:
-            MESSAGE("It started to hail!");
+            MESSAGE("Il commence à grêler !");
             break;
         case STARTING_STATUS_WEATHER_SNOW_TEMPORARY:
-            MESSAGE("It started to snow!");
+            MESSAGE("Il commence à neiger !");
             break;
         }
         if (weather != STARTING_STATUS_WEATHER_SNOW_TEMPORARY) {
             NONE_OF {
-                MESSAGE("The sunlight faded.");
-                MESSAGE("The rain stopped.");
-                MESSAGE("The sandstorm subsided.");
-                MESSAGE("The hail stopped.");
+                MESSAGE("Le soleil est redevenu normal.");
+                MESSAGE("La pluie s'arrête.");
+                MESSAGE("La tempête de sable se calme.");
+                MESSAGE("La grêle s'arrête.");
             }
         } else {
-            MESSAGE("The snow stopped.");
+            MESSAGE("La neige s'arrête.");
         }
     } THEN {
         ResetStartingStatuses();
@@ -84,28 +84,28 @@ SINGLE_BATTLE_TEST("Weather started after the one which started the battle lasts
         TURN {}
     } SCENE {
         // Harsh Sunlight at battle's start
-        MESSAGE("The sunlight turned harsh!");
+        MESSAGE("Le soleil brille !");
         // Player uses Rain Dance
         if (viaMove) {
-            MESSAGE("Politoed used Rain Dance!");
+            MESSAGE("Tarpaud utilise Danse Pluie !");
             ANIMATION(ANIM_TYPE_MOVE, MOVE_RAIN_DANCE, player);
-            MESSAGE("It started to rain!");
+            MESSAGE("Il commence à pleuvoir !");
         } else {
             ABILITY_POPUP(player, ABILITY_DRIZZLE);
-            MESSAGE("It started to rain!");
+            MESSAGE("Il commence à pleuvoir !");
         }
 
         // 5 turns
-        MESSAGE("Politoed used Celebrate!");
-        MESSAGE("The opposing Wobbuffet used Celebrate!");
+        MESSAGE("Tarpaud utilise Célébration !");
+        MESSAGE("Qulbutoké ennemi utilise Célébration !");
 
-        MESSAGE("Politoed used Celebrate!");
-        MESSAGE("The opposing Wobbuffet used Celebrate!");
+        MESSAGE("Tarpaud utilise Célébration !");
+        MESSAGE("Qulbutoké ennemi utilise Célébration !");
 
-        MESSAGE("Politoed used Celebrate!");
-        MESSAGE("The opposing Wobbuffet used Celebrate!");
+        MESSAGE("Tarpaud utilise Célébration !");
+        MESSAGE("Qulbutoké ennemi utilise Célébration !");
 
-        MESSAGE("The rain stopped.");
+        MESSAGE("La pluie s'arrête.");
     } THEN {
         ResetStartingStatuses();
     }
@@ -122,9 +122,9 @@ SINGLE_BATTLE_TEST("StartingStatus weather activates weather-reliant abilities")
     } WHEN {
         TURN {}
     } SCENE {
-        MESSAGE("It started to rain!");
+        MESSAGE("Il commence à pleuvoir !");
         ABILITY_POPUP(player, ABILITY_HYDRATION);
-        MESSAGE("Swanna's burn was cured!");
+        MESSAGE("Lakmécygne n'est plus brûlé !");
         STATUS_ICON(player, none: TRUE);
     } THEN {
         ResetStartingStatuses();
@@ -147,16 +147,16 @@ SINGLE_BATTLE_TEST("Overworld weather cannot be overridden (Gen9)")
     } WHEN {
         TURN { MOVE(player, viaMove == TRUE ? MOVE_RAIN_DANCE : MOVE_CELEBRATE); }
     } SCENE {
-        MESSAGE("The sunlight turned harsh!");
+        MESSAGE("Le soleil brille !");
         if (viaMove) {
-            MESSAGE("Politoed used Rain Dance!");
+            MESSAGE("Tarpaud utilise Danse Pluie !");
             NONE_OF {
                 ANIMATION(ANIM_TYPE_MOVE, MOVE_RAIN_DANCE, player);
-                MESSAGE("It started to rain!");
+                MESSAGE("Il commence à pleuvoir !");
             }
         } else {
             ABILITY_POPUP(player, ABILITY_DRIZZLE);
-            NOT MESSAGE("It started to rain!");
+            NOT MESSAGE("Il commence à pleuvoir !");
         }
     } THEN {
         ResetStartingStatuses();

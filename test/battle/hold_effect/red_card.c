@@ -21,8 +21,8 @@ SINGLE_BATTLE_TEST("Red Card switches the attacker with a random non-fainted rep
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         ITEM_POPUP(player, ITEM_RED_CARD);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-        MESSAGE("Wobbuffet held up its Red Card against the opposing Wobbuffet!");
-        MESSAGE("The opposing Bulbasaur was dragged out!");
+        MESSAGE("Qulbutoké brandit son Carton Rouge contre Qulbutoké ennemi !");
+        MESSAGE("Bulbizarre ennemi est traîné de force au combat !");
     } THEN {
         EXPECT(player->item == ITEM_NONE);
     }
@@ -65,8 +65,8 @@ DOUBLE_BATTLE_TEST("Red Card switches the target with a random non-battler, non-
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponentLeft);
         ITEM_POPUP(playerLeft, ITEM_RED_CARD);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, playerLeft);
-        MESSAGE("Wobbuffet held up its Red Card against the opposing Wobbuffet!");
-        MESSAGE("The opposing Bulbasaur was dragged out!");
+        MESSAGE("Qulbutoké brandit son Carton Rouge contre Qulbutoké ennemi !");
+        MESSAGE("Bulbizarre ennemi est traîné de force au combat !");
     } THEN {
         EXPECT(playerLeft->item == ITEM_NONE);
     }
@@ -86,7 +86,7 @@ SINGLE_BATTLE_TEST("Red Card does not activate if holder faints")
         NONE_OF {
             ITEM_POPUP(player, ITEM_RED_CARD);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-            MESSAGE("Wobbuffet held up its Red Card against the opposing Wobbuffet!");
+            MESSAGE("Qulbutoké brandit son Carton Rouge contre Qulbutoké ennemi !");
         }
     } THEN {
         EXPECT(player->item == ITEM_NONE);
@@ -107,7 +107,7 @@ SINGLE_BATTLE_TEST("Red Card does not activate if attacker faints from recoil")
         NONE_OF {
             ITEM_POPUP(opponent, ITEM_RED_CARD);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
-            MESSAGE("The opposing Wobbuffet held up its Red Card against Wobbuffet!");
+            MESSAGE("Qulbutoké ennemi brandit son Carton Rouge contre Qulbutoké !");
         }
     } THEN {
         EXPECT_EQ(opponent->item, ITEM_RED_CARD);
@@ -127,7 +127,7 @@ SINGLE_BATTLE_TEST("Red Card does not activate if target is behind a Substitute"
         NONE_OF {
             ITEM_POPUP(player, ITEM_RED_CARD);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-            MESSAGE("Wobbuffet held up its Red Card against the opposing Wobbuffet!");
+            MESSAGE("Qulbutoké brandit son Carton Rouge contre Qulbutoké ennemi !");
         }
     } THEN {
         EXPECT(player->item == ITEM_RED_CARD); // Not activated, so still has the item.
@@ -148,7 +148,7 @@ SINGLE_BATTLE_TEST("Red Card activates after the last hit of a multi-hit move")
         HP_BAR(player);
         ITEM_POPUP(player, ITEM_RED_CARD);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-        MESSAGE("Wobbuffet held up its Red Card against the opposing Wobbuffet!");
+        MESSAGE("Qulbutoké brandit son Carton Rouge contre Qulbutoké ennemi !");
     } THEN {
         EXPECT(player->item == ITEM_NONE);
     }
@@ -166,7 +166,7 @@ SINGLE_BATTLE_TEST("Red Card does not activate if no replacements")
         NONE_OF {
             ITEM_POPUP(player, ITEM_RED_CARD);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-            MESSAGE("Wobbuffet held up its Red Card against the opposing Wobbuffet!");
+            MESSAGE("Qulbutoké brandit son Carton Rouge contre Qulbutoké ennemi !");
         }
     } THEN {
         EXPECT(player->item == ITEM_RED_CARD); // Not activated, so still has the item.
@@ -186,7 +186,7 @@ SINGLE_BATTLE_TEST("Red Card does not activate if replacements fainted")
         NONE_OF {
             ITEM_POPUP(player, ITEM_RED_CARD);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-            MESSAGE("Wobbuffet held up its Red Card against the opposing Wobbuffet!");
+            MESSAGE("Qulbutoké brandit son Carton Rouge contre Qulbutoké ennemi !");
         }
     } THEN {
         EXPECT(player->item == ITEM_RED_CARD); // Not activated, so still has the item.
@@ -206,7 +206,7 @@ SINGLE_BATTLE_TEST("Red Card does not activate if knocked off")
         NONE_OF {
             ITEM_POPUP(player, ITEM_RED_CARD);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-            MESSAGE("Wobbuffet held up its Red Card against the opposing Wobbuffet!");
+            MESSAGE("Qulbutoké brandit son Carton Rouge contre Qulbutoké ennemi !");
         }
     } THEN {
         EXPECT(player->item == ITEM_NONE);
@@ -232,12 +232,12 @@ SINGLE_BATTLE_TEST("Red Card does not activate if stolen by a move")
         if (activate) {
             ITEM_POPUP(player, ITEM_RED_CARD);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-            MESSAGE("Wobbuffet held up its Red Card against the opposing Wobbuffet!");
+            MESSAGE("Qulbutoké brandit son Carton Rouge contre Qulbutoké ennemi !");
         } else {
             NONE_OF {
                 ITEM_POPUP(player, ITEM_RED_CARD);
                 ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-                MESSAGE("Wobbuffet held up its Red Card against the opposing Wobbuffet!");
+                MESSAGE("Qulbutoké brandit son Carton Rouge contre Qulbutoké ennemi !");
             }
         }
     } THEN {
@@ -263,12 +263,12 @@ SINGLE_BATTLE_TEST("Red Card does not activate if stolen by Magician")
         if (activate) {
             ITEM_POPUP(player, ITEM_RED_CARD);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-            MESSAGE("Wobbuffet held up its Red Card against the opposing Fennekin!");
+            MESSAGE("Qulbutoké brandit son Carton Rouge contre Feunnec ennemi !");
         } else {
             NONE_OF {
                 ITEM_POPUP(player, ITEM_RED_CARD);
                 ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-                MESSAGE("Wobbuffet held up its Red Card against the opposing Fennekin!");
+                MESSAGE("Qulbutoké brandit son Carton Rouge contre Feunnec ennemi !");
             }
         }
     } THEN {
@@ -294,15 +294,15 @@ DOUBLE_BATTLE_TEST("Red Card activates for only the fastest target")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ROCK_SLIDE, opponentLeft);
         ITEM_POPUP(playerLeft, ITEM_RED_CARD);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, playerLeft);
-        MESSAGE("Wobbuffet held up its Red Card against the opposing Wobbuffet!");
-        MESSAGE("The opposing Unown was dragged out!");
+        MESSAGE("Qulbutoké brandit son Carton Rouge contre Qulbutoké ennemi !");
+        MESSAGE("Zarbi ennemi est traîné de force au combat !");
 
         // Slower target's Red Card still able to activate on other battler.
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponentRight);
         ITEM_POPUP(playerRight, ITEM_RED_CARD);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, playerRight);
-        MESSAGE("Wynaut held up its Red Card against the opposing Wynaut!");
-        MESSAGE("The opposing Wobbuffet was dragged out!");
+        MESSAGE("Okéoké brandit son Carton Rouge contre Okéoké ennemi !");
+        MESSAGE("Qulbutoké ennemi est traîné de force au combat !");
     } THEN {
         EXPECT(playerLeft->item == ITEM_NONE);
         EXPECT(playerRight->item == ITEM_NONE);
@@ -327,16 +327,16 @@ DOUBLE_BATTLE_TEST("Red Card activates but fails if the attacker is rooted")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponentLeft);
         ITEM_POPUP(playerLeft, ITEM_RED_CARD);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, playerLeft);
-        MESSAGE("Wobbuffet held up its Red Card against the opposing Wobbuffet!");
-        MESSAGE("The opposing Wobbuffet is anchored in place with its roots!");
-        NOT MESSAGE("The opposing Unown was dragged out!");
+        MESSAGE("Qulbutoké brandit son Carton Rouge contre Qulbutoké ennemi !");
+        MESSAGE("Qulbutoké ennemi est ancré par ses racines !");
+        NOT MESSAGE("Zarbi ennemi est traîné de force au combat !");
 
         // Red Card already consumed so cannot activate.
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponentRight);
         NONE_OF {
             ITEM_POPUP(playerLeft, ITEM_RED_CARD);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, playerLeft);
-            MESSAGE("Wobbuffet held up its Red Card against the opposing Wynaut!");
+            MESSAGE("Qulbutoké brandit son Carton Rouge contre Okéoké ennemi !");
         }
     }
 }
@@ -358,16 +358,16 @@ DOUBLE_BATTLE_TEST("Red Card activates but fails if the attacker has Suction Cup
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponentLeft);
         ITEM_POPUP(playerLeft, ITEM_RED_CARD);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, playerLeft);
-        MESSAGE("Wobbuffet held up its Red Card against the opposing Octillery!");
-        MESSAGE("The opposing Octillery is anchored in place with its suction cups!");
-        NOT MESSAGE("The opposing Unown was dragged out!");
+        MESSAGE("Qulbutoké brandit son Carton Rouge contre Octillery ennemi !");
+        MESSAGE("Octillery ennemi est ancré par ses ventouses !");
+        NOT MESSAGE("Zarbi ennemi est traîné de force au combat !");
 
         // Red Card already consumed so cannot activate.
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponentRight);
         NONE_OF {
             ITEM_POPUP(playerLeft, ITEM_RED_CARD);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, playerLeft);
-            MESSAGE("Wobbuffet held up its Red Card against the opposing Wynaut!");
+            MESSAGE("Qulbutoké brandit son Carton Rouge contre Okéoké ennemi !");
         }
     }
 }
@@ -389,15 +389,15 @@ DOUBLE_BATTLE_TEST("Red Card activates but fails if the attacker has Guard Dog")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponentLeft);
         ITEM_POPUP(playerLeft, ITEM_RED_CARD);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, playerLeft);
-        MESSAGE("Wobbuffet held up its Red Card against the opposing Okidogi!");
-        NOT MESSAGE("The opposing Unown was dragged out!");
+        MESSAGE("Qulbutoké brandit son Carton Rouge contre Félicanis ennemi !");
+        NOT MESSAGE("Zarbi ennemi est traîné de force au combat !");
 
         // Red Card already consumed so cannot activate.
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponentRight);
         NONE_OF {
             ITEM_POPUP(playerLeft, ITEM_RED_CARD);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, playerLeft);
-            MESSAGE("Wobbuffet held up its Red Card against the opposing Wynaut!");
+            MESSAGE("Qulbutoké brandit son Carton Rouge contre Okéoké ennemi !");
         }
     }
 }
@@ -420,12 +420,12 @@ SINGLE_BATTLE_TEST("Red Card does not activate if switched by Dragon Tail")
         if (activate) {
             ITEM_POPUP(player, ITEM_RED_CARD);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-            MESSAGE("Wobbuffet held up its Red Card against the opposing Wobbuffet!");
+            MESSAGE("Qulbutoké brandit son Carton Rouge contre Qulbutoké ennemi !");
         } else {
             NONE_OF {
                 ITEM_POPUP(player, ITEM_RED_CARD);
                 ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-                MESSAGE("Wobbuffet held up its Red Card against the opposing Wobbuffet!");
+                MESSAGE("Qulbutoké brandit son Carton Rouge contre Qulbutoké ennemi !");
             }
         }
     }
@@ -443,7 +443,7 @@ SINGLE_BATTLE_TEST("Red Card activates and overrides U-turn")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_U_TURN, opponent);
         ITEM_POPUP(player, ITEM_RED_CARD);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-        MESSAGE("Wobbuffet held up its Red Card against the opposing Wobbuffet!");
+        MESSAGE("Qulbutoké brandit son Carton Rouge contre Qulbutoké ennemi !");
     }
 }
 
@@ -466,12 +466,12 @@ SINGLE_BATTLE_TEST("Red Card does not activate if attacker's Sheer Force applied
         if (activate) {
             ITEM_POPUP(player, ITEM_RED_CARD);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-            MESSAGE("Wobbuffet held up its Red Card against the opposing Tauros!");
+            MESSAGE("Qulbutoké brandit son Carton Rouge contre Tauros ennemi !");
         } else {
             NONE_OF {
                 ITEM_POPUP(player, ITEM_RED_CARD);
                 ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-                MESSAGE("Wobbuffet held up its Red Card against the opposing Tauros!");
+                MESSAGE("Qulbutoké brandit son Carton Rouge contre Tauros ennemi !");
             }
         }
     }
@@ -493,7 +493,7 @@ SINGLE_BATTLE_TEST("Red Card activates even if attacker's Sheer Force applied (C
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, move, opponent);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-        MESSAGE("Wobbuffet held up its Red Card against the opposing Tauros!");
+        MESSAGE("Qulbutoké brandit son Carton Rouge contre Tauros ennemi !");
     }
 }
 
@@ -515,15 +515,15 @@ SINGLE_BATTLE_TEST("Red Card is consumed after dragged out replacement has its S
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
         ITEM_POPUP(opponent, ITEM_RED_CARD);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
-        MESSAGE("The opposing Wobbuffet held up its Red Card against Wobbuffet!");
-        MESSAGE("Wynaut was dragged out!");
-        MESSAGE("Wynaut was caught in a sticky web!");
+        MESSAGE("Qulbutoké ennemi brandit son Carton Rouge contre Qulbutoké !");
+        MESSAGE("Okéoké est traîné de force au combat !");
+        MESSAGE("Okéoké est pris dans une toile gluante !");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
         // 3rd turn, Red Card was consumed, it can't trigger again
         NONE_OF {
             ITEM_POPUP(opponent, ITEM_RED_CARD);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
-            MESSAGE("The opposing Wobbuffet held up its Red Card against Wynaut!");
+            MESSAGE("Qulbutoké ennemi brandit son Carton Rouge contre Okéoké !");
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
         }
     } THEN {
@@ -543,8 +543,8 @@ SINGLE_BATTLE_TEST("Red Card does not cause the dragged out mon to lose hp due t
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
         ITEM_POPUP(opponent, ITEM_RED_CARD);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
-        MESSAGE("The opposing Wobbuffet held up its Red Card against Wobbuffet!");
-        MESSAGE("Wynaut was dragged out!");
+        MESSAGE("Qulbutoké ennemi brandit son Carton Rouge contre Qulbutoké !");
+        MESSAGE("Okéoké est traîné de force au combat !");
         NOT HP_BAR(player);
     }
 }
@@ -562,10 +562,10 @@ SINGLE_BATTLE_TEST("Red Card does not activate if holder is switched in mid-turn
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ENDURE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-        MESSAGE("Wobbuffet is switched out with the Eject Button!");
+        MESSAGE("Qulbutoké se retire grâce à l'objet Bouton Fuite !");
         NONE_OF {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-            MESSAGE("Wobbuffet held up its Red Card against the opposing Wobbuffet!");
+            MESSAGE("Qulbutoké brandit son Carton Rouge contre Qulbutoké ennemi !");
         }
     }
 }
@@ -600,8 +600,8 @@ SINGLE_BATTLE_TEST("Red Card activates and is consumed but fails if the attacker
         }
     } SCENE {
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
-        MESSAGE("The opposing Wobbuffet held up its Red Card against Wobbuffet!");
-        NOT MESSAGE("Wobbuffet is switched out with the Eject Button!");
+        MESSAGE("Qulbutoké ennemi brandit son Carton Rouge contre Qulbutoké !");
+        NOT MESSAGE("Qulbutoké se retire grâce à l'objet Bouton Fuite !");
     } THEN {
         EXPECT_EQ(opponent->item, ITEM_NONE);
     }
@@ -621,10 +621,10 @@ SINGLE_BATTLE_TEST("Red Card activates before Eject Pack")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_OVERHEAT, player);
         NONE_OF {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-            MESSAGE("Wobbuffet is switched out with the Eject Button!");
+            MESSAGE("Qulbutoké se retire grâce à l'objet Bouton Fuite !");
         }
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
-        MESSAGE("The opposing Wobbuffet held up its Red Card against Wobbuffet!");
+        MESSAGE("Qulbutoké ennemi brandit son Carton Rouge contre Qulbutoké !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
     }
 }

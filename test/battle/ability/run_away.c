@@ -13,8 +13,8 @@ SINGLE_BATTLE_TEST("Run Away allows switching out even when trapped by Mean Look
         TURN { SWITCH(player, 1); MOVE(opponent, MOVE_CELEBRATE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_MEAN_LOOK, opponent);
-        SWITCH_OUT_MESSAGE("Eevee");
-        SEND_IN_MESSAGE("Wynaut");
+        SWITCH_OUT_MESSAGE("Évoli");
+        SEND_IN_MESSAGE("Okéoké");
     }
 }
 
@@ -28,8 +28,8 @@ SINGLE_BATTLE_TEST("Run Away allows switching out even when trapped by Shadow Ta
     } WHEN {
         TURN { SWITCH(player, 1); MOVE(opponent, MOVE_CELEBRATE); }
     } SCENE {
-        SWITCH_OUT_MESSAGE("Eevee");
-        SEND_IN_MESSAGE("Wynaut");
+        SWITCH_OUT_MESSAGE("Évoli");
+        SEND_IN_MESSAGE("Okéoké");
     }
 }
 
@@ -43,8 +43,8 @@ SINGLE_BATTLE_TEST("Run Away allows switching out even when trapped by Arena Tra
     } WHEN {
         TURN { SWITCH(player, 1); MOVE(opponent, MOVE_CELEBRATE); }
     } SCENE {
-        SWITCH_OUT_MESSAGE("Eevee");
-        SEND_IN_MESSAGE("Wynaut");
+        SWITCH_OUT_MESSAGE("Évoli");
+        SEND_IN_MESSAGE("Okéoké");
     }
 }
 

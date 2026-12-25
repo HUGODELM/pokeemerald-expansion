@@ -1048,7 +1048,7 @@ struct SimulatedDamage AI_CalcDamage(struct AiCalcValues *aiCalc, enum BattlerId
 bool32 AI_IsDamagedByRecoil(enum BattlerId battler)
 {
     enum Ability ability = gAiLogicData->abilities[battler];
-    if (ability == ABILITY_MAGIC_GUARD || ability == ABILITY_ROCK_HEAD)
+    if (HasAbilityEffect(ability, ABILITY_MAGIC_GUARD) || ability == ABILITY_ROCK_HEAD)
         return FALSE;
     return TRUE;
 }
@@ -1196,7 +1196,7 @@ static bool32 AI_IsMoveEffectInMinus(enum BattlerId battlerAtk, enum BattlerId b
     if (GetMoveStrikeCount(move) > 1 || IsMultiHitMove(move))
     {
         if (AI_MoveMakesContact(battlerAtk, battlerDef, abilityAtk, gAiLogicData->holdEffects[battlerAtk], move)
-         && abilityAtk != ABILITY_MAGIC_GUARD
+         && !HasAbilityEffect(abilityAtk, ABILITY_MAGIC_GUARD)
          && (gAiLogicData->holdEffects[battlerDef] == HOLD_EFFECT_ROCKY_HELMET || abilityDef == ABILITY_IRON_BARBS))
         {
             return TRUE;
@@ -3455,7 +3455,7 @@ static bool32 DoesBattlerTakeSandstormDamage(enum BattlerId battlerId, enum Abil
       && ability != ABILITY_SAND_VEIL
       && ability != ABILITY_SAND_FORCE
       && ability != ABILITY_SAND_RUSH
-      && ability != ABILITY_MAGIC_GUARD
+      && !HasAbilityEffect(ability, ABILITY_MAGIC_GUARD)
       && ability != ABILITY_OVERCOAT)
         return TRUE;
     return FALSE;
@@ -3469,7 +3469,7 @@ static bool32 DoesBattlerTakeHailDamage(enum BattlerId battlerId, enum Ability a
     if (!IS_BATTLER_OF_TYPE(battlerId, TYPE_ICE)
       && ability != ABILITY_SNOW_CLOAK
       && ability != ABILITY_ICE_BODY
-      && ability != ABILITY_MAGIC_GUARD
+      && !HasAbilityEffect(ability, ABILITY_MAGIC_GUARD)
       && ability != ABILITY_OVERCOAT)
         return TRUE;
     return FALSE;
@@ -3515,7 +3515,7 @@ u32 GetBattlerSecondaryDamage(enum BattlerId battlerId)
 {
     u32 secondaryDamage;
 
-    if (gAiLogicData->abilities[battlerId] == ABILITY_MAGIC_GUARD)
+    if (HasAbilityEffect(gAiLogicData->abilities[battlerId], ABILITY_MAGIC_GUARD))
         return FALSE;
 
     secondaryDamage = GetLeechSeedDamage(battlerId)
@@ -3672,7 +3672,7 @@ static inline bool32 DoesBattlerBenefitFromAllVolatileStatus(enum BattlerId batt
 {
     if (ability == ABILITY_MARVEL_SCALE
      || ability == ABILITY_QUICK_FEET
-     || ability == ABILITY_MAGIC_GUARD
+     || HasAbilityEffect(ability, ABILITY_MAGIC_GUARD)
      || (ability == ABILITY_GUTS && HasMoveWithCategory(battler, DAMAGE_CATEGORY_PHYSICAL))
      || HasMoveWithEffect(battler, EFFECT_FACADE)
      || HasMoveWithEffect(battler, EFFECT_PSYCHO_SHIFT))
@@ -5388,6 +5388,80 @@ bool32 ShouldUseZMove(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum
     return FALSE;
 }
 
+// Fakemon: TRUE if the battle is won once battlerDef faints.
+static bool32 IsLastFoe(enum BattlerId battlerDef)
+{
+    if (CountUsablePartyMons(battlerDef) != 0)
+        return FALSE;
+
+    if (IsDoubleBattle())
+    {
+        enum BattlerId partner = GetPartnerBattler(battlerDef);
+        return !IsBattlerAlive(partner) && CountUsablePartyMons(partner) == 0;
+    }
+
+    return TRUE;
+}
+
+// Fakemon: the AI has chosen its regular move, is the ultimate move worth more?
+bool32 ShouldUseUltimateMove(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move chosenMove)
+{
+    enum Move ultimateMove = GetUltimateMove(battlerAtk);
+    enum Move predictedMove = GetPredictedMove(battlerAtk, battlerDef, gAiLogicData);
+    bool32 isFaster = AI_IsFaster(battlerAtk, battlerDef, ultimateMove, predictedMove, CONSIDER_PRIORITY);
+    u32 hpDef = gBattleMons[battlerDef].hp;
+
+    // In double battles, a support move can be chosen for the partner.
+    if (IsBattlerAlly(battlerAtk, battlerDef))
+        return FALSE;
+
+    // Don't waste it on a Substitute, a disguise, or a target that is in the air or underground.
+    if (DoesSubstituteBlockMove(battlerAtk, battlerDef, ultimateMove) || IsMimikyuDisguised(battlerDef))
+        return FALSE;
+    if (isFaster && IsSemiInvulnerable(battlerDef, CHECK_ALL))
+        return FALSE;
+
+    uq4_12_t effectiveness;
+    struct SimulatedDamage regularDmg = AI_CalcDamageSaveBattlers(chosenMove, battlerAtk, battlerDef, &effectiveness, GIMMICK_NONE, GIMMICK_NONE);
+    struct SimulatedDamage ultimateDmg = AI_CalcDamageSaveBattlers(ultimateMove, battlerAtk, battlerDef, &effectiveness, GIMMICK_NONE, GIMMICK_NONE);
+
+    // A KO only counts if it is certain: lowest damage roll, no Focus Sash or Sturdy.
+    bool32 regularMoveKOs = regularDmg.minimum >= hpDef && !CanEndureHit(battlerAtk, battlerDef, chosenMove);
+    bool32 ultimateMoveKOs = ultimateDmg.minimum >= hpDef && !CanEndureHit(battlerAtk, battlerDef, ultimateMove);
+
+    // Beating the last foe with Sparkling Charge heals the user and has no cost.
+    if (GetMoveEffect(ultimateMove) == EFFECT_SPARKLING_CHARGE && ultimateMoveKOs && IsLastFoe(battlerDef))
+        return TRUE;
+
+    // Keep it if the regular move is enough, or does as much damage (0 if the target is immune).
+    if (regularMoveKOs || ultimateDmg.median <= regularDmg.median)
+        return FALSE;
+
+    if (ultimateMoveKOs)
+        return TRUE;
+
+    // Last chance: the user is about to faint, but moves first.
+    if (isFaster && CanTargetFaintAi(battlerDef, battlerAtk))
+        return TRUE;
+
+    // The target should survive: each ultimate move has its own rule. Without one, the AI keeps it.
+    const struct UltimateMoveInfo *ultimateMoveInfo = GetUltimateMoveInfo(battlerAtk);
+    return ultimateMoveInfo->isCostWorthIt != NULL && ultimateMoveInfo->isCostWorthIt(battlerAtk, battlerDef, ultimateDmg.median);
+}
+
+// Fakemon: loses 1/3 of its max HP if the target survives.
+bool32 IsAncestralBlazeCostWorthIt(enum BattlerId battlerAtk, enum BattlerId battlerDef, u32 damage)
+{
+    return gBattleMons[battlerAtk].hp > GetNonDynamaxMaxHP(battlerAtk) / 3;
+}
+
+// Fakemon: loses 15 % of the damage dealt (ability), but paralyzes or burns the target.
+bool32 IsSparklingChargeCostWorthIt(enum BattlerId battlerAtk, enum BattlerId battlerDef, u32 damage)
+{
+    return gBattleMons[battlerAtk].hp > damage * 15 / 100
+        && damage * 2 >= gBattleMons[battlerDef].hp;
+}
+
 void SetAIUsingGimmick(enum BattlerId battler, enum AIConsiderGimmick use)
 {
     if (use == USE_GIMMICK)
@@ -5713,7 +5787,7 @@ bool32 AI_ShouldSetUpHazards(enum BattlerId battlerAtk, enum BattlerId battlerDe
             return FALSE;
         if (DoesBattlerIgnoreAbilityChecks(battlerAtk, aiData->abilities[battlerAtk], move))
             return TRUE;
-        if (aiData->abilities[battlerDef] == ABILITY_MAGIC_BOUNCE)
+        if (HasAbilityEffect(aiData->abilities[battlerDef], ABILITY_MAGIC_BOUNCE))
             return FALSE;
     }
     else
@@ -6128,6 +6202,7 @@ enum AIScore BattlerBenefitsFromAbilityScore(enum BattlerId battler, enum Abilit
     case ABILITY_CLEAR_BODY:
     case ABILITY_GOOD_AS_GOLD:
     case ABILITY_MAGIC_GUARD:
+    case ABILITY_ANCESTRAL_AWAKENING:
     case ABILITY_MOODY:
     case ABILITY_PURIFYING_SALT:
     case ABILITY_SPEED_BOOST:
@@ -6314,7 +6389,7 @@ s32 GetAILastPartyIndex(enum BattlerId battler)
 
 bool32 ShouldInstructPartner(enum BattlerId partner, enum Move move)
 {
-    if (GetMoveEffect(move) == EFFECT_MAX_HP_50_RECOIL && gAiLogicData->abilities[partner] != ABILITY_MAGIC_GUARD)
+    if (GetMoveEffect(move) == EFFECT_MAX_HP_50_RECOIL && !HasAbilityEffect(gAiLogicData->abilities[partner], ABILITY_MAGIC_GUARD))
         return FALSE;
 
     enum MoveTarget type = AI_GetBattlerMoveTargetType(partner, move);

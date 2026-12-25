@@ -25,8 +25,8 @@ SINGLE_BATTLE_TEST("Soak/Magic Powder changes the target's type to pure Water/Ps
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, move, player);
         switch (move) {
-            case MOVE_SOAK:         MESSAGE("The opposing Golem transformed into the Water type!"); break;
-            case MOVE_MAGIC_POWDER: MESSAGE("The opposing Golem transformed into the Psychic type!"); break;
+            case MOVE_SOAK:         MESSAGE("Grolem ennemi prend le type Eau !"); break;
+            case MOVE_MAGIC_POWDER: MESSAGE("Grolem ennemi prend le type Psy !"); break;
             default: break;
         }
     } THEN {
@@ -52,16 +52,16 @@ SINGLE_BATTLE_TEST("Soak/Magic Powder's type change is overwitten if the target 
         // Turn 1
         ANIMATION(ANIM_TYPE_MOVE, move, opponent);
         switch (move) {
-            case MOVE_SOAK:         MESSAGE("Mimikyu transformed into the Water type!"); break;
-            case MOVE_MAGIC_POWDER: MESSAGE("Mimikyu transformed into the Psychic type!"); break;
+            case MOVE_SOAK:         MESSAGE("Mimiqui prend le type Eau !"); break;
+            case MOVE_MAGIC_POWDER: MESSAGE("Mimiqui prend le type Psy !"); break;
             default: break;
         }
         // Turn 2
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
-        NOT MESSAGE("It doesn't affect Mimikyu…");
+        NOT MESSAGE("Ça n'affecte pas Mimiqui…");
         ABILITY_POPUP(player, ABILITY_DISGUISE);
         // Turn 3
-        MESSAGE("It doesn't affect Mimikyu…");
+        MESSAGE("Ça n'affecte pas Mimiqui…");
     }
 }
 
@@ -105,7 +105,7 @@ SINGLE_BATTLE_TEST("(TERA) Soak/Magic Powder's type change is overwritten if the
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, move, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_VINE_WHIP, player);
-        MESSAGE("It's not very effective…");
+        MESSAGE("Ce n'est pas très efficace…");
     }
 }
 
@@ -124,7 +124,7 @@ SINGLE_BATTLE_TEST("Soak/Magic Powder fails if the target is behind a Substitute
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SUBSTITUTE, opponent);
         NOT ANIMATION(ANIM_TYPE_MOVE, move, player);
-        MESSAGE("But it failed!");
+        MESSAGE("Mais cela échoue !");
     } THEN {
         EXPECT_EQ(opponent->types[0], TYPE_ROCK);
         EXPECT_EQ(opponent->types[1], TYPE_GROUND);
@@ -149,7 +149,7 @@ SINGLE_BATTLE_TEST("Soak/Magic Powder fails if the target is already Water/Psych
         TURN { MOVE(player, move); }
     } SCENE {
         NOT ANIMATION(ANIM_TYPE_MOVE, move, player);
-        MESSAGE("But it failed!");
+        MESSAGE("Mais cela échoue !");
     }
 }
 
@@ -170,6 +170,6 @@ SINGLE_BATTLE_TEST("Soak/Magic Powder fails if the target has Multitype or RKS S
         TURN { MOVE(player, move); }
     } SCENE {
         NOT ANIMATION(ANIM_TYPE_MOVE, move, player);
-        MESSAGE("But it failed!");
+        MESSAGE("Mais cela échoue !");
     }
 }

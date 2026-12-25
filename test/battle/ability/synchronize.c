@@ -41,7 +41,7 @@ SINGLE_BATTLE_TEST("Synchronize won't show ability pop up if it fails")
         ABILITY_POPUP(player, ABILITY_STATIC);
         ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_PRZ, opponent);
         STATUS_ICON(opponent, paralysis: TRUE);
-        MESSAGE("It doesn't affect Pikachu…");
+        MESSAGE("Ça n'affecte pas Pikachu…");
         NONE_OF {
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_PRZ, player);
             STATUS_ICON(player, paralysis: TRUE);

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "battle.h"
+#include "battle_ai_util.h"
 #include "battle_anim.h"
 #include "battle_controllers.h"
 #include "battle_interface.h"
@@ -119,6 +120,25 @@ void SetGimmickAsActivated(enum BattlerId battler, enum Gimmick gimmick)
         gBattleStruct->gimmick.activated[GetPartnerBattler(battler)][gimmick] = TRUE;
 }
 
+// Fakemon: returns the ultimate move data of a battler's ancestral form, or NULL if it has none.
+const struct UltimateMoveInfo *GetUltimateMoveInfo(enum BattlerId battler)
+{
+    for (u32 i = 0; i < ARRAY_COUNT(gUltimateMovesInfo); i++)
+    {
+        if (gUltimateMovesInfo[i].species == gBattleMons[battler].species)
+            return &gUltimateMovesInfo[i];
+    }
+    return NULL;
+}
+
+// Fakemon: the ultimate move launched by the GIMMICK_ULTIMATE_MOVE button, or MOVE_NONE.
+enum Move GetUltimateMove(enum BattlerId battler)
+{
+    const struct UltimateMoveInfo *ultimateMove = GetUltimateMoveInfo(battler);
+
+    return ultimateMove != NULL ? ultimateMove->move : MOVE_NONE;
+}
+
 #define SINGLES_GIMMICK_TRIGGER_POS_X_OPTIMAL (30)
 #define SINGLES_GIMMICK_TRIGGER_POS_X_PRIORITY (31)
 #define SINGLES_GIMMICK_TRIGGER_POS_X_SLIDE (15)
@@ -140,19 +160,33 @@ void ChangeGimmickTriggerSprite(u32 spriteId, u32 animId)
 void CreateGimmickTriggerSprite(enum BattlerId battler)
 {
     const struct GimmickInfo * gimmick = &gGimmicksInfo[gBattleStruct->gimmick.usableGimmick[battler]];
+    const struct SpriteSheet *triggerSheet = gimmick->triggerSheet;
+    const struct SpritePalette *triggerPal = gimmick->triggerPal;
+
+    // Fakemon: the logo of the ultimate move depends on the ancestral form.
+    if (gBattleStruct->gimmick.usableGimmick[battler] == GIMMICK_ULTIMATE_MOVE)
+    {
+        const struct UltimateMoveInfo *ultimateMove = GetUltimateMoveInfo(battler);
+
+        if (ultimateMove != NULL)
+        {
+            triggerSheet = ultimateMove->triggerSheet;
+            triggerPal = ultimateMove->triggerPal;
+        }
+    }
 
     // Exit if there shouldn't be a sprite produced.
     if (!IsOnPlayerSide(battler)
      || gBattleStruct->gimmick.usableGimmick[battler] == GIMMICK_NONE
-     || gimmick->triggerSheet == NULL
+     || triggerSheet == NULL
      || HasTrainerUsedGimmick(battler, gBattleStruct->gimmick.usableGimmick[battler]))
     {
         return;
     }
 
-    LoadSpritePalette(gimmick->triggerPal);
+    LoadSpritePalette(triggerPal);
     if (GetSpriteTileStartByTag(TAG_GIMMICK_TRIGGER_TILE) == 0xFFFF)
-        LoadSpriteSheet(gimmick->triggerSheet);
+        LoadSpriteSheet(triggerSheet);
 
     if (gBattleStruct->gimmick.triggerSpriteId == 0xFF)
     {
@@ -297,6 +331,16 @@ static inline u32 GetIndicatorSpriteId(u32 healthboxId)
     return gBattleStruct->gimmick.indicatorSpriteId[gSprites[healthboxId].hMain_Battler];
 }
 
+// Fakemon: ancestral forms show their own indicator. An Illusion shows the one of the copied Pokémon.
+static bool32 HasAncestralIndicator(enum BattlerId battler)
+{
+    enum Species species = GetIllusionMonSpecies(battler);
+
+    if (species == SPECIES_NONE)
+        species = GetMonData(GetBattlerMon(battler), MON_DATA_SPECIES);
+    return gSpeciesInfo[species].isAncestralForm;
+}
+
 const u32 *GetIndicatorSpriteSrc(enum BattlerId battler)
 {
     enum Gimmick gimmick = GetActiveGimmick(battler);
@@ -315,6 +359,9 @@ const u32 *GetIndicatorSpriteSrc(enum BattlerId battler)
     if (gGimmicksInfo[gimmick].indicatorData != NULL)
         return (u32 *)gGimmicksInfo[gimmick].indicatorData;
 
+    if (HasAncestralIndicator(battler))
+        return (u32 *)&sAncestralIndicatorGfx;
+
     return NULL;
 }
 
@@ -332,6 +379,8 @@ u32 GetIndicatorPalTag(enum BattlerId battler)
         return TAG_MISC_INDICATOR_PAL;
     else if (gGimmicksInfo[gimmick].indicatorPalTag != 0)
         return gGimmicksInfo[gimmick].indicatorPalTag;
+    else if (HasAncestralIndicator(battler))
+        return TAG_MISC_INDICATOR_PAL;
     else
         return TAG_NONE;
 }

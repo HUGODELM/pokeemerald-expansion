@@ -35,15 +35,15 @@ SINGLE_BATTLE_TEST("Battle Bond transforms player's Greninja - Singles")
 
     } SCENE {
         HP_BAR(opponent);
-        MESSAGE("The opposing Wobbuffet fainted!");
+        MESSAGE("Qulbutoké ennemi est K.O. !");
         if (monsCountOpponent != 1) {
             ABILITY_POPUP(player, ABILITY_BATTLE_BOND);
-            MESSAGE("Greninja became fully charged due to its bond with its trainer!");
-            MESSAGE("Greninja became Ash-Greninja!");
+            MESSAGE("Amphinobi déborde d'énergie grâce au lien avec son Dresseur !");
+            MESSAGE("Amphinobi devient Sachanobi !");
         } else {
             NONE_OF {
                 ABILITY_POPUP(player, ABILITY_BATTLE_BOND);
-                MESSAGE("Greninja became fully charged due to its bond with its trainer!");
+                MESSAGE("Amphinobi déborde d'énergie grâce au lien avec son Dresseur !");
             }
         }
     } FINALLY {
@@ -86,15 +86,15 @@ SINGLE_BATTLE_TEST("Battle Bond transforms opponent's Greninja - Singles")
 
     } SCENE {
         HP_BAR(player);
-        MESSAGE("Wobbuffet fainted!");
+        MESSAGE("Qulbutoké est K.O. !");
         if (monsCountPlayer != 1) {
             ABILITY_POPUP(opponent, ABILITY_BATTLE_BOND);
-            MESSAGE("The opposing Greninja became fully charged due to its bond with its trainer!");
-            MESSAGE("The opposing Greninja became Ash-Greninja!");
+            MESSAGE("Amphinobi ennemi déborde d'énergie grâce au lien avec son Dresseur !");
+            MESSAGE("Amphinobi ennemi devient Sachanobi !");
         } else {
             NONE_OF {
                 ABILITY_POPUP(opponent, ABILITY_BATTLE_BOND);
-                MESSAGE("The opposing Greninja became fully charged due to its bond with its trainer!");
+                MESSAGE("Amphinobi ennemi déborde d'énergie grâce au lien avec son Dresseur !");
             }
         }
     } FINALLY {
@@ -136,10 +136,10 @@ DOUBLE_BATTLE_TEST("Battle Bond transforms player's Greninja when fainting its A
 
     } SCENE {
         HP_BAR(playerRight);
-        MESSAGE("Wobbuffet fainted!");
+        MESSAGE("Qulbutoké est K.O. !");
         ABILITY_POPUP(playerLeft, ABILITY_BATTLE_BOND);
-        MESSAGE("Greninja became fully charged due to its bond with its trainer!");
-        MESSAGE("Greninja became Ash-Greninja!");
+        MESSAGE("Amphinobi déborde d'énergie grâce au lien avec son Dresseur !");
+        MESSAGE("Amphinobi devient Sachanobi !");
     } FINALLY {
         EXPECT(playerLeft->species == SPECIES_GRENINJA_ASH);
     }
@@ -156,7 +156,7 @@ SINGLE_BATTLE_TEST("Battle Bond increases Atk, SpAtk and Speed by 1 stage (Gen9+
         TURN { MOVE(player, MOVE_WATER_GUN); SEND_OUT(opponent, 1); }
     } SCENE {
         HP_BAR(opponent);
-        MESSAGE("The opposing Wobbuffet fainted!");
+        MESSAGE("Qulbutoké ennemi est K.O. !");
         ABILITY_POPUP(player, ABILITY_BATTLE_BOND);
     } THEN {
         EXPECT(player->species != SPECIES_GRENINJA_ASH);
@@ -183,7 +183,7 @@ SINGLE_BATTLE_TEST("Battle Bond increases a Stat even if only one can be increas
         TURN { MOVE(player, MOVE_WATER_GUN); SEND_OUT(opponent, 1); }
     } SCENE {
         HP_BAR(opponent);
-        MESSAGE("The opposing Wobbuffet fainted!");
+        MESSAGE("Qulbutoké ennemi est K.O. !");
         ABILITY_POPUP(player, ABILITY_BATTLE_BOND);
     } THEN {
         EXPECT(player->species != SPECIES_GRENINJA_ASH);

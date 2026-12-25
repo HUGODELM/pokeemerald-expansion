@@ -32,7 +32,7 @@ AI_SINGLE_BATTLE_TEST("AI prefers Water Gun over Bubble if it knows that foe has
                    if (abilityAI == ABILITY_MOLD_BREAKER) { SCORE_GT(opponent, MOVE_BUBBLE, MOVE_WATER_GUN); } // Bubble is a plus effect if contrary is ignored
                    else { SCORE_GT(opponent, MOVE_WATER_GUN, MOVE_BUBBLE); }}
     } SCENE {
-        MESSAGE("Shuckle's Defense fell!"); // Contrary activates
+        MESSAGE("Caratroc perd en Défense !"); // Contrary activates
     } THEN {
         EXPECT(gAiLogicData->abilities[B_POSITION_PLAYER_LEFT] == ABILITY_CONTRARY);
     }
@@ -119,7 +119,7 @@ AI_SINGLE_BATTLE_TEST("AI prefers moves with better accuracy, but only if they b
                 break;
             }
     } SCENE {
-        MESSAGE("Wobbuffet fainted!");
+        MESSAGE("Qulbutoké est K.O. !");
     }
 }
 
@@ -161,7 +161,7 @@ AI_SINGLE_BATTLE_TEST("AI prefers moves which deal more damage instead of moves 
                 break;
             }
     } SCENE {
-        MESSAGE("Typhlosion fainted!");
+        MESSAGE("Typhlosion est K.O. !");
     }
 }
 
@@ -180,7 +180,7 @@ AI_SINGLE_BATTLE_TEST("AI prefers Earthquake over Drill Run if both require the 
         TURN { EXPECT_MOVE(opponent, MOVE_EARTHQUAKE); SEND_OUT(player, 1); }
     }
     SCENE {
-        MESSAGE("Typhlosion fainted!");
+        MESSAGE("Typhlosion est K.O. !");
     }
 }
 
@@ -217,7 +217,7 @@ AI_SINGLE_BATTLE_TEST("AI prefers a weaker move over one with a downside effect 
             break;
         }
     } SCENE {
-        MESSAGE("Wobbuffet fainted!");
+        MESSAGE("Qulbutoké est K.O. !");
     }
 }
 
@@ -232,7 +232,7 @@ AI_SINGLE_BATTLE_TEST("AI prefers moves with the best possible score, chosen ran
         TURN { EXPECT_MOVES(opponent, MOVE_THUNDERBOLT, MOVE_SLUDGE_BOMB); SEND_OUT(player, 1); }
     }
     SCENE {
-        MESSAGE("Wobbuffet fainted!");
+        MESSAGE("Qulbutoké est K.O. !");
     }
 }
 
@@ -285,7 +285,7 @@ AI_SINGLE_BATTLE_TEST("AI chooses the safest option to faint the target, taking 
              }
     }
     SCENE {
-        MESSAGE("Wobbuffet fainted!");
+        MESSAGE("Qulbutoké est K.O. !");
     }
 }
 
@@ -334,7 +334,7 @@ AI_SINGLE_BATTLE_TEST("AI won't use Solar Beam if there is no Sun up or the user
             TURN { EXPECT_MOVE(opponent, MOVE_GRASS_PLEDGE); SEND_OUT(player, 1); }
         }
     } SCENE {
-        MESSAGE("Wobbuffet fainted!");
+        MESSAGE("Qulbutoké est K.O. !");
     }
 }
 
@@ -351,7 +351,7 @@ AI_SINGLE_BATTLE_TEST("AI won't use ground type attacks against flying type Poke
         TURN { MOVE(player, MOVE_GRAVITY); NOT_EXPECT_MOVE(opponent, MOVE_EARTHQUAKE); }
         TURN { EXPECT_MOVE(opponent, MOVE_EARTHQUAKE); SEND_OUT(player, 1); }
     } SCENE {
-        MESSAGE("Gravity intensified!");
+        MESSAGE("La gravité s'intensifie !");
     }
 }
 
@@ -406,7 +406,7 @@ AI_SINGLE_BATTLE_TEST("AI will choose either Rock Tomb or Bulldoze if Stat drop 
             TURN { EXPECT_MOVES(opponent, MOVE_BULLDOZE, MOVE_ROCK_TOMB); }
             TURN { EXPECT_MOVES(opponent, MOVE_BULLDOZE, MOVE_ROCK_TOMB); SEND_OUT(player, 1); }
     } SCENE {
-        MESSAGE("Wobbuffet fainted!");
+        MESSAGE("Qulbutoké est K.O. !");
     }
 }
 
@@ -471,8 +471,8 @@ AI_SINGLE_BATTLE_TEST("AI will only choose Surf 1/3 times if the opposing mon ha
         TURN { EXPECT_MOVE(opponent, MOVE_SURF); }
         TURN { EXPECT_MOVE(opponent, MOVE_SURF); }
     } SCENE {
-        MESSAGE("The opposing Lanturn used Surf!");
-        MESSAGE("The opposing Lanturn used Surf!");
+        MESSAGE("Lanturn ennemi utilise Surf !");
+        MESSAGE("Lanturn ennemi utilise Surf !");
     }
 }
 
@@ -488,8 +488,8 @@ AI_SINGLE_BATTLE_TEST("AI will choose Thunderbolt then Surf 2/3 times if the opp
         TURN { EXPECT_MOVE(opponent, MOVE_THUNDERBOLT); }
         TURN { EXPECT_MOVE(opponent, MOVE_SURF); }
     } SCENE {
-        MESSAGE("The opposing Lanturn used Thunderbolt!");
-        MESSAGE("The opposing Lanturn used Surf!");
+        MESSAGE("Lanturn ennemi utilise Tonnerre !");
+        MESSAGE("Lanturn ennemi utilise Surf !");
     }
 }
 
@@ -616,9 +616,9 @@ AI_SINGLE_BATTLE_TEST("AI uses a guaranteed KO move instead of the move with the
             TURN { EXPECT_MOVE(opponent, MOVE_SLASH); }
     } SCENE {
         if (flags & AI_FLAG_TRY_TO_FAINT)
-            MESSAGE("Wobbuffet fainted!");
+            MESSAGE("Qulbutoké est K.O. !");
         else
-            NOT MESSAGE("Wobbuffet fainted!");
+            NOT MESSAGE("Qulbutoké est K.O. !");
     }
 }
 
@@ -1738,11 +1738,11 @@ AI_SINGLE_BATTLE_TEST("Spite: AI will use Spite on a slower opponent to block it
         ANIMATION(ANIM_TYPE_MOVE, opponentMove, opponent);
 
         if (playerMove == MOVE_TRUMP_CARD) {
-            MESSAGE("Wobbuffet used Trump Card!");
+            MESSAGE("Qulbutoké utilise Atout !");
             NOT ANIMATION(ANIM_TYPE_MOVE, playerMove, player);
-            MESSAGE("But there was no PP left for the move!");
+            MESSAGE("Mais cette attaque n'a plus de PP !");
         } else {
-            MESSAGE("Wobbuffet used Scratch!");
+            MESSAGE("Qulbutoké utilise Griffe !");
             ANIMATION(ANIM_TYPE_MOVE, playerMove, player);
         }
     }
@@ -1784,7 +1784,7 @@ AI_SINGLE_BATTLE_TEST("Spite: AI will prioritise Spite over best damage move on 
 
         if (playerMove == MOVE_DRAGON_RAGE && opponentMove == MOVE_SPITE) {
             NOT ANIMATION(ANIM_TYPE_MOVE, playerMove, player);
-            MESSAGE("But there was no PP left for the move!");
+            MESSAGE("Mais cette attaque n'a plus de PP !");
         } else {
             ANIMATION(ANIM_TYPE_MOVE, playerMove, player);
         }

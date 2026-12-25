@@ -32,7 +32,7 @@ SINGLE_BATTLE_TEST("Ability Shield prevents Role Play from changing the user's a
         TURN { MOVE(player, MOVE_ROLE_PLAY); }
     } SCENE {
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_ROLE_PLAY, player);
-        MESSAGE("Wobbuffet's Ability is protected by the effects of its Ability Shield!");
+        MESSAGE("Le talent de Qulbutoké est protégé par l'effet de l'objet Garde-Talent !");
     } THEN {
         EXPECT_EQ(player->ability, ABILITY_TELEPATHY);
     }
@@ -98,9 +98,9 @@ SINGLE_BATTLE_TEST("Role Play and Doodle fail if target's ability can't be copie
         TURN { MOVE(player, MOVE_DOODLE); }
     } SCENE {
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_ROLE_PLAY, player);
-        MESSAGE("But it failed!");
+        MESSAGE("Mais cela échoue !");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_DOODLE, player);
-        MESSAGE("But it failed!");
+        MESSAGE("Mais cela échoue !");
     }
 }
 
@@ -134,8 +134,8 @@ SINGLE_BATTLE_TEST("Role Play fails if user's ability can't be suppressed")
         TURN { MOVE(opponent, MOVE_DOODLE); }
     } SCENE {
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_ROLE_PLAY, opponent);
-        MESSAGE("But it failed!");
+        MESSAGE("Mais cela échoue !");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_DOODLE, opponent);
-        MESSAGE("But it failed!");
+        MESSAGE("Mais cela échoue !");
     }
 }

@@ -11,8 +11,8 @@ SINGLE_BATTLE_TEST("Misty Terrain protects grounded battlers from non-volatile s
         TURN { MOVE(player, MOVE_TOXIC); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_MISTY_TERRAIN, player);
-        MESSAGE("The opposing Claydol used Toxic!");
-        MESSAGE("Wobbuffet surrounds itself with a protective mist!");
+        MESSAGE("Kaorine ennemi utilise Toxik !");
+        MESSAGE("Qulbutoké s'entoure de brume !");
         NOT { STATUS_ICON(opponent, badPoison: TRUE); }
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TOXIC, player);
         STATUS_ICON(opponent, badPoison: TRUE);
@@ -103,20 +103,20 @@ SINGLE_BATTLE_TEST("Misty Terrain lasts for 5 turns")
         TURN {}
         TURN {}
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Celebrate!");
+        MESSAGE("Qulbutoké ennemi utilise Célébration !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_MISTY_TERRAIN, player);
-        MESSAGE("Mist swirled around the battlefield!");
+        MESSAGE("La brume recouvre le terrain !");
 
-        MESSAGE("Wobbuffet used Celebrate!");
-        MESSAGE("The opposing Wobbuffet used Celebrate!");
+        MESSAGE("Qulbutoké utilise Célébration !");
+        MESSAGE("Qulbutoké ennemi utilise Célébration !");
 
-        MESSAGE("Wobbuffet used Celebrate!");
-        MESSAGE("The opposing Wobbuffet used Celebrate!");
+        MESSAGE("Qulbutoké utilise Célébration !");
+        MESSAGE("Qulbutoké ennemi utilise Célébration !");
 
-        MESSAGE("Wobbuffet used Celebrate!");
-        MESSAGE("The opposing Wobbuffet used Celebrate!");
+        MESSAGE("Qulbutoké utilise Célébration !");
+        MESSAGE("Qulbutoké ennemi utilise Célébration !");
 
-        MESSAGE("The mist disappeared from the battlefield.");
+        MESSAGE("La brume disparaît du terrain.");
     }
 }
 
@@ -145,7 +145,7 @@ SINGLE_BATTLE_TEST("Misty Terrain does not decrease the power of Dragon-type mov
         TURN { MOVE(opponent, MOVE_MISTY_TERRAIN); }
         TURN { MOVE(opponent, MOVE_DRAGON_CLAW); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Dragon Claw!");
+        MESSAGE("Qulbutoké ennemi utilise Draco-Griffe !");
         HP_BAR(player, captureDamage: &results[i].damage);
     } FINALLY {
         EXPECT_MUL_EQ(results[0].damage, Q_4_12(2.0), results[1].damage);

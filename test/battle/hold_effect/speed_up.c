@@ -25,11 +25,11 @@ SINGLE_BATTLE_TEST("Salac Berry raises the holder's Speed by one stage when HP d
         if (move == MOVE_SCRATCH) {
             NONE_OF {
                 ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, player);
-                MESSAGE("Wobbuffet's Speed rose!");
+                MESSAGE("Qulbutoké gagne en Vitesse !");
             }
         } else {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, player);
-            MESSAGE("Wobbuffet's Speed rose!");
+            MESSAGE("Qulbutoké gagne en Vitesse !");
         }
     } THEN {
         if (move == MOVE_DRAGON_RAGE)
@@ -47,7 +47,7 @@ SINGLE_BATTLE_TEST("Salac Berry raises Speed by one stage when HP drops to 1/2 o
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DRAGON_RAGE, opponent);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, player);
-        MESSAGE("Bellsprout's Speed rose!");
+        MESSAGE("Chétiflor gagne en Vitesse !");
     } THEN {
         EXPECT_EQ(player->statStages[STAT_SPEED], DEFAULT_STAT_STAGE + 1);
     }
@@ -63,7 +63,7 @@ SINGLE_BATTLE_TEST("Salac Berry raises Speed by one stage when HP drops to 1/4 o
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DRAGON_RAGE, opponent);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, player);
-        MESSAGE("Applin's Speed rose sharply!");
+        MESSAGE("Verpom gagne beaucoup en Vitesse !");
     } THEN {
         EXPECT_EQ(player->statStages[STAT_SPEED], DEFAULT_STAT_STAGE + 2);
     }
@@ -80,10 +80,10 @@ DOUBLE_BATTLE_TEST("Salac Berry does not miss timing miss timing")
         TURN { MOVE(playerLeft, MOVE_FIRE_PLEDGE, target: opponentRight); MOVE(playerRight, MOVE_GRASS_PLEDGE, target: opponentRight); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FIRE_PLEDGE, playerRight);
-        MESSAGE("A sea of fire enveloped the opposing side!");
-        MESSAGE("The opposing Wynaut was hurt by the sea of fire!");
+        MESSAGE("Une mer de feu entoure l'équipe adverse !");
+        MESSAGE("Okéoké ennemi est blessé par la mer de feu !");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, opponentLeft);
-        MESSAGE("The opposing Wynaut's Speed rose!");
-        MESSAGE("The opposing Wobbuffet was hurt by the sea of fire!");
+        MESSAGE("Okéoké ennemi gagne en Vitesse !");
+        MESSAGE("Qulbutoké ennemi est blessé par la mer de feu !");
     }
 }

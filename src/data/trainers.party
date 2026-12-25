@@ -4637,6 +4637,78 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Swords Dance
 - Slash
 
+=== TRAINER_SIDNEY ===
+Name: DAMIEN
+Class: Elite Four
+Pic: Elite Four Sidney
+Gender: Male
+Music: Elite Four
+Difficulty: Demo
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Mugshot: Purple
+
+Grimmsnarl @ Light Clay
+Ability: Prankster
+Level: 100
+Impish Nature
+EVs: 252 HP / 252 Def / 4 SpD
+- Reflect
+- Light Screen
+- Spirit Break
+- Parting Shot
+
+Incineroar @ Sitrus Berry
+Ability: Intimidate
+Level: 100
+Impish Nature
+EVs: 252 HP / 252 Def / 4 Atk
+- Fake Out
+- Knock Off
+- Earthquake
+- Parting Shot
+
+Crawdaunt @ Life Orb
+Ability: Adaptability
+Level: 100
+Adamant Nature
+EVs: 4 HP / 252 Atk / 252 Spe
+- Swords Dance
+- Crabhammer
+- Knock Off
+- Aqua Jet
+
+Chien-Pao @ Focus Sash
+Ability: Sword of Ruin
+Level: 100
+Jolly Nature
+EVs: 252 Atk / 4 Def / 252 Spe
+- Icicle Crash
+- Sacred Sword
+- Sucker Punch
+- Ice Shard
+
+Yveltal @ Darkinium Z
+Ability: Dark Aura
+Level: 100
+Modest Nature
+EVs: 252 HP / 4 Def / 252 SpA
+- Dark Pulse
+- Oblivion Wing
+- Heat Wave
+- Roost
+
+Absol @ Absolite Z
+Ability: Justified
+Level: 100
+Jolly Nature
+EVs: 4 HP / 252 Atk / 252 Spe
+- Night Slash
+- Play Rough
+- Close Combat
+- Sucker Punch
+
 === TRAINER_PHOEBE ===
 Name: SPECTRA
 Class: Elite Four
@@ -4687,6 +4759,80 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Ice Beam
 - Rock Slide
 - Earthquake
+
+=== TRAINER_PHOEBE ===
+Name: SPECTRA
+Class: Elite Four
+Pic: Elite Four Phoebe
+Gender: Female
+Music: Elite Four
+Difficulty: Demo
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Mugshot: Green
+
+Dusclops @ Eviolite
+Ability: Pressure
+Level: 100
+Relaxed Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
+EVs: 252 HP / 128 Def / 128 SpD
+- Trick Room
+- Will-O-Wisp
+- Night Shade
+- Shadow Sneak
+
+Marowak-Alola @ Thick Club
+Ability: Lightning Rod
+Level: 100
+Brave Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 0 Spe
+EVs: 252 HP / 252 Atk / 4 Def
+- Shadow Bone
+- Flare Blitz
+- Earthquake
+- Stone Edge
+
+Mimikyu @ Mimikium Z
+Ability: Disguise
+Level: 100
+Adamant Nature
+EVs: 252 HP / 252 Atk / 4 Def
+- Trick Room
+- Play Rough
+- Shadow Sneak
+- Shadow Claw
+
+Flutter Mane @ Focus Sash
+Ability: Protosynthesis
+Level: 100
+Timid Nature
+EVs: 4 Def / 252 SpA / 252 Spe
+- Moonblast
+- Shadow Ball
+- Power Gem
+- Mystical Fire
+
+Giratina-Origin @ Griseous Core
+Ability: Levitate
+Level: 100
+Adamant Nature
+EVs: 252 HP / 252 Atk / 4 Def
+- Poltergeist
+- Dragon Claw
+- Shadow Sneak
+- Earthquake
+
+Banette @ Banettite
+Ability: Cursed Body
+Level: 100
+Adamant Nature
+EVs: 252 HP / 252 Atk / 4 Def
+- Destiny Bond
+- Shadow Claw
+- Shadow Sneak
+- Knock Off
 
 === TRAINER_GLACIA ===
 Name: GLACIA
@@ -4739,6 +4885,78 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Ice Beam
 - Sheer Cold
 
+=== TRAINER_GLACIA ===
+Name: GLACIA
+Class: Elite Four
+Pic: Elite Four Glacia
+Gender: Female
+Music: Elite Four
+Difficulty: Demo
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Mugshot: Pink
+
+Walrein @ Assault Vest
+Ability: Thick Fat
+Level: 100
+Modest Nature
+Tera Type: Water
+EVs: 252 HP / 4 Def / 252 SpA
+- Surf
+- Ice Beam
+- Earthquake
+- Body Slam
+
+Iron Bundle @ Waterium Z
+Ability: Quark Drive
+Level: 100
+Timid Nature
+EVs: 4 Def / 252 SpA / 252 Spe
+- Hydro Pump
+- Ice Beam
+- Freeze-Dry
+- Flip Turn
+
+Mamoswine @ Focus Sash
+Ability: Thick Fat
+Level: 100
+Adamant Nature
+EVs: 4 HP / 252 Atk / 252 Spe
+- Earthquake
+- Icicle Crash
+- Ice Shard
+- Stone Edge
+
+Kyurem-White @ Assault Vest
+Ability: Turboblaze
+Level: 100
+Modest Nature
+EVs: 252 HP / 4 Def / 252 SpA
+- Dragon Pulse
+- Ice Beam
+- Earth Power
+- Fusion Flare
+
+Ninetales @ Ancestors Spark
+Level: 100
+Timid Nature
+EVs: 4 HP / 252 SpA / 252 Spe
+- Nasty Plot
+- Flamethrower
+- Ice Beam
+- Energy Ball
+
+Baxcalibur @ Baxcalibrite
+Ability: Thermal Exchange
+Level: 100
+Adamant Nature
+EVs: 4 HP / 252 Atk / 252 Spe
+- Dragon Dance
+- Dragon Claw
+- Icicle Crash
+- Earthquake
+
 === TRAINER_DRAKE ===
 Name: ARAGON
 Class: Elite Four
@@ -4789,6 +5007,77 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Dragon Claw
 - Rock Slide
 - Crunch
+
+=== TRAINER_DRAKE ===
+Name: ARAGON
+Class: Elite Four
+Pic: Elite Four Drake
+Gender: Male
+Music: Elite Four
+Difficulty: Demo
+Items: Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Mugshot: Blue
+
+Infernape @ Ancestors Spark
+Level: 100
+Naive Nature
+EVs: 4 HP / 252 Atk / 252 Spe
+- Swords Dance
+- Flare Blitz
+- Dragon Pulse
+- Earthquake
+
+Salamence @ Focus Sash
+Ability: Intimidate
+Level: 100
+Jolly Nature
+EVs: 4 HP / 252 Atk / 252 Spe
+- Dragon Dance
+- Dragon Claw
+- Earthquake
+- Dual Wingbeat
+
+Dragapult @ Focus Sash
+Ability: Clear Body
+Level: 100
+Adamant Nature
+EVs: 4 HP / 252 Atk / 252 Spe
+- Dragon Dance
+- Dragon Darts
+- Sucker Punch
+- U-turn
+
+Kingdra @ Dragonium Z
+Ability: Sniper
+Level: 100
+Modest Nature
+EVs: 4 HP / 252 SpA / 252 Spe
+- Hydro Pump
+- Draco Meteor
+- Ice Beam
+- Surf
+
+Palkia-Origin @ Lustrous Globe
+Ability: Pressure
+Level: 100
+Timid Nature
+EVs: 4 HP / 252 SpA / 252 Spe
+- Hydro Pump
+- Spacial Rend
+- Ice Beam
+- Earth Power
+
+Garchomp @ Garchompite Z
+Ability: Rough Skin
+Level: 100
+Timid Nature
+EVs: 4 HP / 252 SpA / 252 Spe
+- Dragon Pulse
+- Earth Power
+- Flamethrower
+- Draco Meteor
 
 === TRAINER_ROXANNE_1 ===
 Name: ROXANNE
@@ -6300,6 +6589,79 @@ IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
 - Surf
 - Ice Beam
 - Toxic
+
+=== TRAINER_WALLACE ===
+Name: MARC
+Class: Champion
+Pic: Champion Wallace
+Gender: Male
+Music: Male
+Difficulty: Demo
+Items: Full Restore / Full Restore / Full Restore / Full Restore
+Double Battle: No
+AI: Smart Trainer / Ace Pokemon
+Mugshot: Yellow
+
+Groudon @ Red Orb
+Ability: Drought
+Level: 100
+Adamant Nature
+EVs: 252 HP / 252 Atk / 4 SpD
+- Precipice Blades
+- Fire Punch
+- Stone Edge
+- Swords Dance
+
+Milotic @ Leftovers
+Ability: Marvel Scale
+Level: 100
+Bold Nature
+EVs: 252 HP / 252 Def / 4 SpD
+- Surf
+- Ice Beam
+- Dragon Pulse
+- Recover
+
+Deoxys-Attack @ Focus Sash
+Ability: Pressure
+Level: 100
+Naive Nature
+EVs: 4 Atk / 252 SpA / 252 Spe
+- Psycho Boost
+- Ice Beam
+- Extreme Speed
+- Superpower
+
+Latios @ Focus Sash
+Ability: Levitate
+Level: 100
+Timid Nature
+EVs: 4 HP / 252 SpA / 252 Spe
+- Dragon Pulse
+- Ice Beam
+- Psyshock
+- Aura Sphere
+
+Absol @ Absolite Z
+Ability: Pressure
+Level: 100
+Jolly Nature
+EVs: 4 HP / 252 Atk / 252 Spe
+- Night Slash
+- Shadow Claw
+- Close Combat
+- Sucker Punch
+
+Kyogre @ Blue Orb
+Ability: Drizzle
+Level: 100
+Modest Nature
+Tera Type: Steel
+EVs: 252 HP / 4 Def / 252 SpA
+- Surf
+- Ice Beam
+- Thunderbolt
+- Thunder
 
 === TRAINER_ANDREW ===
 Name: ANDREW

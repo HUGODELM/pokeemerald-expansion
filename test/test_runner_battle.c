@@ -1346,6 +1346,7 @@ static const char *const sGimmickIdentifiers[GIMMICKS_COUNT] =
     [GIMMICK_Z_MOVE] = "Z-Move",
     [GIMMICK_DYNAMAX] = "Dynamax",
     [GIMMICK_TERA] = "Terastallize",
+    [GIMMICK_ULTIMATE_MOVE] = "Ultimate Move",
 };
 
 static u32 CountAiExpectMoves(struct ExpectedAIAction *expectedAction, enum BattlerId battlerId, bool32 printLog)

@@ -146,7 +146,7 @@ DOUBLE_BATTLE_TEST("Rainbow and Serene Grace do not stack for Secret Power's fli
                MOVE(playerRight, MOVE_FIRE_PLEDGE, target: opponentRight); }
         TURN { MOVE(playerLeft, MOVE_SECRET_POWER, target: opponentRight); MOVE(opponentRight, MOVE_CELEBRATE); }
     } SCENE {
-        MESSAGE("The opposing Wynaut flinched and couldn't move!");
+        MESSAGE("Okéoké ennemi a peur ! Il ne peut plus bouger !");
     }
 }
 
@@ -170,7 +170,7 @@ SINGLE_BATTLE_TEST("Secret Power does not inflict its secondary effect if the us
         ITEM_POPUP(opponent, ITEM_JABOCA_BERRY);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, opponent);
         HP_BAR(player, hp: 0);
-        MESSAGE("Wobbuffet fainted!");
+        MESSAGE("Qulbutoké est K.O. !");
         NONE_OF {
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_PRZ, opponent);
             STATUS_ICON(opponent, paralysis: TRUE);

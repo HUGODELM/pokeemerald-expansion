@@ -22,22 +22,22 @@ SINGLE_BATTLE_TEST("Tailwind applies for 3 turns (Gen4) or 4 turns (Gen5+)")
         TURN {}
         TURN {}
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Celebrate!");
-        MESSAGE("Wobbuffet used Tailwind!");
+        MESSAGE("Qulbutoké ennemi utilise Célébration !");
+        MESSAGE("Qulbutoké utilise Vent Arrière !");
 
-        MESSAGE("Wobbuffet used Celebrate!");
-        MESSAGE("The opposing Wobbuffet used Celebrate!");
+        MESSAGE("Qulbutoké utilise Célébration !");
+        MESSAGE("Qulbutoké ennemi utilise Célébration !");
 
-        MESSAGE("Wobbuffet used Celebrate!");
-        MESSAGE("The opposing Wobbuffet used Celebrate!");
+        MESSAGE("Qulbutoké utilise Célébration !");
+        MESSAGE("Qulbutoké ennemi utilise Célébration !");
 
         if (config >= GEN_5) {
-            MESSAGE("Wobbuffet used Celebrate!");
-            MESSAGE("The opposing Wobbuffet used Celebrate!");
+            MESSAGE("Qulbutoké utilise Célébration !");
+            MESSAGE("Qulbutoké ennemi utilise Célébration !");
         }
 
-        MESSAGE("The opposing Wobbuffet used Celebrate!");
-        MESSAGE("Wobbuffet used Celebrate!");
+        MESSAGE("Qulbutoké ennemi utilise Célébration !");
+        MESSAGE("Qulbutoké utilise Célébration !");
     }
 }
 
@@ -52,10 +52,10 @@ DOUBLE_BATTLE_TEST("Tailwind doesn't affect the partner on the same turn it's us
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_TAILWIND); }
     } SCENE {
-        MESSAGE("Wobbuffet used Tailwind!");
-        MESSAGE("The opposing Wobbuffet used Celebrate!");
-        MESSAGE("The opposing Wynaut used Celebrate!");
-        MESSAGE("Wynaut used Celebrate!");
+        MESSAGE("Qulbutoké utilise Vent Arrière !");
+        MESSAGE("Qulbutoké ennemi utilise Célébration !");
+        MESSAGE("Okéoké ennemi utilise Célébration !");
+        MESSAGE("Okéoké utilise Célébration !");
     }
 }
 
@@ -70,9 +70,9 @@ DOUBLE_BATTLE_TEST("Tailwind affects the partner on the same turn it's used (Gen
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_TAILWIND); }
     } SCENE {
-        MESSAGE("Wobbuffet used Tailwind!");
-        MESSAGE("Wynaut used Celebrate!");
-        MESSAGE("The opposing Wobbuffet used Celebrate!");
-        MESSAGE("The opposing Wynaut used Celebrate!");
+        MESSAGE("Qulbutoké utilise Vent Arrière !");
+        MESSAGE("Okéoké utilise Célébration !");
+        MESSAGE("Qulbutoké ennemi utilise Célébration !");
+        MESSAGE("Okéoké ennemi utilise Célébration !");
     }
 }

@@ -62,6 +62,7 @@ static void ClearFrontierRecord(void);
 static void WarpToTruck(void);
 static void WarpToPokemonLeague(void);
 static void GiveDemoTeam(void);
+static void GiveDemoBoxes(void);
 static void ResetMiniGamesRecords(void);
 static void ResetItemFlags(void);
 static void ResetDexNav(void);
@@ -104,7 +105,7 @@ static void InitPlayerTrainerId(void)
 // L=A isnt set here for some reason.
 static void SetDefaultOptions(void)
 {
-    gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_MID;
+    gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_VERY_FAST;
     gSaveBlock2Ptr->optionsWindowFrameType = 0;
     gSaveBlock2Ptr->optionsSound = OPTIONS_SOUND_MONO;
     gSaveBlock2Ptr->optionsBattleStyle = OPTIONS_BATTLE_STYLE_SHIFT;
@@ -154,23 +155,33 @@ static void WarpToPokemonLeague(void)
     WarpIntoMap();
 }
 
-// Mode démo : équipe fixe, niveaux 65 à 70, IV au maximum
+// Mode démo : équipe fixe, IV au maximum, EV et attaques choisis pour le combat
 #define DEMO_IVS { 31, 31, 31, 31, 31, 31 }
 
 static const struct PokemonTemplate sDemoTeam[] =
 {
-    { .species = SPECIES_METAGROSS, .level = 70, .heldItem = ITEM_METAGROSSITE, .nature = NATURE_ADAMANT,
-      .moves = { MOVE_METEOR_MASH, MOVE_ZEN_HEADBUTT, MOVE_EARTHQUAKE, MOVE_BULLET_PUNCH } },
-    { .species = SPECIES_SALAMENCE, .level = 68, .heldItem = ITEM_DRAGONIUM_Z, .nature = NATURE_ADAMANT,
-      .moves = { MOVE_DRAGON_CLAW, MOVE_FLY, MOVE_EARTHQUAKE, MOVE_DRAGON_DANCE } },
-    { .species = SPECIES_SWAMPERT, .level = 67, .heldItem = ITEM_LEFTOVERS, .nature = NATURE_ADAMANT,
-      .moves = { MOVE_WATERFALL, MOVE_EARTHQUAKE, MOVE_ICE_BEAM, MOVE_PROTECT } },
-    { .species = SPECIES_INFERNAPE, .level = 67, .heldItem = ITEM_ANCESTORS_SPARK, .nature = NATURE_JOLLY,
-      .moves = { MOVE_FLARE_BLITZ, MOVE_CLOSE_COMBAT, MOVE_MACH_PUNCH, MOVE_THUNDER_PUNCH } },
-    { .species = SPECIES_BLAZIKEN, .level = 66, .heldItem = ITEM_LIFE_ORB, .nature = NATURE_ADAMANT,
-      .moves = { MOVE_BLAZE_KICK, MOVE_CLOSE_COMBAT, MOVE_BRAVE_BIRD, MOVE_SWORDS_DANCE } },
-    { .species = SPECIES_SCEPTILE, .level = 65, .heldItem = ITEM_CHOICE_SCARF, .nature = NATURE_TIMID,
-      .moves = { MOVE_LEAF_BLADE, MOVE_DRAGON_PULSE, MOVE_FOCUS_BLAST, MOVE_SHADOW_BALL } },
+    // EV dans l'ordre : PV, Attaque, Défense, Vitesse, Attaque Spé, Défense Spé
+    { .species = SPECIES_INFERNAPE, .level = 100, .heldItem = ITEM_ANCESTORS_SPARK, .nature = NATURE_NAIVE,
+      .evs = { 4, 252, 0, 252, 0, 0 },
+      .moves = { MOVE_SWORDS_DANCE, MOVE_FLARE_BLITZ, MOVE_DRAGON_PULSE, MOVE_EARTHQUAKE } },
+    { .species = SPECIES_MIMIKYU_DISGUISED, .level = 100, .heldItem = ITEM_MIMIKIUM_Z, .nature = NATURE_ADAMANT,
+      .evs = { 4, 252, 0, 252, 0, 0 },
+      .moves = { MOVE_SWORDS_DANCE, MOVE_PLAY_ROUGH, MOVE_SHADOW_SNEAK, MOVE_SHADOW_CLAW } },
+    { .species = SPECIES_ARCANINE, .level = 100, .heldItem = ITEM_ANCESTORS_SPARK, .nature = NATURE_ADAMANT,
+      .evs = { 252, 252, 4, 0, 0, 0 },
+      .moves = { MOVE_FLARE_BLITZ, MOVE_ZING_ZAP, MOVE_PLAY_ROUGH, MOVE_EXTREME_SPEED } },
+    // Pas de méga-gemme : Rayquaza méga-évolue s'il connaît Draco-Ascension
+    { .species = SPECIES_RAYQUAZA, .level = 100, .heldItem = ITEM_LIFE_ORB, .nature = NATURE_ADAMANT,
+      .isShiny = SHINY_MODE_ALWAYS, .doNotUseDefaultShinyness = TRUE,
+      .evs = { 4, 252, 0, 252, 0, 0 },
+      .moves = { MOVE_DRAGON_ASCENT, MOVE_EXTREME_SPEED, MOVE_EARTHQUAKE, MOVE_DRAGON_DANCE } },
+    { .species = SPECIES_ROARING_MOON, .level = 100, .heldItem = ITEM_BOOSTER_ENERGY, .nature = NATURE_JOLLY,
+      .evs = { 4, 252, 0, 252, 0, 0 },
+      .moves = { MOVE_KNOCK_OFF, MOVE_ACROBATICS, MOVE_EARTHQUAKE, MOVE_DRAGON_DANCE } },
+    // En combat, l'épée donne la forme Épée Suprême et change Tête de Fer en Gladius Maximus
+    { .species = SPECIES_ZACIAN_HERO, .level = 100, .heldItem = ITEM_RUSTED_SWORD, .nature = NATURE_JOLLY,
+      .evs = { 4, 252, 0, 252, 0, 0 },
+      .moves = { MOVE_IRON_HEAD, MOVE_PLAY_ROUGH, MOVE_CLOSE_COMBAT, MOVE_SWORDS_DANCE } },
 };
 
 static void GiveDemoTeam(void)
@@ -188,6 +199,7 @@ static void GiveDemoTeam(void)
         CreateMonFromTemplate(&mon, &monTemplate);
         GiveScriptedMonToPlayer(&mon, PARTY_SIZE);  // PARTY_SIZE = « première place libre »
     }
+    SetMoney(&gSaveBlock1Ptr->money, MAX_MONEY); // démo : argent au maximum (remplace les 3000 de départ)
     AddBagItem(ITEM_MEGA_RING, 1);      // débloque la méga-évolution
     AddBagItem(ITEM_Z_POWER_RING, 1);   // débloque les capacités Z
     AddBagItem(ITEM_MAX_REVIVE, 99);    // Rappel Max : ranime avec tous les PV
@@ -197,9 +209,102 @@ static void GiveDemoTeam(void)
     FlagSet(FLAG_SYS_POKEMON_GET);      // affiche « POKéMON » dans le menu Start
     FlagSet(FLAG_SYS_POKENAV_GET);      // affiche « POKéNAV » dans le menu Start (carte de Hoenn)
     FlagSet(FLAG_RECEIVED_POKENAV);     // comme si M. Rochard l'avait déjà donné (Devon SARL)
+    FlagSet(FLAG_SYS_B_DASH);           // Chaussures de Sport : courir en maintenant B
 
     for (i = FLAG_BADGE01_GET; i <= FLAG_BADGE08_GET; i++)
         FlagSet(i);  
+}
+
+// Mode démo : boîtes du PC, tous les Pokémon au même niveau
+#define DEMO_BOX_LEVEL 100
+
+#include "data/demo_boxes.h"
+
+// À partir de cette Vitesse de base, un attaquant mise sur la Vitesse plutôt que sur les PV
+#define DEMO_FAST_BASE_SPEED 80
+
+// Mode démo : 252 EV dans deux statistiques et 4 dans une troisième, selon la nature du Pokémon
+static void SetDemoBoxMonEvs(struct PokemonTemplate *monTemplate)
+{
+    const struct SpeciesInfo *species = &gSpeciesInfo[monTemplate->species];
+    const struct NatureInfo *nature = &gNaturesInfo[monTemplate->nature];
+    enum Stat first = nature->statUp;
+    enum Stat second = STAT_HP;
+
+    if (first == STAT_SPEED)
+    {
+        // Nature rapide : l'attaque que la nature ne baisse pas, sinon la plus haute
+        if (nature->statDown == STAT_ATK)
+            second = STAT_SPATK;
+        else if (nature->statDown == STAT_SPATK || species->baseAttack >= species->baseSpAttack)
+            second = STAT_ATK;
+        else
+            second = STAT_SPATK;
+    }
+    else if ((first == STAT_ATK || first == STAT_SPATK)
+          && nature->statDown != STAT_SPEED
+          && species->baseSpeed >= DEMO_FAST_BASE_SPEED)
+    {
+        second = STAT_SPEED;
+    }
+
+    monTemplate->evs[first] = 252;
+    monTemplate->evs[second] = 252;
+    if (second != STAT_HP)
+        monTemplate->evs[STAT_HP] = 4;
+    else if (first != STAT_DEF)
+        monTemplate->evs[STAT_DEF] = 4;
+    else
+        monTemplate->evs[STAT_SPDEF] = 4;
+}
+
+static void GiveDemoBoxes(void)
+{
+    struct Pokemon mon;
+    u32 boxId, i, slot;
+
+    for (boxId = 0; boxId < ARRAY_COUNT(sDemoBoxes); boxId++)
+    {
+        const struct DemoBox *box = &sDemoBoxes[boxId];
+
+        StringCopy(GetBoxNamePtr(boxId), box->name);
+        for (i = 0; i < box->count; i++)
+        {
+            const struct DemoBoxMon *boxMon = &box->mons[i];
+            struct PokemonTemplate monTemplate =
+            {
+                .species = boxMon->species,
+                .heldItem = boxMon->heldItem,
+                .level = DEMO_BOX_LEVEL,
+                .gender = MON_GENDER_RANDOM,
+                .nature = boxMon->nature,
+                .ivs = DEMO_IVS,
+                .origin = GIFTMON_ORIGIN,
+                .doNotUseDefaultAbility = TRUE,
+            };
+
+            // Le jeu enregistre la place du talent (0 à 2), pas le talent lui-même : on la cherche
+            for (slot = 0; slot < NUM_ABILITY_SLOTS; slot++)
+            {
+                if (gSpeciesInfo[boxMon->species].abilities[slot] == boxMon->ability)
+                {
+                    monTemplate.abilityNum = slot;
+                    break;
+                }
+            }
+            memcpy(monTemplate.moves, boxMon->moves, sizeof(monTemplate.moves));
+            SetDemoBoxMonEvs(&monTemplate);
+            CreateMonFromTemplate(&mon, &monTemplate); // donne aussi la forme liée à l'objet tenu
+            SetBoxMonAt(boxId, i, &mon.box);
+            HandleSetPokedexFlagFromMon(&mon, FLAG_SET_SEEN);
+            HandleSetPokedexFlagFromMon(&mon, FLAG_SET_CAUGHT);
+        }
+    }
+
+    for (i = 0; i < ARRAY_COUNT(sDemoBagItems); i++)
+        AddBagItem(sDemoBagItems[i].itemId, sDemoBagItems[i].quantity);
+    for (i = 0; i < ARRAY_COUNT(sDemoPCItems); i++)
+        AddPCItem(sDemoPCItems[i].itemId, sDemoPCItems[i].quantity);
 }
 
 void Sav2_ClearSetDefault(void)
@@ -299,7 +404,10 @@ void NewGameInitData(void)
     ResetDexNav();
     ClearFollowerNPCData();
     if (VarGet(VAR_GAME_MODE) == GAME_MODE_DEMO)
+    {
         GiveDemoTeam();
+        GiveDemoBoxes();
+    }
 }
 
 static void ResetMiniGamesRecords(void)

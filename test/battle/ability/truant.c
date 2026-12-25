@@ -181,7 +181,7 @@ SINGLE_BATTLE_TEST("A recharge turn advances Truant")
         TURN { MOVE(player, MOVE_SCRATCH); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_GIGA_IMPACT, player);
-        MESSAGE("Slaking must recharge!");
+        MESSAGE("Monaflèmit doit se reposer !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
     }
 }
@@ -196,8 +196,8 @@ SINGLE_BATTLE_TEST("A two-turn move is canceled when its attack turn is a Truant
         TURN { MOVE(player, MOVE_SOLAR_BEAM); }
         TURN { SKIP_TURN(player); }
     } SCENE {
-        MESSAGE("Slaking absorbed light!");
-        MESSAGE("Slaking is loafing around!");
+        MESSAGE("Monaflèmit absorbe la lumière !");
+        MESSAGE("Monaflèmit paresse !");
         NONE_OF {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_SOLAR_BEAM, player);
             HP_BAR(opponent);
@@ -251,7 +251,7 @@ SINGLE_BATTLE_TEST("Focus-style setup is skipped on a Gen 3-4 loafing turn and o
         } else {
             NOT ANIMATION(ANIM_TYPE_GENERAL, setupAnim, player);
         }
-        MESSAGE("Slaking is loafing around!");
+        MESSAGE("Monaflèmit paresse !");
         NOT ANIMATION(ANIM_TYPE_MOVE, move, player);
     }
 }
@@ -273,7 +273,7 @@ SINGLE_BATTLE_TEST("Focus-style setup occurs before sleep prevents the move")
         TURN { MOVE(player, move); }
     } SCENE {
         ANIMATION(ANIM_TYPE_GENERAL, setupAnim, player);
-        MESSAGE("Slaking is fast asleep.");
+        MESSAGE("Monaflèmit dort profondément.");
         NOT ANIMATION(ANIM_TYPE_MOVE, move, player);
     }
 }
@@ -297,7 +297,7 @@ SINGLE_BATTLE_TEST("Stomping Tantrum and Temper Flare deal double damage after a
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, move, player);
         HP_BAR(opponent, captureDamage: &damage[0]);
-        MESSAGE("Slaking is loafing around!");
+        MESSAGE("Monaflèmit paresse !");
         ANIMATION(ANIM_TYPE_MOVE, move, player);
         HP_BAR(opponent, captureDamage: &damage[1]);
     } THEN {
@@ -340,7 +340,7 @@ SINGLE_BATTLE_TEST("A battle item advances Truant in Gen 3-4 but not in Gen 5+")
         TURN { MOVE(player, MOVE_SCRATCH); }
     } SCENE {
         if (gen == GEN_4) {
-            MESSAGE("Slaking is loafing around!");
+            MESSAGE("Monaflèmit paresse !");
             NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
         } else {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
@@ -381,9 +381,9 @@ SINGLE_BATTLE_TEST("A native Truant user replacing an end-turn faint loafs first
         TURN { SEND_OUT(player, 1); }
         TURN { MOVE(player, MOVE_SCRATCH); }
     } SCENE {
-        MESSAGE("Wobbuffet fainted!");
+        MESSAGE("Qulbutoké est K.O. !");
         if (gen == GEN_3) {
-            MESSAGE("Slaking is loafing around!");
+            MESSAGE("Monaflèmit paresse !");
             NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
         } else {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
@@ -410,7 +410,7 @@ SINGLE_BATTLE_TEST("Tracing Truant after a move switch loafs first only in Gen 3
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BATON_PASS, player);
         ABILITY_POPUP(player, ABILITY_TRACE);
         if (gen == GEN_3) {
-            MESSAGE("Porygon is loafing around!");
+            MESSAGE("Porygon paresse !");
             NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
         } else {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
@@ -433,7 +433,7 @@ SINGLE_BATTLE_TEST("Tracing Truant after an end-turn faint acts first")
         TURN { SEND_OUT(player, 1); }
         TURN { MOVE(player, MOVE_SCRATCH); }
     } SCENE {
-        MESSAGE("Wobbuffet fainted!");
+        MESSAGE("Qulbutoké est K.O. !");
         ABILITY_POPUP(player, ABILITY_TRACE);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
     }
@@ -459,12 +459,12 @@ SINGLE_BATTLE_TEST("Losing Truant preserves its counter in Gen 3 and resets it i
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SKILL_SWAP, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
-        MESSAGE("The opposing Wobbuffet is loafing around!");
+        MESSAGE("Qulbutoké ennemi paresse !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SKILL_SWAP, player);
         if (gen == GEN_3) {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
         } else {
-            MESSAGE("Slaking is loafing around!");
+            MESSAGE("Monaflèmit paresse !");
             NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
         }
     }
@@ -582,11 +582,11 @@ DOUBLE_BATTLE_TEST("Ability Shield preserves Truant's counter through Neutralizi
         TURN { MOVE(playerRight, MOVE_SCRATCH, target: opponentRight); }
     } SCENE {
         ABILITY_POPUP(opponentLeft, ABILITY_NEUTRALIZING_GAS);
-        MESSAGE("Neutralizing gas filled the area!");
+        MESSAGE("Un gaz inhibiteur envahit le terrain !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, playerRight);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, playerLeft);
-        MESSAGE("The effects of the neutralizing gas wore off!");
-        MESSAGE("Slaking is loafing around!");
+        MESSAGE("L'effet du gaz inhibiteur se dissipe !");
+        MESSAGE("Monaflèmit paresse !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, playerRight);
     }
 }
@@ -606,10 +606,10 @@ DOUBLE_BATTLE_TEST("Ability Shield keeps Truant's counter running when Neutraliz
         TURN { MOVE(playerRight, MOVE_SCRATCH, target: opponentRight); }
     } SCENE {
         ABILITY_POPUP(opponentLeft, ABILITY_NEUTRALIZING_GAS);
-        MESSAGE("Neutralizing gas filled the area!");
+        MESSAGE("Un gaz inhibiteur envahit le terrain !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, playerRight);
-        MESSAGE("Slaking is loafing around!");
-        MESSAGE("The effects of the neutralizing gas wore off!");
+        MESSAGE("Monaflèmit paresse !");
+        MESSAGE("L'effet du gaz inhibiteur se dissipe !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, playerRight);
     }
 }
@@ -633,10 +633,10 @@ DOUBLE_BATTLE_TEST("Neutralizing Gas arriving and fainting on a loafing turn let
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, playerRight);
         ABILITY_POPUP(opponentLeft, ABILITY_NEUTRALIZING_GAS);
-        MESSAGE("Neutralizing gas filled the area!");
-        MESSAGE("The effects of the neutralizing gas wore off!");
+        MESSAGE("Un gaz inhibiteur envahit le terrain !");
+        MESSAGE("L'effet du gaz inhibiteur se dissipe !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, playerRight);
-        MESSAGE("Slaking is loafing around!");
+        MESSAGE("Monaflèmit paresse !");
     }
 }
 
@@ -655,11 +655,11 @@ SINGLE_BATTLE_TEST("Neutralizing Gas resets rather than freezes Truant's counter
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
         ABILITY_POPUP(opponent, ABILITY_NEUTRALIZING_GAS);
-        MESSAGE("Neutralizing gas filled the area!");
+        MESSAGE("Un gaz inhibiteur envahit le terrain !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
-        MESSAGE("The effects of the neutralizing gas wore off!");
+        MESSAGE("L'effet du gaz inhibiteur se dissipe !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
-        MESSAGE("Slaking is loafing around!");
+        MESSAGE("Monaflèmit paresse !");
     }
 }
 
@@ -675,9 +675,9 @@ SINGLE_BATTLE_TEST("A battle item does not advance Truant when Neutralizing Gas 
         TURN { MOVE(player, MOVE_SCRATCH); }
     } SCENE {
         ABILITY_POPUP(opponent, ABILITY_NEUTRALIZING_GAS);
-        MESSAGE("Neutralizing gas filled the area!");
-        MESSAGE("The effects of the neutralizing gas wore off!");
-        MESSAGE("The opposing Koffing fainted!");
+        MESSAGE("Un gaz inhibiteur envahit le terrain !");
+        MESSAGE("L'effet du gaz inhibiteur se dissipe !");
+        MESSAGE("Smogo ennemi est K.O. !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
     }
 }
@@ -717,7 +717,7 @@ SINGLE_BATTLE_TEST("Gaining Truant after Mega Evolution causes an immediate loaf
     } SCENE {
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_MEGA_EVOLUTION, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SKILL_SWAP, opponent);
-        MESSAGE("Salamence is loafing around!");
+        MESSAGE("Drattak paresse !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
     }
 }
@@ -735,7 +735,7 @@ SINGLE_BATTLE_TEST("Gaining Truant after Terastallizing causes an immediate loaf
     } SCENE {
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_TERA_ACTIVATE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SKILL_SWAP, opponent);
-        MESSAGE("Wobbuffet is loafing around!");
+        MESSAGE("Qulbutoké paresse !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
     }
 }
@@ -753,7 +753,7 @@ SINGLE_BATTLE_TEST("Terastallizing with Truant does not affect its counter")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_TERA_ACTIVATE, player);
-        MESSAGE("Slaking is loafing around!");
+        MESSAGE("Monaflèmit paresse !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
     }
 }
@@ -775,7 +775,7 @@ SINGLE_BATTLE_TEST("Truant cannot be overwritten by Simple Beam, Worry Seed or E
     } WHEN {
         TURN { MOVE(player, move); }
     } SCENE {
-        MESSAGE("But it failed!");
+        MESSAGE("Mais cela échoue !");
     } THEN {
         EXPECT_EQ(opponent->ability, ABILITY_TRUANT);
     }
@@ -794,8 +794,8 @@ SINGLE_BATTLE_TEST("A Truant user can hand Truant over with Entrainment")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ENTRAINMENT, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, opponent);
-        MESSAGE("Slaking is loafing around!");
-        MESSAGE("The opposing Wobbuffet is loafing around!");
+        MESSAGE("Monaflèmit paresse !");
+        MESSAGE("Qulbutoké ennemi paresse !");
     } THEN {
         EXPECT_EQ(opponent->ability, ABILITY_TRUANT);
     }
@@ -814,7 +814,7 @@ SINGLE_BATTLE_TEST("Role Play copying Truant makes the user loaf on the followin
         TURN { MOVE(player, MOVE_CELEBRATE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ROLE_PLAY, player);
-        MESSAGE("Wobbuffet is loafing around!");
+        MESSAGE("Qulbutoké paresse !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
     } THEN {
         EXPECT_EQ(player->ability, ABILITY_TRUANT);
@@ -833,7 +833,7 @@ SINGLE_BATTLE_TEST("Transforming into a Truant user makes the transformer loaf o
         TURN { MOVE(player, moveSlot: 0); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TRANSFORM, player);
-        MESSAGE("Ditto is loafing around!");
+        MESSAGE("Métamorph paresse !");
     } THEN {
         EXPECT_EQ(player->ability, ABILITY_TRUANT);
     }
@@ -874,7 +874,7 @@ SINGLE_BATTLE_TEST("Wandering Spirit hands Truant to the attacker")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SHADOW_PUNCH, player);
         ABILITY_POPUP(opponent, ABILITY_WANDERING_SPIRIT);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SHADOW_PUNCH, player);
-        MESSAGE("The opposing Runerigus is loafing around!");
+        MESSAGE("Tutétékri ennemi paresse !");
     } THEN {
         EXPECT_EQ(player->ability, ABILITY_WANDERING_SPIRIT);
         EXPECT_EQ(opponent->ability, ABILITY_TRUANT);
@@ -895,7 +895,7 @@ SINGLE_BATTLE_TEST("Gastro Acid stops Truant from loafing")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_GASTRO_ACID, player);
-        NOT MESSAGE("The opposing Slaking is loafing around!");
+        NOT MESSAGE("Monaflèmit ennemi paresse !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
     }
@@ -917,10 +917,10 @@ SINGLE_BATTLE_TEST("A Truant loafing turn does not consume a confusion turn")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CONFUSE_RAY, opponent);
-        MESSAGE("Slaking is loafing around!");
-        MESSAGE("Slaking is confused!");
-        MESSAGE("Slaking is loafing around!");
-        MESSAGE("Slaking snapped out of its confusion!");
+        MESSAGE("Monaflèmit paresse !");
+        MESSAGE("Monaflèmit est confus !");
+        MESSAGE("Monaflèmit paresse !");
+        MESSAGE("Monaflèmit n'est plus confus !");
     }
 }
 
@@ -937,7 +937,7 @@ SINGLE_BATTLE_TEST("A Truant user can still switch out on a loafing turn")
         TURN { MOVE(player, MOVE_CELEBRATE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
-        NOT MESSAGE("Slaking is loafing around!");
+        NOT MESSAGE("Monaflèmit paresse !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_CELEBRATE, player);
     }
 }
@@ -955,7 +955,7 @@ SINGLE_BATTLE_TEST("Using an item on a Gen 5+ loafing turn leaves the loafing tu
         TURN { MOVE(player, MOVE_SCRATCH); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
-        MESSAGE("Slaking is loafing around!");
+        MESSAGE("Monaflèmit paresse !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
     }
 }
@@ -975,10 +975,10 @@ SINGLE_BATTLE_TEST("A Truant user put to sleep on a loafing turn loafs when it w
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPORE, opponent);
-        MESSAGE("Slaking fell asleep!");
-        MESSAGE("Slaking is fast asleep.");
-        MESSAGE("Slaking woke up!");
-        MESSAGE("Slaking is loafing around!");
+        MESSAGE("Monaflèmit s'endort !");
+        MESSAGE("Monaflèmit dort profondément.");
+        MESSAGE("Monaflèmit se réveille !");
+        MESSAGE("Monaflèmit paresse !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
     }
 }
@@ -1003,11 +1003,11 @@ SINGLE_BATTLE_TEST("A battler that gains Truant as it switches in loafs first be
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SKILL_SWAP, opponent);
         if (gen <= GEN_4) {
-            MESSAGE("Wynaut is loafing around!");
+            MESSAGE("Okéoké paresse !");
             ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
         } else {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
-            MESSAGE("Wynaut is loafing around!");
+            MESSAGE("Okéoké paresse !");
         }
     }
 }

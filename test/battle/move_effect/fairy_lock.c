@@ -35,7 +35,7 @@ SINGLE_BATTLE_TEST("Fairy Lock does not prevent switch out via Dragon Tail")
         TURN { MOVE(player, MOVE_DRAGON_TAIL); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DRAGON_TAIL, player);
-        MESSAGE("The opposing Wynaut was dragged out!");
+        MESSAGE("Okéoké ennemi est traîné de force au combat !");
     } THEN {
         EXPECT_EQ(opponent->species, SPECIES_WYNAUT);
     }
@@ -53,7 +53,7 @@ SINGLE_BATTLE_TEST("Fairy Lock does not prevent switch out via Whirlwind")
         TURN { MOVE(player, MOVE_WHIRLWIND); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_WHIRLWIND, player);
-        MESSAGE("The opposing Wynaut was dragged out!");
+        MESSAGE("Okéoké ennemi est traîné de force au combat !");
     } THEN {
         EXPECT_EQ(opponent->species, SPECIES_WYNAUT);
     }
@@ -72,8 +72,8 @@ SINGLE_BATTLE_TEST("Fairy Lock does not prevent switch out via Eject Button")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
-        MESSAGE("The opposing Wobbuffet is switched out with the Eject Button!");
-        MESSAGE("2 sent out Wynaut!");
+        MESSAGE("Qulbutoké ennemi se retire grâce à l'objet Bouton Fuite !");
+        MESSAGE("2 envoie Okéoké !");
     } THEN {
         EXPECT_EQ(opponent->species, SPECIES_WYNAUT);
     }
@@ -92,8 +92,8 @@ SINGLE_BATTLE_TEST("Fairy Lock does not prevent switch out via Red Card")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
-        MESSAGE("The opposing Wobbuffet held up its Red Card against Wobbuffet!");
-        MESSAGE("Wynaut was dragged out!");
+        MESSAGE("Qulbutoké ennemi brandit son Carton Rouge contre Qulbutoké !");
+        MESSAGE("Okéoké est traîné de force au combat !");
     } THEN {
         EXPECT_EQ(player->species, SPECIES_WYNAUT);
         EXPECT_EQ(opponent->item, ITEM_NONE);
@@ -111,8 +111,8 @@ SINGLE_BATTLE_TEST("Fairy Lock prevents a replacement for a fainted Pokémon fro
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FAIRY_LOCK, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
-        MESSAGE("Klefki fainted!");
-        SEND_IN_MESSAGE("Wynaut");
+        MESSAGE("Trousselin est K.O. !");
+        SEND_IN_MESSAGE("Okéoké");
     } THEN {
         EXPECT_EQ(CanBattlerEscape(GetBattlerAtPosition(B_POSITION_PLAYER_LEFT)), FALSE);
     }
@@ -130,7 +130,7 @@ SINGLE_BATTLE_TEST("Fairy Lock does not prevent switch out via Baton Pass")
         TURN { MOVE(player, MOVE_BATON_PASS); SEND_OUT(player, 1); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BATON_PASS, player);
-        SEND_IN_MESSAGE("Wynaut");
+        SEND_IN_MESSAGE("Okéoké");
     } THEN {
         EXPECT_EQ(player->species, SPECIES_WYNAUT);
     }

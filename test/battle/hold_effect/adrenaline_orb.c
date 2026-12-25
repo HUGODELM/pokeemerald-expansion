@@ -16,11 +16,11 @@ SINGLE_BATTLE_TEST("Adrenaline Orb raises Speed by one stage if Intimidated")
     } SCENE {
         ABILITY_POPUP(player, ABILITY_INTIMIDATE);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        MESSAGE("The opposing Wobbuffet's Attack fell!");
+        MESSAGE("Qulbutoké ennemi perd en Attaque !");
         ITEM_POPUP(opponent, ITEM_ADRENALINE_ORB);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        MESSAGE("The opposing Wobbuffet's Speed rose!");
+        MESSAGE("Qulbutoké ennemi gagne en Vitesse !");
     } THEN {
         EXPECT_EQ(opponent->statStages[STAT_ATK], DEFAULT_STAT_STAGE - 1);
         EXPECT_EQ(opponent->statStages[STAT_SPEED], DEFAULT_STAT_STAGE + 1);
@@ -37,11 +37,11 @@ SINGLE_BATTLE_TEST("Adrenaline Orb drops speed by one stage if user has Contrary
     } SCENE {
         ABILITY_POPUP(player, ABILITY_INTIMIDATE);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        MESSAGE("The opposing Spinda's Attack rose!");
+        MESSAGE("Spinda ennemi gagne en Attaque !");
         ITEM_POPUP(opponent, ITEM_ADRENALINE_ORB);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, opponent);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        MESSAGE("The opposing Spinda's Speed fell!");
+        MESSAGE("Spinda ennemi perd en Vitesse !");
     } THEN {
         EXPECT_EQ(opponent->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 1);
         EXPECT_EQ(opponent->statStages[STAT_SPEED], DEFAULT_STAT_STAGE - 1);
@@ -60,10 +60,10 @@ SINGLE_BATTLE_TEST("Adrenaline Orb activates after Defiant")
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
         ABILITY_POPUP(opponent, ABILITY_DEFIANT);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        MESSAGE("The opposing Mankey's Attack rose sharply!");
+        MESSAGE("Férosinge ennemi gagne beaucoup en Attaque !");
         ITEM_POPUP(opponent, ITEM_ADRENALINE_ORB);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        MESSAGE("The opposing Mankey's Speed rose!");
+        MESSAGE("Férosinge ennemi gagne en Vitesse !");
     } THEN {
         EXPECT_EQ(opponent->statStages[STAT_ATK], DEFAULT_STAT_STAGE + 1);
         EXPECT_EQ(opponent->statStages[STAT_SPEED], DEFAULT_STAT_STAGE + 1);

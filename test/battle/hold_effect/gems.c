@@ -41,12 +41,12 @@ SINGLE_BATTLE_TEST("Gem is consumed when it corresponds to the type of a move")
     } SCENE {
         NONE_OF {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-            MESSAGE("The Fire Gem strengthened Wobbuffet's power!");
+            MESSAGE("L'objet Joyau Feu renforce la puissance de Qulbutoké !");
         }
         ANIMATION(ANIM_TYPE_MOVE, MOVE_EMBER, player);
         ITEM_POPUP(player, ITEM_NORMAL_GEM);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-        MESSAGE("The Normal Gem strengthened Wobbuffet's power!");
+        MESSAGE("L'objet Joyau Normal renforce la puissance de Qulbutoké !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
     }
 }
@@ -70,7 +70,7 @@ SINGLE_BATTLE_TEST("Gem is not consumed when using Struggle", s16 damage)
         NONE_OF {
             ITEM_POPUP(player, ITEM_NORMAL_GEM);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-            MESSAGE("The Normal Gem strengthened Wobbuffet's power!");
+            MESSAGE("L'objet Joyau Normal renforce la puissance de Qulbutoké !");
         }
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STRUGGLE, player);
         HP_BAR(opponent, captureDamage: &results[i].damage);
@@ -96,7 +96,7 @@ SINGLE_BATTLE_TEST("Gem boost is only applied once")
     } SCENE {
         ITEM_POPUP(player, ITEM_NORMAL_GEM);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-        MESSAGE("The Normal Gem strengthened Wobbuffet's power!");
+        MESSAGE("L'objet Joyau Normal renforce la puissance de Qulbutoké !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
         HP_BAR(opponent, captureDamage: &boostedHit);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
@@ -143,7 +143,7 @@ SINGLE_BATTLE_TEST("Gem is consumed if the move type is changed")
     } SCENE {
         ITEM_POPUP(player, ITEM_NORMAL_GEM);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-        MESSAGE("The Normal Gem strengthened Delcatty's power!");
+        MESSAGE("L'objet Joyau Normal renforce la puissance de Delcatty !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FEINT_ATTACK, player);
     }
 }

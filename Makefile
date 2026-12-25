@@ -26,7 +26,11 @@ REVISION    := 0
 KEEP_TEMPS  ?= 0
 
 # `File name`.gba
+ifeq ($(BUILD_NAME),emerald)
+FILE_NAME := TheEmeraldCoopAdventure
+else
 FILE_NAME := poke$(BUILD_NAME)
+endif
 BUILD_DIR := build
 
 # Compares the ROM to a checksum of the original - only makes sense using when non-modern
@@ -394,6 +398,7 @@ clean-assets:
 tidy: tidymodern tidycheck tidydebug tidyrelease
 
 tidymodern:
+	rm -f $(ROM_NAME) $(ELF_NAME) $(MAP_NAME)
 	rm -f poke*.gba poke*.elf poke*.map
 	rm -rf $(OBJ_DIR_NAME)
 

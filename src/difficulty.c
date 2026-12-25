@@ -3,9 +3,14 @@
 #include "event_data.h"
 #include "script.h"
 #include "constants/battle.h"
+#include "constants/gameMode.h"
 
 enum DifficultyLevel GetCurrentDifficultyLevel(void)
 {
+    // Demo mode: trainers use their "Demo" party if they have one, else the normal one
+    if (!TESTING && VarGet(VAR_GAME_MODE) == GAME_MODE_DEMO)
+        return DIFFICULTY_DEMO;
+
     if (!B_VAR_DIFFICULTY)
         return DIFFICULTY_NORMAL;
 
@@ -21,6 +26,13 @@ void SetCurrentDifficultyLevel(enum DifficultyLevel desiredDifficulty)
         desiredDifficulty = DIFFICULTY_MAX;
 
     VarSet(B_VAR_DIFFICULTY, desiredDifficulty);
+}
+
+// Demo mode: no free switch after a KO (battle style "Set")
+void Script_DisableFreeSwitch(void)
+{
+    Script_RequestEffects(SCREFF_V1 | SCREFF_SAVE);
+    gSaveBlock2Ptr->optionsBattleStyle = OPTIONS_BATTLE_STYLE_SET;
 }
 
 enum DifficultyLevel GetBattlePartnerDifficultyLevel(u16 partnerId)

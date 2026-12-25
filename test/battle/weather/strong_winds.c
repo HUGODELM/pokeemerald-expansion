@@ -209,7 +209,7 @@ SINGLE_BATTLE_TEST("Strong Winds can be replaced by Desolate Land")
         TURN { SWITCH(opponent, 1); }
     } SCENE {
         ABILITY_POPUP(opponent, ABILITY_DESOLATE_LAND);
-        MESSAGE("The sunlight turned extremely harsh!");
+        MESSAGE("Le soleil brille intensément !");
     } THEN {
         EXPECT(gBattleWeather & B_WEATHER_SUN_PRIMAL);
     }
@@ -226,7 +226,7 @@ SINGLE_BATTLE_TEST("Strong Winds can be replaced by Primordial Sea")
         TURN { SWITCH(opponent, 1); }
     } SCENE {
         ABILITY_POPUP(opponent, ABILITY_PRIMORDIAL_SEA);
-        MESSAGE("A heavy rain began to fall!");
+        MESSAGE("Une pluie battante se met à tomber !");
     } THEN {
         EXPECT(gBattleWeather & B_WEATHER_RAIN_PRIMAL);
     }
@@ -264,7 +264,7 @@ SINGLE_BATTLE_TEST("Strong Winds does not protect Flying-type Pokémon from weak
     } SCENE {
         ABILITY_POPUP(player, ABILITY_DELTA_STREAM);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DRAGON_PULSE, opponent);
-        NOT MESSAGE("The mysterious strong winds weakened the attack!");
+        NOT MESSAGE("Le vent mystérieux affaiblit l'attaque !");
         EFFECTIVENESS_SE(player, SE_SUPER_EFFECTIVE);
         HP_BAR(player);
     }

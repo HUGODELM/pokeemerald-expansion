@@ -24,16 +24,16 @@ SINGLE_BATTLE_TEST("Effectiveness strings are correct in Single Battles")
         switch (move)
         {
             case MOVE_POUND:
-                MESSAGE("It's mostly ineffective…");
+                MESSAGE("Ce n'est presque pas efficace…");
                 break;
             case MOVE_ROCK_THROW:
-                MESSAGE("It's not very effective…");
+                MESSAGE("Ce n'est pas très efficace…");
                 break;
             case MOVE_WATER_GUN:
-                MESSAGE("It's super effective!");
+                MESSAGE("C'est super efficace !");
                 break;
             case MOVE_KARATE_CHOP:
-                MESSAGE("It's extremely effective!");
+                MESSAGE("C'est extrêmement efficace !");
                 break;
             default:
                 break;
@@ -57,13 +57,13 @@ SINGLE_BATTLE_TEST("Effectiveness strings aren't printed if the attack missed")
         TURN { MOVE(player, move, hit: FALSE); MOVE(opponent, move, hit: FALSE); }
     } SCENE {
         NONE_OF {
-            MESSAGE("It's mostly ineffective…");
-            MESSAGE("It's not very effective…");
-            MESSAGE("It's super effective!");
-            MESSAGE("It's extremely effective!");
+            MESSAGE("Ce n'est presque pas efficace…");
+            MESSAGE("Ce n'est pas très efficace…");
+            MESSAGE("C'est super efficace !");
+            MESSAGE("C'est extrêmement efficace !");
         }
-        MESSAGE("The opposing Aggron avoided the attack!");
-        MESSAGE("Aggron avoided the attack!");
+        MESSAGE("Galeking ennemi évite l'attaque !");
+        MESSAGE("Galeking évite l'attaque !");
     }
 }
 
@@ -93,19 +93,19 @@ SINGLE_BATTLE_TEST("Effectiveness strings are printed for every hit of a multihi
         {
             case MOVE_TAIL_SLAP:
                 for (j = 0; j < 10; j++)
-                    MESSAGE("It's mostly ineffective…");
+                    MESSAGE("Ce n'est presque pas efficace…");
                 break;
             case MOVE_ICICLE_SPEAR:
                 for (j = 0; j < 10; j++)
-                    MESSAGE("It's not very effective…");
+                    MESSAGE("Ce n'est pas très efficace…");
                 break;
             case MOVE_WATER_SHURIKEN:
                 for (j = 0; j < 10; j++)
-                    MESSAGE("It's super effective!");
+                    MESSAGE("C'est super efficace !");
                 break;
             case MOVE_ARM_THRUST:
                 for (j = 0; j < 10; j++)
-                    MESSAGE("It's extremely effective!");
+                    MESSAGE("C'est extrêmement efficace !");
                 break;
             default:
                 break;
@@ -132,20 +132,20 @@ DOUBLE_BATTLE_TEST("Effectiveness strings are correct in Double Battles")
         switch (move)
         {
             case MOVE_BOOMBURST:
-                MESSAGE("It's mostly ineffective on the opposing Aggron and Aggron.");
-                MESSAGE("It's mostly ineffective on Aggron and Aggron.");
+                MESSAGE("Ce n'est presque pas efficace sur les deux cibles…");
+                MESSAGE("Ce n'est presque pas efficace sur les deux cibles…");
                 break;
             case MOVE_SYNCHRONOISE:
-                MESSAGE("It's not very effective on the opposing Aggron and Aggron.");
-                MESSAGE("It's not very effective on Aggron and Aggron.");
+                MESSAGE("Ce n'est pas très efficace sur les deux cibles…");
+                MESSAGE("Ce n'est pas très efficace sur les deux cibles…");
                 break;
             case MOVE_SURF:
-                MESSAGE("It's super effective on the opposing Aggron and Aggron!");
-                MESSAGE("It's super effective on Aggron and Aggron!");
+                MESSAGE("C'est super efficace sur les deux cibles !");
+                MESSAGE("C'est super efficace sur les deux cibles !");
                 break;
             case MOVE_EARTHQUAKE:
-                MESSAGE("It's extremely effective on the opposing Aggron and Aggron!");
-                MESSAGE("It's extremely effective on Aggron and Aggron!");
+                MESSAGE("C'est extrêmement efficace sur les deux cibles !");
+                MESSAGE("C'est extrêmement efficace sur les deux cibles !");
                 break;
             default:
                 break;

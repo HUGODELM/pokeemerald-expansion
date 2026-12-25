@@ -30,7 +30,7 @@ SINGLE_BATTLE_TEST("Defog lowers evasiveness by 1 stage")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DEFOG, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        MESSAGE("The opposing Wobbuffet's evasiveness fell!");
+        MESSAGE("Qulbutoké ennemi perd en Esquive !");
     } THEN {
         EXPECT_EQ(opponent->statStages[STAT_EVASION], DEFAULT_STAT_STAGE - 1);
     }
@@ -51,10 +51,10 @@ SINGLE_BATTLE_TEST("Defog fails if target has minimum evasion stat change")
         {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_DEFOG, player);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-            MESSAGE("The opposing Numel's evasiveness harshly fell!");
+            MESSAGE("Chamallot ennemi perd beaucoup en Esquive !");
         }
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_DEFOG, player);
-        MESSAGE("The opposing Numel's evasiveness won't go any lower!");
+        MESSAGE("Chamallot ennemi ne peut plus perdre en Esquive !");
     } THEN {
         EXPECT_EQ(opponent->statStages[STAT_EVASION], DEFAULT_STAT_STAGE - 6);
     }
@@ -70,11 +70,11 @@ SINGLE_BATTLE_TEST("Defog lowers evasiveness of target behind Substitute (Gen4)"
     } WHEN {
         TURN { MOVE(opponent, MOVE_SUBSTITUTE); MOVE(player, MOVE_DEFOG); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Substitute!");
-        NOT MESSAGE("But it failed!");
+        MESSAGE("Qulbutoké ennemi utilise Clonage !");
+        NOT MESSAGE("Mais cela échoue !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DEFOG, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        MESSAGE("The opposing Wobbuffet's evasiveness fell!");
+        MESSAGE("Qulbutoké ennemi perd en Esquive !");
     } THEN {
         EXPECT_EQ(opponent->statStages[STAT_EVASION], DEFAULT_STAT_STAGE - 1);
     }
@@ -93,11 +93,11 @@ SINGLE_BATTLE_TEST("Defog fails if target has minimum evasion stat change behind
         TURN { MOVE(player, MOVE_DEFOG); }
         TURN { MOVE(player, MOVE_DEFOG); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Substitute!");
+        MESSAGE("Qulbutoké ennemi utilise Clonage !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DEFOG, player);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-        MESSAGE("The opposing Wobbuffet's evasiveness harshly fell!");
-        MESSAGE("But it failed!");
+        MESSAGE("Qulbutoké ennemi perd beaucoup en Esquive !");
+        MESSAGE("Mais cela échoue !");
     } THEN {
         EXPECT_EQ(opponent->statStages[STAT_EVASION], DEFAULT_STAT_STAGE - 6);
     }
@@ -118,21 +118,21 @@ SINGLE_BATTLE_TEST("Defog does not lower evasiveness if target behind Substitute
         TURN { MOVE(opponent, move); }
         TURN { MOVE(opponent, MOVE_SUBSTITUTE); MOVE(player, MOVE_DEFOG); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet used Substitute!");
+        MESSAGE("Qulbutoké ennemi utilise Clonage !");
         if (move == MOVE_CELEBRATE)
         {
-            MESSAGE("But it failed!");
+            MESSAGE("Mais cela échoue !");
             NONE_OF {
                 ANIMATION(ANIM_TYPE_MOVE, MOVE_DEFOG, player);
                 ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-                MESSAGE("The opposing Wobbuffet's evasiveness fell!");
+                MESSAGE("Qulbutoké ennemi perd en Esquive !");
             }
         }
         else
         {
             NONE_OF {
                 ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponent);
-                MESSAGE("The opposing Wobbuffet's evasiveness fell!");
+                MESSAGE("Qulbutoké ennemi perd en Esquive !");
             }
         }
     } THEN {
@@ -160,8 +160,8 @@ DOUBLE_BATTLE_TEST("Defog doesn't remove Reflect or Light Screen from the user's
         ANIMATION(ANIM_TYPE_MOVE, MOVE_LIGHT_SCREEN, playerRight);
         ANIMATION(ANIM_TYPE_MOVE, move, playerLeft);
         NONE_OF {
-            MESSAGE("Your side's Reflect wore off!");
-            MESSAGE("Your side's Light Screen wore off!");
+            MESSAGE("L'effet de l'attaque Protection se dissipe pour votre équipe !");
+            MESSAGE("L'effet de l'attaque Mur Lumière se dissipe pour votre équipe !");
         }
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponentLeft);
         HP_BAR(playerLeft, captureDamage: &results[i].damagePhysical);
@@ -193,8 +193,8 @@ DOUBLE_BATTLE_TEST("Defog removes Reflect and Light Screen from target's side", 
         ANIMATION(ANIM_TYPE_MOVE, MOVE_LIGHT_SCREEN, opponentRight);
         ANIMATION(ANIM_TYPE_MOVE, move, playerLeft);
         if (move == MOVE_DEFOG) {
-            MESSAGE("The opposing side's Reflect wore off!");
-            MESSAGE("The opposing side's Light Screen wore off!");
+            MESSAGE("L'effet de l'attaque Protection se dissipe pour l'équipe adverse !");
+            MESSAGE("L'effet de l'attaque Mur Lumière se dissipe pour l'équipe adverse !");
         }
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, playerLeft);
         HP_BAR(opponentLeft, captureDamage: &results[i].damagePhysical);
@@ -226,14 +226,14 @@ DOUBLE_BATTLE_TEST("Defog doesn't remove Mist or Safeguard from the user's side"
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SAFEGUARD, playerRight);
         ANIMATION(ANIM_TYPE_MOVE, move, playerLeft);
         NONE_OF {
-            MESSAGE("Your side's Mist wore off!");
-            MESSAGE("Your side's Safeguard wore off!");
+            MESSAGE("L'effet de l'attaque Brume se dissipe pour votre équipe !");
+            MESSAGE("L'effet de l'attaque Rune Protect se dissipe pour votre équipe !");
         }
-        MESSAGE("The opposing Wobbuffet used Screech!");
-        MESSAGE("Wobbuffet is protected by the mist!");
+        MESSAGE("Qulbutoké ennemi utilise Grincement !");
+        MESSAGE("Qulbutoké est protégé par la brume !");
         NOT ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerLeft);
-        MESSAGE("The opposing Wobbuffet used Toxic!");
-        MESSAGE("Wobbuffet is protected by Safeguard!");
+        MESSAGE("Qulbutoké ennemi utilise Toxik !");
+        MESSAGE("Qulbutoké est protégé par Rune Protect !");
         NOT STATUS_ICON(playerRight, badPoison: TRUE);
     }
 }
@@ -258,23 +258,23 @@ DOUBLE_BATTLE_TEST("Defog removes Mist and Safeguard from target's side")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SAFEGUARD, opponentRight);
         if (move == MOVE_DEFOG) {
             ANIMATION(ANIM_TYPE_MOVE, move, playerLeft);
-            MESSAGE("The opposing side's Mist wore off!");
-            MESSAGE("The opposing side's Safeguard wore off!");
+            MESSAGE("L'effet de l'attaque Brume se dissipe pour l'équipe adverse !");
+            MESSAGE("L'effet de l'attaque Rune Protect se dissipe pour l'équipe adverse !");
         }
-        MESSAGE("Wobbuffet used Screech!");
+        MESSAGE("Qulbutoké utilise Grincement !");
         if (move == MOVE_DEFOG) {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_SCREECH, playerLeft);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponentLeft);
         } else {
-            MESSAGE("The opposing Wobbuffet is protected by the mist!");
+            MESSAGE("Qulbutoké ennemi est protégé par la brume !");
             NOT ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponentLeft);
         }
-        MESSAGE("Wobbuffet used Toxic!");
+        MESSAGE("Qulbutoké utilise Toxik !");
         if (move == MOVE_DEFOG) {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_TOXIC, playerRight);
             STATUS_ICON(opponentRight, badPoison: TRUE);
         } else {
-            MESSAGE("The opposing Wobbuffet is protected by Safeguard!");
+            MESSAGE("Qulbutoké ennemi est protégé par Rune Protect !");
             NOT STATUS_ICON(opponentRight, badPoison: TRUE);
         }
     }
@@ -301,25 +301,25 @@ DOUBLE_BATTLE_TEST("Defog removes Stealth Rock and Sticky Web from target's side
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STICKY_WEB, opponentRight);
         ANIMATION(ANIM_TYPE_MOVE, move, opponentLeft);
         if (move == MOVE_DEFOG) {
-            MESSAGE("The sticky web has disappeared from the ground on your side!");
-            MESSAGE("The pointed stones disappeared from your side!");
+            MESSAGE("La toile gluante autour de votre équipe disparaît !");
+            MESSAGE("Les pierres pointues autour de votre équipe disparaissent !");
         }
         // Switch happens
-        SWITCH_OUT_MESSAGE("Wobbuffet");
-        SEND_IN_MESSAGE("Wobbuffet");
+        SWITCH_OUT_MESSAGE("Qulbutoké");
+        SEND_IN_MESSAGE("Qulbutoké");
         if (move != MOVE_DEFOG) {
             HP_BAR(playerLeft);
-            MESSAGE("Pointed stones dug into Wobbuffet!");
-            MESSAGE("Wobbuffet was caught in a sticky web!");
+            MESSAGE("Des pierres pointues transpercent Qulbutoké !");
+            MESSAGE("Qulbutoké est pris dans une toile gluante !");
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerLeft);
-            MESSAGE("Wobbuffet's Speed fell!");
+            MESSAGE("Qulbutoké perd en Vitesse !");
         } else {
             NONE_OF {
                 HP_BAR(playerLeft);
-                MESSAGE("Pointed stones dug into Wobbuffet!");
-                MESSAGE("Wobbuffet was caught in a sticky web!");
+                MESSAGE("Des pierres pointues transpercent Qulbutoké !");
+                MESSAGE("Qulbutoké est pris dans une toile gluante !");
                 ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerLeft);
-                MESSAGE("Wobbuffet's Speed fell!");
+                MESSAGE("Qulbutoké perd en Vitesse !");
             }
         }
     } THEN {
@@ -355,25 +355,25 @@ DOUBLE_BATTLE_TEST("Defog removes Stealth Rock and Sticky Web from user's side (
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STICKY_WEB, opponentRight);
         ANIMATION(ANIM_TYPE_MOVE, move, playerLeft);
         if (move == MOVE_DEFOG && config >= GEN_6) {
-            MESSAGE("The sticky web has disappeared from the ground on your side!");
-            MESSAGE("The pointed stones disappeared from your side!");
+            MESSAGE("La toile gluante autour de votre équipe disparaît !");
+            MESSAGE("Les pierres pointues autour de votre équipe disparaissent !");
         }
         // Switch happens
-        SWITCH_OUT_MESSAGE("Wobbuffet");
-        SEND_IN_MESSAGE("Wobbuffet");
+        SWITCH_OUT_MESSAGE("Qulbutoké");
+        SEND_IN_MESSAGE("Qulbutoké");
         if (move != MOVE_DEFOG || config <= GEN_5) {
             HP_BAR(playerLeft);
-            MESSAGE("Pointed stones dug into Wobbuffet!");
-            MESSAGE("Wobbuffet was caught in a sticky web!");
+            MESSAGE("Des pierres pointues transpercent Qulbutoké !");
+            MESSAGE("Qulbutoké est pris dans une toile gluante !");
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerLeft);
-            MESSAGE("Wobbuffet's Speed fell!");
+            MESSAGE("Qulbutoké perd en Vitesse !");
         } else {
             NONE_OF {
                 HP_BAR(playerLeft);
-                MESSAGE("Pointed stones dug into Wobbuffet!");
-                MESSAGE("Wobbuffet was caught in a sticky web!");
+                MESSAGE("Des pierres pointues transpercent Qulbutoké !");
+                MESSAGE("Qulbutoké est pris dans une toile gluante !");
                 ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerLeft);
-                MESSAGE("Wobbuffet's Speed fell!");
+                MESSAGE("Qulbutoké perd en Vitesse !");
             }
         }
     } THEN {
@@ -403,15 +403,15 @@ SINGLE_BATTLE_TEST("Defog removes Spikes from target's side")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPIKES, player);
         ANIMATION(ANIM_TYPE_MOVE, move, player);
         if (move == MOVE_DEFOG) {
-            MESSAGE("The spikes disappeared from the ground around the opposing side!");
+            MESSAGE("Les picots autour de l'équipe adverse disparaissent !");
             NONE_OF {
                 HP_BAR(opponent);
-                MESSAGE("The opposing Wobbuffet was hurt by the spikes!");
+                MESSAGE("Qulbutoké ennemi est blessé par les picots !");
             }
         } else {
-            NOT MESSAGE("The spikes disappeared from the ground around the opposing side!");
+            NOT MESSAGE("Les picots autour de l'équipe adverse disparaissent !");
             HP_BAR(opponent);
-            MESSAGE("The opposing Wobbuffet was hurt by the spikes!");
+            MESSAGE("Qulbutoké ennemi est blessé par les picots !");
         }
     }
 }
@@ -436,17 +436,17 @@ SINGLE_BATTLE_TEST("Defog removes Spikes from user's side (Gen 6+)")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPIKES, opponent);
         ANIMATION(ANIM_TYPE_MOVE, move, player);
         if (move == MOVE_DEFOG && config >= GEN_6)
-            MESSAGE("The spikes disappeared from the ground around your side!");
+            MESSAGE("Les picots autour de votre équipe disparaissent !");
         // Switch happens
-        SWITCH_OUT_MESSAGE("Wobbuffet");
-        SEND_IN_MESSAGE("Wobbuffet");
+        SWITCH_OUT_MESSAGE("Qulbutoké");
+        SEND_IN_MESSAGE("Qulbutoké");
         if (move != MOVE_DEFOG || config <= GEN_5) {
             HP_BAR(player);
-            MESSAGE("Wobbuffet was hurt by the spikes!");
+            MESSAGE("Qulbutoké est blessé par les picots !");
         } else {
             NONE_OF {
                 HP_BAR(player);
-                MESSAGE("Wobbuffet was hurt by the spikes!");
+                MESSAGE("Qulbutoké est blessé par les picots !");
             }
         }
     }
@@ -476,24 +476,24 @@ SINGLE_BATTLE_TEST("Defog removes terrain (Gen 8+)")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DEFOG, opponent);
         if (config >= GEN_8) {
             if (move == MOVE_PSYCHIC_TERRAIN) {
-                MESSAGE("The weirdness disappeared from the battlefield!");
+                MESSAGE("L'étrangeté disparaît du terrain !");
             }
             else if (move == MOVE_ELECTRIC_TERRAIN) {
-                MESSAGE("The electricity disappeared from the battlefield.");
+                MESSAGE("L'électricité disparaît du terrain.");
             }
             else if (move == MOVE_MISTY_TERRAIN) {
-                MESSAGE("The mist disappeared from the battlefield.");
+                MESSAGE("La brume disparaît du terrain.");
             }
             else if (move == MOVE_GRASSY_TERRAIN) {
-                MESSAGE("The grass disappeared from the battlefield.");
+                MESSAGE("L'herbe disparaît du terrain.");
             }
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_RESTORE_BG, player);
         } else {
             NONE_OF {
-                MESSAGE("The weirdness disappeared from the battlefield!");
-                MESSAGE("The electricity disappeared from the battlefield.");
-                MESSAGE("The mist disappeared from the battlefield.");
-                MESSAGE("The grass disappeared from the battlefield.");
+                MESSAGE("L'étrangeté disparaît du terrain !");
+                MESSAGE("L'électricité disparaît du terrain.");
+                MESSAGE("La brume disparaît du terrain.");
+                MESSAGE("L'herbe disparaît du terrain.");
                 ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_RESTORE_BG, player);
             }
         }
@@ -518,16 +518,16 @@ SINGLE_BATTLE_TEST("Defog removes Toxic Spikes from target's side")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TOXIC_SPIKES, player);
         ANIMATION(ANIM_TYPE_MOVE, move, player);
         if (move == MOVE_DEFOG)
-            MESSAGE("The toxic spikes disappeared from the ground around the opposing side!");
+            MESSAGE("Les pics toxiques autour de l'équipe adverse disparaissent !");
         // Switch happens
-        MESSAGE("2 sent out Wobbuffet!");
+        MESSAGE("2 envoie Qulbutoké !");
         if (move != MOVE_DEFOG) {
-            MESSAGE("The opposing Wobbuffet was poisoned!");
+            MESSAGE("Qulbutoké ennemi est empoisonné !");
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_PSN, opponent);
             STATUS_ICON(opponent, poison: TRUE);
         } else {
             NONE_OF {
-                MESSAGE("The opposing Wobbuffet was poisoned!");
+                MESSAGE("Qulbutoké ennemi est empoisonné !");
                 ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_PSN, opponent);
                 STATUS_ICON(opponent, poison: TRUE);
             }
@@ -555,16 +555,16 @@ SINGLE_BATTLE_TEST("Defog removes Toxic Spikes from user's side (Gen 6+)")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TOXIC_SPIKES, player);
         ANIMATION(ANIM_TYPE_MOVE, move, opponent);
         if (move == MOVE_DEFOG && config >= GEN_6)
-            MESSAGE("The toxic spikes disappeared from the ground around the opposing side!");
+            MESSAGE("Les pics toxiques autour de l'équipe adverse disparaissent !");
         // Switch happens
-        MESSAGE("2 sent out Wobbuffet!");
+        MESSAGE("2 envoie Qulbutoké !");
         if (move != MOVE_DEFOG || config <= GEN_5) {
-            MESSAGE("The opposing Wobbuffet was poisoned!");
+            MESSAGE("Qulbutoké ennemi est empoisonné !");
             ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_PSN, opponent);
             STATUS_ICON(opponent, poison: TRUE);
         } else {
             NONE_OF {
-                MESSAGE("The opposing Wobbuffet was poisoned!");
+                MESSAGE("Qulbutoké ennemi est empoisonné !");
                 ANIMATION(ANIM_TYPE_STATUS, B_ANIM_STATUS_PSN, opponent);
                 STATUS_ICON(opponent, poison: TRUE);
             }
@@ -596,9 +596,9 @@ DOUBLE_BATTLE_TEST("Defog doesn't remove Aurora Veil from the user's side", s16 
         ANIMATION(ANIM_TYPE_MOVE, move, playerLeft);
         if (move == MOVE_DEFOG) {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponentLeft);
-            MESSAGE("The opposing Glalie's evasiveness fell!");
+            MESSAGE("Oniglali ennemi perd en Esquive !");
         }
-        NOT MESSAGE("Your side's Aurora Veil wore off!");
+        NOT MESSAGE("L'effet de l'attaque Voile Aurore se dissipe pour votre équipe !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponentLeft);
         HP_BAR(playerLeft, captureDamage: &results[i].damagePhysical);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_GUST, opponentRight);
@@ -638,8 +638,8 @@ DOUBLE_BATTLE_TEST("Defog removes Aurora Veil from target's side", s16 damagePhy
         ANIMATION(ANIM_TYPE_MOVE, move, opponentLeft);
         if (move == MOVE_DEFOG) {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerLeft);
-            MESSAGE("Glalie's evasiveness fell!");
-            MESSAGE("Your side's Aurora Veil wore off!");
+            MESSAGE("Oniglali perd en Esquive !");
+            MESSAGE("L'effet de l'attaque Voile Aurore se dissipe pour votre équipe !");
         }
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponentLeft);
         HP_BAR(playerLeft, captureDamage: &results[i].damagePhysical);
@@ -682,30 +682,30 @@ DOUBLE_BATTLE_TEST("Defog removes everything it can")
         TURN { MOVE(playerLeft, MOVE_REFLECT); MOVE(playerRight, MOVE_LIGHT_SCREEN); MOVE(opponentLeft, MOVE_REFLECT); MOVE(opponentRight, MOVE_SAFEGUARD); }
         TURN { MOVE(playerLeft, MOVE_MIST); MOVE(playerRight, MOVE_SAFEGUARD); MOVE(opponentLeft, MOVE_MIST); MOVE(opponentRight, MOVE_DEFOG, target: playerLeft); }
     } SCENE {
-        MESSAGE("The opposing Glalie used Defog!");
-        MESSAGE("Glalie is protected by the mist!");
+        MESSAGE("Oniglali ennemi utilise Anti-Brume !");
+        MESSAGE("Oniglali est protégé par la brume !");
 
         // No, idea. Either I'm blind or the anim is played on the correct mon
         // ANIMATION(ANIM_TYPE_MOVE, MOVE_DEFOG, opponentRight);
 
         // Player side
-        MESSAGE("Your side's Reflect wore off!");
-        MESSAGE("Your side's Light Screen wore off!");
-        MESSAGE("Your side's Mist wore off!");
-        MESSAGE("Your side's Aurora Veil wore off!");
-        MESSAGE("Your side's Safeguard wore off!");
+        MESSAGE("L'effet de l'attaque Protection se dissipe pour votre équipe !");
+        MESSAGE("L'effet de l'attaque Mur Lumière se dissipe pour votre équipe !");
+        MESSAGE("L'effet de l'attaque Brume se dissipe pour votre équipe !");
+        MESSAGE("L'effet de l'attaque Voile Aurore se dissipe pour votre équipe !");
+        MESSAGE("L'effet de l'attaque Rune Protect se dissipe pour votre équipe !");
 
         if (config == GEN_6) {
-            MESSAGE("The spikes disappeared from the ground around your side!");
-            MESSAGE("The sticky web has disappeared from the ground on your side!");
-            MESSAGE("The toxic spikes disappeared from the ground around your side!");
-            MESSAGE("The pointed stones disappeared from your side!");
+            MESSAGE("Les picots autour de votre équipe disparaissent !");
+            MESSAGE("La toile gluante autour de votre équipe disparaît !");
+            MESSAGE("Les pics toxiques autour de votre équipe disparaissent !");
+            MESSAGE("Les pierres pointues autour de votre équipe disparaissent !");
 
             // Opponent side
-            MESSAGE("The spikes disappeared from the ground around the opposing side!");
-            MESSAGE("The sticky web has disappeared from the ground on the opposing side!");
-            MESSAGE("The toxic spikes disappeared from the ground around the opposing side!");
-            MESSAGE("The pointed stones disappeared from the opposing side!");
+            MESSAGE("Les picots autour de l'équipe adverse disparaissent !");
+            MESSAGE("La toile gluante autour de l'équipe adverse disparaît !");
+            MESSAGE("Les pics toxiques autour de l'équipe adverse disparaissent !");
+            MESSAGE("Les pierres pointues autour de l'équipe adverse disparaissent !");
         }
     } THEN {
         if (config == GEN_6) {
@@ -753,9 +753,9 @@ SINGLE_BATTLE_TEST("Defog is used on the correct side if opposing mon is behind 
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_LIGHT_SCREEN, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SUBSTITUTE, opponent);
-        MESSAGE("Wobbuffet used Defog!");
+        MESSAGE("Qulbutoké utilise Anti-Brume !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DEFOG, player);
-        MESSAGE("The opposing side's Light Screen wore off!");
+        MESSAGE("L'effet de l'attaque Mur Lumière se dissipe pour l'équipe adverse !");
     } THEN {
         if (config >= GEN_5)
             EXPECT_EQ(opponent->statStages[STAT_EVASION], DEFAULT_STAT_STAGE);
@@ -788,11 +788,11 @@ DOUBLE_BATTLE_TEST("Defog doesn't remove Stealth Rock / Light Screen from non-us
         ANIMATION(ANIM_TYPE_MOVE, move, opponentLeft);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DEFOG, playerRight);
         if (move == MOVE_STEALTH_ROCK) {
-            MESSAGE("The pointed stones disappeared from your side!");
-            NOT MESSAGE("The pointed stones disappeared from your opposing side!");
+            MESSAGE("Les pierres pointues autour de votre équipe disparaissent !");
+            NOT MESSAGE("Les pierres pointues autour de l'équipe adverse disparaissent !");
         } else {
-            MESSAGE("Your side's Light Screen wore off!");
-            NOT MESSAGE("The opposing side's Light Screen wore off!");
+            MESSAGE("L'effet de l'attaque Mur Lumière se dissipe pour votre équipe !");
+            NOT MESSAGE("L'effet de l'attaque Mur Lumière se dissipe pour l'équipe adverse !");
         }
     }
 }

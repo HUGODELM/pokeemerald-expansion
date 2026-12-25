@@ -10,9 +10,9 @@ SINGLE_BATTLE_TEST("Sticky Hold prevents item theft")
     } WHEN {
         TURN { MOVE(player, MOVE_THIEF); }
     } SCENE {
-        MESSAGE("Ursaluna used Thief!");
+        MESSAGE("Ursaking utilise Larcin !");
         ABILITY_POPUP(opponent, ABILITY_STICKY_HOLD);
-        MESSAGE("The opposing Gastrodon's item cannot be removed!");
+        MESSAGE("L'objet de Tritosor ennemi ne peut pas être retiré !");
     }
 }
 

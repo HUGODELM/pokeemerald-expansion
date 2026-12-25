@@ -21,7 +21,7 @@ SINGLE_BATTLE_TEST("Hail deals 1/16 damage per turn")
     } WHEN {
         TURN { MOVE(player, MOVE_HAIL); }
     } SCENE {
-        MESSAGE("The opposing Wobbuffet is buffeted by the hail!");
+        MESSAGE("Qulbutoké ennemi est fouetté par la grêle !");
         HP_BAR(opponent, captureDamage: &hailDamage);
    } THEN { EXPECT_EQ(hailDamage, opponent->maxHP / 16); }
 }
@@ -35,7 +35,7 @@ SINGLE_BATTLE_TEST("Hail damage does not affect Ice-type Pokémon")
     } WHEN {
         TURN { MOVE(player, MOVE_HAIL); }
     } SCENE {
-        NOT MESSAGE("The opposing Glalie is buffeted by the hail!");
+        NOT MESSAGE("Oniglali ennemi est fouetté par la grêle !");
     }
 }
 

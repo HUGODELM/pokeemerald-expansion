@@ -15,13 +15,13 @@ SINGLE_BATTLE_TEST("Bad Dreams causes the sleeping enemy Pokemon to lose 1/8 of 
     } SCENE {
         if (status == STATUS1_SLEEP) {
             ABILITY_POPUP(player, ABILITY_BAD_DREAMS);
-            MESSAGE("The opposing Wobbuffet is tormented!");
+            MESSAGE("Qulbutoké ennemi est tourmenté !");
             HP_BAR(opponent);
         }
         else {
             NONE_OF {
                 ABILITY_POPUP(player, ABILITY_BAD_DREAMS);
-                MESSAGE("The opposing Wobbuffet is tormented!");
+                MESSAGE("Qulbutoké ennemi est tourmenté !");
                 HP_BAR(opponent);
             };
         }
@@ -44,7 +44,7 @@ SINGLE_BATTLE_TEST("Bad Dreams causes Pokémon with Comatose to lose 1/8 of HP")
         TURN {}
     } SCENE {
         ABILITY_POPUP(player, ABILITY_BAD_DREAMS);
-        MESSAGE("The opposing Komala is tormented!");
+        MESSAGE("Dodoala ennemi est tourmenté !");
         HP_BAR(opponent);
     } THEN {
         EXPECT_EQ(opponent->hp, opponent->maxHP - opponent->maxHP / 8);
@@ -63,7 +63,7 @@ DOUBLE_BATTLE_TEST("Bad Dreams does not activate if only the partner Pokemon is 
     } SCENE {
         NONE_OF {
             ABILITY_POPUP(playerLeft, ABILITY_BAD_DREAMS);
-            MESSAGE("Wobbuffet is tormented!");
+            MESSAGE("Qulbutoké est tourmenté !");
             HP_BAR(playerRight);
         };
     } THEN {
@@ -84,9 +84,9 @@ DOUBLE_BATTLE_TEST("Bad Dreams activates for both sleeping Pokémon on the playe
         TURN {}
     } SCENE {
         ABILITY_POPUP(opponentLeft, ABILITY_BAD_DREAMS);
-        MESSAGE("Wobbuffet is tormented!");
+        MESSAGE("Qulbutoké est tourmenté !");
         HP_BAR(playerLeft);
-        MESSAGE("Wobbuffet is tormented!");
+        MESSAGE("Qulbutoké est tourmenté !");
         HP_BAR(playerRight);
     } THEN {
         EXPECT_EQ(opponentLeft->hp, opponentLeft->maxHP);
@@ -109,12 +109,12 @@ DOUBLE_BATTLE_TEST("Bad Dreams faints both sleeping Pokemon on player side")
         TURN { SEND_OUT(playerLeft, 2); SEND_OUT(playerRight, 3); }
     } SCENE {
         ABILITY_POPUP(opponentLeft, ABILITY_BAD_DREAMS);
-        MESSAGE("Wobbuffet is tormented!");
+        MESSAGE("Qulbutoké est tourmenté !");
         HP_BAR(playerLeft);
-        MESSAGE("Wobbuffet fainted!");
-        MESSAGE("Wobbuffet is tormented!");
+        MESSAGE("Qulbutoké est K.O. !");
+        MESSAGE("Qulbutoké est tourmenté !");
         HP_BAR(playerRight);
-        MESSAGE("Wobbuffet fainted!");
+        MESSAGE("Qulbutoké est K.O. !");
     }
 }
 
@@ -131,12 +131,12 @@ DOUBLE_BATTLE_TEST("Bad Dreams faints both sleeping Pokemon on opponent side")
         TURN { SEND_OUT(opponentLeft, 2); SEND_OUT(opponentRight, 3); }
     } SCENE {
         ABILITY_POPUP(playerLeft, ABILITY_BAD_DREAMS);
-        MESSAGE("The opposing Wobbuffet is tormented!");
+        MESSAGE("Qulbutoké ennemi est tourmenté !");
         HP_BAR(opponentLeft);
-        MESSAGE("The opposing Wobbuffet fainted!");
-        MESSAGE("The opposing Wobbuffet is tormented!");
+        MESSAGE("Qulbutoké ennemi est K.O. !");
+        MESSAGE("Qulbutoké ennemi est tourmenté !");
         HP_BAR(opponentRight);
-        MESSAGE("The opposing Wobbuffet fainted!");
+        MESSAGE("Qulbutoké ennemi est K.O. !");
     }
 }
 
@@ -153,10 +153,10 @@ DOUBLE_BATTLE_TEST("Bad Dreams does not leave subsequent ABILITY_POPUP")
         TURN { SWITCH(opponentRight, 2); }
     } SCENE {
         ABILITY_POPUP(opponentLeft, ABILITY_BAD_DREAMS);
-        MESSAGE("Wobbuffet is tormented!");
+        MESSAGE("Qulbutoké est tourmenté !");
         HP_BAR(playerRight);
         ABILITY_POPUP(opponentRight, ABILITY_GRASSY_SURGE);
-        MESSAGE("Grass grew to cover the battlefield!");
+        MESSAGE("L'herbe recouvre le terrain !");
     } THEN {
         EXPECT_EQ(gBattleScripting.fixedPopup, FALSE);
     }

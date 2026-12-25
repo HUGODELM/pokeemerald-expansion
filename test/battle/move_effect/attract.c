@@ -17,7 +17,7 @@ SINGLE_BATTLE_TEST("Attract causes the target to become infatuated with the user
         TURN { MOVE(player, MOVE_ATTRACT); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ATTRACT, player);
-        MESSAGE("The opposing Nidoking fell in love!");
+        MESSAGE("Nidoking ennemi tombe amoureux !");
     } THEN {
         EXPECT(opponent->volatiles.infatuation);
     }
@@ -33,7 +33,7 @@ SINGLE_BATTLE_TEST("Attract ignores type immunity")
         TURN { MOVE(player, MOVE_ATTRACT); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ATTRACT, player);
-        MESSAGE("The opposing Misdreavus fell in love!");
+        MESSAGE("Feuforêve ennemi tombe amoureux !");
     } THEN {
         EXPECT(opponent->volatiles.infatuation);
     }
@@ -49,7 +49,7 @@ SINGLE_BATTLE_TEST("Attract bypasses Substitute")
         TURN { MOVE(player, MOVE_ATTRACT); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ATTRACT, player);
-        MESSAGE("The opposing Nidoking fell in love!");
+        MESSAGE("Nidoking ennemi tombe amoureux !");
     } THEN {
         EXPECT(opponent->volatiles.infatuation);
     }
@@ -65,9 +65,9 @@ SINGLE_BATTLE_TEST("Attract fails if the target is already infatuated")
         TURN { MOVE(player, MOVE_ATTRACT); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ATTRACT, player);
-        MESSAGE("The opposing Nidoking fell in love!");
-        MESSAGE("Nidoqueen used Attract!");
-        MESSAGE("But it failed!");
+        MESSAGE("Nidoking ennemi tombe amoureux !");
+        MESSAGE("Nidoqueen utilise Attraction !");
+        MESSAGE("Mais cela échoue !");
     } THEN {
         EXPECT(opponent->volatiles.infatuation);
     }
@@ -81,8 +81,8 @@ SINGLE_BATTLE_TEST("Attract fails when used on a Pokémon of the same gender")
     } WHEN {
         TURN { MOVE(player, MOVE_ATTRACT); }
     } SCENE {
-        MESSAGE("Nidoqueen used Attract!");
-        MESSAGE("But it failed!");
+        MESSAGE("Nidoqueen utilise Attraction !");
+        MESSAGE("Mais cela échoue !");
     } THEN {
         EXPECT(!(opponent->volatiles.infatuation));
     }
@@ -97,8 +97,8 @@ SINGLE_BATTLE_TEST("Attract fails when used on a genderless Pokémon")
     } WHEN {
         TURN { MOVE(player, MOVE_ATTRACT); }
     } SCENE {
-        MESSAGE("Nidoqueen used Attract!");
-        MESSAGE("But it failed!");
+        MESSAGE("Nidoqueen utilise Attraction !");
+        MESSAGE("Mais cela échoue !");
     } THEN {
         EXPECT(!(opponent->volatiles.infatuation));
     }

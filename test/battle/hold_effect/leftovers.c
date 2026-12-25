@@ -30,7 +30,7 @@ SINGLE_BATTLE_TEST("Leftovers does nothing if max HP")
     } SCENE {
         NONE_OF {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-            MESSAGE("Wobbuffet restored a little HP using its Leftovers!");
+            MESSAGE("Qulbutoké récupère quelques PV grâce à l'objet Restes !");
             HP_BAR(player);
         }
     }
@@ -46,7 +46,7 @@ SINGLE_BATTLE_TEST("Leftovers does nothing if Heal Block applies")
     } SCENE {
         NONE_OF {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-            MESSAGE("Wobbuffet restored a little HP using its Leftovers!");
+            MESSAGE("Qulbutoké récupère quelques PV grâce à l'objet Restes !");
             HP_BAR(player);
         }
     }

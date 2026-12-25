@@ -27,28 +27,28 @@ DOUBLE_BATTLE_TEST("Starting Status Tailwind names Tailwind as the trigger in th
         switch (status)
         {
         case STARTING_STATUS_TAILWIND_OPPONENT:
-            MESSAGE("A tailwind started blowing on the opposing side!");
+            MESSAGE("Un vent arrière souffle derrière l'équipe adverse !");
             NONE_OF {
                 ABILITY_POPUP(playerLeft, ABILITY_WIND_POWER);
-                MESSAGE("Being hit by Tailwind charged Wattrel with power!");
+                MESSAGE("Vent Arrière charge Zapétrel en énergie !");
                 ABILITY_POPUP(playerRight, ABILITY_WIND_POWER);
-                MESSAGE("Being hit by Tailwind charged Kilowattrel with power!");
+                MESSAGE("Vent Arrière charge Fulgulairo en énergie !");
             }
             ABILITY_POPUP(opponentLeft, ABILITY_WIND_POWER);
-            MESSAGE("Being hit by Tailwind charged the opposing Wattrel with power!");
+            MESSAGE("Vent Arrière charge Zapétrel ennemi en énergie !");
             NONE_OF {
                 ABILITY_POPUP(playerLeft, ABILITY_WIND_POWER);
-                MESSAGE("Being hit by Tailwind charged Wattrel with power!");
+                MESSAGE("Vent Arrière charge Zapétrel en énergie !");
                 ABILITY_POPUP(playerRight, ABILITY_WIND_POWER);
-                MESSAGE("Being hit by Tailwind charged Kilowattrel with power!");
+                MESSAGE("Vent Arrière charge Fulgulairo en énergie !");
             }
             ABILITY_POPUP(opponentRight, ABILITY_WIND_POWER);
-            MESSAGE("Being hit by Tailwind charged the opposing Kilowattrel with power!");
+            MESSAGE("Vent Arrière charge Fulgulairo ennemi en énergie !");
             NONE_OF {
                 ABILITY_POPUP(playerLeft, ABILITY_WIND_POWER);
-                MESSAGE("Being hit by Tailwind charged Wattrel with power!");
+                MESSAGE("Vent Arrière charge Zapétrel en énergie !");
                 ABILITY_POPUP(playerRight, ABILITY_WIND_POWER);
-                MESSAGE("Being hit by Tailwind charged Kilowattrel with power!");
+                MESSAGE("Vent Arrière charge Fulgulairo en énergie !");
                 ANIMATION(ANIM_TYPE_MOVE, MOVE_TAILWIND, playerLeft);
                 ANIMATION(ANIM_TYPE_MOVE, MOVE_TAILWIND, opponentLeft);
                 ANIMATION(ANIM_TYPE_MOVE, MOVE_TAILWIND, playerRight);
@@ -56,28 +56,28 @@ DOUBLE_BATTLE_TEST("Starting Status Tailwind names Tailwind as the trigger in th
             }
             break;
         case STARTING_STATUS_TAILWIND_PLAYER:
-            MESSAGE("A tailwind started blowing on your side!");
+            MESSAGE("Un vent arrière souffle derrière votre équipe !");
             NONE_OF {
                 ABILITY_POPUP(opponentLeft, ABILITY_WIND_POWER);
-                MESSAGE("Being hit by Tailwind charged the opposing Wattrel with power!");
+                MESSAGE("Vent Arrière charge Zapétrel ennemi en énergie !");
                 ABILITY_POPUP(opponentRight, ABILITY_WIND_POWER);
-                MESSAGE("Being hit by Tailwind charged the opposing Kilowattrel with power!");
+                MESSAGE("Vent Arrière charge Fulgulairo ennemi en énergie !");
             }
             ABILITY_POPUP(playerLeft, ABILITY_WIND_POWER);
-            MESSAGE("Being hit by Tailwind charged Wattrel with power!");
+            MESSAGE("Vent Arrière charge Zapétrel en énergie !");
             NONE_OF {
                 ABILITY_POPUP(opponentLeft, ABILITY_WIND_POWER);
-                MESSAGE("Being hit by Tailwind charged the opposing Wattrel with power!");
+                MESSAGE("Vent Arrière charge Zapétrel ennemi en énergie !");
                 ABILITY_POPUP(opponentRight, ABILITY_WIND_POWER);
-                MESSAGE("Being hit by Tailwind charged the opposing Kilowattrel with power!");
+                MESSAGE("Vent Arrière charge Fulgulairo ennemi en énergie !");
             }
             ABILITY_POPUP(playerRight, ABILITY_WIND_POWER);
-            MESSAGE("Being hit by Tailwind charged Kilowattrel with power!");
+            MESSAGE("Vent Arrière charge Fulgulairo en énergie !");
             NONE_OF {
                 ABILITY_POPUP(opponentLeft, ABILITY_WIND_POWER);
-                MESSAGE("Being hit by Tailwind charged the opposing Wattrel with power!");
+                MESSAGE("Vent Arrière charge Zapétrel ennemi en énergie !");
                 ABILITY_POPUP(opponentRight, ABILITY_WIND_POWER);
-                MESSAGE("Being hit by Tailwind charged the opposing Kilowattrel with power!");
+                MESSAGE("Vent Arrière charge Fulgulairo ennemi en énergie !");
                 ANIMATION(ANIM_TYPE_MOVE, MOVE_TAILWIND, playerLeft);
                 ANIMATION(ANIM_TYPE_MOVE, MOVE_TAILWIND, opponentLeft);
                 ANIMATION(ANIM_TYPE_MOVE, MOVE_TAILWIND, playerRight);
@@ -117,34 +117,34 @@ DOUBLE_BATTLE_TEST("Starting Status Tailwind only triggers Wind Rider once per b
         switch (status)
         {
         case STARTING_STATUS_TAILWIND_OPPONENT:
-            MESSAGE("A tailwind started blowing on the opposing side!");
+            MESSAGE("Un vent arrière souffle derrière l'équipe adverse !");
             NONE_OF {
                 ABILITY_POPUP(playerLeft, ABILITY_WIND_RIDER);
-                MESSAGE("Bramblin's Attack rose!");
+                MESSAGE("Virovent gagne en Attaque !");
                 ABILITY_POPUP(playerRight, ABILITY_WIND_RIDER);
-                MESSAGE("Brambleghast's Attack rose!");
+                MESSAGE("Virevorreur gagne en Attaque !");
             }
             ABILITY_POPUP(opponentLeft, ABILITY_WIND_RIDER);
-            MESSAGE("The opposing Bramblin's Attack rose!");
+            MESSAGE("Virovent ennemi gagne en Attaque !");
             NONE_OF {
                 ABILITY_POPUP(playerLeft, ABILITY_WIND_RIDER);
-                MESSAGE("Bramblin's Attack rose!");
+                MESSAGE("Virovent gagne en Attaque !");
                 ABILITY_POPUP(playerRight, ABILITY_WIND_RIDER);
-                MESSAGE("Brambleghast's Attack rose!");
+                MESSAGE("Virevorreur gagne en Attaque !");
                 ABILITY_POPUP(opponentLeft, ABILITY_WIND_RIDER);
-                MESSAGE("The opposing Bramblin's Attack rose!");
+                MESSAGE("Virovent ennemi gagne en Attaque !");
             }
             ABILITY_POPUP(opponentRight, ABILITY_WIND_RIDER);
-            MESSAGE("The opposing Brambleghast's Attack rose!");
+            MESSAGE("Virevorreur ennemi gagne en Attaque !");
             NONE_OF {
                 ABILITY_POPUP(playerLeft, ABILITY_WIND_RIDER);
-                MESSAGE("Bramblin's Attack rose!");
+                MESSAGE("Virovent gagne en Attaque !");
                 ABILITY_POPUP(playerRight, ABILITY_WIND_RIDER);
-                MESSAGE("Brambleghast's Attack rose!");
+                MESSAGE("Virevorreur gagne en Attaque !");
                 ABILITY_POPUP(opponentLeft, ABILITY_WIND_RIDER);
-                MESSAGE("The opposing Bramblin's Attack rose!");
+                MESSAGE("Virovent ennemi gagne en Attaque !");
                 ABILITY_POPUP(opponentRight, ABILITY_WIND_RIDER);
-                MESSAGE("The opposing Brambleghast's Attack rose!");
+                MESSAGE("Virevorreur ennemi gagne en Attaque !");
                 ANIMATION(ANIM_TYPE_MOVE, MOVE_TAILWIND, playerLeft);
                 ANIMATION(ANIM_TYPE_MOVE, MOVE_TAILWIND, opponentLeft);
                 ANIMATION(ANIM_TYPE_MOVE, MOVE_TAILWIND, playerRight);
@@ -152,34 +152,34 @@ DOUBLE_BATTLE_TEST("Starting Status Tailwind only triggers Wind Rider once per b
             }
             break;
         case STARTING_STATUS_TAILWIND_PLAYER:
-            MESSAGE("A tailwind started blowing on your side!");
+            MESSAGE("Un vent arrière souffle derrière votre équipe !");
             NONE_OF {
                 ABILITY_POPUP(opponentLeft, ABILITY_WIND_RIDER);
-                MESSAGE("The opposing Bramblin's Attack rose!");
+                MESSAGE("Virovent ennemi gagne en Attaque !");
                 ABILITY_POPUP(opponentRight, ABILITY_WIND_RIDER);
-                MESSAGE("The opposing Brambleghast's Attack rose!");
+                MESSAGE("Virevorreur ennemi gagne en Attaque !");
             }
             ABILITY_POPUP(playerLeft, ABILITY_WIND_RIDER);
-            MESSAGE("Bramblin's Attack rose!");
+            MESSAGE("Virovent gagne en Attaque !");
             NONE_OF {
                 ABILITY_POPUP(opponentLeft, ABILITY_WIND_RIDER);
-                MESSAGE("The opposing Bramblin's Attack rose!");
+                MESSAGE("Virovent ennemi gagne en Attaque !");
                 ABILITY_POPUP(opponentRight, ABILITY_WIND_RIDER);
-                MESSAGE("The opposing Brambleghast's Attack rose!");
+                MESSAGE("Virevorreur ennemi gagne en Attaque !");
                 ABILITY_POPUP(playerLeft, ABILITY_WIND_RIDER);
-                MESSAGE("Bramblin's Attack rose!");
+                MESSAGE("Virovent gagne en Attaque !");
             }
             ABILITY_POPUP(playerRight, ABILITY_WIND_RIDER);
-            MESSAGE("Brambleghast's Attack rose!");
+            MESSAGE("Virevorreur gagne en Attaque !");
             NONE_OF {
                 ABILITY_POPUP(opponentLeft, ABILITY_WIND_RIDER);
-                MESSAGE("The opposing Bramblin's Attack rose!");
+                MESSAGE("Virovent ennemi gagne en Attaque !");
                 ABILITY_POPUP(opponentRight, ABILITY_WIND_RIDER);
-                MESSAGE("The opposing Brambleghast's Attack rose!");
+                MESSAGE("Virevorreur ennemi gagne en Attaque !");
                 ABILITY_POPUP(playerLeft, ABILITY_WIND_RIDER);
-                MESSAGE("Bramblin's Attack rose!");
+                MESSAGE("Virovent gagne en Attaque !");
                 ABILITY_POPUP(playerRight, ABILITY_WIND_RIDER);
-                MESSAGE("Brambleghast's Attack rose!");
+                MESSAGE("Virevorreur gagne en Attaque !");
                 ANIMATION(ANIM_TYPE_MOVE, MOVE_TAILWIND, playerLeft);
                 ANIMATION(ANIM_TYPE_MOVE, MOVE_TAILWIND, opponentLeft);
                 ANIMATION(ANIM_TYPE_MOVE, MOVE_TAILWIND, playerRight);

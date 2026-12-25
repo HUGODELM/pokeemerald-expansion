@@ -26,11 +26,11 @@ SINGLE_BATTLE_TEST("Lansat Berry raises the holder's critical-hit-ratio by two s
             NONE_OF {
                 ITEM_POPUP(player, ITEM_LANSAT_BERRY);
                 ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, player);
-                MESSAGE("Wobbuffet used the Lansat Berry to get pumped!");
+                MESSAGE("Qulbutoké se gonfle grâce à l'objet Baie Lansat !");
             }
         } else {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, player);
-            MESSAGE("Wobbuffet used the Lansat Berry to get pumped!");
+            MESSAGE("Qulbutoké se gonfle grâce à l'objet Baie Lansat !");
         }
     }
 }
@@ -46,7 +46,7 @@ SINGLE_BATTLE_TEST("Lansat Berry raises the holder's critical-hit-ratio by two s
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DRAGON_RAGE, opponent);
         ITEM_POPUP(player, ITEM_LANSAT_BERRY);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, player);
-        MESSAGE("Bellsprout used the Lansat Berry to get pumped!");
+        MESSAGE("Chétiflor se gonfle grâce à l'objet Baie Lansat !");
     }
 }
 
@@ -69,8 +69,8 @@ SINGLE_BATTLE_TEST("Lansat Berry raises the holder's critical-hit-ratio by 2 sta
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DRAGON_RAGE, opponent);
         ITEM_POPUP(player, ITEM_LANSAT_BERRY);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_BERRY, player);
-        MESSAGE("Wobbuffet used the Lansat Berry to get pumped!");
+        MESSAGE("Qulbutoké se gonfle grâce à l'objet Baie Lansat !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, player);
-        MESSAGE("A critical hit!");
+        MESSAGE("Coup critique !");
     }
 }

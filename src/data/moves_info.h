@@ -22731,6 +22731,79 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_AncestralBlaze,
     },
 
+    [MOVE_POLAR_BLAZE] =
+    {
+        .name = COMPOUND_STRING("Brasier Polaire"),
+        .description = COMPOUND_STRING(
+            "Feu et Glace, faiblesses\n"
+            "inversées. Épuise le lanceur."),
+        .effect = EFFECT_POLAR_BLAZE,
+        .power = 200,
+        .type = TYPE_FIRE,
+        .accuracy = 0,
+        .pp = 1,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .argument = { .type = TYPE_ICE },
+        .mirrorMoveBanned = TRUE,
+        .meFirstBanned = TRUE,
+        .mimicBanned = TRUE,
+        .metronomeBanned = TRUE,
+        .copycatBanned = TRUE,
+        .assistBanned = TRUE,
+        .sleepTalkBanned = TRUE,
+        .instructBanned = TRUE,
+        .encoreBanned = TRUE,
+        .sketchBanned = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_STAT_MINUS,
+            .attack = 4,
+            .defense = 4,
+            .spAtk = 4,
+            .spDef = 4,
+            .speed = 4,
+            .self = TRUE,
+        },
+        {
+            .moveEffect = MOVE_EFFECT_RECHARGE,
+            .self = TRUE,
+        }),
+        .battleAnimScript = gBattleAnimMove_PolarBlaze,
+    },
+
+    [MOVE_SPARKLING_CHARGE] =
+    {
+        .name = COMPOUND_STRING("Élan Scintillant"),
+        .description = COMPOUND_STRING(
+            "Électrik et Feu. Paralyse ou\n"
+            "brûle. Soigne au dernier K.O."),
+        .effect = EFFECT_SPARKLING_CHARGE,
+        .power = 200,
+        .type = TYPE_ELECTRIC,
+        .accuracy = 0,
+        .pp = 1,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .argument = { .type = TYPE_FIRE },
+        .makesContact = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .meFirstBanned = TRUE,
+        .mimicBanned = TRUE,
+        .metronomeBanned = TRUE,
+        .copycatBanned = TRUE,
+        .assistBanned = TRUE,
+        .sleepTalkBanned = TRUE,
+        .instructBanned = TRUE,
+        .encoreBanned = TRUE,
+        .sketchBanned = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_PARALYSIS, // or burn, see HandleSetEffectNonVolatile
+        }),
+        .battleAnimScript = gBattleAnimMove_SparklingCharge,
+    },
+
     // Z-Moves
     [MOVE_BREAKNECK_BLITZ] =
     {

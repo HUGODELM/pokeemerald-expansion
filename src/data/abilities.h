@@ -2569,4 +2569,20 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .description = COMPOUND_STRING("Aube: Feu/Dragon renforcés."),
         .aiRating = 8,
     },
+
+    [ABILITY_ANCESTRAL_AWAKENING] =
+    {
+        .name = _("Éveil Ancestral"),
+        .description = COMPOUND_STRING("Miroir Magik + Garde Magik."),
+        .aiRating = 10,
+        .breakable = TRUE,
+    },
+
+    [ABILITY_ANCESTRAL_ASSAULT] =
+    {
+        .name = _("Assaut Ancestral"),
+        .description = COMPOUND_STRING("Évite Sol/Roche. Atq +10%, recul 15%."),
+        .aiRating = 8,
+        .breakable = TRUE,
+    },
 };

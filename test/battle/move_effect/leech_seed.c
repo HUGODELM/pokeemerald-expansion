@@ -16,7 +16,7 @@ SINGLE_BATTLE_TEST("Leech Seed doesn't affect Grass-type Pokémon")
         TURN { MOVE(player, MOVE_LEECH_SEED); }
     } SCENE {
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_LEECH_SEED, player);
-        MESSAGE("It doesn't affect the opposing Oddish…");
+        MESSAGE("Ça n'affecte pas Mystherbe ennemi…");
     }
 }
 
@@ -116,7 +116,7 @@ SINGLE_BATTLE_TEST("Leech Seed is blocked by Substitute")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SUBSTITUTE, opponent);
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_LEECH_SEED, player);
-        MESSAGE("But it failed!");
+        MESSAGE("Mais cela échoue !");
     }
 }
 

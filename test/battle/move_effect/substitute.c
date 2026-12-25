@@ -21,7 +21,7 @@ SINGLE_BATTLE_TEST("Substitute creates a Substitute at the cost of 1/4 users max
         maxHP = GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_HP);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SUBSTITUTE, player);
         HP_BAR(player, captureDamage: &costHP);
-        MESSAGE("Wobbuffet put in a substitute!");
+        MESSAGE("Qulbutoké crée un clone !");
     }THEN {
         EXPECT_EQ(maxHP / 4, costHP);
     }
@@ -36,7 +36,7 @@ SINGLE_BATTLE_TEST("Substitute fails if the user doesn't have enough HP")
     } WHEN {
         TURN { MOVE(player, MOVE_SUBSTITUTE); }
     } SCENE {
-        MESSAGE("But it does not have enough HP left to make a substitute!");
+        MESSAGE("Mais il n'a pas assez de PV pour créer un clone !");
     }
 }
 
@@ -79,8 +79,8 @@ SINGLE_BATTLE_TEST("Substitute's HP cost doesn't trigger effects that trigger on
         TURN { MOVE(player, MOVE_SUBSTITUTE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SUBSTITUTE, player);
-        MESSAGE("Wobbuffet put in a substitute!");
-        NOT MESSAGE("Wobbuffet's Air Balloon popped!");
+        MESSAGE("Qulbutoké crée un clone !");
+        NOT MESSAGE("Le Ballon de Qulbutoké éclate !");
     }
 }
 
@@ -98,7 +98,7 @@ SINGLE_BATTLE_TEST("Baton Pass passes Substitutes")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SUBSTITUTE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_BATON_PASS, player);
-        SEND_IN_MESSAGE("Wynaut");
+        SEND_IN_MESSAGE("Okéoké");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SCRATCH, opponent);
         SUB_HIT(player);
     } THEN {
@@ -138,7 +138,7 @@ SINGLE_BATTLE_TEST("Substitute animation only fades once")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SUBSTITUTE, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PSYSTRIKE, opponent);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_SUBSTITUTE_FADE, player);
-        MESSAGE("Wobbuffet's substitute faded!");
+        MESSAGE("Le clone de Qulbutoké disparaît !");
         NOT ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_SUBSTITUTE_FADE, player);
     }
 }

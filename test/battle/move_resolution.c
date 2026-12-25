@@ -16,12 +16,12 @@ DOUBLE_BATTLE_TEST("Moves hitting all other battlers activate all effects on all
         TURN { MOVE(playerLeft, MOVE_SURF, criticalHit: TRUE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SURF, playerLeft);
-        MESSAGE("A critical hit on Wobbuffet!");
-        MESSAGE("Wobbuffet's Air Balloon popped!");
-        MESSAGE("A critical hit on the opposing Wobbuffet!");
-        MESSAGE("A critical hit on the opposing Wynaut!");
-        MESSAGE("The opposing Wobbuffet's Air Balloon popped!");
-        MESSAGE("The opposing Wynaut's Air Balloon popped!");
+        MESSAGE("Coup critique sur Qulbutoké !");
+        MESSAGE("Le Ballon de Qulbutoké éclate !");
+        MESSAGE("Coup critique sur Qulbutoké ennemi !");
+        MESSAGE("Coup critique sur Okéoké ennemi !");
+        MESSAGE("Le Ballon de Qulbutoké ennemi éclate !");
+        MESSAGE("Le Ballon de Okéoké ennemi éclate !");
     }
 }
 
@@ -41,9 +41,9 @@ DOUBLE_BATTLE_TEST("Moves hitting all other battlers print effectiveness message
         TURN { MOVE(playerLeft, MOVE_SURF); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SURF, playerLeft);
-        MESSAGE("It's super effective on Charmander!");
-        MESSAGE("It's not very effective on the opposing Squirtle.");
-        MESSAGE("It's mostly ineffective on the opposing Ludicolo.");
+        MESSAGE("C'est super efficace sur Salamèche !");
+        MESSAGE("Ce n'est pas très efficace sur Carapuce ennemi…");
+        MESSAGE("Ce n'est presque pas efficace sur Ludicolo ennemi…");
     }
 }
 
@@ -60,10 +60,10 @@ DOUBLE_BATTLE_TEST("Moves hitting both opponents trigger effects on Left opponen
         TURN { MOVE(playerLeft, MOVE_HYPER_VOICE, criticalHit: TRUE); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_HYPER_VOICE, playerLeft);
-        MESSAGE("A critical hit on the opposing Wobbuffet!");
-        MESSAGE("A critical hit on the opposing Wynaut!");
-        MESSAGE("The opposing Wobbuffet's Air Balloon popped!");
-        MESSAGE("The opposing Wynaut's Air Balloon popped!");
+        MESSAGE("Coup critique sur Qulbutoké ennemi !");
+        MESSAGE("Coup critique sur Okéoké ennemi !");
+        MESSAGE("Le Ballon de Qulbutoké ennemi éclate !");
+        MESSAGE("Le Ballon de Okéoké ennemi éclate !");
     }
 }
 
@@ -89,17 +89,17 @@ DOUBLE_BATTLE_TEST("Moves hitting into Substitute and non-Substitute trigger eff
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SURF, playerLeft);
         SUB_HIT(substituteUser);
         if (substituteUserBattlerPosition == B_POSITION_OPPONENT_LEFT) {
-            MESSAGE("A critical hit on the opposing Wobbuffet!");
-            MESSAGE("The substitute took damage for the opposing Wobbuffet!");
-            MESSAGE("The opposing Wobbuffet's Air Balloon popped!");
-            MESSAGE("A critical hit on the opposing Wynaut!");
-            MESSAGE("The opposing Wynaut's Air Balloon popped!");
+            MESSAGE("Coup critique sur Qulbutoké ennemi !");
+            MESSAGE("Le clone prend le coup à la place de Qulbutoké ennemi !");
+            MESSAGE("Le Ballon de Qulbutoké ennemi éclate !");
+            MESSAGE("Coup critique sur Okéoké ennemi !");
+            MESSAGE("Le Ballon de Okéoké ennemi éclate !");
         } else {
-            MESSAGE("A critical hit on the opposing Wynaut!");
-            MESSAGE("The substitute took damage for the opposing Wynaut!");
-            MESSAGE("The opposing Wynaut's Air Balloon popped!");
-            MESSAGE("A critical hit on the opposing Wobbuffet!");
-            MESSAGE("The opposing Wobbuffet's Air Balloon popped!");
+            MESSAGE("Coup critique sur Okéoké ennemi !");
+            MESSAGE("Le clone prend le coup à la place de Okéoké ennemi !");
+            MESSAGE("Le Ballon de Okéoké ennemi éclate !");
+            MESSAGE("Coup critique sur Qulbutoké ennemi !");
+            MESSAGE("Le Ballon de Qulbutoké ennemi éclate !");
         }
     }
 }
@@ -115,8 +115,8 @@ SINGLE_BATTLE_TEST("Effectiveness strings are displayed before move effects")
         TURN { MOVE(player, MOVE_FOCUS_ENERGY); }
         TURN { MOVE(player, MOVE_METAL_CLAW); }
     } SCENE {
-        MESSAGE("It's super effective!");
-        MESSAGE("A critical hit!");
-        MESSAGE("Wobbuffet's Attack rose!");
+        MESSAGE("C'est super efficace !");
+        MESSAGE("Coup critique !");
+        MESSAGE("Qulbutoké gagne en Attaque !");
     }
 }

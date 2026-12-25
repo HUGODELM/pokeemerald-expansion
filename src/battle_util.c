@@ -1665,12 +1665,25 @@ s32 GetDrainedBigRootHp(enum BattlerId battler, s32 hp)
 }
 
 // Should always be the last check. Otherwise the ability might be wrongly recorded.
+// Fakemon: Ancestral Awakening combines Magic Bounce and Magic Guard, Ancestral Assault includes Levitate
+bool32 HasAbilityEffect(enum Ability battlerAbility, enum Ability abilityToCheck)
+{
+    if (battlerAbility == ABILITY_ANCESTRAL_AWAKENING
+     && (abilityToCheck == ABILITY_MAGIC_BOUNCE || abilityToCheck == ABILITY_MAGIC_GUARD))
+        return TRUE;
+
+    if (battlerAbility == ABILITY_ANCESTRAL_ASSAULT && abilityToCheck == ABILITY_LEVITATE)
+        return TRUE;
+
+    return battlerAbility == abilityToCheck;
+}
+
 bool32 IsAbilityAndRecord(enum BattlerId battler, enum Ability battlerAbility, enum Ability abilityToCheck)
 {
-    if (battlerAbility != abilityToCheck)
+    if (!HasAbilityEffect(battlerAbility, abilityToCheck))
         return FALSE;
 
-    RecordAbilityBattle(battler, abilityToCheck);
+    RecordAbilityBattle(battler, battlerAbility);
     return TRUE;
 }
 
@@ -2160,7 +2173,7 @@ bool32 CanTargetBlockPranksterMove(struct DamageContext *ctx, s32 movePriority)
     if (movePriority <= 0
      || !IsBattleMoveStatus(ctx->move)
      || !BlocksPrankster(ctx->move, ctx->battlerAtk, ctx->battlerDef, TRUE)
-     || (IsBattleMoveStatus(ctx->move) && (ctx->abilities[ctx->battlerDef] == ABILITY_MAGIC_BOUNCE || gProtectStructs[ctx->battlerDef].bounceMove)))
+     || (IsBattleMoveStatus(ctx->move) && (HasAbilityEffect(ctx->abilities[ctx->battlerDef], ABILITY_MAGIC_BOUNCE) || gProtectStructs[ctx->battlerDef].bounceMove)))
         return FALSE;
 
     if (ctx->runScript)
@@ -6060,7 +6073,7 @@ static bool32 IsBattlerUngroundedByAbilityItemOrEffect(enum BattlerId battler, e
         return TRUE;
     if (holdEffect == HOLD_EFFECT_AIR_BALLOON)
         return TRUE;
-    if (ability == ABILITY_LEVITATE || ability == ABILITY_EELEVATE)
+    if (HasAbilityEffect(ability, ABILITY_LEVITATE) || ability == ABILITY_EELEVATE)
         return TRUE;
     return FALSE;
 }
@@ -7132,6 +7145,9 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
     case ABILITY_FIRE_MANE:
         if (moveType == TYPE_FIRE)
             modifier = uq4_12_multiply(modifier, UQ_4_12(1.5));
+        break;
+    case ABILITY_ANCESTRAL_ASSAULT:
+        modifier = uq4_12_multiply(modifier, UQ_4_12(1.1));
         break;
     default:
         break;
@@ -8265,9 +8281,15 @@ s32 CalculateMoveDamageVars(struct DamageContext *ctx)
     return DoMoveDamageCalcVars(ctx);
 }
 
+static uq4_12_t GetInverseTypeMultiplier(uq4_12_t multiplier);
+
 static inline void MulByTypeEffectiveness(struct DamageContext *ctx, uq4_12_t *modifier, enum Type defType)
 {
     uq4_12_t mod = GetTypeModifier(ctx->moveType, defType);
+
+    // Fakemon: Polar Blaze inverts the type chart for itself only
+    if (GetMoveEffect(ctx->move) == EFFECT_POLAR_BLAZE)
+        mod = GetInverseTypeMultiplier(mod);
 
     if (mod == UQ_4_12(0.0) && ctx->holdEffects[ctx->battlerDef] == HOLD_EFFECT_RING_TARGET)
     {
@@ -8390,7 +8412,7 @@ static inline uq4_12_t CalcTypeEffectivenessMultiplierInternal(struct DamageCont
         && !(ctx->holdEffects[ctx->battlerDef] == HOLD_EFFECT_RING_TARGET && IS_BATTLER_OF_TYPE(ctx->battlerDef, TYPE_FLYING) && !IsBattlerUngroundedByAbilityItemOrEffect(ctx->battlerDef, ctx->abilities[ctx->battlerDef], ctx->holdEffects[ctx->battlerDef])))
     {
         modifier = UQ_4_12(0.0);
-        if (ctx->updateFlags && (ctx->abilities[ctx->battlerDef] == ABILITY_LEVITATE || ctx->abilities[ctx->battlerDef] == ABILITY_EELEVATE))
+        if (ctx->updateFlags && (HasAbilityEffect(ctx->abilities[ctx->battlerDef], ABILITY_LEVITATE) || ctx->abilities[ctx->battlerDef] == ABILITY_EELEVATE))
         {
             gBattleStruct->moveResultFlags[ctx->battlerDef] |= (MOVE_RESULT_MISSED | MOVE_RESULT_DOESNT_AFFECT_FOE);
             gLastUsedAbility = ctx->abilities[ctx->battlerDef];
@@ -8400,6 +8422,17 @@ static inline uq4_12_t CalcTypeEffectivenessMultiplierInternal(struct DamageCont
         else if (ctx->holdEffects[ctx->battlerDef] == HOLD_EFFECT_AIR_BALLOON)
         {
             ctx->airBalloonBlocked = TRUE;
+        }
+    }
+    else if (ctx->moveType == TYPE_ROCK && ctx->abilities[ctx->battlerDef] == ABILITY_ANCESTRAL_ASSAULT)
+    {
+        modifier = UQ_4_12(0.0);
+        if (ctx->updateFlags)
+        {
+            gBattleStruct->moveResultFlags[ctx->battlerDef] |= (MOVE_RESULT_MISSED | MOVE_RESULT_DOESNT_AFFECT_FOE);
+            gLastUsedAbility = ctx->abilities[ctx->battlerDef];
+            ctx->abilityBlocked = TRUE;
+            RecordAbilityBattle(ctx->battlerDef, ctx->abilities[ctx->battlerDef]);
         }
     }
     else if (MoveHasNoEffectOnSameType(ctx->move) && IS_BATTLER_OF_TYPE(ctx->battlerDef, GetMoveType(ctx->move)))
@@ -8472,7 +8505,11 @@ uq4_12_t CalcTypeEffectivenessMultiplier(struct DamageContext *ctx)
     if (!MoveIgnoresType(ctx))
     {
         modifier = CalcTypeEffectivenessMultiplierInternal(ctx, modifier);
-        if ((GetMoveEffect(ctx->move) == EFFECT_TWO_TYPED_MOVE || GetMoveEffect(ctx->move) == EFFECT_ANCESTRAL_BLAZE) && !ctx->isAnticipation)
+        if ((GetMoveEffect(ctx->move) == EFFECT_TWO_TYPED_MOVE
+          || GetMoveEffect(ctx->move) == EFFECT_ANCESTRAL_BLAZE
+          || GetMoveEffect(ctx->move) == EFFECT_POLAR_BLAZE
+          || GetMoveEffect(ctx->move) == EFFECT_SPARKLING_CHARGE)
+         && !ctx->isAnticipation)
         {
             enum Type primaryType = ctx->moveType;
 
@@ -8516,8 +8553,10 @@ uq4_12_t CalcPartyMonTypeEffectivenessMultiplier(enum Move move, enum Species sp
             MulByTypeEffectiveness(&ctx, &modifier, GetSpeciesType(speciesDef, 1));
 
         if (ctx.moveType == TYPE_GROUND
-         && (abilityDef == ABILITY_LEVITATE || abilityDef == ABILITY_EELEVATE)
+         && (HasAbilityEffect(abilityDef, ABILITY_LEVITATE) || abilityDef == ABILITY_EELEVATE)
          && !(gFieldStatuses & STATUS_FIELD_GRAVITY))
+            modifier = UQ_4_12(0.0);
+        if (ctx.moveType == TYPE_ROCK && abilityDef == ABILITY_ANCESTRAL_ASSAULT)
             modifier = UQ_4_12(0.0);
         if (abilityDef == ABILITY_WONDER_GUARD && modifier <= UQ_4_12(1.0) && GetMovePower(move) != 0)
             modifier = UQ_4_12(0.0);
@@ -8751,6 +8790,10 @@ bool32 CanUseUltimateMove(enum BattlerId battler)
     if (!gSpeciesInfo[gBattleMons[battler].species].isAncestralForm)
         return FALSE;
 
+    // Check if this ancestral form has an ultimate move (gUltimateMovesInfo).
+    if (GetUltimateMove(battler) == MOVE_NONE)
+        return FALSE;
+
     // Check if battler is transformed (Transform, Imposter): the ultimate move cannot be copied.
     if (gBattleMons[battler].volatiles.transformed)
         return FALSE;
@@ -8760,12 +8803,6 @@ bool32 CanUseUltimateMove(enum BattlerId battler)
         return FALSE;
 
     return TRUE;
-}
-
-// Fakemon: the ultimate move launched by the GIMMICK_ULTIMATE_MOVE button.
-enum Move GetUltimateMove(enum BattlerId battler)
-{
-        return MOVE_ANCESTRAL_BLAZE;
 }
 
 // TRUE if the battler will use its ultimate move this turn, before or after the gimmick activation.
@@ -9936,7 +9973,7 @@ bool32 CanMonParticipateInSkyBattle(struct Pokemon *mon)
     u32 monAbilityNum = GetMonData(mon, MON_DATA_ABILITY_NUM);
     enum Ability ability = GetSpeciesAbility(species, monAbilityNum);
 
-    bool32 hasLevitateAbility = (ability == ABILITY_LEVITATE || ability == ABILITY_EELEVATE);
+    bool32 hasLevitateAbility = (HasAbilityEffect(ability, ABILITY_LEVITATE) || ability == ABILITY_EELEVATE);
     bool32 isFlyingType = GetSpeciesType(species, 0) == TYPE_FLYING || GetSpeciesType(species, 1) == TYPE_FLYING;
     bool32 monIsValidAndNotEgg = GetMonData(mon, MON_DATA_SANITY_HAS_SPECIES) && !GetMonData(mon, MON_DATA_IS_EGG);
 

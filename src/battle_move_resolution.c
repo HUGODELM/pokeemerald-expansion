@@ -4896,6 +4896,14 @@ static enum MoveEndResult MoveEndDefrost(struct BattleCalcValues *cv)
     return MOVEEND_RESULT_CONTINUE;
 }
 
+// Fakemon: 15 % of the damage dealt by the move, at least 1 HP
+static s32 GetAncestralAssaultCost(void)
+{
+    s32 cost = gBattleStruct->accumulatedDamage * 15 / 100;
+
+    return max(1, cost);
+}
+
 static enum MoveEndResult MoveEndMoveBlockRecoil(struct BattleCalcValues *cv)
 {
     enum MoveEndResult result = MOVEEND_RESULT_CONTINUE;
@@ -4954,7 +4962,10 @@ static enum MoveEndResult MoveEndMoveBlockRecoil(struct BattleCalcValues *cv)
             }
             else
             {
-                SetPassiveDamageAmount(cv->battlerAtk, gBattleStruct->accumulatedDamage * max(1, GetMoveRecoil(cv->move)) / 100);
+                s32 recoil = gBattleStruct->accumulatedDamage * max(1, GetMoveRecoil(cv->move)) / 100;
+                if (cv->abilities[cv->battlerAtk] == ABILITY_ANCESTRAL_ASSAULT)
+                    recoil += GetAncestralAssaultCost();
+                SetPassiveDamageAmount(cv->battlerAtk, recoil);
             }
             TryUpdateEvolutionTracker(IF_RECOIL_DAMAGE_GE, gBattleStruct->passiveHpUpdate[cv->battlerAtk], MOVE_NONE);
             BattleScriptCall(BattleScript_MoveEffectRecoil);
@@ -4991,8 +5002,45 @@ static enum MoveEndResult MoveEndMoveBlockRecoil(struct BattleCalcValues *cv)
             result = MOVEEND_RESULT_RUN_SCRIPT;
         }
         break;
+    case EFFECT_SPARKLING_CHARGE:
+        if (!IsBattlerAlive(cv->battlerAtk) || IsBattlerAlly(cv->battlerAtk, cv->battlerDef))
+            break;
+        // Fakemon: the last foe is beaten -> heals the user, who does not pay the cost of its ability.
+        if (NoAliveMonsForBattlerSide(cv->battlerDef))
+        {
+            if (!IsBattlerAtMaxHp(cv->battlerAtk))
+            {
+                SetHealAmount(cv->battlerAtk, GetNonDynamaxMaxHP(cv->battlerAtk) / 2);
+                BattleScriptCall(BattleScript_SparklingChargeHeal);
+                result = MOVEEND_RESULT_RUN_SCRIPT;
+            }
+            gBattleScripting.moveendState++;
+            return result;
+        }
+        // Fakemon: type immunity only (not Protect or a dodge) -> the target is burned.
+        if (IsBattlerAlive(cv->battlerDef)
+         && IsBattlerMoveResultSet(cv->battlerDef, MOVE_RESULT_DOESNT_AFFECT_FOE)
+         && !IsBattlerMoveResultSet(cv->battlerDef, MOVE_RESULT_MISSED | MOVE_RESULT_PROTECTED)
+         && CanBeBurned(cv->battlerAtk, cv->battlerDef, cv->abilities[cv->battlerDef]))
+        {
+            gBattleScripting.battler = cv->battlerDef;
+            BattleScriptCall(BattleScript_AncestralBlazeBurn);
+            result = MOVEEND_RESULT_RUN_SCRIPT;
+        }
+        break;
     default:
         break;
+    }
+
+    if (result == MOVEEND_RESULT_CONTINUE
+     && cv->abilities[cv->battlerAtk] == ABILITY_ANCESTRAL_ASSAULT
+     && IsBattlerAlive(cv->battlerAtk)
+     && IsAnyTargetTurnDamaged(cv->battlerAtk, INCLUDING_SUBSTITUTES))
+    {
+        gBattlerAbility = cv->battlerAtk;
+        SetPassiveDamageAmount(cv->battlerAtk, GetAncestralAssaultCost());
+        BattleScriptCall(BattleScript_AncestralAssaultCost);
+        result = MOVEEND_RESULT_RUN_SCRIPT;
     }
 
     gBattleScripting.moveendState++;
@@ -7031,7 +7079,7 @@ static bool32 TryMagicBounce(struct BattleCalcValues *cv)
     if (gBattleStruct->bouncedMoveIsUsed)
         return FALSE;
 
-    if (cv->abilities[cv->battlerDef] != ABILITY_MAGIC_BOUNCE)
+    if (!HasAbilityEffect(cv->abilities[cv->battlerDef], ABILITY_MAGIC_BOUNCE))
         return FALSE;
 
     gBattleStruct->magicBouncePending |= 1u << cv->battlerDef;

@@ -100,6 +100,12 @@ static void HandleSetEffectNonVolatile(struct BattleCalcValues *cv, struct SetEf
 
     gBattleStruct->battlerState[se->effectBattler].sleepClauseEffectExempt = IsBattlerAlly(cv->battlerAtk, se->effectBattler);
 
+    // Fakemon: the target is burned if it cannot be paralyzed
+    if (GetMoveEffect(cv->move) == EFFECT_SPARKLING_CHARGE
+     && se->moveEffect == MOVE_EFFECT_PARALYSIS
+     && !CanSetNonVolatile(cv, se, CHECK_TRIGGER))
+        se->moveEffect = MOVE_EFFECT_BURN;
+
     se->effectFailed = isSafeguardProtected || !CanSetNonVolatile(cv, se, CHECK_TRIGGER);
 
     if (!cv->onlyChecking)
@@ -505,7 +511,7 @@ static void HandleSetEffectFlameBurst(struct BattleCalcValues *cv, struct SetEff
 
     if (IsBattlerAlive(partner)
      && !IsSemiInvulnerable(partner, CHECK_ALL)
-     && cv->abilities[partner] != ABILITY_MAGIC_GUARD)
+     && !HasAbilityEffect(cv->abilities[partner], ABILITY_MAGIC_GUARD))
     {
         gEffectBattler = partner;
         SetPassiveDamageAmount(partner, gBattleMons[partner].maxHP / 16);
@@ -1685,7 +1691,7 @@ static bool32 ShouldGroundAirborneBattler(enum BattlerId battler, enum Ability a
     enum SemiInvulnerableState state = gBattleMons[battler].volatiles.semiInvulnerable;
 
     if (IS_BATTLER_OF_TYPE(battler, TYPE_FLYING)
-     || ability == ABILITY_LEVITATE
+     || HasAbilityEffect(ability, ABILITY_LEVITATE)
      || ability == ABILITY_EELEVATE
      || state == STATE_ON_AIR
      || state == STATE_SKY_DROP_ATTACKER

@@ -61,14 +61,14 @@ SINGLE_BATTLE_TEST("Weak Armor does not trigger when brought in by Dragon Tail a
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STEALTH_ROCK, opponent);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_DRAGON_TAIL, opponent);
         HP_BAR(player);
-        MESSAGE("Slugma was dragged out!");
+        MESSAGE("Limagma est traîné de force au combat !");
         HP_BAR(player);
-        MESSAGE("Pointed stones dug into Slugma!");
+        MESSAGE("Des pierres pointues transpercent Limagma !");
         NONE_OF {
             ABILITY_POPUP(player, ABILITY_WEAK_ARMOR);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-            MESSAGE("Slugma's Defense fell!");
-            MESSAGE("Slugma's Speed rose sharply!");
+            MESSAGE("Limagma perd en Défense !");
+            MESSAGE("Limagma gagne beaucoup en Vitesse !");
         }
     } THEN {
         EXPECT_EQ(player->statStages[STAT_DEF], DEFAULT_STAT_STAGE);
@@ -97,14 +97,14 @@ SINGLE_BATTLE_TEST("Weak Armor still boosts Speed if Defense can't go any lower"
         ABILITY_POPUP(player, ABILITY_WEAK_ARMOR);
         NONE_OF {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-            MESSAGE("Slugma's Defense fell!");
+            MESSAGE("Limagma perd en Défense !");
         }
-        MESSAGE("Slugma's Defense won't go any lower!");
+        MESSAGE("Limagma ne peut plus perdre en Défense !");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
         if (gen == GEN_6)
-            MESSAGE("Slugma's Speed rose!");
+            MESSAGE("Limagma gagne en Vitesse !");
         else
-            MESSAGE("Slugma's Speed rose sharply!");
+            MESSAGE("Limagma gagne beaucoup en Vitesse !");
 
     } THEN {
         EXPECT_EQ(player->statStages[STAT_DEF], MIN_STAT_STAGE);
@@ -127,12 +127,12 @@ SINGLE_BATTLE_TEST("Weak Armor still lowers Defense if Speed can't go any higher
         HP_BAR(player);
         ABILITY_POPUP(player, ABILITY_WEAK_ARMOR);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Slugma's Defense fell!");
+        MESSAGE("Limagma perd en Défense !");
         NONE_OF {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-            MESSAGE("Slugma's Speed rose sharply!");
+            MESSAGE("Limagma gagne beaucoup en Vitesse !");
         }
-        MESSAGE("Slugma's Speed won't go any higher!");
+        MESSAGE("Limagma ne peut plus gagner en Vitesse !");
     } THEN {
         EXPECT_EQ(player->statStages[STAT_DEF], DEFAULT_STAT_STAGE - 1);
         EXPECT_EQ(player->statStages[STAT_SPEED], MAX_STAT_STAGE);
@@ -155,21 +155,21 @@ SINGLE_BATTLE_TEST("Weak Armor doesn't interrupt multi hit moves if Defense can'
         {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_FURY_SWIPES, opponent);
             ABILITY_POPUP(player, ABILITY_WEAK_ARMOR);
-            MESSAGE("Magcargo's Defense fell!");
-            MESSAGE("Magcargo's Speed rose sharply!");
+            MESSAGE("Volcaropod perd en Défense !");
+            MESSAGE("Volcaropod gagne beaucoup en Vitesse !");
         }
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FURY_SWIPES, opponent);
         ABILITY_POPUP(player, ABILITY_WEAK_ARMOR);
-        MESSAGE("Magcargo's Defense won't go any lower!");
-        MESSAGE("Magcargo's Speed rose sharply!");
+        MESSAGE("Volcaropod ne peut plus perdre en Défense !");
+        MESSAGE("Volcaropod gagne beaucoup en Vitesse !");
         for (j = 0; j < 2; j++)
         {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_FURY_SWIPES, opponent);
             // Ability doesn't activate if neither stat can be changed.
             NONE_OF {
                 ABILITY_POPUP(player, ABILITY_WEAK_ARMOR);
-                MESSAGE("Magcargo's Defense won't go any lower!");
-                MESSAGE("Magcargo's Speed won't go any higher!");
+                MESSAGE("Volcaropod ne peut plus perdre en Défense !");
+                MESSAGE("Volcaropod ne peut plus gagner en Vitesse !");
             }
         }
     } THEN {
@@ -192,14 +192,14 @@ SINGLE_BATTLE_TEST("Weak Armor doesn't interrupt multi hit moves if Speed can't 
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_FURY_SWIPES, opponent);
         ABILITY_POPUP(player, ABILITY_WEAK_ARMOR);
-        MESSAGE("Magcargo's Defense fell!");
-        MESSAGE("Magcargo's Speed rose sharply!");
+        MESSAGE("Volcaropod perd en Défense !");
+        MESSAGE("Volcaropod gagne beaucoup en Vitesse !");
         for (j = 0; j < 4; j++)
         {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_FURY_SWIPES, opponent);
             ABILITY_POPUP(player, ABILITY_WEAK_ARMOR);
-            MESSAGE("Magcargo's Defense fell!");
-            MESSAGE("Magcargo's Speed won't go any higher!");
+            MESSAGE("Volcaropod perd en Défense !");
+            MESSAGE("Volcaropod ne peut plus gagner en Vitesse !");
         }
     } THEN {
         EXPECT_EQ(player->statStages[STAT_DEF], DEFAULT_STAT_STAGE - 5);

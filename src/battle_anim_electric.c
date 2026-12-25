@@ -25,6 +25,9 @@ static void AnimVoltTackleOrbSlide(struct Sprite *);
 static void AnimVoltTackleOrbSlide_Step(struct Sprite *);
 static bool8 CreateVoltTackleBolt(struct Task *task, u8 taskId);
 static void AnimVoltTackleBolt(struct Sprite *);
+static void AnimSparklingChargeOrb(struct Sprite *);
+static void AnimSparklingChargeOrb_Step(struct Sprite *);
+static void AnimSparklingChargeTrail(struct Sprite *);
 static bool8 CreateShockWaveBoltSprite(struct Task *task, u8 taskId);
 static void AnimShockWaveProgressingBolt(struct Sprite *);
 static bool8 CreateShockWaveLightningSprite(struct Task *task, u8 taskId);
@@ -484,6 +487,63 @@ const struct SpriteTemplate gCollisionCourseSpriteTemplate =
     .paletteTag = ANIM_TAG_SMALL_EMBER,
     .oam = &gOamData_AffineOff_ObjNormal_64x32,
     .callback = AnimVoltTackleBolt,
+};
+
+// Fakemon: Sparkling Charge. The palette of the ice chunk gives cyan sparks and a white and cyan orb.
+const struct SpriteTemplate gSparklingChargeSparkTemplate =
+{
+    .tileTag = ANIM_TAG_SPARK_2,
+    .paletteTag = ANIM_TAG_ICE_CHUNK,
+    .oam = &gOamData_AffineNormal_ObjNormal_16x16,
+    .callback = AnimSparkElectricity,
+};
+
+const struct SpriteTemplate gSparklingChargeElectricityTemplate =
+{
+    .tileTag = ANIM_TAG_SPARK_2,
+    .paletteTag = ANIM_TAG_ICE_CHUNK,
+    .oam = &gOamData_AffineOff_ObjNormal_16x16,
+    .callback = AnimElectricity,
+};
+
+// The orb pulses between 24 and 40 pixels wide.
+static const union AffineAnimCmd sAffineAnim_SparklingChargeOrb[] =
+{
+    AFFINEANIMCMD_FRAME(0x60, 0x60, 0, 0),
+    AFFINEANIMCMD_FRAME(0x10, 0x10, 0, 4),
+    AFFINEANIMCMD_FRAME(-0x10, -0x10, 0, 4),
+    AFFINEANIMCMD_JUMP(1),
+};
+
+static const union AffineAnimCmd *const sAffineAnims_SparklingChargeOrb[] =
+{
+    sAffineAnim_SparklingChargeOrb,
+};
+
+const struct SpriteTemplate gSparklingChargeOrbTemplate =
+{
+    .tileTag = ANIM_TAG_CIRCLE_OF_LIGHT,
+    .paletteTag = ANIM_TAG_ICE_CHUNK,
+    .oam = &gOamData_AffineNormal_ObjNormal_64x64,
+    .affineAnims = sAffineAnims_SparklingChargeOrb,
+    .callback = AnimSparklingChargeOrb,
+};
+
+const struct SpriteTemplate gSparklingChargeTrailFlameTemplate =
+{
+    .tileTag = ANIM_TAG_SMALL_EMBER,
+    .paletteTag = ANIM_TAG_SMALL_EMBER,
+    .oam = &gOamData_AffineOff_ObjNormal_32x32,
+    .anims = gAnims_FlamethrowerFlame,
+    .callback = AnimSparklingChargeTrail,
+};
+
+const struct SpriteTemplate gSparklingChargeTrailSparkTemplate =
+{
+    .tileTag = ANIM_TAG_SPARK_2,
+    .paletteTag = ANIM_TAG_ICE_CHUNK,
+    .oam = &gOamData_AffineOff_ObjNormal_16x16,
+    .callback = AnimSparklingChargeTrail,
 };
 
 const struct SpriteTemplate gGrowingShockWaveOrbSpriteTemplate =
@@ -1641,4 +1701,43 @@ void AnimTask_VoltSwitch(struct Sprite* sprite)
     InitAnimArcTranslation(sprite);
 
     sprite->callback = VoltSwitch_Step;
+}
+
+// Fakemon: the orb that replaces the attacker and rushes to the target.
+// arg 0: duration
+static void AnimSparklingChargeOrb(struct Sprite *sprite)
+{
+    sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
+    sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET);
+    sprite->data[0] = gBattleAnimArgs[0];
+    sprite->data[1] = sprite->x;
+    sprite->data[2] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
+    sprite->data[3] = sprite->y;
+    sprite->data[4] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET);
+    InitAnimLinearTranslation(sprite);
+    sprite->callback = AnimSparklingChargeOrb_Step;
+}
+
+static void AnimSparklingChargeOrb_Step(struct Sprite *sprite)
+{
+    if (AnimTranslateLinear(sprite))
+        DestroySpriteAndMatrix(sprite);
+}
+
+// Fakemon: a flame or a spark left on the path of the orb.
+// arg 0: position on the path, from 0 (attacker) to 16 (target)
+// arg 1: y pixel offset
+// arg 2: duration
+static void AnimSparklingChargeTrail(struct Sprite *sprite)
+{
+    s32 attackerX = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
+    s32 attackerY = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET);
+    s32 targetX = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
+    s32 targetY = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET);
+
+    sprite->x = attackerX + (targetX - attackerX) * gBattleAnimArgs[0] / 16;
+    sprite->y = attackerY + (targetY - attackerY) * gBattleAnimArgs[0] / 16 + gBattleAnimArgs[1];
+    sprite->data[0] = gBattleAnimArgs[2];
+    sprite->callback = WaitAnimForDuration;
+    StoreSpriteCallbackInData6(sprite, DestroyAnimSprite);
 }

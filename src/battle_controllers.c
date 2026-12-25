@@ -3364,6 +3364,10 @@ void SetFinalChosenTarget(enum BattlerId battler, bool32 checkPartner)
     enum Move chosenMove = moveInfo->moves[chosenMoveIndex];
     enum MoveTarget targetType = GetBattlerMoveSelectionTargetType(battler, chosenMove);
 
+    // Fakemon: the ultimate move replaces the chosen move, keep the foe it was evaluated against.
+    if (gBattleStruct->gimmick.usableGimmick[battler] == GIMMICK_ULTIMATE_MOVE && (gAiBattleData->aiUsingGimmick & (1u << battler)))
+        targetType = TARGET_SELECTED;
+
     switch (targetType)
     {
     case TARGET_ALLY:

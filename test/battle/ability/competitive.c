@@ -21,35 +21,35 @@ DOUBLE_BATTLE_TEST("Competitive sharply raises player's Sp. Atk after Intimidate
         //1st mon Intimidate
         ABILITY_POPUP(opponentLeft, ABILITY_INTIMIDATE);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerLeft);
-        MESSAGE("Igglybuff's Attack fell!");
+        MESSAGE("Toudoudou perd en Attaque !");
         if (abilityLeft == ABILITY_COMPETITIVE) {
             ABILITY_POPUP(playerLeft, ABILITY_COMPETITIVE);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerLeft);
-            MESSAGE("Igglybuff's Sp. Atk rose sharply!");
+            MESSAGE("Toudoudou gagne beaucoup en Atq. Spé. !");
         }
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerRight);
-        MESSAGE("Jigglypuff's Attack fell!");
+        MESSAGE("Rondoudou perd en Attaque !");
         if (abilityRight == ABILITY_COMPETITIVE) {
             ABILITY_POPUP(playerRight, ABILITY_COMPETITIVE);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerRight);
-            MESSAGE("Jigglypuff's Sp. Atk rose sharply!");
+            MESSAGE("Rondoudou gagne beaucoup en Atq. Spé. !");
         }
 
         //2nd mon Intimidate
         ABILITY_POPUP(opponentRight, ABILITY_INTIMIDATE);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerLeft);
-        MESSAGE("Igglybuff's Attack fell!");
+        MESSAGE("Toudoudou perd en Attaque !");
         if (abilityLeft == ABILITY_COMPETITIVE) {
             ABILITY_POPUP(playerLeft, ABILITY_COMPETITIVE);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerLeft);
-            MESSAGE("Igglybuff's Sp. Atk rose sharply!");
+            MESSAGE("Toudoudou gagne beaucoup en Atq. Spé. !");
         }
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerRight);
-        MESSAGE("Jigglypuff's Attack fell!");
+        MESSAGE("Rondoudou perd en Attaque !");
         if (abilityRight == ABILITY_COMPETITIVE) {
             ABILITY_POPUP(playerRight, ABILITY_COMPETITIVE);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerRight);
-            MESSAGE("Jigglypuff's Sp. Atk rose sharply!");
+            MESSAGE("Rondoudou gagne beaucoup en Atq. Spé. !");
         }
     } THEN {
         EXPECT_EQ(playerLeft->statStages[STAT_SPATK], DEFAULT_STAT_STAGE + (abilityLeft == ABILITY_COMPETITIVE ? 4 : 0));
@@ -78,35 +78,35 @@ DOUBLE_BATTLE_TEST("Competitive sharply raises opponent's Sp. Atk after Intimida
         //1st mon Intimidate
         ABILITY_POPUP(playerLeft, ABILITY_INTIMIDATE);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponentLeft);
-        MESSAGE("The opposing Igglybuff's Attack fell!");
+        MESSAGE("Toudoudou ennemi perd en Attaque !");
         if (abilityLeft == ABILITY_COMPETITIVE) {
             ABILITY_POPUP(opponentLeft, ABILITY_COMPETITIVE);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponentLeft);
-            MESSAGE("The opposing Igglybuff's Sp. Atk rose sharply!");
+            MESSAGE("Toudoudou ennemi gagne beaucoup en Atq. Spé. !");
         }
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponentRight);
-        MESSAGE("The opposing Jigglypuff's Attack fell!");
+        MESSAGE("Rondoudou ennemi perd en Attaque !");
         if (abilityRight == ABILITY_COMPETITIVE) {
             ABILITY_POPUP(opponentRight, ABILITY_COMPETITIVE);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponentRight);
-            MESSAGE("The opposing Jigglypuff's Sp. Atk rose sharply!");
+            MESSAGE("Rondoudou ennemi gagne beaucoup en Atq. Spé. !");
         }
 
         //2nd mon Intimidate
         ABILITY_POPUP(playerRight, ABILITY_INTIMIDATE);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponentLeft);
-        MESSAGE("The opposing Igglybuff's Attack fell!");
+        MESSAGE("Toudoudou ennemi perd en Attaque !");
         if (abilityLeft == ABILITY_COMPETITIVE) {
             ABILITY_POPUP(opponentLeft, ABILITY_COMPETITIVE);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponentLeft);
-            MESSAGE("The opposing Igglybuff's Sp. Atk rose sharply!");
+            MESSAGE("Toudoudou ennemi gagne beaucoup en Atq. Spé. !");
         }
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponentRight);
-        MESSAGE("The opposing Jigglypuff's Attack fell!");
+        MESSAGE("Rondoudou ennemi perd en Attaque !");
         if (abilityRight == ABILITY_COMPETITIVE) {
             ABILITY_POPUP(opponentRight, ABILITY_COMPETITIVE);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponentRight);
-            MESSAGE("The opposing Jigglypuff's Sp. Atk rose sharply!");
+            MESSAGE("Rondoudou ennemi gagne beaucoup en Atq. Spé. !");
         }
     } THEN {
         EXPECT_EQ(opponentLeft->statStages[STAT_SPATK], DEFAULT_STAT_STAGE + (abilityLeft == ABILITY_COMPETITIVE ? 4 : 0));
@@ -126,14 +126,14 @@ SINGLE_BATTLE_TEST("Competitive activates after Sticky Web lowers Speed")
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STICKY_WEB, opponent);
         // Switch-in - Sticky Web activates
-        SEND_IN_MESSAGE("Igglybuff");
-        MESSAGE("Igglybuff was caught in a sticky web!");
+        SEND_IN_MESSAGE("Toudoudou");
+        MESSAGE("Toudoudou est pris dans une toile gluante !");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Igglybuff's Speed fell!");
+        MESSAGE("Toudoudou perd en Vitesse !");
         // Competitive activates
         ABILITY_POPUP(player, ABILITY_COMPETITIVE);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Igglybuff's Sp. Atk rose sharply!");
+        MESSAGE("Toudoudou gagne beaucoup en Atq. Spé. !");
     }
 }
 
@@ -151,15 +151,15 @@ SINGLE_BATTLE_TEST("Competitive doesn't activate after Sticky Web lowers Speed i
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STICKY_WEB, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_COURT_CHANGE, opponent);
         // Switch-in - Sticky Web activates
-        SEND_IN_MESSAGE("Igglybuff");
-        MESSAGE("Igglybuff was caught in a sticky web!");
+        SEND_IN_MESSAGE("Toudoudou");
+        MESSAGE("Toudoudou est pris dans une toile gluante !");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Igglybuff's Speed fell!");
+        MESSAGE("Toudoudou perd en Vitesse !");
         // Competitive doesn't activate
         NONE_OF {
             ABILITY_POPUP(player, ABILITY_COMPETITIVE);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-            MESSAGE("Igglybuff's Sp. Atk rose sharply!");
+            MESSAGE("Toudoudou gagne beaucoup en Atq. Spé. !");
         }
     }
 }
@@ -179,23 +179,23 @@ SINGLE_BATTLE_TEST("Competitive correctly activates after Sticky Web lowers Spee
         ANIMATION(ANIM_TYPE_MOVE, MOVE_STICKY_WEB, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_COURT_CHANGE, opponent);
         // Switch-in - Sticky Web activates
-        SEND_IN_MESSAGE("Igglybuff");
-        MESSAGE("Igglybuff was caught in a sticky web!");
+        SEND_IN_MESSAGE("Toudoudou");
+        MESSAGE("Toudoudou est pris dans une toile gluante !");
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Igglybuff's Speed fell!");
+        MESSAGE("Toudoudou perd en Vitesse !");
         // Competitive doesn't activate
         NONE_OF {
             ABILITY_POPUP(player, ABILITY_COMPETITIVE);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-            MESSAGE("Igglybuff's Sp. Atk rose sharply!");
+            MESSAGE("Toudoudou gagne beaucoup en Atq. Spé. !");
         }
         // Competitive triggers correctly after Sticky Web
         ANIMATION(ANIM_TYPE_MOVE, MOVE_GROWL, opponent);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Igglybuff's Attack fell!");
+        MESSAGE("Toudoudou perd en Attaque !");
         ABILITY_POPUP(player, ABILITY_COMPETITIVE);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Igglybuff's Sp. Atk rose sharply!");
+        MESSAGE("Toudoudou gagne beaucoup en Atq. Spé. !");
     }
 }
 
@@ -213,19 +213,19 @@ DOUBLE_BATTLE_TEST("Competitive is activated by Cotton Down for non-ally pokemon
         ABILITY_POPUP(opponentLeft, ABILITY_COTTON_DOWN);
 
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, opponentRight);
-        MESSAGE("The opposing Igglybuff's Speed fell!");
+        MESSAGE("Toudoudou ennemi perd en Vitesse !");
 
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerLeft);
-        MESSAGE("Igglybuff's Speed fell!");
+        MESSAGE("Toudoudou perd en Vitesse !");
         ABILITY_POPUP(playerLeft, ABILITY_COMPETITIVE);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerLeft);
-        MESSAGE("Igglybuff's Sp. Atk rose sharply!");
+        MESSAGE("Toudoudou gagne beaucoup en Atq. Spé. !");
 
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerRight);
-        MESSAGE("Igglybuff's Speed fell!");
+        MESSAGE("Toudoudou perd en Vitesse !");
         ABILITY_POPUP(playerRight, ABILITY_COMPETITIVE);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerRight);
-        MESSAGE("Igglybuff's Sp. Atk rose sharply!");
+        MESSAGE("Toudoudou gagne beaucoup en Atq. Spé. !");
 
     } THEN {
         EXPECT_EQ(playerLeft->statStages[STAT_SPEED], DEFAULT_STAT_STAGE - 1);
@@ -351,15 +351,15 @@ SINGLE_BATTLE_TEST("Competitive activates before White Herb")
 
         ABILITY_POPUP(player, ABILITY_COMPETITIVE);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Igglybuff's Sp. Atk rose sharply!");
+        MESSAGE("Toudoudou gagne beaucoup en Atq. Spé. !");
 
         if (move == MOVE_LEER) {
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-            MESSAGE("Igglybuff returned its stats to normal using its White Herb!");
+            MESSAGE("Les stats de Toudoudou redeviennent normales grâce à l'objet Herbe Blanche !");
         } else {
             NONE_OF {
                 ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_HELD_ITEM_EFFECT, player);
-                MESSAGE("Igglybuff returned its stats to normal using its White Herb!");
+                MESSAGE("Les stats de Toudoudou redeviennent normales grâce à l'objet Herbe Blanche !");
             }
         }
     } THEN {
@@ -384,15 +384,15 @@ SINGLE_BATTLE_TEST("Competitive activates for each stat that is lowered")
         ANIMATION(ANIM_TYPE_MOVE, MOVE_TICKLE, opponent);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
 
-        MESSAGE("Igglybuff's Attack fell!");
+        MESSAGE("Toudoudou perd en Attaque !");
         ABILITY_POPUP(player, ABILITY_COMPETITIVE);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Igglybuff's Sp. Atk rose sharply!");
+        MESSAGE("Toudoudou gagne beaucoup en Atq. Spé. !");
 
-        MESSAGE("Igglybuff's Defense fell!");
+        MESSAGE("Toudoudou perd en Défense !");
         ABILITY_POPUP(player, ABILITY_COMPETITIVE);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-        MESSAGE("Igglybuff's Sp. Atk rose sharply!");
+        MESSAGE("Toudoudou gagne beaucoup en Atq. Spé. !");
 
     } THEN {
         EXPECT_EQ(player->statStages[STAT_SPATK], DEFAULT_STAT_STAGE + 4);
@@ -414,7 +414,7 @@ SINGLE_BATTLE_TEST("Competitive doesn't activate if the pokemon lowers its own s
         NONE_OF {
             ABILITY_POPUP(player, ABILITY_COMPETITIVE);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);
-            MESSAGE("Igglybuff's Sp. Atk rose sharply!");
+            MESSAGE("Toudoudou gagne beaucoup en Atq. Spé. !");
         }
     } THEN {
         EXPECT_EQ(player->statStages[STAT_SPATK], DEFAULT_STAT_STAGE);
@@ -460,7 +460,7 @@ SINGLE_BATTLE_TEST("Competitive doesn't activate when an opposing stat drop fail
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPIN_OUT, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPIN_OUT, player);
         ANIMATION(ANIM_TYPE_MOVE, MOVE_SPIN_OUT, player);
-        MESSAGE("The opposing Wobbuffet used Scary Face!");
+        MESSAGE("Qulbutoké ennemi utilise Grimace !");
         NONE_OF {
             ABILITY_POPUP(player, ABILITY_COMPETITIVE);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, player);

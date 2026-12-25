@@ -16,11 +16,11 @@ DOUBLE_BATTLE_TEST("Acupressure fails on the user if it targeted its ally but sw
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_ALLY_SWITCH); MOVE(playerRight, MOVE_ACUPRESSURE, target: playerLeft); }
     } SCENE {
-        MESSAGE("Wobbuffet used Ally Switch!");
+        MESSAGE("Qulbutoké utilise Interversion !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ALLY_SWITCH, playerLeft);
-        MESSAGE("Wobbuffet and Wynaut switched places!");
-        MESSAGE("Wynaut used Acupressure!");
-        MESSAGE("But it failed!");
+        MESSAGE("Qulbutoké et Okéoké échangent leur place !");
+        MESSAGE("Okéoké utilise Acupression !");
+        MESSAGE("Mais cela échoue !");
         NONE_OF {
             ANIMATION(ANIM_TYPE_MOVE, MOVE_ACUPRESSURE, playerLeft);
             ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerLeft);
@@ -38,11 +38,11 @@ DOUBLE_BATTLE_TEST("Acupressure works on the ally if it targeted itself but swit
     } WHEN {
         TURN { MOVE(playerLeft, MOVE_ALLY_SWITCH); MOVE(playerRight, MOVE_ACUPRESSURE, target: playerRight); }
     } SCENE {
-        MESSAGE("Wobbuffet used Ally Switch!");
+        MESSAGE("Qulbutoké utilise Interversion !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ALLY_SWITCH, playerLeft);
-        MESSAGE("Wobbuffet and Wynaut switched places!");
-        MESSAGE("Wynaut used Acupressure!");
-        NOT MESSAGE("But it failed!");
+        MESSAGE("Qulbutoké et Okéoké échangent leur place !");
+        MESSAGE("Okéoké utilise Acupression !");
+        NOT MESSAGE("Mais cela échoue !");
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ACUPRESSURE, playerLeft);
         ANIMATION(ANIM_TYPE_GENERAL, B_ANIM_STATS_CHANGE, playerRight);
     }
@@ -186,9 +186,9 @@ SINGLE_BATTLE_TEST("Acupressure fails on the user if all of its stats are maximi
             TURN { MOVE(player, MOVE_DOUBLE_TEAM); }
         TURN { MOVE(player, MOVE_ACUPRESSURE, target: player); }
     } SCENE {
-        MESSAGE("Bibarel used Acupressure!");
+        MESSAGE("Castorno utilise Acupression !");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_ACUPRESSURE, player);
-        MESSAGE("But it failed!");
+        MESSAGE("Mais cela échoue !");
     } THEN {
         for (enum Stat stat = STAT_ATK; stat < NUM_BATTLE_STATS; stat++)
             EXPECT_EQ(player->statStages[stat], MAX_STAT_STAGE);
@@ -215,9 +215,9 @@ DOUBLE_BATTLE_TEST("Acupressure fails on the ally if all of its stats are maximi
             TURN { MOVE(playerRight, MOVE_DOUBLE_TEAM); }
         TURN { MOVE(playerLeft, MOVE_ACUPRESSURE, target: playerRight); }
     } SCENE {
-        MESSAGE("Wobbuffet used Acupressure!");
+        MESSAGE("Qulbutoké utilise Acupression !");
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_ACUPRESSURE, playerLeft);
-        MESSAGE("But it failed!");
+        MESSAGE("Mais cela échoue !");
     } THEN {
         for (enum Stat stat = STAT_ATK; stat < NUM_BATTLE_STATS; stat++)
             EXPECT_EQ(playerRight->statStages[stat], MAX_STAT_STAGE);
