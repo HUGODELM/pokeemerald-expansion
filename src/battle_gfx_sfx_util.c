@@ -716,6 +716,7 @@ bool8 BattleLoadAllHealthBoxesGfx(u8 state)
         LoadSpritePalette(&sSpritePalettes_HealthBoxHealthBar[0]);
         LoadSpritePalette(&sSpritePalettes_HealthBoxHealthBar[1]);
         CategoryIcons_LoadSpritesGfx();
+        LoadIndicatorSpritesGfx(); // Fakemon: ancestral forms show their indicator from the start of the battle
     }
 
     if (state < 2)

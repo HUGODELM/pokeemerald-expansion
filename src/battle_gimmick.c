@@ -331,6 +331,16 @@ static inline u32 GetIndicatorSpriteId(u32 healthboxId)
     return gBattleStruct->gimmick.indicatorSpriteId[gSprites[healthboxId].hMain_Battler];
 }
 
+// Fakemon: ancestral forms show their own indicator. An Illusion shows the one of the copied Pokémon.
+static bool32 HasAncestralIndicator(enum BattlerId battler)
+{
+    enum Species species = GetIllusionMonSpecies(battler);
+
+    if (species == SPECIES_NONE)
+        species = GetMonData(GetBattlerMon(battler), MON_DATA_SPECIES);
+    return gSpeciesInfo[species].isAncestralForm;
+}
+
 const u32 *GetIndicatorSpriteSrc(enum BattlerId battler)
 {
     enum Gimmick gimmick = GetActiveGimmick(battler);
@@ -349,6 +359,9 @@ const u32 *GetIndicatorSpriteSrc(enum BattlerId battler)
     if (gGimmicksInfo[gimmick].indicatorData != NULL)
         return (u32 *)gGimmicksInfo[gimmick].indicatorData;
 
+    if (HasAncestralIndicator(battler))
+        return (u32 *)&sAncestralIndicatorGfx;
+
     return NULL;
 }
 
@@ -366,6 +379,8 @@ u32 GetIndicatorPalTag(enum BattlerId battler)
         return TAG_MISC_INDICATOR_PAL;
     else if (gGimmicksInfo[gimmick].indicatorPalTag != 0)
         return gGimmicksInfo[gimmick].indicatorPalTag;
+    else if (HasAncestralIndicator(battler))
+        return TAG_MISC_INDICATOR_PAL;
     else
         return TAG_NONE;
 }
